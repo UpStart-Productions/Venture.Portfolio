@@ -12,7 +12,7 @@
         "phpunit/phpunit": "~4.0",
         "symfony/css-selector": "2.8.*|3.0.*",
         "symfony/dom-crawler": "2.8.*|3.0.*",
-        "cloudmanic/laravel-api-controller": "2.0.x-dev"
+        "cloudmanic/laravel-api-controller": "3.0.x-dev"
     },
     
     "autoload": {

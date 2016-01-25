@@ -4,7 +4,7 @@ namespace App\Library;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 
-class CloudmanicUser implements Authenticatable 
+class PorfolioUser implements Authenticatable 
 {
 	protected $attributes;
 

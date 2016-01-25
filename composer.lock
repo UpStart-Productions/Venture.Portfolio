@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "a6f0940fdddb1ec5a5f052726d73955b",
-    "content-hash": "c0116d58a0168e6e67383588fa20094e",
+    "hash": "48addc0793e72376586bf92fcfeb7aaf",
+    "content-hash": "446e152d308b6b5b1ac668f2158e9721",
     "packages": [
         {
             "name": "classpreloader/classpreloader",
@@ -1780,16 +1780,16 @@
     "packages-dev": [
         {
             "name": "cloudmanic/laravel-api-controller",
-            "version": "2.0.x-dev",
+            "version": "3.0.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cloudmanic/laravel-api-controller.git",
-                "reference": "62fb58a5ee2e401bde2598e1f5d14c65456041e8"
+                "reference": "fcbcc640998700b62c565e08eb67adf41d1431fd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cloudmanic/laravel-api-controller/zipball/62fb58a5ee2e401bde2598e1f5d14c65456041e8",
-                "reference": "62fb58a5ee2e401bde2598e1f5d14c65456041e8",
+                "url": "https://api.github.com/repos/cloudmanic/laravel-api-controller/zipball/fcbcc640998700b62c565e08eb67adf41d1431fd",
+                "reference": "fcbcc640998700b62c565e08eb67adf41d1431fd",
                 "shasum": ""
             },
             "require": {
@@ -1817,7 +1817,7 @@
                 "api",
                 "cloudmanic"
             ],
-            "time": "2015-10-07 23:36:35"
+            "time": "2016-01-19 23:50:19"
         },
         {
             "name": "doctrine/instantiator",

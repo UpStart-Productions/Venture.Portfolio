@@ -3,20 +3,44 @@
 // Auth Requests
 Route::get('login', 'Auth@login');
 
-// Web app Requests. (Authed)
-Route::group([ 'middleware' => [ 'web', 'auth' ] ], function () 
+// ------------ API V1 Requests. (Authed) -------------- //
+
+// This api is for non-web use or 3rd party vendors.
+Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [  ] ], function () 
 {
   
-  Route::get('/dashboard', 'MainController@template');
+  // api/v1/users
+  Route::get('users', 'Users@get');
+  Route::get('users/{id}', 'Users@id');
   
 });
 
-// Api Requests. (Authed)
-Route::group([ 'middleware' => [ 'web', 'auth' ] ], function () 
+// ------- API App Requests. (Authed) -------------------- //
+
+// These should be nearly the same as the "API V1 Requests." group).
+// We mainly call these out to use a different authenication driver. 
+Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ ] ], function () 
 {
   
-  Route::get('/api/v1/projects', 'Api\V1\Projects@get');
+  // api/users
+  Route::get('users', 'Users@get');
+  Route::get('users/{id}', 'Users@id');  
   
 });
+
+// ------- App Routes -------------------- //
+
+// Web app Requests. (Authed)
+Route::group([ 'middleware' => [  ] ], function () 
+{
+  // dashboard
+  Route::get('/dashboard', 'AppController@template');
+
+  // users
+  Route::get('/users', 'AppController@template');
+  Route::get('/users/view/{id}', 'AppController@template');
+  
+});
+
 
 /* End File */

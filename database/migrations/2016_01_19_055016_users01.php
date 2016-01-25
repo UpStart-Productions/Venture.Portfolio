@@ -14,8 +14,8 @@ class Users01 extends Migration
     {
       Schema::create('Users', function (Blueprint $table) {
       	$table->increments('UsersId');
-      	$table->string('UsersFirst');
-      	$table->string('UsersLast');
+      	$table->string('UsersFirstName');
+      	$table->string('UsersLastName');
       	$table->string('UsersEmail'); 	
       	$table->string('UsersPassword', 500);  	
       	$table->timestamp('UsersUpdatedAt'); 
