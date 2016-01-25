@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-class Accounts extends \Cloudmanic\LaravelApi\Model
+class Accounts extends \App\Library\Model
 {
-
+  public $no_account = true;
 }
 
 /* End File */

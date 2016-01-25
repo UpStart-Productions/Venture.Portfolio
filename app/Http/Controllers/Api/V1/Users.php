@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 	
-class Users extends \Cloudmanic\LaravelApi\Controller
+class Users extends \App\Library\ApiController
 {	
 	public $validation_create = [];
 	public $validation_update = [];
