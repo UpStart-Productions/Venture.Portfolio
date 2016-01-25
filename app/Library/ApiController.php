@@ -1,6 +1,6 @@
 <?php
 
-namespace App\ApiController;
+namespace App\Library;
 
 use App;
 use Cache;

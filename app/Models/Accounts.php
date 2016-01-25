@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-class Accounts extends \App\Library\Model
+class Accounts extends \Cloudmanic\LaravelApi\Model
 {
 
 }

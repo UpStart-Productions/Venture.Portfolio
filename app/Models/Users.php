@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-class Users extends \App\Library\Model
+class Users extends \Cloudmanic\LaravelApi\Model
 {
 
 }
