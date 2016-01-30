@@ -33,9 +33,27 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ ] ]
 // Web app Requests. (Authed)
 Route::group([ 'middleware' => [  ] ], function () 
 {
+  // Default
+  Route::get('/', 'AppController@template');
+  
   // dashboard
   Route::get('/dashboard', 'AppController@template');
-
+  // dashboard/{role}
+  Route::get('/dashboard/{role}', 'AppController@template');
+  
+  // portfolios
+  Route::get('/portfolios', 'AppController@template');
+  Route::get('/portfolios/view/{id}', 'AppController@template');
+  Route::get('/portfolios/view/{id}/{section}', 'AppController@template');
+  
+  // portfolio-manger
+  Route::get('/portfolio-manager', 'AppController@template');
+  Route::get('/portfolio-add-edit', 'AppController@template');
+  
+  // admin
+  Route::get('/admin/account-manager', 'AppController@template');
+  Route::get('/admin/account-add-edit', 'AppController@template');
+  
   // users
   Route::get('/users', 'AppController@template');
   Route::get('/users/view/{id}', 'AppController@template');

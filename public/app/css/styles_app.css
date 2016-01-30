@@ -1,0 +1,48 @@
+/*
+ *  Custom styles for the ePortfolio app
+ *  so that we don't clutter the INSPINIA style sheets.
+ *
+*/
+.btn-gray {
+  color: inherit;
+  background-color: #d5d5d9;
+  border: 1px solid #e7eaec;  
+}
+.btn-gray:hover,
+.btn-gray:focus,
+.btn-gray:active,
+.btn-gray.active,
+.open .dropdown-toggle.btn-gray,
+.btn-gray:active:focus,
+.btn-gray:active:hover,
+.btn-gray.active:hover,
+.btn-gray.active:focus {
+  color: inherit;
+  border: 1px solid #d2d2d2;
+}
+.btn-gray:active,
+.btn-gray.active {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15) inset;
+}
+.btn-gray:active,
+.btn-gray.active,
+.open .dropdown-toggle.btn-gray {
+  background-image: none;
+}
+.btn-gray.disabled,
+.btn-gray.disabled:hover,
+.btn-gray.disabled:focus,
+.btn-gray.disabled:active,
+.btn-gray.disabled.active,
+.btn-gray[disabled],
+.btn-gray[disabled]:hover,
+.btn-gray[disabled]:focus,
+.btn-gray[disabled]:active,
+.btn-gray.active[disabled],
+fieldset[disabled] .btn-gray,
+fieldset[disabled] .btn-gray:hover,
+fieldset[disabled] .btn-gray:focus,
+fieldset[disabled] .btn-gray:active,
+fieldset[disabled] .btn-gray.active {
+  color: #cacaca;
+}

@@ -1,5 +1,6 @@
 /vendor
 /node_modules
+/psd2html
 Homestead.yaml
 Homestead.json
 .env

@@ -1,0 +1,46 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>Portfolio Manager</h2>
+  </div>
+  <div class="col-lg-2">
+    <a href="/portfolio-add-edit" class="btn btn-block btn-outline btn-primary m-t-md">Create Porfolio</a>
+  </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+  <div class="row">
+    
+    <!-- Portfolios for this account repeater - should put this in a partial template -->
+    <div class="col-lg-4">
+      <div class="ibox">
+        <div class="ibox-title">
+          <!-- Button group -->
+          <div class="pull-right btn-group">
+            <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
+            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open(1, 'portfolio')" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+          </div>
+          <h5>Intervener Certification</h5>
+        </div>
+        <div class="ibox-content">
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-4">
+      <div class="ibox">
+        <div class="ibox-title">
+          <!-- Button group -->
+          <div class="pull-right btn-group">
+            <a href="#" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
+            <a href="#" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+          </div>
+          <h5>Teachers of the Deafblind</h5>
+        </div>
+        <div class="ibox-content">
+        </div>
+      </div>
+    </div>
+    <!-- End portfolios repeater -->
+    
+  </div>
+</div>  

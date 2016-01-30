@@ -1,0 +1,12 @@
+<div class="inmodal" ng-controller="ModalDeleteCtrl">
+    <div class="modal-header">
+        <h4 class="modal-title">Delete Item</h4>
+    </div>
+    <div class="modal-body">
+        <p><strong>Are you sure you want to delete {{ itemType }}</strong></p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-white" ng-click="cancel()">Close</button>
+        <button type="button" class="btn btn-danger" ng-click="ok()">Delete</button>
+    </div>
+</div>

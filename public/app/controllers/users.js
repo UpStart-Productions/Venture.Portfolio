@@ -22,7 +22,11 @@ app.controller('UsersCtrl', function ($scope, $http)
 //
 app.controller('UserViewCtrl', function ($scope, $http, $routeParams) 
 {
-  $scope.user = {};
+  $scope.user = { };
+  
+  $scope.add_user = function() {
+    alert('You added a user');
+  }
   
   // Get the user to display
   $scope.get_user = function ()
