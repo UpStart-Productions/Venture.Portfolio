@@ -46,14 +46,14 @@ $routeProvider.
   // /portfolios
   when('/portfolios', {
     templateUrl: '/app/views/portfolios/section.html',
-    controller: 'PortfoliosCtrl'
+    controller: 'PortfolioCtrl'
   }).
 
   // /portfolios/view
   // section is analogous to Standard
   when('/portfolios/view/:id/:section', {
     templateUrl: '/app/views/portfolios/section.html',
-    controller: 'PortfoliosCtrl'
+    controller: 'PortfolioCtrl'
   }).
 
   // /portfolio-manager
@@ -95,4 +95,4 @@ $routeProvider.
 // HTML 5 Mode
 $locationProvider.html5Mode(true);
   
-}]); 
+}]);

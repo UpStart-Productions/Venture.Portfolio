@@ -13,30 +13,33 @@
     
     <link href="/app/css/animate.css" rel="stylesheet">
     <link href="/app/css/style.css" rel="stylesheet">
+    <link href="/app/css/plugins/chosen/chosen.css" rel="stylesheet">
+    <link href="/app/css/plugins/dropzone/dropzone.css" rel="stylesheet">
+    <link href="/app/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
     
     <!-- App specific styles -->
     <link href="/app/css/styles_app.css" rel="stylesheet">
     
-    <!-- JAVASCRIPT FILES -->
+    <!-- ***** JAVASCRIPT FILES ***** -->
     
-    <!-- jQuery and Bootstrap -->
+    <!-- jQuery -->
     <script src="app/bower/jquery/dist/jquery.min.js"></script>
     
-    <!-- TODO: We may not need this since we're using the angular bootstrap below -->
-    <script src="app/bower/bootstrap/dist/js/bootstrap.min.js"></script>
-    
-    <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
+    <!-- Angular -->
+    <script src="/app/bower/angular/angular.min.js"></script>
+    <script src="/app/bower/angular-route/angular-route.min.js"></script>
+    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-tpls-0.12.0.min.js"></script>
 
     <!-- Plugins -->
     <script src="app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
     <script src="app/inspinia/inspinia.js"></script>
     <script src="app/plugins/pace/pace.min.js"></script>
+    <script src="app/plugins/dropzone/dropzone_new.js"></script>
+    <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
+    <script src="app/plugins/chosen/chosen.jquery.js"></script>
+    <script src="app/plugins/chosen/chosen.js"></script>
     
-    <!-- Angular -->
-    <script src="/app/bower/angular/angular.min.js"></script> 
-    <script src="/app/bower/angular-route/angular-route.min.js"></script> 
-    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-tpls-0.12.0.min.js"></script>
-    
+    <!-- App bootstrap and routes -->
     <script src="/app/config/app.js"></script> 
     <script src="/app/config/routes.js"></script> 
     
@@ -44,14 +47,15 @@
     <script src="/app/filters/dateToISO.js"></script>
 
     <!-- Directives -->
-    <!--<script src="/app/directives/directives.js"></script>-->
+    <script src="/app/directives/directives.js"></script>
     
-    <!-- App Angular Controllers -->
+    <!-- Controllers -->
     <script src="/app/controllers/users.js"></script>    
     <script src="/app/controllers/dashboard.js"></script>  
     <script src="/app/controllers/portfolio-manager.js"></script>    
     <script src="/app/controllers/common.js"></script>  
-    <script src="/app/controllers/accounts.js"></script>  
+    <script src="/app/controllers/accounts.js"></script>
+    <script src="/app/controllers/portfolio.js"></script>
   </head>
 
   <body ng-controller="SiteWideCtrl">

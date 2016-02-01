@@ -154,10 +154,10 @@
   display: block;
 }
 .dropzone {
-  border: 1px solid rgba(0,0,0,0.03);
-  min-height: 360px;
-  -webkit-border-radius: 3px;
-  border-radius: 3px;
+  border: 3px solid rgba(0,0,0,0.03);
+  min-height: 100px;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
   background: rgba(0,0,0,0.03);
   padding: 23px;
 }
@@ -170,7 +170,6 @@
   -o-transition: opacity 0.3s ease-in-out;
   -ms-transition: opacity 0.3s ease-in-out;
   transition: opacity 0.3s ease-in-out;
-  background-image: url("../images/spritemap.png");
   background-repeat: no-repeat;
   background-position: 0 0;
   position: absolute;
