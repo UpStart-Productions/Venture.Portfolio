@@ -4,7 +4,7 @@ namespace App\Library;
 
 use DB;
 use Hash;
-use App\Library\CloudmanicUser;
+use App\Library\PorfolioUser;
 use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Contracts\Auth\Authenticatable as UserContract;
@@ -61,17 +61,7 @@ class PorfolioAuth implements UserProvider
   //
   public function validateCredentials(UserContract $user, array $credentials)
   {    
-    // Old school way of dealing with hashes
-    if(md5($credentials['password'] . $user->UsersSalt) == $user->UsersPassword)
-    {
-      return true;
-    } else
-    {
-      return false;
-    }
-    
-    // Cool Laravel way TODO: move to this method.
-    //return Hash::check($credentials['password'], $user->UsersPassword);      
+    return Hash::check($credentials['password'], $user->UsersPassword);
   }
     
   // -------------- Private Helper Functions ----------------- //
@@ -84,7 +74,7 @@ class PorfolioAuth implements UserProvider
     // Return the user.
     if($user !== null)
     {
-      return new CloudmanicUser((array) $user);
+      return new PorfolioUser((array) $user);
     }
     
     // Booooo!!! (must be null)

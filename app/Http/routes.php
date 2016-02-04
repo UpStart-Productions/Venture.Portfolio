@@ -1,12 +1,17 @@
 <?php
 
 // Auth Requests
-Route::get('login', 'Auth@login');
+Route::group([ 'middleware' => [ 'web' ] ], function ()
+{
+  Route::get('login', 'Auth@login');
+  Route::get('logout', 'Auth@logout');
+  Route::post('login_post', 'Auth@login_post');
+});
 
 // ------------ API V1 Requests. (Authed) -------------- //
 
 // This api is for non-web use or 3rd party vendors.
-Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [  ] ], function () 
+Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 'api' ] ], function ()
 {
   
   // api/v1/users
@@ -19,7 +24,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
 
 // These should be nearly the same as the "API V1 Requests." group).
 // We mainly call these out to use a different authenication driver. 
-Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ ] ], function () 
+Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'web', 'auth' ] ], function ()
 {
   
   // api/users
@@ -31,14 +36,13 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ ] ]
 // ------- App Routes -------------------- //
 
 // Web app Requests. (Authed)
-Route::group([ 'middleware' => [  ] ], function () 
+Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
 {
   // Default
   Route::get('/', 'AppController@template');
   
   // dashboard
   Route::get('/dashboard', 'AppController@template');
-  // dashboard/{role}
   Route::get('/dashboard/{role}', 'AppController@template');
   
   // portfolios
@@ -62,5 +66,13 @@ Route::group([ 'middleware' => [  ] ], function ()
   
 });
 
+// ------------ Centcom Routes -------------- //
+Route::group([ 'prefix' => 'centcom', 'namespace' => 'Centcom', 'middleware' => [  ] ], function ()
+{
+  // centcom/accounts
+  Route::get('/accounts/register', 'Accounts@register');
+  Route::post('/accounts/register_post', 'Accounts@register_post');
+
+});
 
 /* End File */
