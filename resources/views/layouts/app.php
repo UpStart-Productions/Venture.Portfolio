@@ -24,15 +24,12 @@
     
     <!-- jQuery -->
     <script src="app/bower/jquery/dist/jquery.min.js"></script>
-    
-<<<<<<< HEAD
+
     <!-- Angular -->
     <script src="/app/bower/angular/angular.min.js"></script>
     <script src="/app/bower/angular-route/angular-route.min.js"></script>
     <script src="app/bower/bootstrap/dist/js/ui-bootstrap-tpls-0.12.0.min.js"></script>
-=======
     <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
->>>>>>> origin/master
 
     <!-- Plugins -->
     <script src="app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
