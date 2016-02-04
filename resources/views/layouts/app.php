@@ -22,9 +22,6 @@
     <!-- jQuery and Bootstrap -->
     <script src="app/bower/jquery/dist/jquery.min.js"></script>
     
-    <!-- TODO: We may not need this since we're using the angular bootstrap below -->
-    <script src="app/bower/bootstrap/dist/js/bootstrap.min.js"></script>
-    
     <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
 
     <!-- Plugins -->
