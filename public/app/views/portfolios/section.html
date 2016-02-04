@@ -1,12 +1,18 @@
 <div id="" class="gray-bg outlook" fit-height>
 
   <div class="row wrapper border-bottom white-bg page-heading">
-    <h2>Intervener Certification: <span class="text-info">Foundations</span></h2>
-    <ol class="breadcrumb">
-      <li><a href="/portfolios">Portfolios</a></li>
-      <li><a href="/intervener-cert">Intervener Certification</a></li>
-      <li class="active"><a href="/portfolios/intervener-cert/foundations"><strong>Foundations</strong></a></li>
-    </ol>
+    <div class="col-lg-10">
+      <h2>Intervener Certification: <span class="text-info">Foundations</span></h2>
+      <ol class="breadcrumb">
+        <li><a href="/portfolios">Portfolios</a></li>
+        <li><a href="/intervener-cert">Intervener Certification</a></li>
+        <li class="active"><a href="/portfolios/intervener-cert/foundations"><strong>Foundations</strong></a></li>
+      </ol>
+    </div>
+
+    <div class="col-lg-2">
+      <a href="/portfolios/artifact/add" class="btn btn-outline btn-primary m-t-md">Create new Artifact</a>
+    </div>
   </div>
 
   <div class="fh-breadcrumb">
@@ -33,47 +39,26 @@
         <div class="element-detail-box">
 
           <!-- Artifact Title -->
-          <div class="form-group">
-            <div class="col-sm-8">
-              <input type="text" class="form-control" placeholder="Title of artifact">
+          <div class="col-sm-12">
+            <h2 class="col-sm-8">Work Sample</h2>
+            <div class="col-sm-4 btn-group">
+              <a href="/portfolios/artifact/edit/id" class="btn btn-primary btn-sm"><i class="fa fa-wrench"></i> Edit</a>
+              <a href="#" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> Download PDF</a>
+              <a href="#" class="btn btn-danger btn-sm"><i class="fa fa-close"></i> Delete</a>
             </div>
-            <div class="clearfix"></div>
           </div>
+          <div class="clearfix"></div>
           <div class="hr-line-dashed"></div>
-
-          <!-- Select Standard -->
-          <div class="form-group">
-            <div class="col-sm-8 m-b">
-              <label>Standard</label>
-              <select id="standard" class="form-control" placeholder="Select a standard">
-                <option value="" selected>Foundations</option>
-                <option value="">Development of Learners</option>
-                <option value="">Collaboration</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Competencies Addressed by this Artifact -->
-          <div class="form-group">
-            <div class="col-sm-8 m-b">
-              <label>Competencies Addressed</label>
-              <select id="standard" class="form-control" placeholder="Select a standard">
-                <option value="" selected>SEP1K1: Purposes of programs for individuals with exceptional learning needs</option>
-                <option value="">SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities</option>
-                <option value="">DBI1K1: Definition of deafblindness</option>
-              </select>
-            </div>
-          </div>
 
           <!-- Selected Compentencies Show Up Here -->
           <div class="col-sm-8">
-
+            <h3>Competencies Addressed</h3>
             <!-- Selected Competencies Repeater -->
             <div class="m-b">
-              <a href="" title="Remove this competency" class="fa fa-close text-danger"></a> SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities
+              SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities
             </div>
             <div>
-              <a href="" title="Remove this competency" class="fa fa-close text-danger"></a> DBI1K1: Definition of deafblindness
+              DBI1K1: Definition of deafblindness
             </div>
 
           </div>
@@ -86,26 +71,20 @@
           <div class="col-sm-8">
 
             <!-- Asset Repeater -->
-            <div ibox-tools></div>
-            <div class="m-b">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/pQu3dufotPM?rel=0" frameborder="0" allowfullscreen></iframe>
+            <div class="col-sm-8">
+              <div class="ibox">
+                <figure responsive-video>
+                  <iframe width="400" height="315" src="https://www.youtube.com/embed/pQu3dufotPM?rel=0" frameborder="0" allowfullscreen></iframe>
+                </figure>
+              </div>
             </div>
-
+            <div class="clearfix"></div>
 
             <!-- End Asset Repeater -->
 
-            <!-- File Upload Widget -->
-            <form action="" class="dropzone" drop-zone="" id="file-dropzone">Drop files here.</form>
-            <div class="btn-group m-l">
-              <a href="#" class="btn btn-primary"><i class=" fa fa-laptop"></i> Your Computer</a>
-              <a href="#" class="btn btn-white"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
-              <a href="#" class="btn btn-white"><i class=" fa fa-youtube-play"></i> YouTube</a>
-              <a href="#" class="btn btn-white"><i class=" fa fa-dropbox"></i> Dropbox</a>
-              <a href="#" class="btn btn-white"><i class=" fa fa-google"></i> Google Drive</a>
-            </div>
-
             <!-- Additional Information -->
-            <textarea class="form-control m-t" name="" rows="8" placeholder="Additional information"></textarea>
+            <h3>Additional Information</h3>
+            <p>Bacon ipsum dolor amet t-bone picanha cow, bresaola ham hock short loin pork chop. Turducken ham ribeye hamburger corned beef salami picanha pig turkey filet mignon pork belly shank kevin tenderloin cupim. Picanha boudin flank cow fatback corned beef beef ribs pork chop pork loin short loin rump ham.</p>
           </div>
 
           <!-- Artifact Extras Column -->
@@ -118,36 +97,36 @@
             <!-- ArtifactExtras Repeater -->
             <h3>What format is it in?</h3>
             <div class="checkbox checkbox-info">
-              <input type="checkbox">
+              <input type="checkbox" disabled>
               <label>Course Catalog Description</label><br />
-              <input type="checkbox">
+              <input type="checkbox" checked>
               <label>Syllabi</label>
             </div>
-            <div class="form-group">
-              <input type="text" class="form-control" placeholder="Other">
-            </div>
+            <p><strong>Other:</strong> Some other thing.</p>
+            <div class="hr-line-dashed"></div>
 
             <h3>Does it have?</h3>
             <div class="checkbox checkbox-info">
-              <input type="checkbox">
+              <input type="checkbox" disabled>
               <label>When and where it was taken</label><br />
-              <input type="checkbox">
+              <input type="checkbox" checked>
               <label>Type of program</label><br />
-              <input type="checkbox">
+              <input type="checkbox" checked>
               <label>Instructor's name</label><br />
-              <input type="checkbox">
+              <input type="checkbox" disabled>
               <label>Official notice of successful completion.</label>
             </div>
-            <div class="form-group">
-              <input type="text" class="form-control" placeholder="Other">
+            <p><strong>Other:</strong> And another thing.</p>
+            <div class="hr-line-dashed"></div>
+
+            <div>
+              <h4>What did you take away from this course?</h4>
+              <p>Cow ham shoulder meatball tri-tip bresaola. Flank swine pancetta sirloin alcatra drumstick, pork picanha doner tongue tail pork loin pastrami beef ribs. Venison beef meatloaf, jerky beef ribs shankle rump shank turkey brisket tongue.</p>
             </div>
 
-            <div class="form-group">
-              <textarea class="form-control" rows="5" placeholder="What did you take away from this course?"></textarea>
-            </div>
-
-            <div class="form-group">
-              <textarea class="form-control" rows="5" placeholder="How do you apply this information?"></textarea>
+            <div>
+              <h4>How do you apply this information?</h4>
+              <p>Cow ham shoulder meatball tri-tip bresaola. Flank swine pancetta sirloin alcatra drumstick, pork picanha doner tongue tail pork loin pastrami beef ribs. Venison beef meatloaf, jerky beef ribs shankle rump shank turkey brisket tongue.</p>
             </div>
 
 

@@ -51,11 +51,12 @@
     
     <!-- Controllers -->
     <script src="/app/controllers/users.js"></script>    
-    <script src="/app/controllers/dashboard.js"></script>  
-    <script src="/app/controllers/portfolio-manager.js"></script>    
+    <script src="/app/controllers/dashboard.js"></script>
     <script src="/app/controllers/common.js"></script>  
     <script src="/app/controllers/accounts.js"></script>
     <script src="/app/controllers/portfolio.js"></script>
+    <script src="/app/controllers/portfolio-overview.js"></script>
+    <script src="/app/controllers/portfolio-manager.js"></script>
   </head>
 
   <body ng-controller="SiteWideCtrl">

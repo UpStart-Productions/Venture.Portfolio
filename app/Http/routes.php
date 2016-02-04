@@ -43,8 +43,10 @@ Route::group([ 'middleware' => [  ] ], function ()
   
   // portfolios
   Route::get('/portfolios', 'AppController@template');
-  Route::get('/portfolios/view/{id}', 'AppController@template');
-  Route::get('/portfolios/view/{id}/{section}', 'AppController@template');
+  Route::get('/portfolios/overview/{id}', 'AppController@template');
+  Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');
+  Route::get('/portfolios/artifact/edit/{artifact_id}', 'AppController@template');
+  Route::get('/portfolios/artifact/add', 'AppController@template');
   
   // portfolio-manger
   Route::get('/portfolio-manager', 'AppController@template');

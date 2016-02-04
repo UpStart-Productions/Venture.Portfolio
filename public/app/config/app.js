@@ -3,11 +3,17 @@ var app = angular.module('app', [
   'ui.bootstrap'
 ]);
 
+app.run(function($rootScope, $templateCache) {
+  // TODO: REMOVE IN PRODUCTION
+  // This removes all cached templates so we can make changes in them
+  $rootScope.$on('$viewContentLoaded', function() {
+    $templateCache.removeAll();
+  });
+});
+
 //
 // Site wide controller.
 //
-app.controller('SiteWideCtrl', function ($scope, $http) {
-  
-  //alert('ll');
-  
+app.controller('SiteWideCtrl', function ($scope, $rootScope, $http) {
+
 });

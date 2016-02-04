@@ -44,19 +44,35 @@ $routeProvider.
   // End DASHBOARDS
 
   // /portfolios
-  when('/portfolios', {
+
+  // /portfolios/overview - The overview screen for
+  // an individual portfolio
+  // NOTE: :portfolio_type could be title or id
+  when('/portfolios/overview/:portfolio_type', {
+    templateUrl: '/app/views/portfolios/overview.html',
+    controller: 'PortfolioOverviewCtrl'
+  }).
+
+  // /portfolios/artifact - Puts us in the artifact view
+  // at either the Standard level or takes us to an individual
+  // artifact.
+  // NOTE: section is analogous to Standard
+  // NOTE: :portfolio could be title or could be id.
+  // NOTE: :section could be title (standard) or id.
+  when('/portfolios/artifact/:portfolio/:section', {
     templateUrl: '/app/views/portfolios/section.html',
     controller: 'PortfolioCtrl'
   }).
-
-  // /portfolios/view
-  // section is analogous to Standard
-  when('/portfolios/view/:id/:section', {
-    templateUrl: '/app/views/portfolios/section.html',
+  when('/portfolios/artifact/edit/:artifact_id', {
+    templateUrl: '/app/views/portfolios/section-add-edit.html',
+    controller: 'PortfolioCtrl'
+  }).
+  when('/portfolios/artifact/add', {
+    templateUrl: '/app/views/portfolios/section-add-edit.html',
     controller: 'PortfolioCtrl'
   }).
 
-  // /portfolio-manager
+  // /portfolio-manager: Account Owner
   when('/portfolio-manager', {
     templateUrl: '/app/views/portfolios/portfolio-manager.html',
     controller: 'PortfolioMngrCtrl'
