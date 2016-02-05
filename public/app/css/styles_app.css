@@ -46,3 +46,18 @@ fieldset[disabled] .btn-gray:active,
 fieldset[disabled] .btn-gray.active {
   color: #cacaca;
 }
+
+/***** PORTFOLIO COMPLETION MARKS *****/
+.checkmark {
+  min-height: 25px;
+  padding-left: 35px;
+}
+.checkmark-empty {
+  background: url(../images/checkmark-empty.png) no-repeat;
+}
+.checkmark-half {
+  background: url(../images/checkmark-half.png) no-repeat;
+}
+.checkmark-full {
+  background: url(../images/checkmark-full.png) no-repeat;
+}

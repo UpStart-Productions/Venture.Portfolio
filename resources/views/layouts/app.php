@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="/">
     
-    <title>NCDB | Portfilio</title>
+    <title>NICE ePortfolio</title>
     
     <!-- STYLESHEETS -->
     <link href="/app/bower/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
