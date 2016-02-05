@@ -63,6 +63,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // users
   Route::get('/users', 'AppController@template');
   Route::get('/users/view/{id}', 'AppController@template');
+  Route::get('/users/add', 'AppController@template');
   
 });
 

@@ -52,6 +52,7 @@
     
     <!-- Controllers -->
     <script src="/app/controllers/users.js"></script>    
+    <script src="/app/controllers/users-manager.js"></script>
     <script src="/app/controllers/dashboard.js"></script>
     <script src="/app/controllers/common.js"></script>  
     <script src="/app/controllers/accounts.js"></script>
