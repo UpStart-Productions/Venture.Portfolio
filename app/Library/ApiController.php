@@ -162,7 +162,7 @@ class ApiController extends \App\Http\Controllers\Controller
 		// Set the input that we accept. 
 		if($this->accept_insert)
 		{
-			$input = Input::only(implode(',', $this->accept_insert));
+			$input = $this->request->only(implode(',', $this->accept_insert));
 		} else
 		{
 			$input = $this->request->input();
@@ -372,14 +372,14 @@ class ApiController extends \App\Http\Controllers\Controller
 		// If we have rules we validate.
 		if(is_array($rules) && (count($rules > 0)))
 		{
-			$validation = Validator::make(Input::all(), $rules, $this->validation_message);
+			$validation = Validator::make($this->request->all(), $rules, $this->validation_message);
 		
 			if($validation->fails())
 			{
 				$errors = [];
 			  $messages = $validation->messages();
 			  
-				foreach(Input::all() AS $key => $row)
+				foreach($this->request->all() AS $key => $row)
 				{
 					if($messages->has($key))
 					{

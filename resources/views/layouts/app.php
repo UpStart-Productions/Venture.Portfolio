@@ -21,6 +21,12 @@
     <link href="/app/css/styles_app.css" rel="stylesheet">
     
     <!-- ***** JAVASCRIPT FILES ***** -->
+    
+    <script>
+      var site = {
+        account_id: <?=Auth::user()->AccountId?>
+      }
+    </script>
 
     <!-- Angular -->
     <script src="/app/bower/angular/angular.js"></script>

@@ -48,6 +48,23 @@ class Auth extends Controller
       return [ 'status' => 0 ];
     }
   }
+  
+  //
+  // Create a password.
+  //
+  public function set_password(Request $request, $hash)
+  {
+    // Get the user from the hash.
+    if(! $users = DB::select('SELECT * FROM Users WHERE md5(UsersPassword) = :hash', [ 'hash' => $hash ]))
+    {
+      abort(404);
+    }
+    
+    // Set user.
+    $user = $users[0];
+    
+    return view('layouts.auth', [])->nest('body', 'auth.set-password', [ 'user' => $user ]);
+  }
 }
 
 /* End File */

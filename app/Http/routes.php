@@ -5,6 +5,7 @@ Route::group([ 'middleware' => [ 'web' ] ], function ()
 {
   Route::get('login', 'Auth@login');
   Route::get('logout', 'Auth@logout');
+  Route::get('set_password/{hash}', 'Auth@set_password');  
   Route::post('login_post', 'Auth@login_post');
 });
 
@@ -17,6 +18,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   // api/v1/users
   Route::get('users', 'Users@get');
   Route::get('users/{id}', 'Users@id');
+  Route::post('users/create', 'Users@create');   
   
 });
 
@@ -30,6 +32,7 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   // api/users
   Route::get('users', 'Users@get');
   Route::get('users/{id}', 'Users@id');  
+  Route::post('users/create', 'Users@create'); 
   
 });
 

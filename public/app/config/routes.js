@@ -87,15 +87,17 @@ $routeProvider.
     templateUrl: '/app/views/users/users-list.html',
     controller: 'UsersCtrl'
   }).
+  
   // /users/view/:id
   when('/users/view/:id', {
     templateUrl: '/app/views/users/user-view.html',
     controller: 'UserViewCtrl'
   }).
+  
   // /users/add
   when('/users/add', {
     templateUrl: '/app/views/users/user-add-edit.html',
-    controller: 'UserMngrCtrl'
+    controller: 'UserAddCtrl'
   }).
 
   // Admin Specific Routes
@@ -105,6 +107,7 @@ $routeProvider.
     templateUrl: '/app/views/admin/account-manager.html',
     controller: 'AccountsCtrl'
   }).
+  
   when('/admin/account-add-edit', {
     templateUrl: '/app/views/admin/account-add-edit.html',
     controller: 'AccountsCtrl'

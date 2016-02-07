@@ -8,7 +8,7 @@ app.controller('UsersCtrl', function ($scope, $http)
   // Get the users to display on page.
   $scope.get_users = function ()
   {
-    $http.get('/api/users').success(function (json) {
+    $http.get('/api/users?account_id=' + site.account_id).success(function (json) {
       $scope.users = json.data;
     });
   }
@@ -39,5 +39,47 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
   // Load data for page.
   $scope.get_user();  
   
+  
+});
+
+//
+// Add a user.
+//
+app.controller('UserAddCtrl', function ($scope, $http, $routeParams) 
+{
+  $scope.errors = {}
+  
+  $scope.fields = {
+    UsersFirstName: 'Bob',
+    UsersLastName: 'Sagget',
+    UsersEmail: 'bob@cloudmanic.com',
+    UsersTitle: 'CEO',
+    UsersInstitution: 'Cloudmanic Labs, LLC',
+    AcctUsersLuCandidate: 'No',
+    AcctUsersLuMentor: 'Yes',
+    AcctUsersLuReviewer: 'No',
+    AcctUsersLuAdmin: 'Yes'
+  }
+  
+  // Add user user to account.
+  $scope.add_user = function () 
+  {
+    // Clear past error.
+    $scope.errors = {}
+    
+    // Send request to server
+    $http.post('/api/users/create?account_id=' + site.account_id, $scope.fields).success(function (json) {
+      
+      // Error?
+      if(! json.status)
+      {
+        for(var i in json.errors)
+        {
+          $scope.errors[json.errors[i].field] = json.errors[i].error;
+        }
+      }
+      
+    });
+  }
   
 });

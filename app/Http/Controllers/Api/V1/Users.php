@@ -1,24 +1,43 @@
 <?php 
 
 namespace App\Http\Controllers\Api\V1;
+
+use DB;
+use Auth;
+use App;
+use Mail;
+use Validator;
 	
 class Users extends \App\Library\ApiController
 {	
-	public $validation_create = [];
+	public $validation_create = [
+    'UsersFirstName' => 'required',
+    'UsersLastName' => 'required',
+    'UsersEmail' => 'required|email|part_of_account'
+  ];
+	
 	public $validation_update = [];
+	
+	public $validation_message = [
+  	'part_of_account' => 'This user\'s email is already part of this account.'
+	];	
 	
   //
   // Get 
   //
   public function get()
   {
-    $test = [
-      [ 'UsersId' => 1, 'UsersFirstName' => 'Spicer', 'UsersLastName' => 'Matthews' ],
-      [ 'UsersId' => 2, 'UsersFirstName' => 'Jeff', 'UsersLastName' => 'Denton' ],
-      [ 'UsersId' => 3, 'UsersFirstName' => 'Steve', 'UsersLastName' => 'Jobs' ]           
-    ];
+    // Setup models
+    $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     
-    return $this->api_response($test);
+    // Get he users for this account.
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountId);
+    $acctuserslu_model->set_select([ 'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail', 
+                                      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt' ]);
+    $accts = $acctuserslu_model->get();
+        
+    // Return happy!
+    return $this->api_response($accts);
   }
   
   //
@@ -43,6 +62,97 @@ class Users extends \App\Library\ApiController
     // Never get here.
     return $this->api_response();    
   }
+  
+  //
+  // Add new user to the system.
+  //
+  public function create()
+  {
+    $new_user = false;
+    
+		// Validate this request. 
+		if($rt = $this->validate_request('create'))
+		{
+			return $rt;
+		}
+   
+    // Success. Now lets deal with the user. First we see if the user is already in the system.
+    if(! $user = (array) DB::table('Users')->where('UsersEmail', $this->request->input('UsersEmail'))->first())
+    {
+      // Insert the user. 
+      $user_id = DB::table('Users')->insertGetId([
+        'UsersFirstName' => $this->request->input('UsersFirstName'),
+        'UsersLastName' => $this->request->input('UsersLastName'),
+        'UsersEmail' => $this->request->input('UsersEmail'),
+        'UsersPassword' => '(Need To Create) :: ' . md5(uniqid()), 
+        'UsersUpdatedAt' => date('Y-m-d G:i:s'),
+        'UsersCreatedAt' => date('Y-m-d G:i:s')
+      ]);
+      
+      // Get the user.
+      $user = (array) DB::table('Users')->where('UsersId', $user_id)->first();
+      
+      // Set flag that this is a new user. We send them a welcome email.
+      $new_user = true;
+    }
+    
+    // Now that we have the user lets add them to the account.
+    DB::table('AcctUsersLu')->insert([
+      'AcctUsersLuAcctId' => Auth::user()->AccountId,
+      'AcctUsersLuUserId' => $user['UsersId'],
+      'AcctUsersLuAdmin' => $this->request->input('AcctUsersLuAdmin'),
+      'AcctUsersLuCandidate' => $this->request->input('AcctUsersLuCandidate'),
+      'AcctUsersLuMentor' => $this->request->input('AcctUsersLuMentor'),
+      'AcctUsersLuReviewer' => $this->request->input('AcctUsersLuReviewer'),
+      'AcctUsersLuUpdatedAt' => date('Y-m-d G:i:s'),
+      'AcctUsersLuCreatedAt' => date('Y-m-d G:i:s')
+    ]);
+    
+    // Setup sender.
+    $sender = [
+      'UsersFirstName' => Auth::user()->UsersFirstName,
+      'UsersLastName' => Auth::user()->UsersLastName,
+      'UsersEmail' => Auth::user()->UsersEmail 
+    ];
+    
+    // Setup object for mailing.
+    $mailing = [
+      'user' => $user,
+      'sender' => $sender,
+      'account' => (array) DB::table('Accounts')->where('AccountsId', Auth::user()->AccountId)->first()
+    ];
+
+    // If we have a new user send them an email inviting them to set a password.
+    if($new_user)
+    {
+      // Send email
+      Mail::send('emails.welcome-set-password', $mailing, function ($message) use ($user) {
+        $message->from('support@nationaldb.org', 'Portfolio Support');
+        $message->to($user['UsersEmail']);
+        $message->subject('Welcome To Your Portfolio Account');
+      });
+    }
+    
+    // Return the new user id.
+    return $this->api_response([ 'Id' => $user['UsersId'] ]);     
+  }
 }
+
+// Custom validation to see if an email address is already part of an account.
+Validator::extend('part_of_account', function($attribute, $value, $parameters, $validator) 
+{  
+  // Check to see if this user is already part of the account.
+  if(! $user = (array) DB::table('Users')->where('UsersEmail', $value)->first())
+  {
+    return true;
+  }
+  
+  if(! DB::table('AcctUsersLu')->where('AcctUsersLuUserId', $user['UsersId'])->first())
+  {
+    return true;
+  }  
+  
+  return false;
+});
 
 /* End File */

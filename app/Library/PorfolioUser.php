@@ -2,6 +2,8 @@
 
 namespace App\Library;
 
+use DB;
+use Auth;
 use Illuminate\Contracts\Auth\Authenticatable;
 
 class PorfolioUser implements Authenticatable 
@@ -14,6 +16,46 @@ class PorfolioUser implements Authenticatable
 	public function __construct(array $attributes)
 	{
 		$this->attributes = $attributes;
+		
+		// Default account id.
+		$accts_ids = [];
+		$accounts = [];
+		$account_id = 0;
+		
+		// Get a list of accounts this user has access too.
+		$accts = DB::table('AcctUsersLu')
+		          ->join('Accounts', 'AcctUsersLuAcctId', '=', 'AccountsId')
+		          ->where('AcctUsersLuUserId', $this->attributes[$this->getAuthIdentifierName()])
+		          ->get();
+		
+		foreach($accts AS $key => $row)
+		{
+  		$accounts[] = [
+        'AccountsId' => $row->AccountsId,
+        'AccountsOwnerId' => $row->AccountsOwnerId,
+        'AccountsDisplayName' => $row->AccountsDisplayName
+  		];
+  		
+  		$accts_ids[] = $row->AcctUsersLuAcctId;
+		}
+		
+		// Did we pass in the account id we want to work with in the request?
+		if(request()->input('account_id') && in_array(request()->input('account_id'), $accts_ids))
+		{
+  		$account_id = request()->input('account_id');
+		}
+		
+		// Just set a default of the first account we find.
+		if(($account_id == 0) && (count($accounts) > 0))
+		{
+      $account_id = $accounts[0]['AccountsId'];  
+		}
+				
+		// Add in account information. (Every request must only be about one account).
+		$this->attributes['AccountId'] = $account_id;
+		
+		// Add all the accounts to the object.
+		$this->attributes['Accounts'] = $accounts;			
 	}
 
   //
