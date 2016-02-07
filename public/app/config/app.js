@@ -1,7 +1,7 @@
 var app = angular.module('app', [
-  'ngRoute',
-  'ui.bootstrap'
+  'ngRoute'
 ]);
+// 'ui.bootstrap'
 
 app.run(function($rootScope, $templateCache) {
   // TODO: REMOVE IN PRODUCTION

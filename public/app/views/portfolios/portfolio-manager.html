@@ -17,7 +17,7 @@
           <!-- Button group -->
           <div class="pull-right btn-group">
             <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
-            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open(1, 'portfolio')" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+            <a href="#" ng-controller="ModalCtrl" ng-model="showDialog" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
           <h5>Intervener Certification</h5>
         </div>
@@ -32,7 +32,7 @@
           <!-- Button group -->
           <div class="pull-right btn-group">
             <a href="#" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
-            <a href="#" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+            <a href="#" ng-controller="ModalCtrl" ng-model="showDialog" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
           <h5>Teachers of the Deafblind</h5>
         </div>
@@ -43,4 +43,21 @@
     <!-- End portfolios repeater -->
     
   </div>
-</div>  
+</div>
+
+<div modal-show="showDialog" class="modal fade">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Modal title</h4>
+          </div>
+          <div class="modal-body">
+            <p>One fine body&hellip;</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div>

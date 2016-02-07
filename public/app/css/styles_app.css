@@ -53,11 +53,42 @@ fieldset[disabled] .btn-gray.active {
   padding-left: 35px;
 }
 .checkmark-empty {
-  background: url(../images/checkmark-empty.png) no-repeat;
+  background: url(../images/checkmark-empty.png) top left no-repeat;
 }
 .checkmark-half {
-  background: url(../images/checkmark-half.png) no-repeat;
+  background: url(../images/checkmark-half.png) top left no-repeat;
 }
 .checkmark-full {
-  background: url(../images/checkmark-full.png) left no-repeat;
+  background: url(../images/checkmark-full.png) top left no-repeat;
+}
+
+/***** FILE ICONS *****/
+.file-icon {
+  width: 36px;
+  height: 48px;
+  display: inline-block;
+}
+.file-icon-pdf {
+  background: url(../images/file-icons/pdf.png) left no-repeat;
+}
+.file-icon-doc {
+  background: url(../images/file-icons/doc.png) left no-repeat;
+}
+.file-icon-xls {
+  background: url(../images/file-icons/xls.png) left no-repeat;
+}
+.file-icon-jpg {
+  background: url(../images/file-icons/jpg.png) left no-repeat;
+}
+.file-icon-txt {
+  background: url(../images/file-icons/txt.png) left no-repeat;
+}
+.file-icon-mp3 {
+  background: url(../images/file-icons/mp3.png) left no-repeat;
+}
+.file-icon-mov {
+  background: url(../images/file-icons/mov.png) left no-repeat;
+}
+.file-icon-gif {
+  background: url(../images/file-icons/gif.png) left no-repeat;
 }

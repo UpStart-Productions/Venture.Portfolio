@@ -5,26 +5,16 @@
 //
 // ModalDeleteCtrl - Controller for delete modal window
 //
-app.controller('ModalDeleteCtrl', function ( $scope, $modal ) 
+app.controller('ModalCtrl', function ( $scope, $log )
 {
-  $scope.open = function( itemId, itemType )
-  {
-    console.log(itemType);
-    var modalInstance = $modal.open({
-      itemType: itemType,
-      templateUrl: '/app/views/common/modals/modal-delete.html',
-      controller: 'ModalInstanceCtrl'
-    });
-  }
-});
+  $scope.showDeleteModal = 'false';
+  $scope.toggleModal = function( type, item, id ) {
+    if ( type === 'delete' )
+    {
+      $log.info( type + ' ' + item );
+      $log.info($scope);
 
-app.controller('ModalInstanceCtrl', function( $scope, $modalInstance )
-{
-  $scope.ok = function () {
-    $modalInstance.close();
-  };
-
-  $scope.cancel = function () {
-    $modalInstance.dismiss('cancel');
+      $scope.showDeleteModal = 'true';
+    }
   };
 });

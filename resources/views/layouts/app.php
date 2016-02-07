@@ -7,7 +7,7 @@
     
     <title>NICE ePortfolio</title>
     
-    <!-- STYLESHEETS -->
+    <!-- ***** STYLESHEETS ***** -->
     <link href="/app/bower/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="/app/font-awesome/css/font-awesome.css" rel="stylesheet">
     
@@ -21,24 +21,32 @@
     <link href="/app/css/styles_app.css" rel="stylesheet">
     
     <!-- ***** JAVASCRIPT FILES ***** -->
+
+    <!-- Angular -->
+    <script src="/app/bower/angular/angular.js"></script>
+    <script src="/app/bower/angular-route/angular-route.min.js"></script>
     
     <!-- jQuery -->
     <script src="app/bower/jquery/dist/jquery.min.js"></script>
 
-    <!-- Angular -->
-    <script src="/app/bower/angular/angular.min.js"></script>
-    <script src="/app/bower/angular-route/angular-route.min.js"></script>
-    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-tpls-0.12.0.min.js"></script>
-    <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
+    <!-- Bootstrap -->
+    <script src="app/bower/bootstrap/dist/js/bootstrap.min.js"></script>
 
     <!-- Plugins -->
+    <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
     <script src="app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+    <!-- TODO: I have no idea how to get this to work.  Check it out again. -->
+    <!--<script src="app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>-->
+    <!-- Trying custom Angular UI Bootstrap stuff -->
+    <!--
+    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-custom-1.1.2.min.js"></script>
+    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-custom-tpls-1.1.2.min.js"></script>
+    -->
+
     <script src="app/inspinia/inspinia.js"></script>
     <script src="app/plugins/pace/pace.min.js"></script>
     <script src="app/plugins/dropzone/dropzone_new.js"></script>
-    <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
-    <script src="app/plugins/chosen/chosen.jquery.js"></script>
-    <script src="app/plugins/chosen/chosen.js"></script>
     
     <!-- App bootstrap and routes -->
     <script src="/app/config/app.js"></script> 
@@ -49,6 +57,7 @@
 
     <!-- Directives -->
     <script src="/app/directives/directives.js"></script>
+    <script src="/app/directives/directives-bootstrap.js"></script>
     
     <!-- Controllers -->
     <script src="/app/controllers/users.js"></script>    
@@ -59,6 +68,7 @@
     <script src="/app/controllers/portfolio.js"></script>
     <script src="/app/controllers/portfolio-overview.js"></script>
     <script src="/app/controllers/portfolio-manager.js"></script>
+
   </head>
 
   <body ng-controller="SiteWideCtrl">
@@ -81,5 +91,8 @@
     </div>
     <!-- End wrapper -->
 
+    <!-- Modal windows -->
+    <!--<div ng-include="'app/views/common/modals/modal-delete.html'"></div>  -->
+    <!-- End Modal windows -->
   </body>
 </html>
