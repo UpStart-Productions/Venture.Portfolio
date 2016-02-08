@@ -132,8 +132,19 @@ class Users extends \App\Library\ApiController
         $message->to($user['UsersEmail']);
         $message->subject('Welcome To Your Portfolio Account');
       });
-    }
-    
+    } 
+
+    // Not a new user. They do not have to set their password. Just give them notice they were added.
+    if(! $new_user)
+    {
+      // Send email
+      Mail::send('emails.welcome-new-account', $mailing, function ($message) use ($user) {
+        $message->from('support@nationaldb.org', 'Portfolio Support');
+        $message->to($user['UsersEmail']);
+        $message->subject('Welcome To Your Portfolio Account');
+      });
+    } 
+        
     // Return the new user id.
     return $this->api_response([ 'Id' => $user['UsersId'] ]);     
   }

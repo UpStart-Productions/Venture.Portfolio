@@ -45,9 +45,10 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
 //
 // Add a user.
 //
-app.controller('UserAddCtrl', function ($scope, $http, $routeParams) 
+app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location) 
 {
   $scope.errors = {}
+  $scope.btn_saving = 'Add User';
   
   $scope.fields = {
     UsersFirstName: 'Bob',
@@ -64,11 +65,16 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams)
   // Add user user to account.
   $scope.add_user = function () 
   {
+    // Savings.
+    $scope.btn_saving = 'Saving...';
+    
     // Clear past error.
     $scope.errors = {}
     
     // Send request to server
     $http.post('/api/users/create?account_id=' + site.account_id, $scope.fields).success(function (json) {
+      
+      $scope.btn_saving = 'Add User';
       
       // Error?
       if(! json.status)
@@ -77,6 +83,9 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams)
         {
           $scope.errors[json.errors[i].field] = json.errors[i].error;
         }
+      } else
+      {
+        $location.path('/users');
       }
       
     });
