@@ -52,7 +52,7 @@ class PorfolioUser implements Authenticatable
 		}
 				
 		// Add in account information. (Every request must only be about one account).
-		$this->attributes['AccountId'] = $account_id;
+		$this->attributes['AccountsId'] = $account_id;
 		
 		// Add all the accounts to the object.
 		$this->attributes['Accounts'] = $accounts;			

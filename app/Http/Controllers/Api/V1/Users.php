@@ -32,7 +32,7 @@ class Users extends \App\Library\ApiController
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     
     // Get he users for this account.
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountId);
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
     $acctuserslu_model->set_select([ 'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail', 
                                       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt' ]);
     $accts = $acctuserslu_model->get();
@@ -71,6 +71,9 @@ class Users extends \App\Library\ApiController
   {
     $new_user = false;
     
+    // Setup models
+    $ptypeuserlu_model = App::make('App\Models\PTypeUserLu');
+    
 		// Validate this request. 
 		if($rt = $this->validate_request('create'))
 		{
@@ -99,7 +102,7 @@ class Users extends \App\Library\ApiController
     
     // Now that we have the user lets add them to the account.
     DB::table('AcctUsersLu')->insert([
-      'AcctUsersLuAcctId' => Auth::user()->AccountId,
+      'AcctUsersLuAcctId' => Auth::user()->AccountsId,
       'AcctUsersLuUserId' => $user['UsersId'],
       'AcctUsersLuAdmin' => $this->request->input('AcctUsersLuAdmin'),
       'AcctUsersLuCandidate' => $this->request->input('AcctUsersLuCandidate'),
@@ -108,6 +111,18 @@ class Users extends \App\Library\ApiController
       'AcctUsersLuUpdatedAt' => date('Y-m-d G:i:s'),
       'AcctUsersLuCreatedAt' => date('Y-m-d G:i:s')
     ]);
+    
+    // Add in allowed PTypes
+    if($this->request->input('PTypes') && is_array($this->request->input('PTypes')))
+    {
+      foreach($this->request->input('PTypes') AS $key => $row)
+      {
+        $ptypeuserlu_model->insert([
+          'PTypeUserLuPTypeId' => $row,
+          'PTypeUserLuUserId' => $user['UsersId']
+        ]);
+      }
+    }
     
     // Setup sender.
     $sender = [
@@ -120,7 +135,7 @@ class Users extends \App\Library\ApiController
     $mailing = [
       'user' => $user,
       'sender' => $sender,
-      'account' => (array) DB::table('Accounts')->where('AccountsId', Auth::user()->AccountId)->first()
+      'account' => (array) DB::table('Accounts')->where('AccountsId', Auth::user()->AccountsId)->first()
     ];
 
     // If we have a new user send them an email inviting them to set a password.
@@ -148,6 +163,33 @@ class Users extends \App\Library\ApiController
     // Return the new user id.
     return $this->api_response([ 'Id' => $user['UsersId'] ]);     
   }
+  
+	//
+	// Delete a record by id.
+	//
+	public function delete($_id = null)
+	{
+  	// Delete any AcctUsersLu for this account.
+  	DB::table('AcctUsersLu')
+  	   ->where('AcctUsersLuUserId', $_id)
+  	   ->where('AcctUsersLuAcctId', Auth::user()->AccountsId)
+  	   ->delete();
+
+  	// Delete any PTypeUserLu for this account.
+  	DB::table('PTypeUserLu')
+  	   ->where('PTypeUserLuUserId', $_id)
+  	   ->where('PTypeUserLuAccountId', Auth::user()->AccountsId)
+  	   ->delete();  	   
+  	     	    
+    // See if we should delete the user.
+    if(! DB::table('AcctUsersLu')->where('AcctUsersLuUserId', $_id)->get())
+    {
+      DB::table('Users')->where('UsersId', $_id)->delete();
+    } 	     	    
+  	 
+    // Return happy
+    return $this->api_response();    	    
+	}  
 }
 
 // Custom validation to see if an email address is already part of an account.

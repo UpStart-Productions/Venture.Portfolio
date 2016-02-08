@@ -24,7 +24,7 @@
     
     <script>
       var site = {
-        account_id: <?=Auth::user()->AccountId?>
+        account_id: <?=Auth::user()->AccountsId?>
       }
     </script>
 
