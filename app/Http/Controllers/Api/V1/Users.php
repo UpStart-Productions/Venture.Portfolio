@@ -6,6 +6,7 @@ use DB;
 use Auth;
 use App;
 use Mail;
+use Hash;
 use Validator;
 	
 class Users extends \App\Library\ApiController

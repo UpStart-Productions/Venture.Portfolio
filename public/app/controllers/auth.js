@@ -30,3 +30,33 @@ app.controller('AuthLoginCtrl', function ($scope, $http)
   }
 
 });
+
+//
+// Login Controller
+//
+app.controller('AuthSetPasswordCtrl', function ($scope, $http)
+{
+  $scope.error_msg = '';
+
+  $scope.fields = {
+    UsersPassword: ''
+  }
+
+  // Submit password.
+  $scope.submit = function ()
+  {
+    $http.post('/set_password_post/' + hash, $scope.fields).success(function (json) {
+      if(json.status)
+      {
+        $scope.error_msg = '';
+        window.location = 'login';
+      } else
+      {
+        $scope.error_msg = json.errors.UsersPassword;
+      }
+
+    });
+  }  
+
+  
+});

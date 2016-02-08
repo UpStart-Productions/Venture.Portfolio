@@ -1,3 +1,7 @@
+<script>
+  var hash = '<?=$hash?>';
+</script>
+
 <div class="loginColumns animated fadeInDown" ng-controller="AuthSetPasswordCtrl">
     <div class="row">
 
@@ -12,9 +16,9 @@
         </div>
         <div class="col-md-6">
             <div class="ibox-content">
-                <form class="m-t" ng-submit="login_submit()">
+                <form class="m-t" ng-submit="submit()">
 
-                    <p ng-show="error_msg" style="color: red;">Wrong email or password. Please try again.</p>
+                    <p ng-show="error_msg" style="color: red;">{{ error_msg }}</p>
 
                     <div class="form-group">
                       <input type="password" class="form-control" placeholder="Password" ng-model="fields.UsersPassword" />
