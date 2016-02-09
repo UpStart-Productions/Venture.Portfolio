@@ -15,6 +15,7 @@
     <link href="/app/css/style.css" rel="stylesheet">
     <link href="/app/css/plugins/chosen/chosen.css" rel="stylesheet">
     <link href="/app/css/plugins/dropzone/dropzone.css" rel="stylesheet">
+    <link href="/app/css/plugins/datepicker/angular-datepicker.min.css" rel="stylesheet">
     <link href="/app/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
     
     <!-- App specific styles -->
@@ -53,6 +54,8 @@
     <script src="app/inspinia/inspinia.js"></script>
     <script src="app/plugins/pace/pace.min.js"></script>
     <script src="app/plugins/dropzone/dropzone_new.js"></script>
+    <script src="app/plugins/datepicker/angular-datepicker.js"></script>
+    <script src="app/plugins/moment/moment.min.js"></script>
     
     <!-- App bootstrap and routes -->
     <script src="/app/config/app.js"></script> 
