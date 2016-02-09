@@ -24,14 +24,14 @@ class Users extends \App\Library\ApiController
 	];	
 	
   //
-  // Get 
+  // Get all users for an account
   //
   public function get()
   {
     // Setup models
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     
-    // Get he users for this account.
+    // Get The users for this account.
     $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
     $acctuserslu_model->set_select([ 'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail', 
                                       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt' ]);
@@ -42,26 +42,15 @@ class Users extends \App\Library\ApiController
   }
   
   //
-  // Get user by id.
+  // Get one user by id.
   //
   public function id($id)
   {
-    $test = [
-      [ 'UsersId' => 1, 'UsersFirstName' => 'Spicer', 'UsersLastName' => 'Matthews' ],
-      [ 'UsersId' => 2, 'UsersFirstName' => 'Jeff', 'UsersLastName' => 'Denton' ],
-      [ 'UsersId' => 3, 'UsersFirstName' => 'Steve', 'UsersLastName' => 'Jobs' ]           
-    ];
+    $users_model = App::make('App\Models\Users');
+    $users_model->set_col( 'UsersId', Auth::user()->UsersId );
+    $user = $users_model->get();
     
-    foreach($test AS $key => $row)
-    {
-      if($row['UsersId'] == $id)
-      {
-        return $this->api_response($row);         
-      }
-    }
-    
-    // Never get here.
-    return $this->api_response();    
+    return $this->api_response( $user[0] );
   }
   
   //
