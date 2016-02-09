@@ -81,15 +81,15 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
   $scope.btn_saving = 'Add User';
   
   $scope.fields = {
-    UsersFirstName: 'Bob',
-    UsersLastName: 'Sagget',
-    UsersEmail: 'bob@cloudmanic.com',
-    UsersTitle: 'CEO',
-    UsersInstitution: 'Cloudmanic Labs, LLC',
+    UsersFirstName: '',
+    UsersLastName: '',
+    UsersEmail: '',
+    UsersTitle: '',
+    UsersInstitution: '',
     AcctUsersLuCandidate: 'No',
-    AcctUsersLuMentor: 'Yes',
+    AcctUsersLuMentor: 'No',
     AcctUsersLuReviewer: 'No',
-    AcctUsersLuAdmin: 'Yes',
+    AcctUsersLuAdmin: 'No',
     PTypes: []
   }
   
@@ -141,6 +141,7 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
   }
   
   // Load functions on page load.
-  $scope.refresh();
+  if ( $scope.ptypes.length === 0 )
+    $scope.refresh();
   
 });

@@ -30,32 +30,40 @@
           <div class="col-lg-7">
             <div class="form-group" ng-class="{ error: errors.UsersFirstName }">
               <label class="col-sm-4 control-label">First Name</label>
-              <div class="col-sm-8"><input type="text" class="form-control" ng-model="fields.UsersFirstName"></div>
-              <span ng-bind="errors.UsersFirstName"></span>
+              <div class="col-sm-8">
+                <input type="text" class="form-control" ng-model="fields.UsersFirstName">
+                <field-error message="{{ errors.UsersFirstName }}"></field-error>
+              </div>
             </div>
 
             <div class="form-group" ng-class="{ error: errors.UsersLastName }">
               <label class="col-sm-4 control-label">Last Name</label>
-              <div class="col-sm-8"><input type="text" class="form-control" ng-model="fields.UsersLastName"></div>
-              <span ng-bind="errors.UsersLastName"></span>              
+              <div class="col-sm-8">
+                <input type="text" class="form-control" ng-model="fields.UsersLastName">
+                <field-error message="{{ errors.UsersLastName }}"></field-error>
+              </div>
             </div>
 
             <div class="form-group" ng-class="{ error: errors.UsersTitle }">
               <label class="col-sm-4 control-label">Title</label>
-              <div class="col-sm-8"><input type="text" class="form-control" ng-model="fields.UsersTitle"></div>
-              <span ng-bind="errors.UsersTitle"></span>      
+              <div class="col-sm-8">
+                <input type="text" class="form-control" ng-model="fields.UsersTitle">
+              </div>
             </div>
 
             <div class="form-group" ng-class="{ error: errors.UsersInstitution }">
               <label class="col-sm-4 control-label">Institution</label>
-              <div class="col-sm-8"><input type="text" class="form-control" ng-model="fields.UsersInstitution"></div>
-              <span ng-bind="errors.UsersInstitution"></span>              
+              <div class="col-sm-8">
+                <input type="text" class="form-control" ng-model="fields.UsersInstitution">
+              </div>
             </div>
 
             <div class="form-group" ng-class="{ error: errors.UsersEmail }">
               <label class="col-sm-4 control-label">Email Address</label>
-              <div class="col-sm-8"><input type="text" class="form-control" ng-model="fields.UsersEmail"></div>
-              <span ng-bind="errors.UsersEmail"></span>              
+              <div class="col-sm-8">
+                <input type="text" class="form-control" ng-model="fields.UsersEmail">
+                <field-error message="{{ errors.UsersEmail }}"></field-error>
+              </div>
             </div>
           </div>
           

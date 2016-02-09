@@ -1,0 +1,73 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>Your Profile</h2>
+    <ol class="breadcrumb">
+      <li>
+        <a href="/dashboard/">Your Dashboard</a>
+      </li>
+      <li class="active">
+        <strong>Your Profile</strong>
+      </li>
+    </ol>
+  </div>
+  <div class="col-lg-2"></div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+  <div class="row">
+
+    <!-- User Information Panel -->
+
+    <div class="col-sm-4" ng-show="show_user.UsersFirstName">
+      <div class="ibox">
+        <div class="ibox-content">
+          <div class="row m-b-lg">
+            <div class="col-lg-4 text-center">
+              <h2>{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}</h2>
+
+              <div class="m-b-sm">
+                <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d53"
+                     style="width: 62px">
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <span class="label label-warning">Reviewer</span>
+              <div class="m-t">
+                <p>Joined: {{ show_user.UsersCreatedAt | dateToISO | date:'m/d/yyyy' }}</p>
+                <p><i class="fa fa-envelope"> </i> <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a></p>
+                <p>Intervener Certification</p>
+                <div class="progress progress-mini">
+                  <div style="width: 78%;" class="progress-bar progress-bar-warning"></div>
+                </div>
+                <p class="m-t">Teachers of the Deafblind</p>
+                <div class="progress progress-mini">
+                  <div style="width: 15%;" class="progress-bar progress-bar-warning"></div>
+                </div>
+              </div>
+              <button type="button" class="m-t btn btn-primary btn-sm btn-block"><i
+                      class="fa fa-envelope"></i> Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End User Information Panel -->
+
+    <!-- Notifications and Messages Panel -->
+
+    <div class="col-sm-8">
+      <div class="ibox">
+        <div class="ibox-content">
+
+        </div>
+      </div>
+    </div>
+
+    <!-- End Notifications and Messages Panel -->
+
+  </div>
+
+</div>

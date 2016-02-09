@@ -12,6 +12,13 @@ app.run(function($rootScope, $templateCache) {
 });
 
 //
+// CONSTANTS
+//
+app.constant( 'CONSTANTS', {
+  tplDir: 'app/views/common/templates/'
+});
+
+//
 // Site wide controller.
 //
 app.controller('SiteWideCtrl', function ($scope, $rootScope, $http) {
