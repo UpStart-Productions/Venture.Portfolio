@@ -16,7 +16,16 @@
         <div class="ibox-title">
           <!-- Button group -->
           <div class="pull-right btn-group">
-            <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
+
+            <div class="btn-group dropdown">
+              <button class="btn btn-default btn-xs" title="Edit this portfolio" data-toggle="dropdown"><i class="fa fa-wrench"></i> Edit <span class="caret"></span></button>
+              <ul class="dropdown-menu" role="menu">
+                <li><a href="/portfolio-add-edit">Edit Portfolio Information</a></li>
+                <li><a href="">Edit Standards &amp; Competencies</a></li>
+                <li><a href="">Edit Extra Artifact Items</a></li>
+              </ul>
+            </div>
+
             <a href="#" ng-controller="ModalCtrl" ng-model="showDialog" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
           <h5>Intervener Certification</h5>
