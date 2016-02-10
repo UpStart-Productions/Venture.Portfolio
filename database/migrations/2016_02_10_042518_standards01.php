@@ -14,6 +14,7 @@ class Standards01 extends Migration
     {
       Schema::create('Standards', function (Blueprint $table) {
       	$table->increments('StandardsId');
+        $table->integer('StandardsAccountId')->index('StandardsAccountId');       	
         $table->integer('StandardsPTypesId')->index('StandardsPTypesId');
         $table->string('StandardsTitle');
         $table->mediumText('StandardsBody');

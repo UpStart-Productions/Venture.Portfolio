@@ -14,6 +14,7 @@ class scoringplugins01 extends Migration
     {
       Schema::create('ScoringPlugins', function (Blueprint $table) {
       	$table->increments('ScoringPluginsId');
+        $table->integer('ScoringPluginsAccountId')->index('ScoringPluginsAccountId');       	
       	$table->string('ScoringPluginsTitle', 250);
       	$table->mediumText('ScoringPluginsBody');
       	$table->string('ScoringPluginsFile', 250);
