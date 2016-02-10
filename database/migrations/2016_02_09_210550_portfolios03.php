@@ -29,6 +29,11 @@ class Portfolios03 extends Migration
      */
     public function down()
     {
-        //
+      Schema::table('PTypes', function($table)
+      {
+        $table->enum('PortfoliosMentor', [ 'Yes', 'No' ])->after('PortfoliosEnd')->default('Yes');
+        $table->enum('PortfoliosViewScores', [ 'Yes', 'No' ])->after('PortfoliosEnd')->default('Yes');
+        $table->enum('PortfoliosSharing', [ 'Yes', 'No' ])->after('PortfoliosEnd')->default('No');
+      });
     }
 }

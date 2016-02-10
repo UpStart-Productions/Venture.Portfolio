@@ -14,6 +14,7 @@ class Competencies01 extends Migration
     {
       Schema::create('Competencies', function (Blueprint $table) {
       	$table->increments('CompetenciesId');
+        $table->integer('CompetenciesAccountId')->index('CompetenciesAccountId');       	
         $table->integer('CompetenciesStandardsId')->index('StandardsPTypesId');
         $table->string('CompetenciesTitle');
         $table->mediumText('CompetenciesBody');
