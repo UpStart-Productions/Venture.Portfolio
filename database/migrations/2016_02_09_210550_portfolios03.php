@@ -12,7 +12,7 @@ class Portfolios03 extends Migration
      */
     public function up()
     {
-      Schema::table('PTypes', function($table)
+      Schema::table('Portfolios', function($table)
       {
         $table->dropColumn('PortfoliosMentor');
         $table->dropColumn('PortfoliosViewScores');
@@ -29,11 +29,13 @@ class Portfolios03 extends Migration
      */
     public function down()
     {
-      Schema::table('PTypes', function($table)
+      Schema::table('Portfolios', function($table)
       {
-        $table->enum('PortfoliosMentor', [ 'Yes', 'No' ])->after('PortfoliosEnd')->default('Yes');
-        $table->enum('PortfoliosViewScores', [ 'Yes', 'No' ])->after('PortfoliosEnd')->default('Yes');
-        $table->enum('PortfoliosSharing', [ 'Yes', 'No' ])->after('PortfoliosEnd')->default('No');
+        $table->enum('PortfoliosMentor', [ 'Yes', 'No' ])->default('Yes');
+        $table->enum('PortfoliosViewScores', [ 'Yes', 'No' ])->default('Yes');
+        $table->enum('PortfoliosSharing', [ 'Yes', 'No' ])->default('No');
+        $table->date('PortfoliosStart');
+        $table->date('PortfoliosEnd');
       });
     }
 }

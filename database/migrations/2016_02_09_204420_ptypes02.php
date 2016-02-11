@@ -14,14 +14,15 @@ class Ptypes02 extends Migration
     {
       Schema::table('PTypes', function($table)
       {
-        $table->renameColumn('PTypesName', 'PTypesTitle');
-        $table->mediumText('PTypesBody')->after('PTypesTitle');
-        $table->enum('PTypesMentor', [ 'Yes', 'No' ])->after('PTypesTitle')->default('Yes');
-        $table->enum('PTypesViewScores', [ 'Yes', 'No' ])->after('PTypesTitle')->default('Yes');
-        $table->enum('PTypesSharing', [ 'Yes', 'No' ])->after('PTypesTitle')->default('No');
-        $table->date('PTypesStartDate')->after('PTypesTitle');
-        $table->date('PTypesEndDate')->after('PTypesTitle');
+        $table->mediumText('PTypesBody')->after('PTypesName');
+        $table->enum('PTypesMentor', [ 'Yes', 'No' ])->after('PTypesName')->default('Yes');
+        $table->enum('PTypesViewScores', [ 'Yes', 'No' ])->after('PTypesName')->default('Yes');
+        $table->enum('PTypesSharing', [ 'Yes', 'No' ])->after('PTypesName')->default('No');
+        $table->date('PTypesStartDate')->after('PTypesName');
+        $table->date('PTypesEndDate')->after('PTypesName');
       });
+      
+      DB::statement('ALTER TABLE PTypes CHANGE PTypesName PTypesTitle VARCHAR (255)');   
     }
 
     /**
@@ -31,9 +32,11 @@ class Ptypes02 extends Migration
      */
     public function down()
     {
+      DB::statement('ALTER TABLE PTypes CHANGE PTypesTitle PTypesName VARCHAR (255)');      
+      
       Schema::table('PTypes', function($table)
       {
-        $table->renameColumn('PTypesTitle', 'PTypesName');
+        $table->dropColumn('PTypesBody');
         $table->dropColumn('PTypesMentor');
         $table->dropColumn('PTypesViewScores');
         $table->dropColumn('PTypesSharing');
