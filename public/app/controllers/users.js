@@ -135,7 +135,7 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
   // Load data for this page.
   $scope.refresh = function ()
   {
-    $http.get('/api/ptypes?order=PTypesName&sort=asc&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/ptypes?order=PTypesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
       $scope.ptypes = json.data;
     });
   }
