@@ -24,6 +24,10 @@
     <!-- ***** JAVASCRIPT FILES ***** -->
     
     <script>
+      <?php
+      // Any data from server we need prior to making an AJAX call,
+      // should go here
+      ?>
       var site = {
         account_id: <?=Auth::user()->AccountsId?>
       }
@@ -34,28 +38,22 @@
     <script src="/app/bower/angular-route/angular-route.min.js"></script>
     
     <!-- jQuery -->
-    <script src="app/bower/jquery/dist/jquery.min.js"></script>
+    <script src="/app/bower/jquery/dist/jquery.min.js"></script>
 
     <!-- Bootstrap -->
-    <script src="app/bower/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="/app/bower/bootstrap/dist/js/bootstrap.min.js"></script>
 
     <!-- Plugins -->
-    <script src="app/plugins/metisMenu/jquery.metisMenu.js"></script>
-    <script src="app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>
+    <script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
 
     <!-- TODO: I have no idea how to get this to work.  Check it out again. -->
-    <!--<script src="app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>-->
-    <!-- Trying custom Angular UI Bootstrap stuff -->
-    <!--
-    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-custom-1.1.2.min.js"></script>
-    <script src="app/bower/bootstrap/dist/js/ui-bootstrap-custom-tpls-1.1.2.min.js"></script>
-    -->
+    <script src="/app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>
 
-    <script src="app/inspinia/inspinia.js"></script>
-    <script src="app/plugins/pace/pace.min.js"></script>
-    <script src="app/plugins/dropzone/dropzone_new.js"></script>
-    <script src="app/plugins/datepicker/angular-datepicker.js"></script>
-    <script src="app/plugins/moment/moment.min.js"></script>
+    <script src="/app/inspinia/inspinia.js"></script>
+    <script src="/app/plugins/pace/pace.min.js"></script>
+    <script src="/app/plugins/dropzone/dropzone_new.js"></script>
+    <script src="/app/plugins/moment/moment.min.js"></script>
     
     <!-- App bootstrap and routes -->
     <script src="/app/config/app.js"></script> 

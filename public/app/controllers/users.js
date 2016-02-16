@@ -1,7 +1,7 @@
 //
 // Users Landing
 //
-app.controller('UsersCtrl', function ($scope, $http) 
+app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 {
   $scope.users = [];
   $scope.show_user = {};
