@@ -19,6 +19,7 @@ class PorfolioUser implements Authenticatable
 		
 		// Default account id.
 		$accts_ids = [];
+		$account = [];
 		$accounts = [];
 		$account_id = 0;
 		
@@ -33,7 +34,11 @@ class PorfolioUser implements Authenticatable
   		$accounts[] = [
         'AccountsId' => $row->AccountsId,
         'AccountsOwnerId' => $row->AccountsOwnerId,
-        'AccountsDisplayName' => $row->AccountsDisplayName
+        'AccountsDisplayName' => $row->AccountsDisplayName,
+        'AcctUsersLuReviewer' => $row->AcctUsersLuReviewer,
+        'AcctUsersLuMentor' => $row->AcctUsersLuMentor,
+        'AcctUsersLuCandidate' => $row->AcctUsersLuCandidate,
+        'AcctUsersLuAdmin' => $row->AcctUsersLuAdmin
   		];
   		
   		$accts_ids[] = $row->AcctUsersLuAcctId;
@@ -50,9 +55,24 @@ class PorfolioUser implements Authenticatable
 		{
       $account_id = $accounts[0]['AccountsId'];  
 		}
+		
+		// Get the account object for this user.
+		foreach($accounts AS $key => $row)
+		{
+  		if($account_id == $row['AccountsId'])
+  		{
+    		$account = $row;
+  		}
+		}
 				
 		// Add in account information. (Every request must only be about one account).
 		$this->attributes['AccountsId'] = $account_id;
+		
+		// Add in the user perms.
+		$this->attributes['AcctUsersLuReviewer'] = $account['AcctUsersLuReviewer'];
+		$this->attributes['AcctUsersLuMentor'] = $account['AcctUsersLuMentor'];
+		$this->attributes['AcctUsersLuCandidate'] = $account['AcctUsersLuCandidate'];
+		$this->attributes['AcctUsersLuAdmin'] = $account['AcctUsersLuAdmin'];
 		
 		// Add all the accounts to the object.
 		$this->attributes['Accounts'] = $accounts;			

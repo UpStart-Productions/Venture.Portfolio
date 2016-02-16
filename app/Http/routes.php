@@ -23,7 +23,20 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::post('users/delete/{id}', 'Users@delete');      
   
   // api/v1/ptypes
-  Route::get('ptypes', 'PTypes@get');   
+  Route::get('ptypes', 'PTypes@get');  
+  Route::post('ptypes/create', 'PTypes@create'); 
+  
+  // api/v1/portfolios
+  Route::get('portfolios', 'Portfolios@get');
+  Route::post('portfolios/create', 'Portfolios@create'); 
+  
+  // api/v1/standards
+  Route::get('standards', 'Standards@get');
+  Route::post('standards/create', 'Standards@create'); 
+
+  // api/v1/competencies
+  Route::get('competencies', 'Competencies@get');
+  Route::post('competencies/create', 'Competencies@create'); 
   
 });
 
@@ -41,7 +54,20 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::post('users/delete/{id}', 'Users@delete'); 
   
   // api/ptypes
-  Route::get('ptypes', 'PTypes@get');  
+  Route::get('ptypes', 'PTypes@get');
+  Route::post('ptypes/create', 'PTypes@create');     
+
+  // api/portfolios
+  Route::get('portfolios', 'Portfolios@get');
+  Route::post('portfolios/create', 'Portfolios@create'); 
+  
+  // api/standards
+  Route::get('standards', 'Standards@get');
+  Route::post('standards/create', 'Standards@create');
+  
+  // api/competencies
+  Route::get('competencies', 'Competencies@get');
+  Route::post('competencies/create', 'Competencies@create');     
   
 });
 
