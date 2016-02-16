@@ -6,11 +6,12 @@ $routeProvider.
   // /dashboard/:role
   // These are just in pace now for nav purposes.
   // /dashboard
+/*
   when('/dashboard', {
     templateUrl: '/app/views/dashboard/whatever-my-role-is.html',
     controller: 'DashboardCtrl'
   }).
-
+*/
   // /dashboard/candidate
   when('/dashboard/candidate', {
     templateUrl: '/app/views/dashboard/candidate.html',

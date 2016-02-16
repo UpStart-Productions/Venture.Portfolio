@@ -40,14 +40,11 @@
     <!-- jQuery -->
     <script src="/app/bower/jquery/dist/jquery.min.js"></script>
 
-    <!-- Bootstrap -->
-    <script src="/app/bower/bootstrap/dist/js/bootstrap.min.js"></script>
-
     <!-- Plugins -->
     <script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>
     <script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
 
-    <!-- TODO: I have no idea how to get this to work.  Check it out again. -->
+    <!-- Angular UI Bootstrap :: https://angular-ui.github.io/bootstrap -->
     <script src="/app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>
 
     <script src="/app/inspinia/inspinia.js"></script>
@@ -64,7 +61,6 @@
 
     <!-- Directives -->
     <script src="/app/directives/directives.js"></script>
-    <script src="/app/directives/directives-bootstrap.js"></script>
     <script src="/app/directives/directives-forms.js"></script>
     
     <!-- Controllers -->

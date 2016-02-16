@@ -4,4 +4,7 @@
 //
 app.controller('PortfolioOverviewCtrl', function ($scope, $http)
 {
+  $scope.active_tab = {
+    messages: true
+  }
 });

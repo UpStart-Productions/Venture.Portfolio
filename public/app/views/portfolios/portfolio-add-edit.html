@@ -61,9 +61,11 @@
             <div class="form-group">
               <label class="col-sm-2 control-label">Open &amp; Close Dates</label>
               <div class="col-sm-10">
-                <div class="input-group col-sm-5 pull-left m-r">
-                  <input type="datetime" class="form-control" placeholder="Portfolio open date" date-time view="date" auto-close="true" min-view="date" ng-model="portfolioDate" format="YYYY-MM-DD">
-                  <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                <div ng-controller="DatepickerCtrl" class="input-group col-sm-5 pull-left m-r">
+                  <input type="datetime" class="form-control" placeholder="Portfolio open date" ng-model="dt" is-open="open_date.opened">
+                  <span class="input-group-addon">
+                    <a href="#" ng-click="open('open_date')"><i class="fa fa-calendar"></i></a>
+                  </span>
                 </div>
 
                 <div class="input-group col-sm-5 m-l">

@@ -17,16 +17,18 @@
           <!-- Button group -->
           <div class="pull-right btn-group">
 
-            <div class="btn-group dropdown">
-              <button class="btn btn-default btn-xs" title="Edit this portfolio" data-toggle="dropdown"><i class="fa fa-wrench"></i> Edit <span class="caret"></span></button>
-              <ul class="dropdown-menu" role="menu">
-                <li><a href="/portfolio-add-edit">Edit Portfolio Information</a></li>
-                <li><a href="">Edit Standards &amp; Competencies</a></li>
-                <li><a href="">Edit Extra Artifact Items</a></li>
+            <div class="btn-group" uib-dropdown>
+              <button class="btn btn-default btn-xs" title="Edit this portfolio" uib-dropdown-toggle>
+                <i class="fa fa-wrench"></i> Edit <span class="caret"></span>
+              </button>
+              <ul uib-dropdown-menu role="menu">
+                <li role="menuitem"><a href="/portfolio-add-edit">Edit Portfolio Information</a></li>
+                <li role="menuitem"><a href="">Edit Standards &amp; Competencies</a></li>
+                <li role="menuitem"><a href="">Edit Extra Artifact Items</a></li>
               </ul>
             </div>
 
-            <a href="#" ng-controller="ModalCtrl" ng-model="showDialog" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', 1)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
           <h5>Intervener Certification</h5>
         </div>
@@ -41,7 +43,7 @@
           <!-- Button group -->
           <div class="pull-right btn-group">
             <a href="#" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
-            <a href="#" ng-controller="ModalCtrl" ng-model="showDialog" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', 2)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
           <h5>Teachers of the Deafblind</h5>
         </div>
