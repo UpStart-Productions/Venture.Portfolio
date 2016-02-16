@@ -90,9 +90,11 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/portfolios/artifact/edit/{artifact_id}', 'AppController@template');
   Route::get('/portfolios/artifact/add', 'AppController@template');
   
-  // portfolio-manger
-  Route::get('/portfolio-manager', 'AppController@template');
-  Route::get('/portfolio-add-edit', 'AppController@template');
+  // portfolio-types
+  Route::get('/portfolio-types/portfolio-manager', 'AppController@template');
+  Route::get('/portfolio-types/portfolio-add-edit', 'AppController@template');
+  Route::get('/portfolio-types/standards-competencies-add-edit', 'AppController@template');
+  Route::get('/portfolio-types/artifact-elements-add-edit', 'AppController@template');
   
   // admin
   Route::get('/admin/account-manager', 'AppController@template');

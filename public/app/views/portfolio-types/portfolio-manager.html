@@ -3,13 +3,13 @@
     <h2>Portfolio Manager</h2>
   </div>
   <div class="col-lg-2">
-    <a href="/portfolio-add-edit" class="btn btn-block btn-outline btn-primary m-t-md">Create Porfolio</a>
+    <a href="/portfolio-types/portfolio-add-edit" class="btn btn-block btn-outline btn-primary m-t-md">Create Porfolio Type</a>
   </div>
 </div>
 
 <div class="wrapper wrapper-content animated fadeInRight">
   <div class="row">
-    
+
     <!-- Portfolios for this account repeater - should put this in a partial template -->
     <div class="col-lg-4">
       <div class="ibox">
@@ -22,9 +22,9 @@
                 <i class="fa fa-wrench"></i> Edit <span class="caret"></span>
               </button>
               <ul uib-dropdown-menu role="menu">
-                <li role="menuitem"><a href="/portfolio-add-edit">Edit Portfolio Information</a></li>
-                <li role="menuitem"><a href="">Edit Standards &amp; Competencies</a></li>
-                <li role="menuitem"><a href="">Edit Extra Artifact Items</a></li>
+                <li role="menuitem"><a href="/portfolio-types/portfolio-add-edit">Edit Portfolio Type Information</a></li>
+                <li role="menuitem"><a href="/portfolio-types/standards-competencies-add-edit">Edit Standards &amp; Competencies</a></li>
+                <li role="menuitem"><a href="/portfolio-types/artifact-elements-add-edit">Edit Extra Artifact Items</a></li>
               </ul>
             </div>
 
@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    
+
     <div class="col-lg-4">
       <div class="ibox">
         <div class="ibox-title">
@@ -52,7 +52,7 @@
       </div>
     </div>
     <!-- End portfolios repeater -->
-    
+
   </div>
 </div>
 

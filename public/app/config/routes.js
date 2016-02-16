@@ -54,6 +54,10 @@ $routeProvider.
     controller: 'PortfolioOverviewCtrl'
   }).
 
+  //
+  // PORTFOLIOS: these are routes that candidates will use
+  //             to create their portfolios
+  //
   // /portfolios/artifact - Puts us in the artifact view
   // at either the Standard level or takes us to an individual
   // artifact.
@@ -73,14 +77,26 @@ $routeProvider.
     controller: 'PortfolioCtrl'
   }).
 
+  //
+  // PORTFOLIO TYPES: these are routes that account owners will use
+  //                  to create portfolio types.
+  //
   // /portfolio-manager: Account Owner
-  when('/portfolio-manager', {
-    templateUrl: '/app/views/portfolios/portfolio-manager.html',
-    controller: 'PortfolioMngrCtrl'
+  when('/portfolio-types/portfolio-manager', {
+    templateUrl: '/app/views/portfolio-types/portfolio-manager.html',
+    controller: 'PortfolioTypeMngrCtrl'
   }).
-  when('/portfolio-add-edit', {
-    templateUrl: '/app/views/portfolios/portfolio-add-edit.html',
-    controller: 'PortfolioMngrCtrl'
+  when('/portfolio-types/portfolio-add-edit', {
+    templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
+    controller: 'PortfolioTypeAddCtrl'
+  }).
+  when('/portfolio-types/standards-competencies-add-edit', {
+    templateUrl: '/app/views/portfolio-types/standards-competencies-add-edit.html',
+    controller: 'PortfolioTypeMngrCtrl'
+  }).
+  when('/portfolio-types/artifact-elements-add-edit', {
+    templateUrl: '/app/views/portfolio-types/artifact-elements-add-edit.html',
+    controller: 'PortfolioTypeMngrCtrl'
   }).
 
   // /users

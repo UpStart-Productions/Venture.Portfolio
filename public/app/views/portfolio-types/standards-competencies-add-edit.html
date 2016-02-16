@@ -1,0 +1,100 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>{{ portfolio_title }}: Standards &amp; Competencies</h2>
+    <ol class="breadcrumb">
+      <li>
+          <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
+      </li>
+      <li class="active">
+          <strong>Edit Standards and Competencies</strong>
+      </li>
+    </ol>
+  </div>
+  <div class="col-lg-2"> </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+  <form method="get" class="form-horizontal">
+
+    <div class="row">
+
+      <div class="ibox float-e-margins">
+        <div class="ibox-title">
+          <h5>Standards and Competencies
+            <small>TODO: Some helpful text might go here.</small>
+          </h5>
+        </div>
+        <div class="ibox-content">
+          <div class="form-group">
+              <div class="col-sm-5">
+
+                <!-- New standard -->
+                <div class="input-group m-b">
+                  <input type="text" class="form-control" placeholder="Add new standard">
+                  <field-error message="{{ errors.StandardsTitle }}"></field-error>
+                  <span class="input-group-btn">
+                    <a href="#" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                  </span>
+                </div>
+                <div class="hr-line-dashed"></div>
+
+                <!-- Standards repeater -->
+                <div class="input-group">
+                  <input type="text" class="form-control" value="Foundations">
+                  <span class="input-group-btn">
+                    <a href="#" class="btn btn-default" title="View competencies"><i class="fa fa-list"></i></a>
+                    <a href="#" class="btn btn-danger" title="Delete this standard"><i class="fa fa-close"></i></a>
+                  </span>
+                </div>
+                <div class="input-group">
+                  <input type="text" class="form-control" value="Development of Learners">
+                  <span class="input-group-btn">
+                    <a href="#" class="btn btn-default" title="View competencies"><i class="fa fa-list"></i></a>
+                    <a href="#" class="btn btn-danger" title="Delete this standard"><i class="fa fa-close"></i></a>
+                  </span>
+                </div>
+                <!-- End Standards repeater -->
+
+              </div>
+
+              <div class="col-sm-6">
+                <div class="panel panel-info">
+                  <div class="panel-heading">
+                    <h5 class="panel-title"><i class="fa fa-list"></i> Foundations Competencies</h5>
+                  </div>
+                  <div class="panel-body">
+
+                    <!-- New competency -->
+                    <div class="input-group">
+                      <input type="text" class="form-control" placeholder="Add new competency to Foundations">
+                      <field-error message="{{ errors.CompetenciesTitle }}"></field-error>
+                      <span class="input-group-btn">
+                        <a href="#" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                      </span>
+                    </div>
+
+                    <!-- Competency repeater -->
+                    <div class="input-group">
+                      <input type="text" class="form-control" value="SEP1K1: Purposes of programs for individuals with exceptional learning needs">
+                      <span class="input-group-btn">
+                        <a href="#" class="btn btn-danger" title="Delete this competency"><i class="fa fa-close"></i></a>
+                      </span>
+                    </div>
+                    <div class="input-group">
+                      <input type="text" class="form-control" value="SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities">
+                      <span class="input-group-btn">
+                        <a href="#" class="btn btn-danger" title="Delete this competency"><i class="fa fa-close"></i></a>
+                      </span>
+                    </div>
+                    <!-- End Standards repeater -->
+                  </div>
+                </div>
+              </div>
+
+            </div> <!-- End form-group -->
+          </div> <!-- End ibox-content -->
+        </div> <!-- End ibox -->
+      </div> <!-- End row -->
+    </form>
+</div> <!-- End wrapper -->

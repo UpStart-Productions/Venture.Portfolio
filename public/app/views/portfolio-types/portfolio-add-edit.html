@@ -1,0 +1,147 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>Create New Portfolio Type</h2>
+    <ol class="breadcrumb">
+      <li>
+          <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
+      </li>
+      <li class="active">
+          <strong>Create New Portfolio Type</strong>
+      </li>
+    </ol>
+  </div>
+  <div class="col-lg-2"> </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+  <form method="get" class="form-horizontal">
+
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="ibox float-e-margins">
+        <div class="ibox-title">
+          <h5>Portfolio Information</h5>
+        </div>
+        <div class="ibox-content">
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Title</label>
+            <div class="col-sm-10">
+
+              <!-- TITLE Input -->
+              <input type="text" class="form-control">
+              <field-error message="{{ errors.PTypesTitle }}"></field-error>
+              <span class="help-block m-b-none">Ex. Intervener Certification, Teacher of the Deafblind Certification</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Description</label>
+            <div class="col-sm-10">
+
+              <!-- BODY/DESCRIPTION Input -->
+              <textarea class="form-control"></textarea>
+              <field-error message="{{ errors.PTypesBody }}"></field-error>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Scoring Plugin</label>
+            <div class="col-sm-10">
+
+              <!-- SCORING PLUGIN select -->
+              <select class="form-control">
+                <option value="0">No Scoring</option>
+                <option value="1">Intervener Certification Plugin</option>
+                <option value="2">1 to 5 Star Rating Plugin</option>
+                <option value="3">Pass/Fail Plugin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Open &amp; Close Dates</label>
+            <div class="col-sm-10">
+              <div ng-controller="DatepickerCtrl" class="input-group col-sm-5 pull-left m-r">
+                <input type="datetime" class="form-control" placeholder="Portfolio open date" ng-model="dt" is-open="open_date.opened">
+                <span class="input-group-addon">
+                  <a href="#" ng-click="open('open_date')"><i class="fa fa-calendar"></i></a>
+                </span>
+              </div>
+
+              <div class="input-group col-sm-5 m-l">
+                <input type="datetime" class="form-control" placeholder="Portfolio close date" date-time view="date" auto-close="true" min-view="date" ng-model="portfolioDate" format="YYYY-MM-DD">
+                <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Allow Mentors?</label>
+            <div class="col-sm-10">
+
+              <div class="switch m-t-xs col-sm-2">
+                <div class="onoffswitch">
+                  <input type="checkbox" checked class="onoffswitch-checkbox" id="example2">
+                  <label class="onoffswitch-label" for="example2">
+                    <span class="onoffswitch-inner"></span>
+                    <span class="onoffswitch-switch"></span>
+                  </label>
+                </div>
+              </div>
+              <span class="help-block m-b-none col-sm-10">Allow candidates to request mentors that will help them create their portfolio.</span>
+
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Candidates View Scores?</label>
+            <div class="col-sm-10">
+
+              <div class="switch m-t-xs col-sm-2">
+                <div class="onoffswitch">
+                  <input type="checkbox" checked class="onoffswitch-checkbox" id="example2">
+                  <label class="onoffswitch-label" for="example2">
+                    <span class="onoffswitch-inner"></span>
+                    <span class="onoffswitch-switch"></span>
+                  </label>
+                </div>
+              </div>
+              <span class="help-block m-b-none col-sm-10">Allow candidates to view portfolio scoring.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label">Allow Sharing?</label>
+            <div class="col-sm-10">
+
+              <div class="switch m-t-xs col-sm-2">
+                <div class="onoffswitch">
+                  <input type="checkbox" class="onoffswitch-checkbox" id="example2">
+                  <label class="onoffswitch-label" for="example2">
+                    <span class="onoffswitch-inner"></span>
+                    <span class="onoffswitch-switch"></span>
+                  </label>
+                </div>
+              </div>
+              <span class="help-block m-b-none col-sm-10">Allow candidates to share their portfolio publicly.</span>
+
+            </div>
+
+            <div class="col-lg-10 m-t"></div>
+            <div class="col-lg-2 m-t">
+              <a href="/users" class="btn btn-white" ng-hide="btn_saving == 'Saving...'">Cancel</a>
+              <button class="btn btn-primary" ng-bind="btn_saving"></button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  </form>
+
+</div>

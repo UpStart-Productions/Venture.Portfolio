@@ -1,0 +1,140 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>{{ portfolio_title }}: Additional Artifact Elements</h2>
+    <ol class="breadcrumb">
+      <li>
+          <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
+      </li>
+      <li class="active">
+          <strong>Edit Additional Artifact Elements</strong>
+      </li>
+    </ol>
+  </div>
+  <div class="col-lg-2"> </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+  <form method="get" class="form-horizontal">
+
+    <div class="row">
+
+        <div class="ibox float-e-margins">
+        <div class="ibox-title">
+          <h5>Additional Artifact Elements
+            <small>By default, all artifacts contain a Title, File(s), and Additional Information. You can add other form elements to each artifact here.</small>
+          </h5>
+        </div>
+        <div class="ibox-content">
+          <div class="form-group">
+            <div class="col-sm-12">
+
+              <!-- Add new artifact element -->
+              <div class="row m-b">
+                <div class="col-sm-3">
+                  <input type="text" class="form-control" placeholder="Element label">
+                  <field-error message="{{ errors.ArtifactExtraElementsLabel }}"></field-error>
+                </div>
+                <div class="col-sm-3">
+                  <select class="form-control">
+                    <option>Element type</option>
+                    <option value="heading">Heading</option>
+                    <option value="spacer">Spacer</option>
+                    <option value="textarea">Textarea</option>
+                    <option value="checkbox">Checkboxes</option>
+                    <option value="radio">Radio buttons</option>
+                    <option value="select">Select menu</option>
+                  </select>
+                  <field-error message="{{ errors.ArtifactExtraElementsType }}"></field-error>
+                </div>
+                <div class="col-sm-5">
+                  <input type="text" class="form-control" placeholder="Element values: separate with commas">
+                  <field-error message="{{ errors.ArtifactExtraElementsValues }}"></field-error>
+                </div>
+                <div class="col-sm-1">
+                  <a href="#" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
+                </div>
+              </div>
+              <div class="hr-line-dashed"></div>
+              <!-- End add new artifact element -->
+
+              <!-- Artifact element repeater -->
+              <div class="row">
+                <div class="col-sm-3">
+                  <input type="text" class="form-control" value="What format is it in?">
+                </div>
+                <div class="col-sm-3">
+                  <select class="form-control">
+                    <option>Element type</option>
+                    <option value="heading">Heading</option>
+                    <option value="spacer">Spacer</option>
+                    <option value="textbox">Textbox</option>
+                    <option value="textarea">Textarea</option>
+                    <option value="checkbox" selected>Checkboxes</option>
+                    <option value="radio">Radio buttons</option>
+                    <option value="select">Select menu</option>
+                  </select>
+                </div>
+                <div class="col-sm-5">
+                  <input type="text" class="form-control" value="Course Catalog Desc, Syllabi, Other">
+                </div>
+                <div class="col-sm-1">
+                  <a href="#" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-3">
+                  <input type="text" class="form-control" value="Does it have?">
+                </div>
+                <div class="col-sm-3">
+                  <select class="form-control">
+                    <option>Element type</option>
+                    <option value="heading" selected>Heading</option>
+                    <option value="spacer">Spacer</option>
+                    <option value="textbox">Textbox</option>
+                    <option value="textarea">Textarea</option>
+                    <option value="checkbox" selected>Checkboxes</option>
+                    <option value="radio">Radio buttons</option>
+                    <option value="select">Select menu</option>
+                  </select>
+                </div>
+                <div class="col-sm-5">
+                  <input type="text" class="form-control" value="When and where it was taken, Type of program, Instructor's name">
+                </div>
+                <div class="col-sm-1">
+                  <a href="#" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-3">
+                  <input type="text" class="form-control" value="What did you take away from this course?">
+                </div>
+                <div class="col-sm-3">
+                  <select class="form-control">
+                    <option>Element type</option>
+                    <option value="heading" selected>Heading</option>
+                    <option value="textbox">Textbox</option>
+                    <option value="textarea" selected>Textarea</option>
+                    <option value="checkbox">Checkboxes</option>
+                    <option value="radio">Radio buttons</option>
+                    <option value="select">Select menu</option>
+                  </select>
+                </div>
+                <div class="col-sm-5">
+                  <input type="text" class="form-control">
+                </div>
+                <div class="col-sm-1">
+                  <a href="#" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
+                </div>
+              </div>
+              <!-- End artifact element repeater -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+      </div> <!-- End row -->
+    </form>
+</div> <!-- End wrapper -->
