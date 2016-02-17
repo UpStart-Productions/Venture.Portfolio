@@ -83,6 +83,7 @@
       <script src="/app/controllers/portfolio.js"></script>
       <script src="/app/controllers/portfolio-overview.js"></script>
       <script src="/app/controllers/portfolio-manager.js"></script>
+      <script src="/app/controllers/file-manager.js"></script>
 
   </head>
 

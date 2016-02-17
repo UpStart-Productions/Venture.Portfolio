@@ -130,6 +130,12 @@ $routeProvider.
     controller: 'AccountsCtrl'
   }).
 
+  // File Manager
+  when('/files', {
+    templateUrl: '/app/views/files/file-manager.html',
+    controller: 'FilesCtrl'
+  }).
+
   otherwise({ redirectTo: '/' });    
 
 // HTML 5 Mode
