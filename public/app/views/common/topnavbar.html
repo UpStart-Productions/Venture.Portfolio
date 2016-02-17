@@ -1,37 +1,69 @@
-<div class="row border-bottom">
-    <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
-        <div class="navbar-header">
-            <span minimaliza-sidebar></span>
-            <form role="search" class="navbar-form-custom" method="post" action="views/search_results.html">
-                <div class="form-group">
-                    <input type="text" placeholder="Search..." class="form-control" name="top-search" id="top-search">
-                </div>
-            </form>
-        </div>
-        <ul class="nav navbar-top-links navbar-right">
-            <!--<li>-->
-                <!--<span class="m-r-sm text-muted welcome-message">Welcome to INSPINIA+ Admin Theme.</span>-->
-            <!--</li>-->
-            <li class="dropdown" dropdown>
-                <a class="dropdown-toggle count-info" href dropdown-toggle>
-                    <i class="fa fa-envelope"></i> <span class="label label-warning">16</span>
-                </a>
-                <!-- This might be where notifications or messages could go -->
-                <ul class="dropdown-menu dropdown-messages">
-                    <li>
-                        <div class="dropdown-messages-box">
+<div class="row border-bottom white-bg">
+  <nav class="navbar navbar-static-top" role="navigation">
+    <div class="navbar-header">
+      <a href="#" class="navbar-brand">Logo</a>
+    </div>
+    <div class="navbar-collapse collapse" id="navbar">
+      <ul class="nav navbar-nav">
 
-                        </div>
-                    </li>
-                    <li class="divider"></li>
-                </ul>
-            </li>
-            <li>
-                <a ng-click="$root.rightSidebar = !$root.rightSidebar">
-                    <i class="fa fa-tasks"></i>
-                </a>
-            </li>
-        </ul>
+        <li class="dropdown" uib-dropdown>
+          <a class="dropdown-toggle" href uib-dropdown-toggle> Dashboards <span class="caret"></span></a>
+          <!-- This dropdown menu will not be in production, it's just here
+                so we can navigate to different dashboards -->
+          <ul role="menu" class="dropdown-menu">
+            <li><a href="/dashboard/candidate">Candidate</a></li>
+            <li><a href="/dashboard/admin">Admin</a></li>
+            <li><a href="/dashboard/mentor">Mentor</a></li>
+            <li><a href="/dashboard/reviewer">Reviewer</a></li>
+          </ul>
+        </li>
 
-    </nav>
+        <!-- Candidates Portfolio Menu -->
+        <li class="dropdown" uib-dropdown>
+            <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
+            <ul role="menu" class="dropdown-menu">
+                <li><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></li>
+                <li><a href="#">Teachers of the Deafblind</a></li>
+            </ul>
+        </li>
+        <li><a href="/mentors">Mentors</a></li>
+
+        <li class="dropdown" uib-dropdown>
+            <a class="dropdown-toggle" href uib-dropdown-toggle> My Candidates <span class="caret"></span></a>
+            <ul role="menu" class="dropdown-menu">
+              <li><a href="/candidates">Mentor Candidates</a></li>
+              <li><a href="/candidates">Reviewer Candidates</a></li>
+            </ul>
+        </li>
+
+        <!-- Account Owner Menu -->
+        <li><a href="/portfolio-types/portfolio-manager">Portfolio Manager</a></li>
+        <li><a href="/users">Users</a></li>
+
+        <!-- Super Admin Menu Item -->
+        <li><a href="/admin/account-manager">Accounts</a></li>
+      </ul> <!-- End navbar-nav -->
+
+      <ul class="nav navbar-right" style="width: 120px;">
+        <li class="dropdown" uib-dropdown style="float: left;">
+          <a class="dropdown-toggle" href uib-dropdown-toggle style="padding: 0;">
+            <img alt="image" class="img-circle" style="width: 32px; height: 32px;" src="app/images/a4.jpg" />
+          </a>
+          <ul role="menu" class="dropdown-menu">
+            <li><a href="/users/profile/1">Profile</a></li>
+            <li><a href="mailbox.html">Mailbox</a></li>
+            <li class="divider"></li>
+            <li><a href="login.html">Logout</a></li>
+          </ul>
+        </li>
+        <li style="float: right;">
+          <span class="clear">
+            <span class="block m-t-xs">
+              <strong class="font-bold">Jeff Denton</strong>
+            </span>
+            <span class="text-muted block"><small>Candidate</small></span>
+        </li>
+      </ul>
+    </div>
+  </nav>
 </div>

@@ -76,18 +76,18 @@
 
   </head>
 
-  <body ng-controller="SiteWideCtrl">
+  <body class="top-navigation" ng-controller="SiteWideCtrl">
     <div id="wrapper">
-      <!-- Left-hand navigation -->
-      <div ng-include="'app/views/common/leftnavcolumn.html'"></div>
+      <!-- Top navigation -->
+      <div ng-include="'app/views/common/topnavbar.html'"></div>
       
       <!-- Page wrapper :: Main page content of all sorts goes here -->
       <div id="page-wrapper" class="gray-bg">
-        <!-- Top nav-bar -->
-        <div ng-include="'app/views/common/topnavbar.html'"></div>
-        
-        <!-- Where the wild things are -->
-        <div ng-view></div> 
+        <div class="wrapper wrapper-content">
+
+          <!-- Where the wild things are -->
+          <div ng-view></div>
+        </div>
         
         <!-- Footer -->
         <div ng-include="'app/views/common/footer.html'"></div>  
@@ -95,9 +95,5 @@
       
     </div>
     <!-- End wrapper -->
-
-    <!-- Modal windows -->
-    <!--<div ng-include="'app/views/common/modals/modal-delete.html'"></div>  -->
-    <!-- End Modal windows -->
   </body>
 </html>

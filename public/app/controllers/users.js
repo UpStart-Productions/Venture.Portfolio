@@ -96,7 +96,7 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
   // Add user user to account.
   $scope.add_user = function () 
   {
-    // Savings.
+    // Saving.
     $scope.btn_saving = 'Saving...';
     
     // Clear past error.
