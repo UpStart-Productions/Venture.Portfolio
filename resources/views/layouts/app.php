@@ -32,47 +32,57 @@
         account_id: <?=Auth::user()->AccountsId?>
       }
     </script>
-
-    <!-- Angular -->
-    <script src="/app/bower/angular/angular.js"></script>
-    <script src="/app/bower/angular-route/angular-route.min.js"></script>
     
     <!-- jQuery -->
-    <script src="/app/bower/jquery/dist/jquery.min.js"></script>
+      <script src="/app/bower/jquery/dist/jquery.min.js"></script>
+
+    <!-- Angular -->
+      <script src="/app/bower/angular/angular.js"></script>
+      <script src="/app/bower/angular-route/angular-route.min.js"></script>
 
     <!-- Plugins -->
-    <script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>
-    <script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+      <!-- Plugin for the side menu : may be optional (http://mm.onokumus.com/) -->
+      <script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>
 
-    <!-- Angular UI Bootstrap :: https://angular-ui.github.io/bootstrap -->
-    <script src="/app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>
+      <!-- Turns a div into a nice, scrollable area (https://github.com/rochal/jQuery-slimScroll) -->
+      <script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
 
-    <script src="/app/inspinia/inspinia.js"></script>
-    <script src="/app/plugins/pace/pace.min.js"></script>
-    <script src="/app/plugins/dropzone/dropzone_new.js"></script>
-    <script src="/app/plugins/moment/moment.min.js"></script>
+      <!-- Angular UI Bootstrap :: https://angular-ui.github.io/bootstrap -->
+      <script src="/app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>
+
+      <!-- Template specific JS - looks like has something to do with page resizing on mobile -->
+      <script src="/app/inspinia/inspinia.js"></script>
+
+      <!-- Page load progress bar : optional (http://github.hubspot.com/pace/docs/welcome/) -->
+      <script src="/app/plugins/pace/pace.min.js"></script>
+
+      <!-- Dragon drop file uploader -->
+      <script src="/app/plugins/dropzone/dropzone_new.js"></script>
+
+      <!-- We all know who this is -->
+      <script src="/app/plugins/moment/moment.min.js"></script>
     
     <!-- App bootstrap and routes -->
-    <script src="/app/config/app.js"></script> 
-    <script src="/app/config/routes.js"></script> 
+      <script src="/app/config/app.js"></script>
+      <script src="/app/config/routes.js"></script>
     
     <!-- Filters -->
-    <script src="/app/filters/dateToISO.js"></script>
+      <script src="/app/filters/dateToISO.js"></script>
 
     <!-- Directives -->
-    <script src="/app/directives/directives.js"></script>
-    <script src="/app/directives/directives-forms.js"></script>
+      <script src="/app/directives/directives.js"></script>
+      <script src="/app/directives/directives-forms.js"></script>
     
     <!-- Controllers -->
-    <script src="/app/controllers/users.js"></script>    
-    <script src="/app/controllers/users-manager.js"></script>
-    <script src="/app/controllers/user-profile.js"></script>
-    <script src="/app/controllers/dashboard.js"></script>
-    <script src="/app/controllers/common.js"></script>  
-    <script src="/app/controllers/accounts.js"></script>
-    <script src="/app/controllers/portfolio.js"></script>
-    <script src="/app/controllers/portfolio-overview.js"></script>
-    <script src="/app/controllers/portfolio-manager.js"></script>
+      <script src="/app/controllers/users.js"></script>
+      <script src="/app/controllers/users-manager.js"></script>
+      <script src="/app/controllers/user-profile.js"></script>
+      <script src="/app/controllers/dashboard.js"></script>
+      <script src="/app/controllers/common.js"></script>
+      <script src="/app/controllers/accounts.js"></script>
+      <script src="/app/controllers/portfolio.js"></script>
+      <script src="/app/controllers/portfolio-overview.js"></script>
+      <script src="/app/controllers/portfolio-manager.js"></script>
 
   </head>
 

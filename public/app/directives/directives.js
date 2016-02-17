@@ -317,7 +317,8 @@ function dropZone() {
             paramName: "uploadfile",
             maxThumbnailFilesize: 5,
             init: function() {
-                scope.files.push({file: 'added'});
+              console.log(scope);
+                //scope.files.push({file: 'added'});
                 this.on('success', function(file, json) {
                 });
                 this.on('addedfile', function(file) {
@@ -327,7 +328,7 @@ function dropZone() {
                     });
                 });
                 this.on('drop', function(file) {
-                    alert('file');
+                  console.log('file dropped');
                 });
             }
         });
