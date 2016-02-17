@@ -136,6 +136,12 @@ $routeProvider.
     controller: 'FilesCtrl'
   }).
 
+  // Help and Tutorials
+  when('/help', {
+    templateUrl: '/app/views/help/index.html',
+    controller: ''
+  }).
+
   otherwise({ redirectTo: '/' });    
 
 // HTML 5 Mode

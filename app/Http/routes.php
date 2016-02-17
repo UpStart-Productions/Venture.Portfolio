@@ -109,6 +109,9 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // file manager
   Route::get('/files', 'AppController@template');
 
+  // help and tutorials
+  Route::get('/help', 'AppController@template');
+
 });
 
 // ------------ Centcom Routes -------------- //
