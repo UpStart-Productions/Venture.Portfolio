@@ -15,6 +15,7 @@
       <div class="ibox">
         <div class="ibox-title">
           <!-- Button group -->
+          <h5>Intervener Certification</h5>
           <div class="pull-right btn-group">
 
             <div class="btn-group" uib-dropdown>
@@ -28,11 +29,8 @@
               </ul>
             </div>
 
-            <a href="#" ng-controller="ModalUserSelectCtrl" ng-click="open('reviewers')" class="btn btn-default btn-xs" title="Assign Reviewers"><i class="fa fa-user-plus"></i> Reviewers</a>
-
             <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', 1)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
-          <h5>Intervener Certification</h5>
         </div>
         <div class="ibox-content">
           <div class="row">
@@ -55,6 +53,13 @@
           </div>
 
         </div>
+        <div class="ibox-footer">
+          <div class="pull-right btn-group">
+            <a href="#" ng-controller="ModalUserSelectCtrl" ng-click="open('candidates')" class="btn btn-default btn-xs" title="Assign Reviewers"><i class="fa fa-user-plus"></i> Assign Candidates</a>
+            <a href="#" ng-controller="ModalUserSelectCtrl" ng-click="open('reviewers')" class="btn btn-default btn-xs" title="Assign Reviewers"><i class="fa fa-check-square"></i> Assign Reviewers</a>
+          </div>
+          <div class="clearfix"></div>
+        </div>
       </div>
     </div>
 
@@ -64,8 +69,6 @@
           <!-- Button group -->
           <div class="pull-right btn-group">
             <a href="#" class="btn btn-default btn-xs" title="Edit this portfolio"><i class="fa fa-wrench"></i> Edit</a>
-
-            <a href="#" ng-controller="ModalUserSelectCtrl" ng-click="open('reviewers')" class="btn btn-default btn-xs" title="Assign Reviewers"><i class="fa fa-user-plus"></i> Reviewers</a>
 
             <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', 2)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
@@ -92,6 +95,13 @@
             <div style="width: 0%;" class="progress-bar progress-bar-success"></div>
           </div>
 
+        </div>
+        <div class="ibox-footer">
+          <div class="pull-right btn-group">
+            <a href="#" ng-controller="ModalUserSelectCtrl" ng-click="open('candidates')" class="btn btn-default btn-xs" title="Assign Reviewers"><i class="fa fa-user-plus"></i> Assign Candidates</a>
+            <a href="#" ng-controller="ModalUserSelectCtrl" ng-click="open('reviewers')" class="btn btn-default btn-xs" title="Assign Reviewers"><i class="fa fa-check-square"></i> Assign Reviewers</a>
+          </div>
+          <div class="clearfix"></div>
         </div>
       </div>
     </div>
