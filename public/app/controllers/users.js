@@ -3,6 +3,11 @@
 //
 app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 {
+  // Listen for emits
+  $rootScope.$on('delete_user', function( event, data ) {
+    $scope.delete_user( data.UsersId );
+  });
+
   $scope.users = [];
   $scope.show_user = {};
   
@@ -13,17 +18,10 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   }
   
   // Delete a user.
-  $scope.delete_user = function (row)
+  $scope.delete_user = function ( users_id )
   {
-    var cc = confirm('Are you sure you want to delete ' + row.UsersFirstName + ' ' + row.UsersLastName + '?');
-    
-    if(! cc)
-    {
-      return false;
-    }
-    
     // Send delete request to server
-    $http.post('/api/users/delete/' + row.UsersId + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/users/delete/' + users_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.get_users();
     });
   }

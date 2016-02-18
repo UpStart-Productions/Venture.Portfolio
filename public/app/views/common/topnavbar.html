@@ -3,52 +3,26 @@
     <div class="navbar-header">
       <a href="#" class="navbar-brand">Logo</a>
     </div>
-    <div class="navbar-collapse collapse" id="navbar">
+    <div class="navbar-collapse collapse" id="navbar" ng-controller="TopNavCtrl">
       <ul class="nav navbar-nav">
-
-        <li class="dropdown" uib-dropdown>
-          <a class="dropdown-toggle" href uib-dropdown-toggle> Dashboards <span class="caret"></span></a>
-          <!-- This dropdown menu will not be in production, it's just here
-                so we can navigate to different dashboards -->
+        <li><a href="/dashboard/candidate">Dashboard</a></li>
+        <li ng-if="me.IsCandidate == 'Yes'" class="dropdown" uib-dropdown>
+          <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
-            <li><a href="/dashboard/candidate">Candidate</a></li>
-            <li><a href="/dashboard/admin">Admin</a></li>
-            <li><a href="/dashboard/mentor">Mentor</a></li>
-            <li><a href="/dashboard/reviewer">Reviewer</a></li>
+              <li><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></li>
+              <li><a href="#">Teachers of the Deafblind</a></li>
           </ul>
         </li>
-
-        <!-- Candidates Portfolio Menu -->
-        <li class="dropdown" uib-dropdown>
-            <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
-            <ul role="menu" class="dropdown-menu">
-                <li><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></li>
-                <li><a href="#">Teachers of the Deafblind</a></li>
-            </ul>
-        </li>
-
-        <li><a href="/files">My Files</a></li>
-
-        <li class="dropdown" uib-dropdown>
-            <a class="dropdown-toggle" href uib-dropdown-toggle> My Candidates <span class="caret"></span></a>
-            <ul role="menu" class="dropdown-menu">
-              <li><a href="/candidates">Mentor Candidates</a></li>
-              <li><a href="/candidates">Reviewer Candidates</a></li>
-            </ul>
-        </li>
-
-        <!-- Account Owner Menu -->
-        <li><a href="/portfolio-types/portfolio-manager">Portfolio Manager</a></li>
-        <li><a href="/users">Users</a></li>
-
-        <!-- Super Admin Menu Item -->
-        <li><a href="/admin/account-manager">Accounts</a></li>
-
+        <li ng-if="me.IsCandidate == 'Yes'"><a href="/files">My Files</a></li>
+        <li ng-if="me.IsAccountOwner == 'Yes'"><a href="/portfolio-types/portfolio-manager">Portfolio Manager</a></li>
+        <li ng-if="me.IsAdmin == 'Yes'"><a href="/users">Users</a></li>
+        <li ng-if="me.IsAdmin == 'Yes'"><a href="/admin/account-manager">Accounts</a></li>
         <li><a href="/help">Help &amp; Tutorials</a></li>
-      </ul> <!-- End navbar-nav -->
+      </ul>
+      <!-- End navbar-nav -->
 
-      <ul class="nav navbar-right" style="width: 120px;">
-        <li class="dropdown" uib-dropdown style="float: left;">
+      <ul class="nav navbar-right" style="width: 180px;">
+        <li class="dropdown" uib-dropdown style="float: left; width: 32px;">
           <a class="dropdown-toggle" href uib-dropdown-toggle style="padding: 0;">
             <img alt="image" class="img-circle" style="width: 32px; height: 32px;" src="app/images/a4.jpg" />
           </a>
@@ -59,12 +33,12 @@
             <li><a href="login.html">Logout</a></li>
           </ul>
         </li>
-        <li style="float: right;">
+        <li style="float: right; width: 130px;">
           <span class="clear">
             <span class="block m-t-xs">
-              <strong class="font-bold">Jeff Denton</strong>
+              <strong class="font-bold">{{ me.UsersFirstName }} {{ me.UsersLastName }}</strong>
             </span>
-            <span class="text-muted block"><small>Candidate</small></span>
+            <span class="text-muted block"><small>{{ user_type_string }}</small></span>
         </li>
       </ul>
     </div>

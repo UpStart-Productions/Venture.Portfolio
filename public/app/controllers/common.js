@@ -57,18 +57,25 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $log )
 //
 // ModalInstanceCtrl - General Modal Controller
 //
-app.controller('ModalInstanceCtrl', function ($scope, $uibModalInstance, item_obj) {
+app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
   $scope.item_type = item_obj.item_type;
   $scope.user_type_text = item_obj.user_type;
-    if ( item_obj.user_type == 'all' )
-      $scope.user_type_text = 'from all users';
+  if ( item_obj.user_type == 'all' )
+    $scope.user_type_text = 'from all users';
 
   $scope.cancel = function () {
     $uibModalInstance.dismiss('cancel');
   };
 
   $scope.delete = function () {
-    console.log('Deleting a ' + item_obj.item_type + ' with id of ' + item_obj.item_id + '.');
+    switch( item_obj.item_type ) {
+    case 'user':
+      $rootScope.$emit('delete_user', { UsersId: item_obj.item_id });
+      break;
+    }
+
+    // Close the delete modal.
+    $uibModalInstance.close();
   };
 
   $scope.save_selected_users = function() {
@@ -94,4 +101,34 @@ app.controller('DatepickerCtrl', function ($scope) {
     console.log(which_picker);
     $scope[which_picker].opened = true;
   }
+});
+
+//
+// TopNavCtrl - Controller for nav bar menu items.
+//
+app.controller('TopNavCtrl', function ($scope) {
+
+  $scope.$on('me_loaded', function (event, args) {
+    $scope.me = $scope.$parent.me;
+
+    var user_types = [];
+    if ( $scope.me.IsCandidate == 'Yes' )
+      user_types.push('Candidate');
+
+    if ( $scope.me.IsMentor == 'Yes' )
+      user_types.push('Mentor');
+
+    if ( $scope.me.IsReviewer == 'Yes' )
+      user_types.push('Reviewer');
+
+    if ( $scope.me.IsCandidate == 'Yes' )
+      user_types.push('Admin');
+
+    if ( $scope.me.IsCandidate == 'Yes' )
+      user_types.push('Account Owner');
+
+    $scope.user_type_string = user_types.join(', ');
+
+    console.log($scope.me);
+  });
 });

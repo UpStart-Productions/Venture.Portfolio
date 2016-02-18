@@ -3,7 +3,7 @@
     <h2>Users</h2>
     <ol class="breadcrumb">
       <li>
-        <a href="/dashboard/account-owner">Account Owner Dashboard</a>
+        <a href="/dashboard/account-owner">Dashboard</a>
       </li>
       <li class="active">
         <strong>Users</strong>
@@ -46,7 +46,7 @@
                       <td>
                         <div class="btn-group">
                           <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-wrench"></i> Edit</a>
-                          <a href="#" ng-controller="ModalCtrl" ng-click="delete_user(row)" class="btn btn-danger btn-xs" title="Delete this user"><i class="fa fa-close"></i></a>
+                          <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Delete this user"><i class="fa fa-close"></i></a>
                         </div>
                       </td>
                     </tr>

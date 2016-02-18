@@ -53,6 +53,37 @@ class Users extends \App\Library\ApiController
     return $this->api_response( $user[0] );
   }
   
+  public function me( $account_id )
+  {
+    $acctuserslu_model = App::make('App\Models\AcctUsersLu');
+    $accounts_model = App::make('App\Models\Accounts');
+
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->UsersId);
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', $account_id);
+    $acctuserslu_model->set_select([
+      'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
+      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
+      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin'
+    ]);
+    $user = $acctuserslu_model->get();
+
+    // Is this user an account owner?
+    $account_owner = 'No';
+    $accounts_model->set_col('AccountsOwnerId', Auth::user()->UsersId);
+    $account_owner = $accounts_model->get();
+
+    if ( count($account_owner) > 0 )
+    {
+      $account_owner = 'Yes';
+    }
+
+    $user = $user[0];
+    $user['IsAccountOwner'] = $account_owner;
+
+    // Return happy!
+    return $this->api_response( $user );
+  }
+
   //
   // Add new user to the system.
   //
