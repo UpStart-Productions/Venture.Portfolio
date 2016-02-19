@@ -23,7 +23,7 @@
           <div class="ibox-title">
             <h5 class="col-sm-9">Candidates</h5>
             <div class="col-sm-3">
-              <button ng-controller="ModalUserSelectCtrl" ng-click="open('candidates')" class="btn btn-xs btn-primary">Select Candidates</button>
+              <button ng-controller="ModalUserSelectCtrl" ng-click="open('candidates', 'ptype')" class="btn btn-xs btn-primary">Select Candidates</button>
             </div>
           </div>
           <div class="ibox-content">
@@ -112,7 +112,7 @@
                     </td>
                     <td class="col-sm-2">
                       <div class="btn-group">
-                        <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-user-plus"></i> Assign</a>
+                        <a href ng-controller="ModalUserSelectCtrl" ng-click="open('candidates', 'candidate')" class="btn btn-default btn-xs" title="Assign to candidates"><i class="fa fa-user-plus"></i> Assign</a>
                         <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-wrench"></i> Edit</a>
                         <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
                       </div>
@@ -152,7 +152,7 @@
                     </td>
                     <td class="col-sm-2">
                       <div class="btn-group">
-                        <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-user-plus"></i> Assign</a>
+                        <a href ng-controller="ModalUserSelectCtrl" ng-click="open('candidates', 'candidate')" class="btn btn-default btn-xs" title="Assign to candidates"><i class="fa fa-user-plus"></i> Assign</a>
                         <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-wrench"></i> Edit</a>
                         <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
                       </div>

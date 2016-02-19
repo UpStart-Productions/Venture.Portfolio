@@ -33,10 +33,12 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 //
 app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $log )
 {
-  $scope.open = function ( user_type ) {
-    // user_type = candidate, mentor, admin, account-owner, reviewer, all
+  $scope.open = function ( user_type, attach_to ) {
+    // user_type = all, candidates, mentors, reviewers, admins
+    // attach_to = ptype, candidate
     $scope.item_obj = {
-      user_type: user_type
+      user_type: user_type,
+      attach_to: attach_to
     }
 
     var modalInstance = $uibModal.open({
@@ -60,6 +62,12 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $log )
 app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
   $scope.item_type = item_obj.item_type;
   $scope.user_type_text = item_obj.user_type;
+  if ( item_obj.attach_to == 'ptype' )
+  {
+    $scope.user_attach_type = 'Select';
+  } else if ( item_obj.attach_to == 'candidate' ) {
+    $scope.user_attach_type = 'Assign';
+  }
   if ( item_obj.user_type == 'all' )
     $scope.user_type_text = 'from all users';
 
