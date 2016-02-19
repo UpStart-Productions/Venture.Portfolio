@@ -11,3 +11,8 @@ app.controller('PortfolioTypeAddCtrl', function ($scope, $http)
 {
 
 });
+
+app.controller('PortfolioTypeViewCtrl', function ($scope, $http)
+{
+
+});

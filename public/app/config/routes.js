@@ -98,6 +98,10 @@ $routeProvider.
     templateUrl: '/app/views/portfolio-types/artifact-elements-add-edit.html',
     controller: 'PortfolioTypeMngrCtrl'
   }).
+  when('/portfolio-types/portfolio-view/:ptype_id', {
+    templateUrl: '/app/views/portfolio-types/portfolio-view.html',
+    controller: 'PortfolioTypeViewCtrl'
+  }).
 
   // /users
   when('/users', {

@@ -92,3 +92,7 @@ fieldset[disabled] .btn-gray.active {
 .file-icon-gif {
   background: url(../images/file-icons/gif.png) left no-repeat;
 }
+
+.highlight-row {
+  background-color: #fffbcc !important;
+}

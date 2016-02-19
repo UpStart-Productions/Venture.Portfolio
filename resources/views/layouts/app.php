@@ -86,6 +86,9 @@
       <script src="/app/controllers/portfolio-manager.js"></script>
       <script src="/app/controllers/file-manager.js"></script>
 
+    <!-- Custom jQuery stuff -->
+      <script src="/app/jquery/app-jquery.js"></script>
+
   </head>
 
   <body class="top-navigation" ng-controller="SiteWideCtrl">
@@ -108,4 +111,12 @@
     </div>
     <!-- End wrapper -->
   </body>
+
+  <script type="text/javascript">
+  $(document).ready(function() {
+    // Init some stuff for DOM manipulation.
+    app_jquery.init();
+  });
+  </script>
+
 </html>

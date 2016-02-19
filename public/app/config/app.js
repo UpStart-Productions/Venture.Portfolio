@@ -4,11 +4,6 @@ var app = angular.module('app', [
 ]);
 
 app.run(function($rootScope, $templateCache) {
-  // TODO: REMOVE IN PRODUCTION
-  // This removes all cached templates so we can make changes in them
-  $rootScope.$on('$viewContentLoaded', function() {
-    //$templateCache.removeAll();
-  });
 });
 
 //

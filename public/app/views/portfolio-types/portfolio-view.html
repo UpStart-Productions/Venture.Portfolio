@@ -1,0 +1,84 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>Portfolio View: <span class="text-info">Intervener Certification</span></h2>
+    <ol class="breadcrumb">
+      <li><a href="/portfolio-types/portfolio-manager">Portfolios</a></li>
+      <li>View Portfolio</li>
+    </ol>
+  </div>
+  <div class="col-lg-2">
+    <a href="/portfolio-types/portfolio-add-edit" class="btn btn-block btn-outline btn-primary m-t-md">Create Porfolio View</a>
+  </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+  <div class="row">
+
+    <!-- Candidate, Mentor, Reviewer panel -->
+
+    <!-- Candidates -->
+    <div class="col-sm-8">
+      <div class="ibox">
+        <div class="ibox-title">
+          <h5>Candidates</h5>
+        </div>
+        <div class="ibox-content">
+
+          <div class="table-responsive m-t">
+            <table class="table table-striped table-hover">
+              <tbody>
+                <tr ng-repeat="row in users | filter:search">
+                  <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
+                  <td><a ng-click="client_show(row)" tooltip-placement="top" uib-tooltip="This is an image of some dude" class="client-link">{{ row.UsersFirstName }} {{ row.UsersLastName }}</a></td>
+                  <td>{{ row.UsersInstitution }}</td>
+                  <td class="contact-type"><i class="fa fa-envelope"> </i></td>
+                  <td>
+                    <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                  </td>
+                  <td class="client-status"><span class="label label-primary">Candidate</span></td>
+                  <td>
+                    <div class="btn-group">
+                      <a href="/portfolio-add-edit" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-wrench"></i> Edit</a>
+                      <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Delete this user"><i class="fa fa-close"></i></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- End user list -->
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Candidate, Mentor, Reviewer panel -->
+
+    <!-- Portfolio stats panel -->
+
+    <div class="col-sm-4">
+      <div class="ibox">
+        <div class="ibox-content">
+          <div class="row">
+            <h3 class="col-sm-6">Total Candidates: 100</h3>
+            <h3 class="text-info col-sm-6">Average Score: 86%</h3>
+          </div>
+          <p class="m-t">Ready for review (78)</p>
+          <div class="progress progress-mini">
+            <div style="width: 78%;" class="progress-bar progress-bar-primary"></div>
+          </div>
+
+          <p class="m-t">In review (38)</p>
+          <div class="progress progress-mini">
+            <div style="width: 38%;" class="progress-bar progress-bar-warning"></div>
+          </div>
+
+          <p class="m-t">Scored (24)</p>
+          <div class="progress progress-mini">
+            <div style="width: 28%;" class="progress-bar progress-bar-success"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
