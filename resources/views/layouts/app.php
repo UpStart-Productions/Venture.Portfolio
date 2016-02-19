@@ -9,6 +9,8 @@
     
     <!-- ***** STYLESHEETS ***** -->
     <link href="/app/bower/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icon fonts -->
     <link href="/app/font-awesome/css/font-awesome.css" rel="stylesheet">
     
     <link href="/app/css/animate.css" rel="stylesheet">

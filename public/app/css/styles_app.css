@@ -96,3 +96,29 @@ fieldset[disabled] .btn-gray.active {
 .highlight-row {
   background-color: #fffbcc !important;
 }
+
+/***** SOME SPECIFIC ICONS *****/
+.icon-sm {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+}
+
+.icon-md {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+}
+
+.icon-mentor-on {
+  background: url(../images/icon-mentor-success-32.png) left no-repeat;
+}
+.icon-reviewer-on {
+  background: url(../images/icon-reviewer-primary-32.png) left no-repeat;
+}
+.icon-mentor-off {
+  background: url(../images/icon-mentor-plain-32.png) left no-repeat;
+}
+.icon-reviewer-off {
+  background: url(../images/icon-reviewer-plain-32.png) left no-repeat;
+}
