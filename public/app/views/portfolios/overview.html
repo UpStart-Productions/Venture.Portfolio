@@ -88,7 +88,102 @@
               <uib-tab-heading>
                 <i class="fa fa-comment"></i> Messages <span class="badge badge-danger">2</span>
               </uib-tab-heading>
-              <div class="panel-body">This is the tab content for messages</div>
+              <div class="panel-body" ng-controller="MessagesCtrl">
+                <div class="row message-recipients-container">
+                  <!-- IF use can select from multiple recipients... -->
+
+                  <div class="col-sm-1 m-t-xs">
+                    <button class="btn btn-primary btn-circle" ng-click="toggle_recipients('open')"><i class="fa fa-user-plus"></i></button>
+                  </div>
+                  <div class="col-sm-11 m-t-sm">
+                    <i class="fa fa-users m-r-sm m-l-xs"></i> Jeff Denton, Gretchen Krause, Karen Kruze
+                  </div>
+                  <div class="clearfix"></div>
+
+                  <!-- ELSE if user can only send to 1 recipient -->
+                  <!--
+                  <div class="col-sm-11 m-t-sm m-b-sm">
+                    <i class="fa fa-user m-r-sm"></i> Jeff Denton
+                  </div>
+                  -->
+
+                </div>
+                <div id="panel-messages" ng-show="view_messages == true">
+                  <div class="row">
+                    <textarea name="message" class="form-control col-sm-12" placeholder="Write your message"></textarea>
+                    <button class="btn btn-primary pull-right btn-sm m-t-xs">Send</button>
+                  </div>
+
+                  <!-- Messages go here -->
+
+                  <div class="row social-footer">
+
+                    <!-- Message -->
+                    <div class="social-comment">
+                      <a href="" class="pull-left">
+                          <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d53">
+                      </a>
+                      <div class="media-body">
+                          <a href="#">Jeff Denton</a>
+                          Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words.
+                          <br/>
+                          <small class="text-muted">3 hrs</small>
+                      </div>
+                    </div>
+                    <!-- End Message -->
+
+                    <!-- Another Message -->
+                    <div class="social-comment">
+                      <a href="" class="pull-left">
+                          <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c18d53">
+                      </a>
+                      <div class="media-body">
+                        <a href="#">Spicer Matthews</a>
+                        Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.
+                        <br/>
+                        <a href="#" class="small">Mark as read</a> -
+                        <small class="text-muted">4 hrs</small>
+
+                        <!-- Some Message Replies -->
+                        <div class="social-comment" style="margin-left: 0;">
+                          <a href="" class="pull-left">
+                              <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e260b479e2e5b48aec07710c18d53">
+                          </a>
+                          <div class="media-body">
+                              <a href="#">
+                                  Andrew Williams
+                              </a>
+                              Making this the first true generator on the Internet. It uses a dictionary of.
+                              <br/>
+                              <a href="#" class="small">Mark as read</a> -
+                              <small class="text-muted">15 min</small>
+                          </div>
+                        </div>
+
+                        <div class="social-comment" style="margin-left: 0;">
+                            <a href="" class="pull-left">
+                                <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e260b479e2e5b48aec07710c18d53">
+                            </a>
+                            <div class="media-body">
+                                <textarea class="form-control" placeholder="Write a reply..."></textarea>
+                            </div>
+                        </div>
+                        <!-- End message replies -->
+                      </div>
+                    </div>
+                    <!-- End Another message -->
+                  </div>
+
+                  <!-- End messages -->
+                </div>
+                <div id="panel-recipients" ng-show="select_recipients == true">
+                  Recipients list
+                  <div>
+                    <a class="btn btn-default btn-sm m-t-xs" ng-click="toggle_recipients('close')">Cancel</a>
+                    <a class="btn btn-primary btn-sm m-t-xs" ng-click="save_recipients()">Select</a>
+                  </div>
+                </div>
+              </div>
             </uib-tab>
 
             <uib-tab>
