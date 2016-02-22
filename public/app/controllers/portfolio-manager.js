@@ -190,6 +190,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   {
     // Send delete request to server
     $http.post('/api/standards/delete/' + row.StandardsId + '?account_id=' + site.account_id).success(function (json) {
+      $scope.active_competency = false;
       $scope.refresh_standards();
     });
   }
@@ -273,4 +274,94 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   
   // Refresh data.
   $scope.refresh_standards();  
+});
+
+//
+// Portfolio Artifact Element Mngr Ctrl
+//
+app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $routeParams)
+{
+  $scope.errors = {}
+  $scope.portfolio = {}
+
+  $scope.new = {
+    ArtifactExtraElementsPTypesId: $routeParams.id,
+    ArtifactExtraElementsLabel: '',
+    ArtifactExtraElementsType: '',
+    ArtifactExtraElementsValues: ''
+  }
+
+  // Add a new element
+  $scope.add_new_artifact_extra_elements = function ()
+  {
+    $scope.errors = {}
+
+    $http.post('/api/artifactextraelements/create?account_id=' + site.account_id, $scope.new).success(function (json) {
+
+      // Deal with errors.
+      if(! json.status)
+      {
+        for(var i = 0; i < json.errors.length; i++)
+        {
+          $scope.errors[json.errors[i].field] = json.errors[i].error;
+        }
+      } else
+      {
+        $scope.new = {
+          ArtifactExtraElementsPTypesId: $routeParams.id,
+          ArtifactExtraElementsLabel: '',
+          ArtifactExtraElementsType: '',
+          ArtifactExtraElementsValues: ''
+        }
+
+        $scope.refresh_artifactextraelements();
+      }
+    });
+  }
+
+  // Get the refresh_artifactextraelements data.
+  $scope.refresh_artifactextraelements = function ()
+  {
+    $http.get('/api/artifactextraelements?order=ArtifactExtraElementsLabel&sort=asc&col_ArtifactExtraElementsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+      $scope.artifactextraelements = json.data;
+    });
+  }
+
+  // Update the Artifactextraelement
+  $scope.update_artifactextraelement = function (row)
+  {
+    // Send request to server.
+    $http.post('/api/artifactextraelements/update/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id, { ArtifactExtraElementsLabel: row.ArtifactExtraElementsLabel, ArtifactExtraElementsType: row.ArtifactExtraElementsType, ArtifactExtraElementsValues: row.ArtifactExtraElementsValues  }).success(function (json) {
+
+      // Deal with errors.
+      if(! json.status)
+      {
+        for(var i = 0; i < json.errors.length; i++)
+        {
+          row['error_' + json.errors[i].field] = json.errors[i].error;
+        }
+      } else
+      {
+        $scope.refresh_artifactextraelements();
+      }
+
+    });
+  }
+
+  // Delete a artifactextraelements.
+  $scope.artifactextraelements_delete = function (row)
+  {
+    // Send delete request to server
+    $http.post('/api/artifactextraelements/delete/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id).success(function (json) {
+      $scope.refresh_artifactextraelements();
+    });
+  }
+
+  // Get portfolio data on server.
+  $http.get('/api/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $scope.portfolio = json.data;
+  });
+
+  // Load data on page load.
+  $scope.refresh_artifactextraelements();
 });

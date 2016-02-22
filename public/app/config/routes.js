@@ -102,10 +102,11 @@ $routeProvider.
     controller: 'PortfolioStandardsCompetenciesCtrl'
   }).
   
-  when('/portfolio-types/artifact-elements-add-edit', {
+  when('/portfolio-types/artifact-elements-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/artifact-elements-add-edit.html',
-    controller: 'PortfolioTypeMngrCtrl'
+    controller: 'PortfolioArtifactElementMngrCtrl'
   }).
+
   when('/portfolio-types/portfolio-view/:ptype_id', {
     templateUrl: '/app/views/portfolio-types/portfolio-view.html',
     controller: 'PortfolioTypeViewCtrl'
