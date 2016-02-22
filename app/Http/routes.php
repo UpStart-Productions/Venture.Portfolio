@@ -25,7 +25,10 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/ptypes
   Route::get('ptypes', 'PTypes@get');  
-  Route::post('ptypes/create', 'PTypes@create'); 
+  Route::get('ptypes/{id}', 'PTypes@id');
+  Route::post('ptypes/delete/{id}', 'PTypes@delete');        
+  Route::post('ptypes/create', 'PTypes@create');
+  Route::post('ptypes/update/{id}', 'PTypes@update');
   
   // api/v1/portfolios
   Route::get('portfolios', 'Portfolios@get');
@@ -33,11 +36,14 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/standards
   Route::get('standards', 'Standards@get');
+  Route::post('standards/update/{id}', 'Standards@update');  
   Route::post('standards/create', 'Standards@create'); 
+  Route::post('standards/delete/{id}', 'Standards@delete');
 
   // api/v1/competencies
   Route::get('competencies', 'Competencies@get');
-  Route::post('competencies/create', 'Competencies@create'); 
+  Route::post('competencies/update/{id}', 'Competencies@update');   
+  Route::post('competencies/delete/{id}', 'Competencies@delete'); 
   
 });
 
@@ -57,7 +63,10 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   
   // api/ptypes
   Route::get('ptypes', 'PTypes@get');
-  Route::post('ptypes/create', 'PTypes@create');     
+  Route::get('ptypes/{id}', 'PTypes@id');  
+  Route::post('ptypes/create', 'PTypes@create'); 
+  Route::post('ptypes/update/{id}', 'PTypes@update');  
+  Route::post('ptypes/delete/{id}', 'PTypes@delete');       
 
   // api/portfolios
   Route::get('portfolios', 'Portfolios@get');
@@ -65,11 +74,15 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   
   // api/standards
   Route::get('standards', 'Standards@get');
+  Route::post('standards/update/{id}', 'Standards@update');
   Route::post('standards/create', 'Standards@create');
+  Route::post('standards/delete/{id}', 'Standards@delete');  
   
   // api/competencies
   Route::get('competencies', 'Competencies@get');
-  Route::post('competencies/create', 'Competencies@create');     
+  Route::post('competencies/update/{id}', 'Competencies@update'); 
+  Route::post('competencies/create', 'Competencies@create');
+  Route::post('competencies/delete/{id}', 'Competencies@delete');        
   
 });
 
@@ -95,8 +108,9 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // portfolio-types
   Route::get('/portfolio-types/portfolio-manager', 'AppController@template');
   Route::get('/portfolio-types/portfolio-add-edit', 'AppController@template');
-  Route::get('/portfolio-types/standards-competencies-add-edit', 'AppController@template');
-  Route::get('/portfolio-types/artifact-elements-add-edit', 'AppController@template');
+  Route::get('/portfolio-types/portfolio-add-edit/{id}', 'AppController@template');  
+  Route::get('/portfolio-types/standards-competencies-add-edit/{id}', 'AppController@template');
+  Route::get('/portfolio-types/artifact-elements-add-edit/{id}', 'AppController@template');
   Route::get('/portfolio-types/portfolio-view/{id}', 'AppController@template');
   
   // admin

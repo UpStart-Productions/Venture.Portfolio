@@ -75,10 +75,16 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
     $uibModalInstance.dismiss('cancel');
   };
 
-  $scope.delete = function () {
-    switch( item_obj.item_type ) {
-    case 'user':
-      $rootScope.$emit('delete_user', { UsersId: item_obj.item_id });
+  $scope.delete = function () 
+  {  
+    switch( item_obj.item_type ) 
+    {
+      case 'user':
+        $rootScope.$emit('delete_user', { UsersId: item_obj.item_id });
+      break;
+      
+      default:
+        $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id });      
       break;
     }
 
