@@ -10,7 +10,7 @@ use Hash;
 use Validator;
 	
 class Standards extends \App\Library\ApiController
-{	
+{
 	public $validation_create = [
     'StandardsTitle' => 'required'	
 	];
@@ -20,6 +20,15 @@ class Standards extends \App\Library\ApiController
 	];
 	
 	public $validation_message = []; 
+
+    public function get_standards_with_competencies( $id )
+    {
+
+      //$standards_model = App::make('App\Models\Standards');
+      //$data = $standards_model->get_standards_with_competencies( $pTypeId );
+
+      return $this->api_response($data);
+    }
 }
 
 /* End File */

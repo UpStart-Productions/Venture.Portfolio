@@ -13,6 +13,10 @@ angular
     }
   })
 
+  //
+  // Bind keys to form elements.
+  // Use Example: key-bind="{ enter: 'update_standards(row)', tab: 'update_standards(row)' }
+  //
   .directive('keyBind', function (  CONSTANTS ) {
     var keyCodes = CONSTANTS.keyCodes;
     function map(obj) {
