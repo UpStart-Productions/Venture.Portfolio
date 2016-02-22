@@ -253,7 +253,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.refresh_competencies = function ()
   {
     // Get the competencies from the API.
-    $http.get('/api/competencies?order=CompetenciesTitle&sort=asc&&col_CompetenciesStandardsId=' + $scope.active_competency.StandardsId + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/competencies?order=CompetenciesOrder&sort=asc&&col_CompetenciesStandardsId=' + $scope.active_competency.StandardsId + '&account_id=' + site.account_id).success(function (json) {
       $scope.competencies = json.data;
     });
   }  
@@ -261,7 +261,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   // Refresh standards
   $scope.refresh_standards = function ()
   {
-    $http.get('/api/standards?order=StandardsTitle&sort=asc&col_StandardsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/standards?order=StandardsOrder&sort=asc&col_StandardsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.standards = json.data;           
     });    
   }

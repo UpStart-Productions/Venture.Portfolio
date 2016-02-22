@@ -44,11 +44,11 @@
 
                 <!-- Standards repeater -->
                 <div class="input-group" ng-repeat="row in standards">
-                  <input type="text" class="form-control" ng-model="row.StandardsTitle" />
+                  <input type="text" key-bind="{ enter: 'update_standards(row)', tab: 'update_standards(row)' }" class="form-control" ng-model="row.StandardsTitle" />
                   <field-error message="{{ row.StandardsTitle_error }}"></field-error>
                   <span class="input-group-btn">
-                    <a href="" ng-click="update_standards(row)" class="btn btn-primary"><i class="fa fa-plus"></i></a>
                     <a href="" ng-click="set_active_competency(row)" class="btn btn-default" title="View competencies"><i class="fa fa-list"></i></a>
+                    <a href="" ng-click="update_standards(row)" class="btn btn-primary" title="Save entry"><i class="fa fa-check"></i></a>
                     <a href="" ng-click="standard_delete(row)" class="btn btn-danger" title="Delete this standard"><i class="fa fa-close"></i></a>
                   </span>
                 </div>
@@ -64,20 +64,22 @@
                   <div class="panel-body">
 
                     <!-- New competency -->
-                    <div class="input-group">
-                      <input type="text" class="form-control" placeholder="Add new competency to {{ active_competency.StandardsTitle }}" ng-model="new_competency" />
-                      <field-error message="{{ new_competencies_error }}"></field-error>
-                      <span class="input-group-btn">
-                        <a href="" ng-click="add_competency()" class="btn btn-primary"><i class="fa fa-plus"></i></a>
-                      </span>
-                    </div>
+                    <form ng-submit="add_competency()">
+                      <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Add new competency to {{ active_competency.StandardsTitle }}" ng-model="new_competency" />
+                        <field-error message="{{ new_competencies_error }}"></field-error>
+                        <span class="input-group-btn">
+                          <a href="" ng-click="add_competency()" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                        </span>
+                      </div>
+                    </form>
 
                     <!-- Competency repeater -->
                     <div class="input-group" ng-repeat="row in competencies">
-                      <input type="text" class="form-control" ng-model="row.CompetenciesTitle" />
+                      <input type="text" key-bind="{ enter: 'update_competency(row)', tab: 'update_competency(row)' }" class="form-control" ng-model="row.CompetenciesTitle" />
                       <field-error message="{{ row.CompetenciesTitle_error }}"></field-error>
                       <span class="input-group-btn">
-                        <a href="" ng-click="update_competency(row)" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                        <a href="" ng-click="update_competency(row)" class="btn btn-primary" title="Save entry"><i class="fa fa-check"></i></a>
                         <a href="" ng-click="competency_delete(row)" class="btn btn-danger" title="Delete this competency"><i class="fa fa-close"></i></a>
                       </span>
                     </div>
