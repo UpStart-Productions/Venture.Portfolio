@@ -11,8 +11,14 @@ use Validator;
 	
 class Competencies extends \App\Library\ApiController
 {	
-	public $validation_create = [];
-	public $validation_update = [];
+	public $validation_create = [
+    'CompetenciesTitle' => 'required'	
+	];
+	
+	public $validation_update = [
+    'CompetenciesTitle' => 'required' 	
+	];
+	
 	public $validation_message = []; 
 }
 

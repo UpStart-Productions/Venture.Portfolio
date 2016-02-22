@@ -11,8 +11,14 @@ use Validator;
 	
 class Standards extends \App\Library\ApiController
 {	
-	public $validation_create = [];
-	public $validation_update = [];
+	public $validation_create = [
+    'StandardsTitle' => 'required'	
+	];
+	
+	public $validation_update = [
+    'StandardsTitle' => 'required' 	
+	];
+	
 	public $validation_message = []; 
 }
 

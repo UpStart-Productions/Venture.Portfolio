@@ -1,12 +1,12 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>Create New Portfolio Type</h2>
+    <h2 ng-bind="page_title"></h2>
     <ol class="breadcrumb">
       <li>
           <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
       </li>
       <li class="active">
-          <strong>Create New Portfolio Type</strong>
+          <strong ng-bind="page_title"></strong>
       </li>
     </ol>
   </div>
@@ -15,7 +15,7 @@
 
 <div class="wrapper wrapper-content animated fadeInRight">
 
-  <form method="get" class="form-horizontal">
+  <form ng-submit="submit()" class="form-horizontal">
 
   <div class="row">
     <div class="col-lg-12">
@@ -29,7 +29,7 @@
             <div class="col-sm-10">
 
               <!-- TITLE Input -->
-              <input type="text" class="form-control">
+              <input type="text" class="form-control" ng-model="fields.PTypesTitle" />
               <field-error message="{{ errors.PTypesTitle }}"></field-error>
               <span class="help-block m-b-none">Ex. Intervener Certification, Teacher of the Deafblind Certification</span>
             </div>
@@ -40,7 +40,7 @@
             <div class="col-sm-10">
 
               <!-- BODY/DESCRIPTION Input -->
-              <textarea class="form-control"></textarea>
+              <textarea class="form-control" ng-model="fields.PTypesBody"></textarea>
               <field-error message="{{ errors.PTypesBody }}"></field-error>
             </div>
           </div>
@@ -50,12 +50,10 @@
             <div class="col-sm-10">
 
               <!-- SCORING PLUGIN select -->
-              <select class="form-control">
+              <select class="form-control" ng-model="fields.PTypesScoringId">
                 <option value="0">No Scoring</option>
-                <option value="1">Intervener Certification Plugin</option>
-                <option value="2">1 to 5 Star Rating Plugin</option>
-                <option value="3">Pass/Fail Plugin</option>
               </select>
+              <field-error message="{{ errors.PTypesScoringId }}"></field-error>
             </div>
           </div>
 
@@ -63,15 +61,17 @@
             <label class="col-sm-2 control-label">Open &amp; Close Dates</label>
             <div class="col-sm-10">
               <div ng-controller="DatepickerCtrl" class="input-group col-sm-5 pull-left m-r">
-                <input type="datetime" class="form-control" placeholder="Portfolio open date" ng-model="dt" is-open="open_date.opened">
+                <input type="datetime" class="form-control" placeholder="Portfolio open date" ng-model="fields.PTypesStartDate" is-open="open_date.opened" />
                 <span class="input-group-addon">
                   <a href="#" ng-click="open('open_date')"><i class="fa fa-calendar"></i></a>
                 </span>
+                <field-error message="{{ errors.PTypesStartDate }}"></field-error>
               </div>
 
               <div class="input-group col-sm-5 m-l">
-                <input type="datetime" class="form-control" placeholder="Portfolio close date" date-time view="date" auto-close="true" min-view="date" ng-model="portfolioDate" format="YYYY-MM-DD">
+                <input type="datetime" class="form-control" placeholder="Portfolio close date" date-time view="date" auto-close="true" min-view="date" ng-model="fields.PTypesEndDate" format="YYYY-MM-DD" />
                 <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                <field-error message="{{ errors.PTypesEndDate }}"></field-error>                
               </div>
             </div>
           </div>
@@ -82,15 +82,15 @@
 
               <div class="switch m-t-xs col-sm-2">
                 <div class="onoffswitch">
-                  <input type="checkbox" checked class="onoffswitch-checkbox" id="example2">
-                  <label class="onoffswitch-label" for="example2">
+                  <input type="checkbox" class="onoffswitch-checkbox" id="mentors" ng-model="fields.PTypesMentor" />
+                  <label class="onoffswitch-label" for="mentors">
                     <span class="onoffswitch-inner"></span>
                     <span class="onoffswitch-switch"></span>
                   </label>
                 </div>
               </div>
               <span class="help-block m-b-none col-sm-10">Allow candidates to request mentors that will help them create their portfolio.</span>
-
+              <field-error message="{{ errors.PTypesMentor }}"></field-error>
             </div>
           </div>
 
@@ -100,14 +100,15 @@
 
               <div class="switch m-t-xs col-sm-2">
                 <div class="onoffswitch">
-                  <input type="checkbox" checked class="onoffswitch-checkbox" id="example2">
-                  <label class="onoffswitch-label" for="example2">
+                  <input type="checkbox" checked class="onoffswitch-checkbox" id="candidates" ng-model="fields.PTypesViewScores" />
+                  <label class="onoffswitch-label" for="candidates">
                     <span class="onoffswitch-inner"></span>
                     <span class="onoffswitch-switch"></span>
                   </label>
                 </div>
               </div>
               <span class="help-block m-b-none col-sm-10">Allow candidates to view portfolio scoring.</span>
+              <field-error message="{{ errors.PTypesViewScores }}"></field-error>              
             </div>
           </div>
 
@@ -117,20 +118,20 @@
 
               <div class="switch m-t-xs col-sm-2">
                 <div class="onoffswitch">
-                  <input type="checkbox" class="onoffswitch-checkbox" id="example2">
-                  <label class="onoffswitch-label" for="example2">
+                  <input type="checkbox" class="onoffswitch-checkbox" id="sharing" ng-model="fields.PTypesSharing" />
+                  <label class="onoffswitch-label" for="sharing">
                     <span class="onoffswitch-inner"></span>
                     <span class="onoffswitch-switch"></span>
                   </label>
                 </div>
               </div>
               <span class="help-block m-b-none col-sm-10">Allow candidates to share their portfolio publicly.</span>
-
+              <field-error message="{{ errors.PTypesSharing }}"></field-error>
             </div>
 
             <div class="col-lg-10 m-t"></div>
             <div class="col-lg-2 m-t">
-              <a href="/users" class="btn btn-white" ng-hide="btn_saving == 'Saving...'">Cancel</a>
+              <a href="/portfolio-types/portfolio-manager" class="btn btn-white" ng-hide="btn_saving == 'Saving...'">Cancel</a>
               <button class="btn btn-primary" ng-bind="btn_saving"></button>
             </div>
 

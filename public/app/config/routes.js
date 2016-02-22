@@ -86,14 +86,22 @@ $routeProvider.
     templateUrl: '/app/views/portfolio-types/portfolio-manager.html',
     controller: 'PortfolioTypeMngrCtrl'
   }).
+  
   when('/portfolio-types/portfolio-add-edit', {
     templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
-    controller: 'PortfolioTypeAddCtrl'
+    controller: 'PortfolioTypeAddEditCtrl'
   }).
-  when('/portfolio-types/standards-competencies-add-edit', {
+  
+  when('/portfolio-types/portfolio-add-edit/:id', {
+    templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
+    controller: 'PortfolioTypeAddEditCtrl'
+  }).  
+  
+  when('/portfolio-types/standards-competencies-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/standards-competencies-add-edit.html',
-    controller: 'PortfolioTypeMngrCtrl'
+    controller: 'PortfolioStandardsCompetenciesCtrl'
   }).
+  
   when('/portfolio-types/artifact-elements-add-edit', {
     templateUrl: '/app/views/portfolio-types/artifact-elements-add-edit.html',
     controller: 'PortfolioTypeMngrCtrl'

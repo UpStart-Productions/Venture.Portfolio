@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>{{ portfolio_title }}: Standards &amp; Competencies</h2>
+    <h2><span ng-bind="portfolio.PTypesTitle"></span> : Standards &amp; Competencies</h2>
     <ol class="breadcrumb">
       <li>
           <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
@@ -15,8 +15,9 @@
 
 <div class="wrapper wrapper-content animated fadeInRight">
 
-  <form method="get" class="form-horizontal">
-
+  
+  <div class="form-horizontal">
+    
     <div class="row">
 
       <div class="ibox float-e-margins">
@@ -30,64 +31,58 @@
               <div class="col-sm-5">
 
                 <!-- New standard -->
-                <div class="input-group m-b">
-                  <input type="text" class="form-control" placeholder="Add new standard">
-                  <field-error message="{{ errors.StandardsTitle }}"></field-error>
-                  <span class="input-group-btn">
-                    <a href="#" class="btn btn-primary"><i class="fa fa-plus"></i></a>
-                  </span>
-                </div>
-                <div class="hr-line-dashed"></div>
+                <form ng-submit="new_standard_submit()">
+                  <div class="input-group m-b">
+                    <input type="text" class="form-control" placeholder="Add new standard" ng-model="new_standard" />
+                    <field-error message="{{ errors.StandardsTitle }}"></field-error>
+                    <span class="input-group-btn">
+                      <a href="" ng-click="new_standard_submit()" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                    </span>
+                  </div>
+                  <div class="hr-line-dashed"></div>
+                </form>
 
                 <!-- Standards repeater -->
-                <div class="input-group">
-                  <input type="text" class="form-control" value="Foundations">
+                <div class="input-group" ng-repeat="row in standards">
+                  <input type="text" class="form-control" ng-model="row.StandardsTitle" />
+                  <field-error message="{{ row.StandardsTitle_error }}"></field-error>
                   <span class="input-group-btn">
-                    <a href="#" class="btn btn-default" title="View competencies"><i class="fa fa-list"></i></a>
-                    <a href="#" class="btn btn-danger" title="Delete this standard"><i class="fa fa-close"></i></a>
-                  </span>
-                </div>
-                <div class="input-group">
-                  <input type="text" class="form-control" value="Development of Learners">
-                  <span class="input-group-btn">
-                    <a href="#" class="btn btn-default" title="View competencies"><i class="fa fa-list"></i></a>
-                    <a href="#" class="btn btn-danger" title="Delete this standard"><i class="fa fa-close"></i></a>
+                    <a href="" ng-click="update_standards(row)" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                    <a href="" ng-click="set_active_competency(row)" class="btn btn-default" title="View competencies"><i class="fa fa-list"></i></a>
+                    <a href="" ng-click="standard_delete(row)" class="btn btn-danger" title="Delete this standard"><i class="fa fa-close"></i></a>
                   </span>
                 </div>
                 <!-- End Standards repeater -->
 
               </div>
 
-              <div class="col-sm-6">
+              <div class="col-sm-6" ng-show="active_competency">
                 <div class="panel panel-info">
                   <div class="panel-heading">
-                    <h5 class="panel-title"><i class="fa fa-list"></i> Foundations Competencies</h5>
+                    <h5 class="panel-title"><i class="fa fa-list"></i> <span ng-bind="active_competency.StandardsTitle"></span> Competencies</h5>
                   </div>
                   <div class="panel-body">
 
                     <!-- New competency -->
                     <div class="input-group">
-                      <input type="text" class="form-control" placeholder="Add new competency to Foundations">
-                      <field-error message="{{ errors.CompetenciesTitle }}"></field-error>
+                      <input type="text" class="form-control" placeholder="Add new competency to {{ active_competency.StandardsTitle }}" ng-model="new_competency" />
+                      <field-error message="{{ new_competencies_error }}"></field-error>
                       <span class="input-group-btn">
-                        <a href="#" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                        <a href="" ng-click="add_competency()" class="btn btn-primary"><i class="fa fa-plus"></i></a>
                       </span>
                     </div>
 
                     <!-- Competency repeater -->
-                    <div class="input-group">
-                      <input type="text" class="form-control" value="SEP1K1: Purposes of programs for individuals with exceptional learning needs">
+                    <div class="input-group" ng-repeat="row in competencies">
+                      <input type="text" class="form-control" ng-model="row.CompetenciesTitle" />
+                      <field-error message="{{ row.CompetenciesTitle_error }}"></field-error>
                       <span class="input-group-btn">
-                        <a href="#" class="btn btn-danger" title="Delete this competency"><i class="fa fa-close"></i></a>
-                      </span>
-                    </div>
-                    <div class="input-group">
-                      <input type="text" class="form-control" value="SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities">
-                      <span class="input-group-btn">
-                        <a href="#" class="btn btn-danger" title="Delete this competency"><i class="fa fa-close"></i></a>
+                        <a href="" ng-click="update_competency(row)" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+                        <a href="" ng-click="competency_delete(row)" class="btn btn-danger" title="Delete this competency"><i class="fa fa-close"></i></a>
                       </span>
                     </div>
                     <!-- End Standards repeater -->
+                    
                   </div>
                 </div>
               </div>
@@ -96,5 +91,5 @@
           </div> <!-- End ibox-content -->
         </div> <!-- End ibox -->
       </div> <!-- End row -->
-    </form>
+  </div>
 </div> <!-- End wrapper -->

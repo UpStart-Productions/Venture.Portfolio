@@ -57,7 +57,7 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
   // Get the user to display
   $scope.get_user = function ()
   {
-    $http.get('/api/users/' + $routeParams.id).success(function (json) {
+    $http.get('/api/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.user = json.data;
     });
   }
