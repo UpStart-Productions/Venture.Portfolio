@@ -32,7 +32,13 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/portfolios
   Route::get('portfolios', 'Portfolios@get');
-  Route::post('portfolios/create', 'Portfolios@create'); 
+  Route::post('portfolios/create', 'Portfolios@create');
+  
+  // api/v1/artifactextraelements
+  Route::get('artifactextraelements', 'ArtifactExtraElements@get');
+  Route::post('artifactextraelements/update/{id}', 'ArtifactExtraElements@update');
+  Route::post('artifactextraelements/create', 'ArtifactExtraElements@create');
+  Route::post('artifactextraelements/delete/{id}', 'ArtifactExtraElements@delete');     
   
   // api/v1/standards
   Route::get('standards', 'Standards@get');
@@ -72,10 +78,16 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::get('portfolios', 'Portfolios@get');
   Route::post('portfolios/create', 'Portfolios@create'); 
   
-  // api/standards
+  // api/artifactextraelements
+  Route::get('artifactextraelements', 'ArtifactExtraElements@get');
+  Route::post('artifactextraelements/update/{id}', 'ArtifactExtraElements@update');
+  Route::post('artifactextraelements/create', 'ArtifactExtraElements@create');
+  Route::post('artifactextraelements/delete/{id}', 'ArtifactExtraElements@delete');  
+  
+  // api/v1/standards
   Route::get('standards', 'Standards@get');
-  Route::post('standards/update/{id}', 'Standards@update');
-  Route::post('standards/create', 'Standards@create');
+  Route::post('standards/update/{id}', 'Standards@update');  
+  Route::post('standards/create', 'Standards@create'); 
   Route::post('standards/delete/{id}', 'Standards@delete');  
   
   // api/competencies

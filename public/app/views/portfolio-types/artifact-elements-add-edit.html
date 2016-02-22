@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>{{ portfolio_title }}: Additional Artifact Elements</h2>
+    <h2><span ng-bind="portfolio.PTypesTitle"></span> : Additional Artifact Elements</h2>
     <ol class="breadcrumb">
       <li>
           <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
@@ -32,12 +32,12 @@
               <!-- Add new artifact element -->
               <div class="row m-b">
                 <div class="col-sm-3">
-                  <input type="text" class="form-control" placeholder="Element label">
+                  <input type="text" class="form-control" placeholder="Element label" ng-model="new.ArtifactExtraElementsLabel" />
                   <field-error message="{{ errors.ArtifactExtraElementsLabel }}"></field-error>
                 </div>
                 <div class="col-sm-3">
-                  <select class="form-control">
-                    <option>Element type</option>
+                  <select class="form-control" ng-model="new.ArtifactExtraElementsType">
+                    <option value="">Element type</option>
                     <option value="heading">Heading</option>
                     <option value="spacer">Spacer</option>
                     <option value="textarea">Textarea</option>
@@ -48,24 +48,25 @@
                   <field-error message="{{ errors.ArtifactExtraElementsType }}"></field-error>
                 </div>
                 <div class="col-sm-5">
-                  <input type="text" class="form-control" placeholder="Element values: separate with commas">
+                  <input type="text" class="form-control" placeholder="Element values: separate with commas" ng-model="new.ArtifactExtraElementsValues" />
                   <field-error message="{{ errors.ArtifactExtraElementsValues }}"></field-error>
                 </div>
                 <div class="col-sm-1">
-                  <a href="#" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
+                  <a href="" ng-click="add_new_artifact_extra_elements()" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
                 </div>
               </div>
               <div class="hr-line-dashed"></div>
               <!-- End add new artifact element -->
 
               <!-- Artifact element repeater -->
-              <div class="row">
+              <div class="row" ng-repeat="row in artifactextraelements">
                 <div class="col-sm-3">
-                  <input type="text" class="form-control" value="What format is it in?">
+                  <input type="text" class="form-control" value="What format is it in?" ng-model="row.ArtifactExtraElementsLabel" />
+                  <field-error message="{{ row.error_ArtifactExtraElementsLabel }}"></field-error>
                 </div>
                 <div class="col-sm-3">
-                  <select class="form-control">
-                    <option>Element type</option>
+                  <select class="form-control" ng-model="row.ArtifactExtraElementsType">
+                    <option value="">Element type</option>
                     <option value="heading">Heading</option>
                     <option value="spacer">Spacer</option>
                     <option value="textbox">Textbox</option>
@@ -74,59 +75,15 @@
                     <option value="radio">Radio buttons</option>
                     <option value="select">Select menu</option>
                   </select>
+                  <field-error message="{{ row.error_ArtifactExtraElementsType }}"></field-error>
                 </div>
                 <div class="col-sm-5">
-                  <input type="text" class="form-control" value="Course Catalog Desc, Syllabi, Other">
+                  <input type="text" class="form-control" ng-model="row.ArtifactExtraElementsValues" />
+                  <field-error message="{{ row.error_ArtifactExtraElementsValues }}"></field-error>
                 </div>
                 <div class="col-sm-1">
-                  <a href="#" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
-                </div>
-              </div>
-
-              <div class="row">
-                <div class="col-sm-3">
-                  <input type="text" class="form-control" value="Does it have?">
-                </div>
-                <div class="col-sm-3">
-                  <select class="form-control">
-                    <option>Element type</option>
-                    <option value="heading" selected>Heading</option>
-                    <option value="spacer">Spacer</option>
-                    <option value="textbox">Textbox</option>
-                    <option value="textarea">Textarea</option>
-                    <option value="checkbox" selected>Checkboxes</option>
-                    <option value="radio">Radio buttons</option>
-                    <option value="select">Select menu</option>
-                  </select>
-                </div>
-                <div class="col-sm-5">
-                  <input type="text" class="form-control" value="When and where it was taken, Type of program, Instructor's name">
-                </div>
-                <div class="col-sm-1">
-                  <a href="#" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
-                </div>
-              </div>
-
-              <div class="row">
-                <div class="col-sm-3">
-                  <input type="text" class="form-control" value="What did you take away from this course?">
-                </div>
-                <div class="col-sm-3">
-                  <select class="form-control">
-                    <option>Element type</option>
-                    <option value="heading" selected>Heading</option>
-                    <option value="textbox">Textbox</option>
-                    <option value="textarea" selected>Textarea</option>
-                    <option value="checkbox">Checkboxes</option>
-                    <option value="radio">Radio buttons</option>
-                    <option value="select">Select menu</option>
-                  </select>
-                </div>
-                <div class="col-sm-5">
-                  <input type="text" class="form-control">
-                </div>
-                <div class="col-sm-1">
-                  <a href="#" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
+                  <a href="" ng-click="update_artifactextraelement(row)" class="btn btn-primary" title="Save entry"><i class="fa fa-check"></i></a>
+                  <a href="" ng-click="artifactextraelements_delete(row)" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
                 </div>
               </div>
               <!-- End artifact element repeater -->
