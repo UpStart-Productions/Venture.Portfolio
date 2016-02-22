@@ -53,13 +53,16 @@ class Users extends \App\Library\ApiController
     return $this->api_response( $user[0] );
   }
   
-  public function me( $account_id )
+  //
+  // Get the me object.
+  //
+  public function me()
   {
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     $accounts_model = App::make('App\Models\Accounts');
 
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->UsersId);
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', $account_id);
+    $acctuserslu_model->set_col('AcctUsersLuUserId', Auth::user()->UsersId);
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',

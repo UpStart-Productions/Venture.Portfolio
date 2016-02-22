@@ -48,7 +48,7 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http) {
     // deal but thinking rootScope is simpler.
 
     // Get me object
-    $http.get('/api/users/me/' + site.account_id).success(function (json) {
+    $http.get('/api/users/me/' + '?account_id=' + site.account_id).success(function (json) {
       $rootScope.me = json.data;
       $scope.$broadcast( 'me_loaded' );
     });

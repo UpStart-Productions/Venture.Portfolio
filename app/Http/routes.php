@@ -18,8 +18,8 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/users
   Route::get('users', 'Users@get');
+  Route::get('users/me', 'Users@me');
   Route::get('users/{id}', 'Users@id');
-  Route::get('users/me/{account_id}', 'Users@me');
   Route::post('users/create', 'Users@create');
   Route::post('users/delete/{id}', 'Users@delete');      
   
@@ -63,8 +63,8 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   
   // api/users
   Route::get('users', 'Users@get');
-  Route::get('users/{id}', 'Users@id');  
-  Route::get('users/me/{account_id}', 'Users@me');
+  Route::get('users/me', 'Users@me');
+  Route::get('users/{id}', 'Users@id');
   Route::post('users/create', 'Users@create'); 
   Route::post('users/delete/{id}', 'Users@delete'); 
   
