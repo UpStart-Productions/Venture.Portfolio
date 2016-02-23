@@ -86,6 +86,7 @@
       <script src="/app/controllers/portfolio.js"></script>
       <script src="/app/controllers/portfolio-overview.js"></script>
       <script src="/app/controllers/portfolio-manager.js"></script>
+      <script src="/app/controllers/portfolio-view.js"></script>
       <script src="/app/controllers/file-manager.js"></script>
       <script src="/app/controllers/messages.js"></script>
       <script src="/app/controllers/notifications.js"></script>

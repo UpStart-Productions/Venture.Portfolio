@@ -4,24 +4,24 @@ namespace App\Models;
 
 use App;
 use Auth;
+use DB;
 
 class Standards extends \App\Library\Model
 {
   public $joins = [];
-<<<<<<< HEAD
 
   public function get_standards_with_competencies( $pTypeId )
   {
-    $data = DB::query("
+    $data = DB::select( DB::raw("
       SELECT * FROM Standards S
       JOIN Competencies C ON C.CompetenciesStandardsId = S.StandardsId
       WHERE
       StandardsPTypesId = $pTypeId
       ORDER BY S.StandardsOrder, C.CompetenciesOrder
-    ");
+    ") );
 
     return $data;
-=======
+  }
 
   //
   // Delete by id.
@@ -38,7 +38,6 @@ class Standards extends \App\Library\Model
     }
 
     return parent::delete_by_id($id);
->>>>>>> origin/master
   }
 }
 

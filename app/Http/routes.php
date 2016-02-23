@@ -1,5 +1,4 @@
 <?php
-
 // Auth Requests
 Route::group([ 'middleware' => [ 'web' ] ], function ()
 {
@@ -90,7 +89,7 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::post('standards/update/{id}', 'Standards@update');
   Route::post('standards/create', 'Standards@create');
   Route::post('standards/delete/{id}', 'Standards@delete');  
-  Route::get('standards/standards-with-competencies/{id}', 'Standards@standards_with_competencies');
+  Route::get('standards/standards-with-competencies/{id}', 'Standards@get_standards_with_competencies');
   
   // api/competencies
   Route::get('competencies', 'Competencies@get');
