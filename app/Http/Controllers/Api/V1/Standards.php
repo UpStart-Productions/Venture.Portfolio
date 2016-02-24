@@ -8,6 +8,7 @@ use App;
 use Mail;
 use Hash;
 use Validator;
+use App\Helpers\HelpersPortfolio;
 
 class Standards extends \App\Library\ApiController
 {
@@ -25,25 +26,12 @@ class Standards extends \App\Library\ApiController
     {
       $standards_model = App::make('App\Models\Standards');
       $data = $standards_model->get_standards_with_competencies( $id );
-      //print_r($data);
-      $standardsId = '0';
-      $new_data = [];
-      $j = 0;
-      foreach ( $data as $key => $value )
-      {
-        if ( $value->StandardsId != $standardsId )
-        {
-          $new_data[$key]['StandardsId'] = $value->StandardsId;
-          $new_data[$key]['StandardsTitle'] = $value->StandardsTitle;
-          $new_data[$key]['Competencies'] = [];
-          $standardsId = $value->StandardsId;
-          $j = 0;
-        }
 
-        $new_data[$key]['Competencies'][] = $value->CompetenciesTitle;
-        $j++;
-      }
-      return $this->api_response($new_data);
+      return $this->api_response($data);
+    }
+
+    private function check_competency_completion( $competency_id )
+    {
     }
 }
 
