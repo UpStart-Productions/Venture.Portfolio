@@ -101,19 +101,15 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
 // DatepickerCtrl - Controller for datepicker popups
 //
 app.controller('DatepickerCtrl', function ($scope) {
-  $scope.today = function() {
-    $scope.dt = new Date();
-  };
-  $scope.today();
-
   $scope.clear = function() {
     $scope.dt = null;
   };
 
-  $scope.open = function( which_picker )
+  $scope.datePickerIsOpen = false;
+
+  $scope.datePickerOpen = function( $event )
   {
-    console.log(which_picker);
-    $scope[which_picker].opened = true;
+    $scope.datePickerIsOpen = true;
   }
 });
 
@@ -142,7 +138,5 @@ app.controller('TopNavCtrl', function ($scope) {
       user_types.push('Account Owner');
 
     $scope.user_type_string = user_types.join(', ');
-
-    console.log($scope.me);
   });
 });

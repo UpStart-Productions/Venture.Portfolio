@@ -20,6 +20,8 @@ class Artifacts extends \App\Library\Model
       A.ArtifactsPortfolioId = $portfolio_id
     ") );
 
+    // Get any files too...
+
     return $data;
   }
 }

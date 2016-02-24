@@ -8,6 +8,7 @@ use App;
 use Mail;
 use Hash;
 use Validator;
+use App\Helpers\Helpers;
 	
 class Portfolios extends \App\Library\ApiController
 {	
@@ -53,9 +54,17 @@ class Portfolios extends \App\Library\ApiController
              *   AND has additional information AND has responses to ALL extra artifact
              *   questions = complete
             */
+            $completion_status = 'incomplete';
             $artifacts_model = App::make('App\Models\Artifacts');
             $artifact = $artifacts_model->get_artifact_for_competency( $competency['Id'], $portfolio_id );
-            $competency['Completion'] = $artifact;
+
+            $artifact = Helpers::objToArray( $artifact );
+
+            // See if this artifact has at least one file and if
+            // all questions are answered.
+            $competency['Completion'] = $completion_status;
+            $competency['Artifact'] = $artifact;
+
             $competencies[] = $competency;
           }
           $standards_competencies[$key]['Competencies'] = $competencies;
