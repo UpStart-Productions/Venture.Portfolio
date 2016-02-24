@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+use App;
+use Auth;
+use DB;
+
 class Artifacts extends \App\Library\Model
 {
   public $joins = [];
@@ -13,7 +17,7 @@ class Artifacts extends \App\Library\Model
       LEFT JOIN ArtifactsCompetLu ACL ON ACL.ArtifactsCompetLuArtifactId = A.ArtifactsId
       WHERE
       ACL.ArtifactsCompetLuCompetId = $comp_id AND
-      A.ArtifactsPorfolioId = $portfolio_id
+      A.ArtifactsPortfolioId = $portfolio_id
     ") );
 
     return $data;

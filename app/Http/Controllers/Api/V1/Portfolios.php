@@ -53,8 +53,9 @@ class Portfolios extends \App\Library\ApiController
              *   AND has additional information AND has responses to ALL extra artifact
              *   questions = complete
             */
-
-            $competency['Completion'] = 'complete';
+            $artifacts_model = App::make('App\Models\Artifacts');
+            $artifact = $artifacts_model->get_artifact_for_competency( $competency['Id'], $portfolio_id );
+            $competency['Completion'] = $artifact;
             $competencies[] = $competency;
           }
           $standards_competencies[$key]['Competencies'] = $competencies;

@@ -43,10 +43,15 @@ class Standards extends \App\Library\Model
         $i++;
       }
 
-      $competencies_array[$i][$j] = array(
-        'Id' => $value->CompetenciesId,
-        'Title' => $value->CompetenciesTitle
-      );
+      if ( $value->CompetenciesId > 0 )
+      {
+        $competencies_array[$i][$j] = array(
+          'Id' => $value->CompetenciesId,
+          'Title' => $value->CompetenciesTitle
+        );
+      } else {
+        $competencies_array[$i] = null;
+      }
       $j++;
     }
 
