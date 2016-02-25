@@ -31,6 +31,11 @@ class Portfolios extends \App\Library\ApiController
     $portfolio_model = App::make('App\Models\Portfolios');
     $portfolio_menu = $portfolio_model->calculate_portfolio_progress( $portfolio_id );
 
+    // What if we have no standards or competencies?
+    if ( $portfolio_menu === false )
+    {
+      $portfolio_menu = 'no standards';
+    }
     return $this->api_response( $portfolio_menu );
   }
 
