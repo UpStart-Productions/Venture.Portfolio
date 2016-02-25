@@ -135,6 +135,10 @@ class Portfolios extends \App\Library\Model
        */
       $portfolio_progress_percentage = number_format( ( $standard_complete_count / count(     $standards_competencies ) ) * 100 );
 
+      // Update the database
+      $data = array('PortfoliosCompletionPercentage' => $portfolio_progress_percentage);
+      parent::update( $data, $portfolio_id );
+
       $progress_array['data'] = $portfolio_progress_array;
       $progress_array['PortfolioProgressPercentage'] = $portfolio_progress_percentage;
 

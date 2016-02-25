@@ -70,7 +70,7 @@
       <script src="/app/config/routes.js"></script>
     
     <!-- Filters -->
-      <script src="/app/filters/dateToISO.js"></script>
+      <script src="/app/filters/filters.js"></script>
 
     <!-- Directives -->
       <script src="/app/directives/directives.js"></script>
