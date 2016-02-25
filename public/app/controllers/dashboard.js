@@ -1,7 +1,24 @@
 //
 // Dashboard Landing
 //
-app.controller('DashboardCtrl', function ($scope, $http) 
+app.controller('DashboardCtrl', function ($scope, $rootScope, $http)
 {
-  //alert('Dashboard');
+  // Get the portfolios for this user.
+  $scope.get_portfolios = function ()
+  {
+    $scope.has_portfolios = false;
+
+    $http.get('/api/portfolios/get_portfolios_for_dashboard?account_id=' + site.account_id).success(function (json) {
+      $scope.portfolios = json.data;
+
+      if($scope.portfolios.length)
+      {
+        $scope.has_portfolios = true;
+
+      }
+    });
+  }
+
+  // Load data for page.
+  $scope.get_portfolios();
 });

@@ -31,7 +31,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/portfolios
   Route::get('portfolios', 'Portfolios@get');
+  Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
+  Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::post('portfolios/create', 'Portfolios@create');
 
   // api/v1/artifactextraelements
@@ -77,7 +79,9 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
 
   // api/portfolios
   Route::get('portfolios', 'Portfolios@get');
+  Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
+  Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::post('portfolios/create', 'Portfolios@create'); 
   
   // api/artifactextraelements

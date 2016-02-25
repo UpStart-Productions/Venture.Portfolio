@@ -8,44 +8,13 @@
 <div class="row wrapper wrapper-content animated fadeInRight white-bg">
   
   <!-- Portfolio Repeater-->
-  <div class="border-bottom m-b-xl">
-    <h3><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></h3>
+  <div class="border-bottom m-b-xl" ng-show="has_portfolios"  ng-repeat="row in portfolios">
+    <h3><a href="/portfolios/overview/{{ row.PortfoliosId }}">{{ row.PTypesTitle }}</a></h3>
 
-    <!-- Portfolio progress completion -->
-    <div class="progress">
-      <div style="width: 68%;" class="progress-bar progress-bar-warning">68% Complete</div>   
-    </div>
-
-    <!-- Portfolio standards - show which ones are complete (we'll have to figure out what that means) link standards to appropriate portfolio section -->
-    <div>
-      <a href="/portfolios/artifact/intervener-cert/foundations" class="btn btn-primary m-b-md m-r-md"><i class="fa fa-check-square"></i> Foundations</a>
-      <a type="button" class="btn btn-primary m-b-md m-r-md"><i class="fa fa-check-square"></i> Development of Learners</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Collaboration</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Instructional Planning</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Instructional Strategies</a>
-      <a type="button" class="btn btn-primary m-b-md m-r-md"><i class="fa fa-check-square"></i> Learning Environment</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Individual Learning</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Assessment</a>
-      <a type="button" class="btn btn-primary m-b-md m-r-md"><i class="fa fa-check-square"></i> Language</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Professional Practice</a>
-    </div>
+    <!-- Portfolio progress template -->
+    <div ng-controller="PortfolioProgressCtrl" ng-include="'app/views/common/templates/portfolio-progress.html'" ng-init="portfolioid = row.PortfoliosId"></div>
   </div>
 
-  <!-- If candidate is creating multiple portfolios, they will show in a list -->
-  <div class="border-bottom">
-    <h3><a href="/portfolios/overview/intervener-cert">Teachers of the Deafblind Certification</a></h3>
-    <div class="progress">
-      <div style="width: 20%;" class="progress-bar progress-bar-warning">20% Complete</div>   
-    </div>
-
-    <div>
-      <a type="button" class="btn btn-primary m-b-md m-r-md"><i class="fa fa-check-square"></i> Foundations</a>
-      <a type="button" class="btn btn-primary m-b-md m-r-md"><i class="fa fa-check-square"></i> Development of Learners</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Collaboration</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Instructional Planning</a>
-      <a type="button" class="btn btn-gray m-b-md m-r-md">Instructional Strategies</a>
-    </div>
-  </div>
   <!-- End Portfolio Repeater -->
-  
+  <!-- TODO: Make 'no portfolios' screen -->
 </div>

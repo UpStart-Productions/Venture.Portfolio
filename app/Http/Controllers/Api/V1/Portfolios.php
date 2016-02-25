@@ -16,6 +16,24 @@ class Portfolios extends \App\Library\ApiController
   public $validation_update = [];
   public $validation_message = [];
 
+  public function get_portfolios_for_dashboard()
+  {
+    $portfolio_model = App::make('App\Models\Portfolios');
+    $portfolio_model->set_col('PortfoliosAccountId', Auth::user()->AccountsId);
+    $portfolio_model->set_col('PortfoliosUserId', Auth::user()->UsersId);
+    $portfolios_array = $portfolio_model->get();
+
+    return $this->api_response( $portfolios_array );
+  }
+
+  public function get_portfolio_menu( $portfolio_id )
+  {
+    $portfolio_model = App::make('App\Models\Portfolios');
+    $portfolio_menu = $portfolio_model->calculate_portfolio_progress( $portfolio_id );
+
+    return $this->api_response( $portfolio_menu );
+  }
+
   /**
    * get_portfolio_progress: Get the progress of a portfolio by PortfolioId.
    * @param int $portfolio_id PortfolioId
@@ -58,10 +76,7 @@ class Portfolios extends \App\Library\ApiController
             $artifacts_model = App::make('App\Models\Artifacts');
             $artifact = $artifacts_model->get_artifact_for_competency( $competency['Id'], $portfolio_id );
 
-            $artifact = Helpers::objToArray( $artifact );
-
-            // See if this artifact has at least one file and if
-            // all questions are answered.
+            // TODO: See if this artifact has at least one file and if all questions are answered.
             $competency['Completion'] = $completion_status;
             $competency['Artifact'] = $artifact;
 
@@ -77,17 +92,24 @@ class Portfolios extends \App\Library\ApiController
            * AND has additional information AND has responses to
            * ALL extra artifact questions = complete
           */
-
-          $standard_completion = 'incomplete';
+          // TODO: Get completion data for standards only.
+          $standard_completion = 'complete';
         }
 
         $standards_competencies[$key]['Completion'] = $standard_completion;
       }
-
-      //print_r($standards_competencies);
-
       $portfolio_progress_array = $standards_competencies;
-      return $this->api_response( $portfolio_progress_array );
+
+      /**
+       * Total portfolio progress percentage.
+       * (Complete Standards / Total Standards) * 100
+       */
+      // TODO: Calculate portfolio progress percentage.
+      $portfolio_progress_percentage = '38';
+      $progress_array['data'] = $portfolio_progress_array;
+      $progress_array['PortfolioProgressPercentage'] = $portfolio_progress_percentage;
+
+      return $this->api_response( $progress_array );
     } else {
       return $this->api_response();
     }
