@@ -20,6 +20,7 @@
     <link href="/app/css/plugins/dropzone/dropzone.css" rel="stylesheet">
     <link href="/app/css/plugins/datepicker/angular-datepicker.min.css" rel="stylesheet">
     <link href="/app/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
+    <link href="/app/css/plugins/textAngular/textAngular.css" rel="stylesheet">
     
     <!-- App specific styles -->
     <link href="/app/css/styles_app.css" rel="stylesheet">
@@ -61,6 +62,11 @@
       <!-- Page load progress bar : optional (http://github.hubspot.com/pace/docs/welcome/) -->
       <script src="/app/plugins/pace/pace.min.js"></script>
 
+      <!-- WYSIWYG Editor: textAnglar (https://github.com/fraywing/textAngular) -->
+      <script src="/app/plugins/textAngular/textAngular-rangy.min.js"></script>
+      <script src="/app/plugins/textAngular/textAngular-sanitize.min.js"></script>
+      <script src="/app/plugins/textAngular/textAngular.min.js"></script>
+
       <!-- Dragon drop file uploader -->
       <script src="/app/plugins/dropzone/dropzone_new.js"></script>
 
@@ -70,9 +76,10 @@
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
 
-    <!-- App bootstrap and routes -->
+    <!-- App config files -->
       <script src="/app/config/app.js"></script>
       <script src="/app/config/routes.js"></script>
+      <script src="/app/config/text-angular.js"></script>
     
     <!-- Filters -->
       <script src="/app/filters/filters.js"></script>

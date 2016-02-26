@@ -128,3 +128,9 @@ fieldset[disabled] .btn-gray.active {
 .icon-reviewer-off {
   background: url(../images/icon-reviewer-plain-32.png) left no-repeat;
 }
+
+/***** textAngular Styles *****/
+.ta-editor {
+  min-height: 200px !important;
+  height: 200px !important;
+}
