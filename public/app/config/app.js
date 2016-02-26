@@ -1,6 +1,8 @@
 var app = angular.module('app', [
   'ngRoute',
-  'ui.bootstrap'
+  'ui.bootstrap',
+  'ngAnimate',
+  'toaster'
 ]);
 
 app.run(function($rootScope, $templateCache) {
@@ -28,7 +30,7 @@ app.constant( 'CONSTANTS', {
 //
 // Site wide controller.
 //
-app.controller('SiteWideCtrl', function ($scope, $rootScope, $http) {
+app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
   // This is where the user object will be
   $rootScope.me = {};
   $scope.standards = {};
@@ -52,18 +54,6 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http) {
       $rootScope.me = json.data;
       $scope.$broadcast( 'me_loaded' );
     });
-
-    // Get standards object
-    /*
-    $http.get('/api/users/' + site.user_id).success(function (json) {
-      $scope.me = json.data;
-    });
-
-    // Get competencies object
-    $http.get('/api/users/' + site.user_id).success(function (json) {
-      $rootScope.me = json.data;
-    });
-    */
   }
 
   $scope.refresh_loggedin_user();

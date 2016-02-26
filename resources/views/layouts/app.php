@@ -15,6 +15,7 @@
     
     <link href="/app/css/animate.css" rel="stylesheet">
     <link href="/app/css/style.css" rel="stylesheet">
+    <link href="/app/css/plugins/toastr/toastr.min.css" rel="stylesheet">
     <link href="/app/css/plugins/chosen/chosen.css" rel="stylesheet">
     <link href="/app/css/plugins/dropzone/dropzone.css" rel="stylesheet">
     <link href="/app/css/plugins/datepicker/angular-datepicker.min.css" rel="stylesheet">
@@ -42,6 +43,7 @@
     <!-- Angular -->
       <script src="/app/bower/angular/angular.js"></script>
       <script src="/app/bower/angular-route/angular-route.min.js"></script>
+      <script src="/app/bower/angular/angular-animate.min.js"></script>
 
     <!-- Plugins -->
       <!-- Plugin for the side menu : may be optional (http://mm.onokumus.com/) -->
@@ -65,6 +67,9 @@
       <!-- We all know who this is -->
       <script src="/app/plugins/moment/moment.min.js"></script>
     
+      <!-- Angular Toastr -->
+      <script src="/app/plugins/toastr/toastr.min.js"></script>
+
     <!-- App bootstrap and routes -->
       <script src="/app/config/app.js"></script>
       <script src="/app/config/routes.js"></script>
@@ -97,6 +102,13 @@
   </head>
 
   <body class="top-navigation" ng-controller="SiteWideCtrl">
+
+    <!-- Toastr notification container -->
+    <toaster-container toaster-options="{
+          'position-class': 'toast-bottom-left',
+          'time-out': 2000
+    }"></toaster-container>
+
     <div id="wrapper">
       <!-- Top navigation -->
       <div ng-include="'app/views/common/topnavbar.html'"></div>

@@ -1,7 +1,7 @@
 //
 // Dashboard Landing
 //
-app.controller('DashboardCtrl', function ($scope, $rootScope, $http)
+app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
 {
   // Get the portfolios for this user.
   $scope.get_portfolios = function ()
@@ -14,7 +14,7 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http)
       if($scope.portfolios.length)
       {
         $scope.has_portfolios = true;
-
+        toaster.pop('info', '', '<ul><li>Your dashboards have been loaded.</li></ul>', null, 'trustedHtml');
       }
     });
   }
