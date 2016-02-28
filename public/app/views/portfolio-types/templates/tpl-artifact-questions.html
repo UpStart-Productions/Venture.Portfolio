@@ -21,7 +21,7 @@
                 <div class="col-sm-3">
                   <select class="form-control" ng-model="new.ArtifactExtraElementsType">
                     <option value="">Element type</option>
-                    <option ng-repeat="item in questionTypes" value="item.type">{{ item.displayName }}</option>
+                    <option ng-repeat="item in questionTypes" value="{{item.type}}">{{ item.displayName }}</option>
                   </select>
                   <field-error message="{{ errors.ArtifactExtraElementsType }}"></field-error>
                 </div>
@@ -51,15 +51,7 @@
                 <div class="col-sm-3">
                   <select class="form-control" ng-model="row.ArtifactExtraElementsType">
                     <option value="">Element type</option>
-                    <option value="heading">Heading</option>
-                    <option value="spacer">Spacer</option>
-                    <option value="textbox">Textbox</option>
-                    <option value="textarea">Textarea</option>
-                    <option value="checkbox">Checkboxes</option>
-                    <option value="checkbox-other">Checkboxes with Other</option>
-                    <option value="radio">Radio buttons</option>
-                    <option value="checkbox-other">Radio buttons with Other</option>
-                    <option value="select">Select menu</option>
+                    <option ng-repeat="item in questionTypes" value="{{item.type}}">{{ item.displayName }}</option>
                   </select>
                   <field-error message="{{ row.error_ArtifactExtraElementsType }}"></field-error>
                 </div>
