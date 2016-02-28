@@ -49,7 +49,7 @@ $routeProvider.
   // /portfolios/overview - The overview screen for
   // an individual portfolio
   // NOTE: :portfolio_type could be title or id
-  when('/portfolios/overview/:portfolio_type', {
+  when('/portfolios/overview/:portfolio_id', {
     templateUrl: '/app/views/portfolios/overview.html',
     controller: 'PortfolioOverviewCtrl'
   }).
@@ -61,19 +61,16 @@ $routeProvider.
   // /portfolios/artifact - Puts us in the artifact view
   // at either the Standard level or takes us to an individual
   // artifact.
-  // NOTE: section is analogous to Standard
-  // NOTE: :portfolio could be title or could be id.
-  // NOTE: :section could be title (standard) or id.
   when('/portfolios/artifact/:portfolio/:section', {
-    templateUrl: '/app/views/portfolios/section.html',
+    templateUrl: '/app/views/portfolios/artifact.html',
     controller: 'PortfolioCtrl'
   }).
   when('/portfolios/artifact/edit/:artifact_id', {
-    templateUrl: '/app/views/portfolios/section-add-edit.html',
+    templateUrl: '/app/views/portfolios/artifact-add-edit.html',
     controller: 'PortfolioCtrl'
   }).
   when('/portfolios/artifact/add', {
-    templateUrl: '/app/views/portfolios/section-add-edit.html',
+    templateUrl: '/app/views/portfolios/artifact-add-edit.html',
     controller: 'PortfolioCtrl'
   }).
 

@@ -85,7 +85,8 @@ class Portfolios extends \App\Library\Model
               $completion_status = 'complete';
               $competency_complete_count++;
             } else {
-              $standard_completion = 'incomplete';
+              //$standard_completion = 'incomplete';
+              $standard_completion = 'partially-complete';
             }
 
             $competency['Completion'] = $completion_status;
@@ -141,6 +142,7 @@ class Portfolios extends \App\Library\Model
 
       $progress_array['data'] = $portfolio_progress_array;
       $progress_array['PortfolioProgressPercentage'] = $portfolio_progress_percentage;
+      $progress_array['PortfolioType'] = $portfolio;
 
       return $progress_array;
     } else {

@@ -12,7 +12,7 @@
     <h3><a href="/portfolios/overview/{{ row.PortfoliosId }}">{{ row.PTypesTitle }}</a></h3>
 
     <!-- Portfolio progress template -->
-    <div ng-controller="PortfolioProgressCtrl" ng-include="'app/views/common/templates/portfolio-progress.html'" ng-init="portfolioid = row.PortfoliosId"></div>
+    <div ng-controller="PortfolioProgressCtrl" ng-include="'app/views/common/templates/tpl-portfolio-progress.html'" ng-init="portfolioid = row.PortfoliosId"></div>
   </div>
 
   <!-- End Portfolio Repeater -->

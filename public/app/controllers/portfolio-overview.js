@@ -2,17 +2,19 @@
 // Portfolio Overview
 // Handles: views/portfolios/overview.html
 //
-app.controller('PortfolioOverviewCtrl', function ($scope, $http)
+app.controller('PortfolioOverviewCtrl', function ($scope, $http, $routeParams)
 {
   $scope.active_tab = {
     messages: true
   }
 
-  // Get standards and competencies
-  $scope.refresh_standards = function ()
+  // Get portfolio data: standards, competencies, completion, etc.
+  $scope.get_portfolio_data = function ()
   {
-    $http.get('/api/standards?order=StandardsOrder&sort=asc&col_StandardsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
-      $scope.standards = json.data;
+    $http.get('/api/portfolios/get_portfolio_menu/' + $routeParams.portfolio_id + '?account_id=' + site.account_id).success(function (json) {
+      $scope.portfolio_data = json.data;
     });
   }
+
+  $scope.get_portfolio_data();
 });

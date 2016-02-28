@@ -26,6 +26,8 @@ class HelpersPortfolio
     } else {
       // TODO: See if this artifact has at least one file and if all questions are answered.
       $artifact_complete = true;
+
+      // TODO: We also need to figure out partially complete.
     }
 
     return $artifact_complete;
