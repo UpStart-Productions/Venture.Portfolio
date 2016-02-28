@@ -25,7 +25,19 @@ app.constant( 'CONSTANTS', {
     alt: 18,
     capslock: 20,
     numlock: 144
-  }
+  },
+  questionTypes: [
+    { type: 'heading', displayName: 'Heading' },
+    { type: 'spacer', displayName: 'Spacer' },
+    { type: 'textarea', displayName: 'Text Area' },
+    { type: 'textbox', displayName: 'Textbox' },
+    { type: 'checkbox', displayName: 'Checkboxes' },
+    { type: 'checkbox-other', displayName: 'Checkboxes with Other' },
+    { type: 'radio', displayName: 'Radio Buttons' },
+    { type: 'radio-other', displayName: 'Radio Buttons with Other' },
+    { type: 'select', displayName: 'Select Menu' },
+    { type: 'file-upload', displayName: 'File Upload' }
+  ]
 });
 
 //

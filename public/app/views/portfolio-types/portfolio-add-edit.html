@@ -15,148 +15,38 @@
 
 <div class="wrapper wrapper-content animated fadeInRight">
 
-  <form ng-submit="submit()" class="form-horizontal">
+  <div class="tabs-container">
+    <uib-tabset>
+      <uib-tab>
+        <uib-tab-heading>
+          <i class="fa fa-comment"></i> Portfolio Information</span>
+        </uib-tab-heading>
+        <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-information.html'" ng-init=""></div>
+      </uib-tab>
 
-  <div class="row">
-    <div class="col-lg-12">
-      <div class="ibox float-e-margins">
-        <div class="ibox-title">
-          <h5>Portfolio Information</h5>
-        </div>
-        <div class="ibox-content">
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Title</label>
-            <div class="col-sm-10">
+      <uib-tab>
+        <uib-tab-heading>
+          <i class="fa fa-bell"></i> Standards and Competencies</span>
+        </uib-tab-heading>
+        <div ng-include="'app/views/portfolio-types/templates/tpl-standards-competencies.html'" ng-init=""></div>
+      </uib-tab>
 
-              <!-- TITLE Input -->
-              <input type="text" class="form-control" ng-model="fields.PTypesTitle" />
-              <field-error message="{{ errors.PTypesTitle }}"></field-error>
-              <span class="help-block m-b-none">Ex. Intervener Certification, Teacher of the Deafblind Certification</span>
-            </div>
-          </div>
+      <uib-tab>
+        <uib-tab-heading>
+          <i class="fa fa-bell"></i> Additional Artifact Questions</span>
+        </uib-tab-heading>
+        <div ng-include="'app/views/portfolio-types/templates/tpl-artifact-questions.html'" ng-init=""></div>
+      </uib-tab>
 
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Description</label>
-            <div class="col-sm-10">
-
-              <!-- BODY/DESCRIPTION Input -->
-              <textarea class="form-control" ng-model="fields.PTypesBody"></textarea>
-              <field-error message="{{ errors.PTypesBody }}"></field-error>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Scoring Plugin</label>
-            <div class="col-sm-10">
-
-              <!-- SCORING PLUGIN select -->
-              <select class="form-control" ng-model="fields.PTypesScoringId">
-                <option value="0">No Scoring</option>
-              </select>
-              <field-error message="{{ errors.PTypesScoringId }}"></field-error>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Open &amp; Close Dates</label>
-
-            <div class="col-sm-10">
-              <div class="input-group col-sm-5 pull-left m-r" ng-controller="DatepickerCtrl">
-                <input
-                       ng-click="datePickerOpen()"
-                       uib-datepicker-popup="{{format}}"
-                       type="datetime"
-                       class="form-control"
-                       placeholder="Portfolio open date"
-                       ng-model="fields.PTypesStartDate"
-                       is-open="datePickerIsOpen" />
-                <span class="input-group-addon">
-                  <a href="#" ng-click="datePickerOpen()"><i class="fa fa-calendar"></i></a>
-                </span>
-              </div>
-              <div class="input-group col-sm-5 pull-left m-r" ng-controller="DatepickerCtrl">
-                <input
-                       ng-click="datePickerOpen()"
-                       uib-datepicker-popup="{{format}}"
-                       type="datetime"
-                       class="form-control"
-                       placeholder="Portfolio open date"
-                       ng-model="fields.PTypesEndDate"
-                       is-open="datePickerIsOpen" />
-                <span class="input-group-addon">
-                  <a href="#" ng-click="datePickerOpen()"><i class="fa fa-calendar"></i></a>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Allow Mentors?</label>
-            <div class="col-sm-10">
-
-              <div class="switch m-t-xs col-sm-2">
-                <div class="onoffswitch">
-                  <input type="checkbox" class="onoffswitch-checkbox" id="mentors" ng-model="fields.PTypesMentor" />
-                  <label class="onoffswitch-label" for="mentors">
-                    <span class="onoffswitch-inner"></span>
-                    <span class="onoffswitch-switch"></span>
-                  </label>
-                </div>
-              </div>
-              <span class="help-block m-b-none col-sm-10">Allow candidates to request mentors that will help them create their portfolio.</span>
-              <field-error message="{{ errors.PTypesMentor }}"></field-error>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Candidates View Scores?</label>
-            <div class="col-sm-10">
-
-              <div class="switch m-t-xs col-sm-2">
-                <div class="onoffswitch">
-                  <input type="checkbox" checked class="onoffswitch-checkbox" id="candidates" ng-model="fields.PTypesViewScores" />
-                  <label class="onoffswitch-label" for="candidates">
-                    <span class="onoffswitch-inner"></span>
-                    <span class="onoffswitch-switch"></span>
-                  </label>
-                </div>
-              </div>
-              <span class="help-block m-b-none col-sm-10">Allow candidates to view portfolio scoring.</span>
-              <field-error message="{{ errors.PTypesViewScores }}"></field-error>              
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="col-sm-2 control-label">Allow Sharing?</label>
-            <div class="col-sm-10">
-
-              <div class="switch m-t-xs col-sm-2">
-                <div class="onoffswitch">
-                  <input type="checkbox" class="onoffswitch-checkbox" id="sharing" ng-model="fields.PTypesSharing" />
-                  <label class="onoffswitch-label" for="sharing">
-                    <span class="onoffswitch-inner"></span>
-                    <span class="onoffswitch-switch"></span>
-                  </label>
-                </div>
-              </div>
-              <span class="help-block m-b-none col-sm-10">Allow candidates to share their portfolio publicly.</span>
-              <field-error message="{{ errors.PTypesSharing }}"></field-error>
-            </div>
-
-            <div class="col-lg-10 m-t"></div>
-            <div class="col-lg-2 m-t">
-              <a href="/portfolio-types/portfolio-manager" class="btn btn-white" ng-hide="btn_saving == 'Saving...'">Cancel</a>
-              <button class="btn btn-primary" ng-bind="btn_saving"></button>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-    </div>
+      <uib-tab>
+        <uib-tab-heading>
+          <i class="fa fa-bell"></i> Candidate Resume</span>
+        </uib-tab-heading>
+        <div ng-include="'app/views/portfolio-types/templates/tpl-candidate-resume.html'" ng-init=""></div>
+      </uib-tab>
+    </uib-tabset>
   </div>
 
-  </form>
+
 
 </div>

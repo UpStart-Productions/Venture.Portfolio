@@ -58,26 +58,7 @@
     <div class="col-sm-4">
 
       <!-- Messages, Notifications panel -->
-      <div class="ibox float-e-margins">
-        <div class="tabs-container">
-          <uib-tabset>
-            <uib-tab>
-              <uib-tab-heading>
-                <i class="fa fa-comment"></i> Messages <span class="badge badge-danger">2</span>
-              </uib-tab-heading>
-              <div ng-include="'app/views/common/templates/tpl-messages.html'" ng-init=""></div>
-            </uib-tab>
-
-            <uib-tab>
-              <uib-tab-heading>
-                <i class="fa fa-bell"></i> Notifications <span class="badge badge-danger">2</span>
-              </uib-tab-heading>
-              <div ng-include="'app/views/common/templates/tpl-notifications.html'" ng-init=""></div>
-            </uib-tab>
-          </uib-tabset>
-        </div>
-
-      </div>
+      <div ng-include="'app/views/common/templates/tpl-messages-notifications.html'" ng-init=""></div>
 
     </div>
   </div>

@@ -279,10 +279,12 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
 //
 // Portfolio Artifact Element Mngr Ctrl
 //
-app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $routeParams)
+app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS)
 {
   $scope.errors = {}
   $scope.portfolio = {}
+
+  $scope.questionTypes = CONSTANTS.questionTypes;
 
   $scope.new = {
     ArtifactExtraElementsPTypesId: $routeParams.id,
