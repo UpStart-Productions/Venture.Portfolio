@@ -114,8 +114,10 @@
 
     <!-- Toastr notification container -->
     <toaster-container toaster-options="{
+          'toaster-id': 'toaster-activity',
           'position-class': 'toast-bottom-left',
-          'time-out': 2000
+          'time-out': 2000,
+          'showCloseButton': false
     }"></toaster-container>
 
     <div id="wrapper">
