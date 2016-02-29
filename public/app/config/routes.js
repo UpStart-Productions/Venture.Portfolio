@@ -12,37 +12,11 @@ $routeProvider.
     controller: 'DashboardCtrl'
   }).
 */
-  // /dashboard/candidate
-  when('/dashboard/candidate', {
-    templateUrl: '/app/views/dashboard/candidate.html',
+  // /dashboard
+  when('/dashboard', {
+    templateUrl: '/app/views/dashboard/dashboard.html',
     controller: 'DashboardCtrl'
   }).
-
-  // /dashboard/mentor
-  when('/dashboard/mentor', {
-    templateUrl: '/app/views/dashboard/mentor.html',
-    controller: 'DashboardCtrl'
-  }).
-
-  // /dashboard/reviewer
-  when('/dashboard/reviewer', {
-    templateUrl: '/app/views/dashboard/reviewer.html',
-    controller: 'DashboardCtrl'
-  }).
-
-  // /dashboard/account-owner
-  when('/dashboard/account-owner', {
-    templateUrl: '/app/views/dashboard/account-owner.html',
-    controller: 'DashboardCtrl'
-  }).
-
-  // /dashboard/admin
-  when('/dashboard/admin', {
-    templateUrl: '/app/views/dashboard/admin.html',
-    controller: 'DashboardCtrl'
-  }).
-
-  // End DASHBOARDS
 
   // /portfolios
 
@@ -152,7 +126,7 @@ $routeProvider.
     controller: ''
   }).
 
-  otherwise({ redirectTo: '/' });    
+  otherwise({ redirectTo: '/dashboard' });
 
 // HTML 5 Mode
 $locationProvider.html5Mode(true);

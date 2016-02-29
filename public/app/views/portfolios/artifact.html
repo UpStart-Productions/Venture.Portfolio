@@ -115,19 +115,22 @@
 
             <h2 class="text-info">Documentation</h2>
 
-            <div class="ibox float-e-margins">
-              <div class="ibox-content">
-                <figure responsive-video>
-                  <iframe width="400" height="315" src="https://www.youtube.com/embed/pQu3dufotPM?rel=0" frameborder="0" allowfullscreen></iframe>
-                </figure>
+            <div ng-repeat="doc in documents track by $index">
+              <div class="ibox float-e-margins">
+                <div class="ibox-content">
+                  <div ng-include="'app/views/common/templates/document-types/' + doc.docType + '.html'" ng-init=""></div>
+                </div>
               </div>
             </div>
 
+            <!--
             <div class="ibox float-e-margins">
               <div class="ibox-content">
                 <ng-pdf template-url="app/views/common/templates/tpl-pdf-viewer.html" canvasid="pdf" scale=1></ng-pdf>
               </div>
             </div>
+            -->
+
 
             <!-- End Asset Documentation Repeater -->
 

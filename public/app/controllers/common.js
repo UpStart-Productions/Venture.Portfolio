@@ -140,3 +140,36 @@ app.controller('TopNavCtrl', function ($scope) {
     $scope.user_type_string = user_types.join(', ');
   });
 });
+
+app.controller('PDFCtrl', function($scope, pdfDelegate, $timeout) {
+  $scope.render_pdf = function( pdfURL, index )
+  {
+    //pdfDelegate.$getByHandle('pdf-container-1').load( '/app/PSOTrainingSchedule.pdf' );
+    pdfDelegate.$getByHandle('pdf-container-2').load( 'http://5c2cabd466efc6790a0a-6728e7c952118b70f16620a9fc754159.r37.cf1.rackcdn.com/cms/PSO_Training_Schedule_3247.pdf' );
+  }
+
+    /*
+    console.log(pdfURL);
+    $scope.pdfName = 'Relativity: The Special and General Theory by Albert Einstein';
+    $scope.pdfUrl = pdfURL;
+    $scope.scroll = 0;
+    $scope.loading = 'loading';
+
+    $scope.getNavStyle = function(scroll) {
+      if(scroll > 100) return 'pdf-controls fixed';
+      else return 'pdf-controls';
+    }
+
+    $scope.onError = function(error) {
+      //console.log(error);
+    }
+
+    $scope.onLoad = function() {
+      $scope.loading = '';
+    }
+
+    $scope.onProgress = function(progress) {
+      //console.log(progress);
+    }
+    */
+});

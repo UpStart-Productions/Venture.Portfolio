@@ -3,6 +3,11 @@
 //
 app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
 {
+  // Who are we?
+  $scope.$on('me_loaded', function (event, args) {
+    $scope.me = $scope.$parent.me;
+  });
+
   // Get the portfolios for this user.
   $scope.get_portfolios = function ()
   {

@@ -33,8 +33,11 @@ class Users extends \App\Library\ApiController
     
     // Get The users for this account.
     $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
-    $acctuserslu_model->set_select([ 'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail', 
-                                      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt' ]);
+    $acctuserslu_model->set_select([
+      'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
+      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
+      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin'
+    ]);
     $accts = $acctuserslu_model->get();
         
     // Return happy!

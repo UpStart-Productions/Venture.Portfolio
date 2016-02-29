@@ -3,25 +3,17 @@
 //
 app.controller('ArtifactCtrl', function ($scope, $http)
 {
-  $scope.pdfName = 'Relativity: The Special and General Theory by Albert Einstein';
-  $scope.pdfUrl = '/app/test.pdf';
-  $scope.scroll = 0;
-  $scope.loading = 'loading';
 
-  $scope.getNavStyle = function(scroll) {
-    if(scroll > 100) return 'pdf-controls fixed';
-    else return 'pdf-controls';
+  $scope.get_artifact = function()
+  {
+    $scope.pdfURL = '/app/PSOTrainingSchedule.pdf';
+    $scope.documents = [
+      { docType: 'video', docURL: 'https://www.youtube.com/embed/pQu3dufotPM?rel=0' },
+      { docType: 'pdf', docURL: 'http://5c2cabd466efc6790a0a-6728e7c952118b70f16620a9fc754159.r37.cf1.rackcdn.com/cms/PSO_Training_Schedule_3247.pdf' },
+      { docType: 'pdf', docURL: '/app/PSOTrainingSchedule.pdf' },
+      { docType: 'image', docURL: '/app/mac.png' }
+    ];
   }
 
-  $scope.onError = function(error) {
-    console.log(error);
-  }
-
-  $scope.onLoad = function() {
-    $scope.loading = '';
-  }
-
-  $scope.onProgress = function(progress) {
-    console.log(progress);
-  }
+  $scope.get_artifact();
 });

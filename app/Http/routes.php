@@ -115,7 +115,6 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   
   // dashboard
   Route::get('/dashboard', 'AppController@template');
-  Route::get('/dashboard/{role}', 'AppController@template');
   
   // portfolios
   Route::get('/portfolios', 'AppController@template');
