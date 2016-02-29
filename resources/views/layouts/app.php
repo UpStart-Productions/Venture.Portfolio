@@ -41,6 +41,9 @@
     <!-- jQuery -->
       <script src="/app/bower/jquery/dist/jquery.min.js"></script>
 
+    <!-- PDF.js -->
+      <script src="/app/plugins/pdf/pdf.js"></script>
+
     <!-- Angular -->
       <script src="/app/bower/angular/angular.js"></script>
       <script src="/app/bower/angular-route/angular-route.min.js"></script>
@@ -76,6 +79,9 @@
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
 
+      <!-- Angular PDF -->
+      <script src="/app/plugins/angular-pdf/angular-pdf.js"></script>
+
     <!-- App config files -->
       <script src="/app/config/app.js"></script>
       <script src="/app/config/routes.js"></script>
@@ -104,6 +110,7 @@
       <script src="/app/controllers/notifications.js"></script>
       <script src="/app/controllers/users-resume.js"></script>
       <script src="/app/controllers/custom-questions.js"></script>
+      <script src="/app/controllers/artifact.js"></script>
 
     <!-- Custom jQuery stuff -->
       <script src="/app/jquery/app-jquery.js"></script>

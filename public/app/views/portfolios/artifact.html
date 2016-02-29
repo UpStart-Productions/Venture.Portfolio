@@ -1,4 +1,4 @@
-<div id="" class="gray-bg outlook" fit-height>
+<div id="" class="gray-bg outlook" fit-height ng-controller="ArtifactCtrl">
 
   <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-lg-10">
@@ -111,18 +111,25 @@
           <!-- Artifact Asset (Files, Videos, etc.) Column -->
           <div class="col-sm-8">
 
-            <!-- Asset Repeater -->
+            <!-- Asset Documentation Repeater -->
+
             <h2 class="text-info">Documentation</h2>
-            <div class="col-sm-8 m-t">
-              <div class="ibox">
+
+            <div class="ibox float-e-margins">
+              <div class="ibox-content">
                 <figure responsive-video>
                   <iframe width="400" height="315" src="https://www.youtube.com/embed/pQu3dufotPM?rel=0" frameborder="0" allowfullscreen></iframe>
                 </figure>
               </div>
             </div>
-            <div class="clearfix"></div>
 
-            <!-- End Asset Repeater -->
+            <div class="ibox float-e-margins">
+              <div class="ibox-content">
+                <ng-pdf template-url="app/views/common/templates/tpl-pdf-viewer.html" canvasid="pdf" scale=1></ng-pdf>
+              </div>
+            </div>
+
+            <!-- End Asset Documentation Repeater -->
 
             <!-- Additional Information -->
             <h2 class="text-info">Additional Information</h2>
@@ -137,41 +144,45 @@
             <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
 
             <!-- ArtifactExtras Repeater -->
-            <h3>What format is it in?</h3>
-            <div class="checkbox checkbox-info">
-              <input type="checkbox" disabled>
-              <label>Course Catalog Description</label><br />
-              <input type="checkbox" checked>
-              <label>Syllabi</label>
-            </div>
-            <p><strong>Other:</strong> Some other thing.</p>
-            <div class="hr-line-dashed"></div>
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
 
-            <h3>Does it have?</h3>
-            <div class="checkbox checkbox-info">
-              <input type="checkbox" disabled>
-              <label>When and where it was taken</label><br />
-              <input type="checkbox" checked>
-              <label>Type of program</label><br />
-              <input type="checkbox" checked>
-              <label>Instructor's name</label><br />
-              <input type="checkbox" disabled>
-              <label>Official notice of successful completion.</label>
-            </div>
-            <p><strong>Other:</strong> And another thing.</p>
-            <div class="hr-line-dashed"></div>
+                  <h3>What format is it in?</h3>
+                  <div class="checkbox checkbox-info">
+                    <input type="checkbox" disabled>
+                    <label>Course Catalog Description</label><br />
+                    <input type="checkbox" checked>
+                    <label>Syllabi</label>
+                  </div>
+                  <p><strong>Other:</strong> Some other thing.</p>
+                  <div class="hr-line-dashed"></div>
 
-            <div>
-              <h4>What did you take away from this course?</h4>
-              <p>Cow ham shoulder meatball tri-tip bresaola. Flank swine pancetta sirloin alcatra drumstick, pork picanha doner tongue tail pork loin pastrami beef ribs. Venison beef meatloaf, jerky beef ribs shankle rump shank turkey brisket tongue.</p>
-            </div>
+                  <h3>Does it have?</h3>
+                  <div class="checkbox checkbox-info">
+                    <input type="checkbox" disabled>
+                    <label>When and where it was taken</label><br />
+                    <input type="checkbox" checked>
+                    <label>Type of program</label><br />
+                    <input type="checkbox" checked>
+                    <label>Instructor's name</label><br />
+                    <input type="checkbox" disabled>
+                    <label>Official notice of successful completion.</label>
+                  </div>
+                  <p><strong>Other:</strong> And another thing.</p>
+                  <div class="hr-line-dashed"></div>
 
-            <div>
-              <h4>How do you apply this information?</h4>
-              <p>Cow ham shoulder meatball tri-tip bresaola. Flank swine pancetta sirloin alcatra drumstick, pork picanha doner tongue tail pork loin pastrami beef ribs. Venison beef meatloaf, jerky beef ribs shankle rump shank turkey brisket tongue.</p>
-            </div>
+                  <div>
+                    <h4>What did you take away from this course?</h4>
+                    <p>Cow ham shoulder meatball tri-tip bresaola. Flank swine pancetta sirloin alcatra drumstick, pork picanha doner tongue tail pork loin pastrami beef ribs. Venison beef meatloaf, jerky beef ribs shankle rump shank turkey brisket tongue.</p>
+                  </div>
 
+                  <div>
+                    <h4>How do you apply this information?</h4>
+                    <p>Cow ham shoulder meatball tri-tip bresaola. Flank swine pancetta sirloin alcatra drumstick, pork picanha doner tongue tail pork loin pastrami beef ribs. Venison beef meatloaf, jerky beef ribs shankle rump shank turkey brisket tongue.</p>
+                  </div>
 
+                </div>
+              </div>
             <!-- End AritfactExtras Repeater -->
 
           </div>

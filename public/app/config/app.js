@@ -3,7 +3,8 @@ var app = angular.module('app', [
   'ui.bootstrap',
   'ngAnimate',
   'textAngular',
-  'toaster'
+  'toaster',
+  'pdf'
 ]);
 
 app.run(function($rootScope, $templateCache) {
