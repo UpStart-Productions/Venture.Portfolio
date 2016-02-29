@@ -126,10 +126,16 @@
 
     <!-- Notifications and Messages Panel -->
 
-    <div class="col-sm-8">
+    <div class="col-sm-8" ng-controller="UsersResumeCtrl">
       <div class="ibox">
         <div class="ibox-content">
-          Messages and Notifications go here.
+
+          <!-- Candidate Resume stuff goes here. -->
+
+          <div ng-repeat="q in questions">
+            <div ng-include="'app/views/common/templates/question-types/' + q.questionType + '.html'" ng-init=""></div>
+          </div>
+
         </div>
       </div>
     </div>

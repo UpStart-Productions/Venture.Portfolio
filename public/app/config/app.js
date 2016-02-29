@@ -31,12 +31,16 @@ app.constant( 'CONSTANTS', {
     { type: 'spacer', displayName: 'Spacer' },
     { type: 'textarea', displayName: 'Text Area' },
     { type: 'textbox', displayName: 'Textbox' },
+    { type: 'select', displayName: 'Select Menu' },
     { type: 'checkbox', displayName: 'Checkboxes' },
     { type: 'checkbox-other', displayName: 'Checkboxes with Other' },
     { type: 'radio', displayName: 'Radio Buttons' },
     { type: 'radio-other', displayName: 'Radio Buttons with Other' },
-    { type: 'select', displayName: 'Select Menu' },
-    { type: 'file-upload', displayName: 'File Upload' }
+    { type: 'date', displayName: 'Date Field' },
+    { type: 'file-upload', displayName: 'File Upload' },
+
+    // PType custom question types
+    { type: 'who-i-serve', displayName: 'Who I Serve: Intervener Certification' }
   ]
 });
 
