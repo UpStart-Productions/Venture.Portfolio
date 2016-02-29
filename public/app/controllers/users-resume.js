@@ -26,6 +26,8 @@ app.controller('UsersResumeCtrl', function ($scope, $http)
     { questionType: 'spacer' },
     { questionType: 'heading', questionLabel: 'Who I serve.' },
 
-    { questionType: 'who-i-serve', questionLabel: 'Give some information about who you serve.' }
+    { questionType: 'who-i-serve', questionLabel: 'Information for Student 1' },
+    { questionType: 'who-i-serve', questionLabel: 'Information for Student 2' },
+    { questionType: 'who-i-serve', questionLabel: 'Information for Student 3' }
   ];
 });

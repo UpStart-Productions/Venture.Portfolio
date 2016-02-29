@@ -132,7 +132,7 @@
 
           <!-- Candidate Resume stuff goes here. -->
 
-          <div ng-repeat="q in questions">
+          <div ng-repeat="q in questions" ng-controller="CustomQuestionsSaveCtrl">
             <div ng-include="'app/views/common/templates/question-types/' + q.questionType + '.html'" ng-init=""></div>
           </div>
 
