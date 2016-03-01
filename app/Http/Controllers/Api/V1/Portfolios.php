@@ -16,6 +16,9 @@ class Portfolios extends \App\Library\ApiController
   public $validation_update = [];
   public $validation_message = [];
 
+  //
+  // Get dashboard
+  //
   public function get_portfolios_for_dashboard()
   {
     $portfolio_model = App::make('App\Models\Portfolios');
@@ -26,6 +29,9 @@ class Portfolios extends \App\Library\ApiController
     return $this->api_response( $portfolios_array );
   }
 
+  //
+  // Get Menu
+  //
   public function get_portfolio_menu( $portfolio_id )
   {
     $portfolio_model = App::make('App\Models\Portfolios');

@@ -2,16 +2,16 @@
 
   <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-lg-10">
-      <h2>Intervener Certification: <span class="text-info">Foundations</span></h2>
+      <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
       <ol class="breadcrumb">
         <li>Portfolios</li>
-        <li><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></li>
-        <li class="active"><a href="/portfolios/intervener-cert/foundations"><strong>Foundations</strong></a></li>
+        <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
+        <li class="active"><a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}"><strong ng-bind="artifact.ArtifactsTitle"></strong></a></li>
       </ol>
     </div>
 
     <div class="col-lg-2">
-      <a href="/portfolios/artifact/add" class="btn btn-outline btn-primary m-t-md">Create new Artifact</a>
+      <a href="" class="btn btn-outline btn-primary m-t-md" ng-click="create_new()">Create new Artifact</a>
     </div>
   </div>
 
@@ -23,49 +23,12 @@
       <!-- Existing artifact column -->
       <div class="full-height-scroll" full-scroll>
         <ul class="list-group elements-list">
-          <li class="list-group-item active">
-            <a href="#">
-              <small class="pull-right text-muted">3 hrs ago</small>
-              <strong>Work Sample</strong>
+          <li class="list-group-item active" ng-repeat="row in artifacts">
+            <a ng-href="/portfolios/artifact/{{ row.ArtifactsPortfolioId }}/{{ row.ArtifactsId }}">
+              <small class="pull-right text-muted" am-time-ago="row.ArtifactsCreatedAt | dateToISO"></small>
+              <strong ng-bind="row.ArtifactsTitle"></strong>
               <p class="m-t-sm">
-                <small>SEP1K2: Basic educational term...</small><br />
-                <small>DBI1K1: Definition of deafblindness</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">2 days ago</small>
-              <strong>Course Work</strong>
-              <p class="m-t-sm">
-                <small>SEP1K1: Purpose of programs for...</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">Jan 9</small>
-              <strong>Calendar Systems</strong>
-              <p class="m-t-sm">
-                <small>DBI1K2: Differences between con...</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">Jan 9</small>
-              <strong>Work Sample</strong>
-              <p class="m-t-sm">
-                <small>DBI1K3: Implication of the age...</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">Dec 15, 2015</small>
-              <strong>In-Service</strong>
-              <p class="m-t-sm">
-                <small>DBI1K4: Anatomy and function...</small>
+                <div ng-repeat="row2 in row.Competencies"><small ng-bind="row2.CompetenciesTitle"></small></div>
               </p>
             </a>
           </li>
@@ -81,9 +44,9 @@
 
           <!-- Artifact Title -->
           <div class="col-sm-12">
-            <h2 class="col-sm-8">Work Sample</h2>
+            <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
             <div class="col-sm-4 btn-group">
-              <a href="/portfolios/artifact/edit/id" class="btn btn-primary btn-sm"><i class="fa fa-wrench"></i> Edit</a>
+              <a href="/portfolios/artifact-edit/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary btn-sm"><i class="fa fa-wrench"></i> Edit</a>
               <a href="#" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> Download PDF</a>
               <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('artifact', 1)" class="btn btn-danger btn-sm"><i class="fa fa-close"></i> Delete</a>
             </div>
@@ -95,13 +58,7 @@
           <div class="col-sm-8">
             <h2 class="text-info">Competencies Addressed</h2>
             <!-- Selected Competencies Repeater -->
-            <div class="m-b">
-              SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities
-            </div>
-            <div>
-              DBI1K1: Definition of deafblindness
-            </div>
-
+            <div class="m-b" ng-repeat="row in artifact.Competencies" ng-bind="row.CompetenciesTitle"></div>
           </div>
           <!-- End Competencies List -->
           <div class="clearfix"></div>

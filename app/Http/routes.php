@@ -35,6 +35,13 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::post('portfolios/create', 'Portfolios@create');
+  
+  // api/artifacts
+  Route::get('artifacts', 'Artifacts@get');
+  Route::get('artifacts/{id}', 'Artifacts@id');  
+  Route::post('artifacts/create', 'Artifacts@create'); 
+  Route::post('artifacts/update/{id}', 'Artifacts@update');  
+  Route::post('artifacts/delete/{id}', 'Artifacts@delete');  
 
   // api/v1/artifactextraelements
   Route::get('artifactextraelements', 'ArtifactExtraElements@get');
@@ -79,10 +86,18 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
 
   // api/portfolios
   Route::get('portfolios', 'Portfolios@get');
+  Route::get('portfolios/{id}', 'Portfolios@id');  
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::post('portfolios/create', 'Portfolios@create'); 
+  
+  // api/artifacts
+  Route::get('artifacts', 'Artifacts@get');
+  Route::get('artifacts/{id}', 'Artifacts@id');  
+  Route::post('artifacts/create', 'Artifacts@create'); 
+  Route::post('artifacts/update/{id}', 'Artifacts@update');  
+  Route::post('artifacts/delete/{id}', 'Artifacts@delete');     
   
   // api/artifactextraelements
   Route::get('artifactextraelements', 'ArtifactExtraElements@get');
@@ -120,7 +135,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/portfolios', 'AppController@template');
   Route::get('/portfolios/overview/{id}', 'AppController@template');
   Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');
-  Route::get('/portfolios/artifact/edit/{artifact_id}', 'AppController@template');
+  Route::get('/portfolios/artifact-edit/{id}/{section}', 'AppController@template');
   Route::get('/portfolios/artifact/add', 'AppController@template');
   
   // portfolio-types
