@@ -117,7 +117,9 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location, 
       } else
       {
         $scope.saving = false;
+
         toaster.pop({ type: 'success', body: 'New user added.', toasterId: 'toaster-activity' });
+
         $location.path('/users');
       }
       

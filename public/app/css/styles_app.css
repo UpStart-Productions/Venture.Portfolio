@@ -129,6 +129,12 @@ fieldset[disabled] .btn-gray.active {
   background: url(../images/icon-reviewer-plain-32.png) left no-repeat;
 }
 
+/***** Artifact Styles *****/
+.artifact-document {
+  border: solid 5px #ccc;
+  overflow: scroll;
+}
+
 /***** textAngular Styles *****/
 .ta-editor {
   min-height: 200px !important;

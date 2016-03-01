@@ -41,25 +41,28 @@
         <div class="element-detail-box">
 
           <!-- Artifact Title -->
+          <div class="row">
           <div class="form-group">
-            <div class="col-sm-8">
+            <div class="col-sm-12">
+              <h2 class="text-info">Title</h2>
               <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-change="save()" />
             </div>
-            <div class="clearfix"></div>
+          </div>
           </div>
           <div class="hr-line-dashed"></div>
 
-          <!-- Select Standard -->
-          <div class="form-group">
-            <div class="col-sm-8 m-b">
+        <div class="row">
+          <div class="col-sm-8 m-b">
+            <h2 class="text-info">Standard and Competencies</h2>
+
+            <!-- Select Standard -->
+            <div class="form-group">
               <label>Standard</label>
               <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="save()"></select>
             </div>
-          </div>
 
-          <!-- Competencies Addressed by this Artifact -->
-          <div class="form-group">
-            <div class="col-sm-8 m-b">
+            <!-- Competencies Addressed by this Artifact -->
+            <div class="form-group">
               <label>Competencies Addressed</label>
               <select id="standard" class="form-control" placeholder="Select a standard">
                 <option value="" selected>SEP1K1: Purposes of programs for individuals with exceptional learning needs</option>
@@ -67,10 +70,8 @@
                 <option value="">DBI1K1: Definition of deafblindness</option>
               </select>
             </div>
-          </div>
 
-          <!-- Selected Compentencies Show Up Here -->
-          <div class="col-sm-8">
+            <!-- Selected Compentencies Show Up Here -->
 
             <!-- Selected Competencies Repeater -->
             <div class="m-b">
@@ -79,47 +80,46 @@
             <div>
               <a href="" title="Remove this competency" class="fa fa-close text-danger"></a> DBI1K1: Definition of deafblindness
             </div>
+            <!-- End Competencies List -->
+            <div class="clearfix"></div>
 
-          </div>
-          <!-- End Competencies List -->
-          <div class="clearfix"></div>
+            <div class="hr-line-dashed"></div>
 
-          <div class="hr-line-dashed"></div>
+            <!-- Additional Information -->
+            <h2 class="text-info">Additional Information</h2>
+            <text-angular ng-model="htmlVariable" placeholder="Additional information"></text-angular>
 
-          <div class="row">
             <!-- Artifact Asset (Files, Videos, etc.) Column -->
-            <div class="col-sm-8">
+            <h2 class="text-info">Documentation</h2>
 
-              <h2 class="text-info">Documentation</h2>
+            <!-- Documentation Asset Repeater -->
 
-              <!-- Documentation Asset Repeater -->
-
+            <div ng-repeat="doc in documents track by $index">
               <div class="ibox float-e-margins">
-                <div class="ibox-content">
+                <div class="ibox-content artifact-document">
                   <button class="btn btn-sm btn-danger"><i class="fa fa-close"></i> Delete Documentation</button>
-                  <figure responsive-video>
-                    <iframe width="400" height="315" src="https://www.youtube.com/embed/pQu3dufotPM?rel=0" frameborder="0" allowfullscreen></iframe>
-                  </figure>
+                  <div ng-include="'app/views/common/templates/document-types/' + doc.docType + '.html'" ng-init=""></div>
                 </div>
               </div>
-
-              <!-- End Documentation Asset Repeater -->
-
-              <!-- File Upload Widget -->
-              <form action="" class="dropzone" drop-zone id="file-dropzone">Drop files here.</form>
-
-              <div class="btn-group col-sm-12 m-b">
-                <a href="#" class="btn btn-primary btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
-                <a href="#" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
-                <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> YouTube</a>
-                <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
-                <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
-              </div>
-              <div class="clearfix"></div>
-
-              <!-- Additional Information -->
-              <text-angular ng-model="htmlVariable" placeholder="Additional information"></text-angular>
             </div>
+
+            <!-- End Documentation Asset Repeater -->
+
+            <!-- File Upload Widget -->
+            <form action="" class="dropzone" drop-zone id="file-dropzone">Drop files here.</form>
+
+            <div class="btn-group col-sm-12 m-b">
+              <a href="#" class="btn btn-primary btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
+              <a href="#" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
+              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> YouTube</a>
+              <!-- We'll do these later
+              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
+              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
+              -->
+            </div>
+            <div class="clearfix"></div>
+
+          </div>
 
             <!-- Artifact Extras Column -->
             <div class="col-sm-4">

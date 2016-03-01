@@ -54,19 +54,20 @@
           <div class="clearfix"></div>
           <div class="hr-line-dashed"></div>
 
-          <!-- Selected Compentencies Show Up Here -->
+          <!-- Artifact Asset (Files, Videos, etc.), Copetencies, Info Column -->
           <div class="col-sm-8">
+
+            <!-- Selected Compentencies Show Up Here -->
             <h2 class="text-info">Competencies Addressed</h2>
             <!-- Selected Competencies Repeater -->
             <div class="m-b" ng-repeat="row in artifact.Competencies" ng-bind="row.CompetenciesTitle"></div>
-          </div>
-          <!-- End Competencies List -->
-          <div class="clearfix"></div>
+            <!-- End Competencies List -->
 
-          <div class="hr-line-dashed"></div>
+            <!-- Additional Information -->
+            <h2 class="text-info">Additional Information</h2>
+            <p>Bacon ipsum dolor amet t-bone picanha cow, bresaola ham hock short loin pork chop. Turducken ham ribeye hamburger corned beef salami picanha pig turkey filet mignon pork belly shank kevin tenderloin cupim. Picanha boudin flank cow fatback corned beef beef ribs pork chop pork loin short loin rump ham.</p>
 
-          <!-- Artifact Asset (Files, Videos, etc.) Column -->
-          <div class="col-sm-8">
+            <div class="hr-line-dashed"></div>
 
             <!-- Asset Documentation Repeater -->
 
@@ -74,26 +75,13 @@
 
             <div ng-repeat="doc in documents track by $index">
               <div class="ibox float-e-margins">
-                <div class="ibox-content">
+                <div class="ibox-content artifact-document">
                   <div ng-include="'app/views/common/templates/document-types/' + doc.docType + '.html'" ng-init=""></div>
                 </div>
               </div>
             </div>
 
-            <!--
-            <div class="ibox float-e-margins">
-              <div class="ibox-content">
-                <ng-pdf template-url="app/views/common/templates/tpl-pdf-viewer.html" canvasid="pdf" scale=1></ng-pdf>
-              </div>
-            </div>
-            -->
-
-
             <!-- End Asset Documentation Repeater -->
-
-            <!-- Additional Information -->
-            <h2 class="text-info">Additional Information</h2>
-            <p>Bacon ipsum dolor amet t-bone picanha cow, bresaola ham hock short loin pork chop. Turducken ham ribeye hamburger corned beef salami picanha pig turkey filet mignon pork belly shank kevin tenderloin cupim. Picanha boudin flank cow fatback corned beef beef ribs pork chop pork loin short loin rump ham.</p>
           </div>
 
           <!-- Artifact Extras Column -->

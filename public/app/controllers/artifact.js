@@ -53,6 +53,11 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location)
 //
 app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $location)
 {
+  // TEST
+  $scope.documents = [
+      { docType: 'video', docURL: 'https://www.youtube.com/embed/pQu3dufotPM?rel=0' }
+    ];
+
   $scope.standards = [];
   $scope.artifact = {}  
   $scope.portfolio = {}

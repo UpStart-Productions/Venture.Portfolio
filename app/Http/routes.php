@@ -30,11 +30,12 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::post('ptypes/update/{id}', 'PTypes@update');
   
   // api/v1/portfolios
-  Route::get('portfolios', 'Portfolios@get');
+  Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
-  Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::post('portfolios/create', 'Portfolios@create');
+  Route::get('portfolios', 'Portfolios@get');
+  Route::get('portfolios/{id}', 'Portfolios@id');
   
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');
@@ -85,12 +86,21 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::post('ptypes/delete/{id}', 'PTypes@delete');       
 
   // api/portfolios
+  Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
+  Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
+  Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
+  Route::post('portfolios/create', 'Portfolios@create');
+  Route::get('portfolios', 'Portfolios@get');
+  Route::get('portfolios/{id}', 'Portfolios@id');
+
+  /*
   Route::get('portfolios', 'Portfolios@get');
   Route::get('portfolios/{id}', 'Portfolios@id');  
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::post('portfolios/create', 'Portfolios@create'); 
+  */
   
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');
@@ -152,6 +162,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   
   // users
   Route::get('/users', 'AppController@template');
+
   Route::get('/users/view/{id}', 'AppController@template');
   Route::get('/users/add', 'AppController@template');
   Route::get('/users/edit/{id}', 'AppController@template');
