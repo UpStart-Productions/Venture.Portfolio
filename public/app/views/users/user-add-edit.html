@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>Create New User</h2>
+    <h2>{{ action }} New User</h2>
     <ol class="breadcrumb">
       <li>
         <a href="/dashboard/account-owner">Account Owner Dashboard</a>
@@ -9,7 +9,7 @@
         <a href="/users">Users</a>
       </li>
       <li class="active">
-        <strong>Create New User</strong>
+        <strong>{{ action }} New User</strong>
       </li>
     </ol>
   </div>
@@ -20,7 +20,7 @@
 
   <div class="ibox float-e-margins">
     <div class="ibox-title">
-      <h4>Foundations</h4>
+      <h4>Create New User</h4>
     </div>
     <div class="ibox-content">
       <div class="row">
@@ -90,8 +90,8 @@
           <div class="col-sm-7">
             <div class="col-sm-4"></div>
             <div class="col-sm-8">
-              <a href="/users" class="btn btn-white" ng-hide="btn_saving == 'Saving...'">Cancel</a>
-              <button class="btn btn-primary" ng-bind="btn_saving"></button>
+              <a href="/users" class="btn btn-white">Cancel</a>
+              <button ladda="saving" class="ladda-button btn btn-primary" data-style="zoom-in">Add User</button>
             </div>
           </div>
           

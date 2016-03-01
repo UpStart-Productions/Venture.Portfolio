@@ -95,6 +95,11 @@ $routeProvider.
     controller: 'UserAddCtrl'
   }).
 
+  when('/users/edit/:id', {
+    templateUrl: '/app/views/users/user-add-edit.html',
+    controller: 'UserEditCtrl'
+  }).
+
   // /users/profile/:id
   when('/users/profile/:id', {
     templateUrl: '/app/views/users/user-profile.html',
@@ -126,7 +131,7 @@ $routeProvider.
     controller: ''
   }).
 
-  otherwise({ redirectTo: '/dashboard' });
+  otherwise({ redirectTo: '/' });
 
 // HTML 5 Mode
 $locationProvider.html5Mode(true);

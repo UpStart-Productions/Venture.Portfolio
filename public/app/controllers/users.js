@@ -49,11 +49,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 app.controller('UserViewCtrl', function ($scope, $http, $routeParams) 
 {
   $scope.user = { };
-  
-  $scope.add_user = function() {
-    alert('You added a user');
-  }
-  
+
   // Get the user to display
   $scope.get_user = function ()
   {
@@ -63,20 +59,18 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
   }
   
   // Load data for page.
-  $scope.get_user();  
-  
-  
+  $scope.get_user();
 });
 
 //
 // Add a user.
 //
-app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location) 
+app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location, toaster)
 {
   $scope.errors = {}
   $scope.ptypes = [];
   $scope.ptypes_selected = {};
-  $scope.btn_saving = 'Add User';
+  $scope.action = 'Create';
   
   $scope.fields = {
     UsersFirstName: '',
@@ -95,7 +89,7 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
   $scope.add_user = function () 
   {
     // Saving.
-    $scope.btn_saving = 'Saving...';
+    $scope.saving = true;
     
     // Clear past error.
     $scope.errors = {}
@@ -112,9 +106,7 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
     
     // Send request to server
     $http.post('/api/users/create?account_id=' + site.account_id, $scope.fields).success(function (json) {
-      
-      $scope.btn_saving = 'Add User';
-      
+
       // Error?
       if(! json.status)
       {
@@ -124,6 +116,8 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
         }
       } else
       {
+        $scope.saving = false;
+        toaster.pop({ type: 'success', body: 'New user added.', toasterId: 'toaster-activity' });
         $location.path('/users');
       }
       
@@ -141,5 +135,9 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location)
   // Load functions on page load.
   if ( $scope.ptypes.length === 0 )
     $scope.refresh();
-  
+});
+
+app.controller('UserEditCtrl', function ($scope, $http, $routeParams, $location, toaster)
+{
+  $scope.action = 'Edit';
 });

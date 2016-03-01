@@ -139,6 +139,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/users', 'AppController@template');
   Route::get('/users/view/{id}', 'AppController@template');
   Route::get('/users/add', 'AppController@template');
+  Route::get('/users/edit/{id}', 'AppController@template');
   Route::get('/users/profile/{id}', 'AppController@template');
   
   // file manager
