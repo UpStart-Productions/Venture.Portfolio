@@ -38,6 +38,7 @@ class Users extends \App\Library\ApiController
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
       'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin'
     ]);
+    $acctuserslu_model->set_order( 'UsersLastName', 'ASC' );
     $accts = $acctuserslu_model->get();
 
     // Return happy!
@@ -49,11 +50,41 @@ class Users extends \App\Library\ApiController
   //
   public function id($id)
   {
+    /*
     $users_model = App::make('App\Models\Users');
     $users_model->set_col( 'UsersId', Auth::user()->UsersId );
+    $users_model->set_col( 'UsersId', $id );
     $user = $users_model->get();
-
     return $this->api_response( $user[0] );
+    */
+    $acctuserslu_model = App::make('App\Models\AcctUsersLu');
+    $accounts_model = App::make('App\Models\Accounts');
+
+    $acctuserslu_model->set_col('AcctUsersLuUserId', $id);
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
+    $acctuserslu_model->set_select([
+      'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
+      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
+      'AcctUsersLuReviewer', 'AcctUsersLuMentor', 'AcctUsersLuCandidate', 'AcctUsersLuAdmin'
+    ]);
+    $user = $acctuserslu_model->get();
+
+    // Is this user an account owner?
+    $is_account_owner = 'No';
+    $accounts_model->set_col('AccountsOwnerId', $id);
+    $account_owner = $accounts_model->get();
+
+    if ( count($account_owner) > 0 )
+    {
+      $is_account_owner = 'Yes';
+    }
+
+    $user = $user[0];
+    $user['AcctUsersLuAdmin'] = $is_account_owner;
+
+    // Return happy!
+    return $this->api_response( $user );
+
   }
 
   //
@@ -74,20 +105,53 @@ class Users extends \App\Library\ApiController
     $user = $acctuserslu_model->get();
 
     // Is this user an account owner?
-    $account_owner = 'No';
+    $is_account_owner = 'No';
     $accounts_model->set_col('AccountsOwnerId', Auth::user()->UsersId);
     $account_owner = $accounts_model->get();
 
     if ( count($account_owner) > 0 )
     {
-      $account_owner = 'Yes';
+      $is_account_owner = 'Yes';
     }
 
     $user = $user[0];
-    $user['IsAccountOwner'] = $account_owner;
+    $user['IsAccountOwner'] = $is_account_owner;
 
     // Return happy!
     return $this->api_response( $user );
+  }
+
+  //
+  // Update user information
+  //
+  public function update( $id )
+  {
+    // Update record in Users table
+    DB::table('Users')
+      ->where( 'UsersId', $id )
+      ->update([
+        'UsersFirstName' => $this->request->input('UsersFirstName'),
+        'UsersLastName' => $this->request->input('UsersLastName'),
+        'UsersEmail' => $this->request->input('UsersEmail'),
+        'UsersTitle' => $this->request->input('UsersTitle'),
+        'UsersInstitution' => $this->request->input('UsersInstitution'),
+        'UsersUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
+
+    // Update record in AcctUsersLu table (permissions)
+    DB::table('AcctUsersLu')
+      ->where( 'AcctUsersLuAcctId', Auth::user()->AccountsId )
+      ->where( 'AcctUsersLuUserId', $id )
+      ->update([
+        'AcctUsersLuAdmin' => $this->request->input('AcctUsersLuAdmin'),
+        'AcctUsersLuCandidate' => $this->request->input('AcctUsersLuCandidate'),
+        'AcctUsersLuMentor' => $this->request->input('AcctUsersLuMentor'),
+        'AcctUsersLuReviewer' => $this->request->input('AcctUsersLuReviewer'),
+        'AcctUsersLuUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
+
+    // Return the new user id.
+    return $this->api_response([ 'Id' => $id ]);
   }
 
   //
@@ -97,14 +161,11 @@ class Users extends \App\Library\ApiController
   {
     $new_user = false;
 
-    // Setup models
-    $ptypeuserlu_model = App::make('App\Models\PTypeUserLu');
-
-		// Validate this request.
-		if($rt = $this->validate_request('create'))
-		{
-			return $rt;
-		}
+    // Validate this request.
+    if($rt = $this->validate_request('create'))
+    {
+        return $rt;
+    }
 
     // Success. Now lets deal with the user. First we see if the user is already in the system.
     if(! $user = (array) DB::table('Users')->where('UsersEmail', $this->request->input('UsersEmail'))->first())
@@ -114,6 +175,8 @@ class Users extends \App\Library\ApiController
         'UsersFirstName' => $this->request->input('UsersFirstName'),
         'UsersLastName' => $this->request->input('UsersLastName'),
         'UsersEmail' => $this->request->input('UsersEmail'),
+        'UsersTitle' => $this->request->input('UsersTitle'),
+        'UsersInstitution' => $this->request->input('UsersInstitution'),
         'UsersPassword' => '(Need To Create) :: ' . md5(uniqid()),
         'UsersUpdatedAt' => date('Y-m-d G:i:s'),
         'UsersCreatedAt' => date('Y-m-d G:i:s')
@@ -137,18 +200,6 @@ class Users extends \App\Library\ApiController
       'AcctUsersLuUpdatedAt' => date('Y-m-d G:i:s'),
       'AcctUsersLuCreatedAt' => date('Y-m-d G:i:s')
     ]);
-
-    // Add in allowed PTypes
-    if($this->request->input('PTypes') && is_array($this->request->input('PTypes')))
-    {
-      foreach($this->request->input('PTypes') AS $key => $row)
-      {
-        $ptypeuserlu_model->insert([
-          'PTypeUserLuPTypeId' => $row,
-          'PTypeUserLuUserId' => $user['UsersId']
-        ]);
-      }
-    }
 
     // Setup sender.
     $sender = [
@@ -190,22 +241,22 @@ class Users extends \App\Library\ApiController
     return $this->api_response([ 'Id' => $user['UsersId'] ]);
   }
 
-	//
-	// Delete a record by id.
-	//
-	public function delete($_id = null)
-	{
-  	// Delete any AcctUsersLu for this account.
-  	DB::table('AcctUsersLu')
-  	   ->where('AcctUsersLuUserId', $_id)
-  	   ->where('AcctUsersLuAcctId', Auth::user()->AccountsId)
-  	   ->delete();
+  //
+  // Delete a record by id.
+  //
+  public function delete($_id = null)
+  {
+    // Delete any AcctUsersLu for this account.
+    DB::table('AcctUsersLu')
+       ->where('AcctUsersLuUserId', $_id)
+       ->where('AcctUsersLuAcctId', Auth::user()->AccountsId)
+       ->delete();
 
-  	// Delete any PTypeUserLu for this account.
-  	DB::table('PTypeUserLu')
-  	   ->where('PTypeUserLuUserId', $_id)
-  	   ->where('PTypeUserLuAccountId', Auth::user()->AccountsId)
-  	   ->delete();
+    // Delete any PTypeUserLu for this account.
+    DB::table('PTypeUserLu')
+       ->where('PTypeUserLuUserId', $_id)
+       ->where('PTypeUserLuAccountId', Auth::user()->AccountsId)
+       ->delete();
 
     // See if we should delete the user.
     if(! DB::table('AcctUsersLu')->where('AcctUsersLuUserId', $_id)->get())
@@ -215,7 +266,7 @@ class Users extends \App\Library\ApiController
 
     // Return happy
     return $this->api_response();
-	}
+  }
 }
 
 // Custom validation to see if an email address is already part of an account.

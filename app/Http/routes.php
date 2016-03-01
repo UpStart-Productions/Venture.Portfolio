@@ -20,7 +20,8 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::get('users/me', 'Users@me');
   Route::get('users/{id}', 'Users@id');
   Route::post('users/create', 'Users@create');
-  Route::post('users/delete/{id}', 'Users@delete');      
+  Route::post('users/delete/{id}', 'Users@delete');
+  Route::post('users/update/{id}', 'Users@update');
   
   // api/v1/ptypes
   Route::get('ptypes', 'PTypes@get');  
@@ -77,6 +78,7 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::get('users/{id}', 'Users@id');
   Route::post('users/create', 'Users@create'); 
   Route::post('users/delete/{id}', 'Users@delete'); 
+  Route::post('users/update/{id}', 'Users@update');
   
   // api/ptypes
   Route::get('ptypes', 'PTypes@get');

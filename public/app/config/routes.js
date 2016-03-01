@@ -89,12 +89,12 @@ $routeProvider.
   // /users/add
   when('/users/add', {
     templateUrl: '/app/views/users/user-add-edit.html',
-    controller: 'UserAddCtrl'
+    controller: 'UserAddEditCtrl'
   }).
 
   when('/users/edit/:id', {
     templateUrl: '/app/views/users/user-add-edit.html',
-    controller: 'UserEditCtrl'
+    controller: 'UserAddEditCtrl'
   }).
 
   // /users/profile/:id

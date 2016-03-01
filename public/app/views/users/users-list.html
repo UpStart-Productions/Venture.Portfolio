@@ -38,7 +38,7 @@
               <table class="table table-striped table-hover">
                   <tbody>
                   <tr ng-repeat="row in users | filter:search">
-                    <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
+                    <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/{{randString(32)}}"></td>
                     <td>
                       <a ng-click="client_show(row)" tooltip-placement="top" uib-tooltip="This is an image of some dude" class="client-link">{{ row.UsersFirstName }} {{ row.UsersLastName }}
                       </a> <small class="muted">{{ row.UsersInstitution }}</small><br />

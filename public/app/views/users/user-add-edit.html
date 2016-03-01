@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>{{ action }} New User</h2>
+    <h2>{{ page_title }}</h2>
     <ol class="breadcrumb">
       <li>
         <a href="/dashboard/account-owner">Account Owner Dashboard</a>
@@ -9,7 +9,7 @@
         <a href="/users">Users</a>
       </li>
       <li class="active">
-        <strong>{{ action }} New User</strong>
+        <strong>{{ page_title }}</strong>
       </li>
     </ol>
   </div>
@@ -20,12 +20,12 @@
 
   <div class="ibox float-e-margins">
     <div class="ibox-title">
-      <h4>Create New User</h4>
+      <h4>{{ page_title }}</h4>
     </div>
     <div class="ibox-content">
       <div class="row">
         
-        <form ng-submit="add_user()" class="form-horizontal">
+        <form ng-submit="submit()" class="form-horizontal">
           
           <div class="col-lg-7">
             <div class="form-group" ng-class="{ error: errors.UsersFirstName }">
@@ -72,14 +72,14 @@
               <label class="col-sm-4 control-label">This user is a</label>
               <div class="col-sm-8">
                 <div class="checkbox checkbox-info">
-                  <input type="checkbox" ng-model="fields.AcctUsersLuCandidate" ng-true-value="'Yes'" ng-false-value="'No'" />
-                  <label>Candidate</label><br />
-                  <input type="checkbox" ng-model="fields.AcctUsersLuMentor" ng-true-value="'Yes'" ng-false-value="'No'" />
-                  <label>Mentor</label><br />
-                  <input type="checkbox" ng-model="fields.AcctUsersLuReviewer" ng-true-value="'Yes'" ng-false-value="'No'" />
-                  <label>Reviewer</label><br />
-                  <input type="checkbox" ng-model="fields.AcctUsersLuAdmin" ng-true-value="'Yes'" ng-false-value="'No'" />
-                  <label>Account Admin</label>
+                  <input type="checkbox" ng-model="fields.AcctUsersLuCandidate" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-candidate" />
+                  <label for="chk-candidate">Candidate</label><br />
+                  <input type="checkbox" ng-model="fields.AcctUsersLuMentor" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-mentor" />
+                  <label for="chk-mentor">Mentor</label><br />
+                  <input type="checkbox" ng-model="fields.AcctUsersLuReviewer" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-reviewer" />
+                  <label for="chk-reviewer">Reviewer</label><br />
+                  <input type="checkbox" ng-model="fields.AcctUsersLuAdmin" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-admin" />
+                  <label for="chk-admin">Account Admin</label>
                 </div>
               </div>
             </div>
@@ -91,7 +91,7 @@
             <div class="col-sm-4"></div>
             <div class="col-sm-8">
               <a href="/users" class="btn btn-white">Cancel</a>
-              <button ladda="saving" class="ladda-button btn btn-primary" data-style="zoom-in">Add User</button>
+              <button ladda="saving" class="ladda-button btn btn-primary" data-style="zoom-in">{{ button_title }}</button>
             </div>
           </div>
           

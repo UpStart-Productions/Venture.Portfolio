@@ -17,6 +17,15 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
     $scope.show_user = row;   
   }
   
+  $scope.randString = function(x) {
+    var s = "";
+    while(s.length<x&&x>0){
+        var r = Math.random();
+        s+= (r<0.1?Math.floor(r*100):String.fromCharCode(Math.floor(r*26) + (r>0.5?97:65)));
+    }
+    return s;
+  }
+
   // Delete a user.
   $scope.delete_user = function ( users_id )
   {
@@ -63,14 +72,18 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
 });
 
 //
-// Add a user.
+// Add/Edit a user.
 //
-app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location, toaster)
+app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $location, toaster)
 {
   $scope.errors = {}
   $scope.ptypes = [];
   $scope.ptypes_selected = {};
-  $scope.action = 'Create';
+  $scope.edit = false;
+  $scope.page_title = 'Create New User';
+  $scope.button_title = 'Create User';
+  var toast_message = 'New user added.';
+  var api_endpoint = '/api/users/create?account_id=' + site.account_id;
   
   $scope.fields = {
     UsersFirstName: '',
@@ -81,31 +94,39 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location, 
     AcctUsersLuCandidate: 'No',
     AcctUsersLuMentor: 'No',
     AcctUsersLuReviewer: 'No',
-    AcctUsersLuAdmin: 'No',
-    PTypes: []
+    AcctUsersLuAdmin: 'No'
+  }
+
+  // Are we in edit mode?
+  if( $routeParams.id )
+  {
+    // We are in edit mode.
+    $scope.edit = true;
+    toast_message = 'User has been updated.';
+
+    // API Endpoint
+    api_endpoint = '/api/users/update/' + $routeParams.id + '?account_id=' + site.account_id;
+
+    // Get user data
+    $http.get('/api/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+      $scope.fields = json.data;
+      // Update page title
+      $scope.page_title = 'Edit User: ' + $scope.fields.UsersFirstName + ' ' + $scope.fields.UsersLastName;
+      $scope.button_title = 'Edit User';
+    });
   }
   
-  // Add user user to account.
-  $scope.add_user = function () 
+  // Add/update user data on server.
+  $scope.submit = function ()
   {
     // Saving.
     $scope.saving = true;
     
     // Clear past error.
     $scope.errors = {}
-    
-    // Add in ptypes
-    $scope.fields.PTypes = [];
-    for(var i in $scope.ptypes_selected)
-    {
-      if($scope.ptypes_selected[i])
-      {
-        $scope.fields.PTypes.push(i);
-      }
-    }
-    
+
     // Send request to server
-    $http.post('/api/users/create?account_id=' + site.account_id, $scope.fields).success(function (json) {
+    $http.post( api_endpoint, $scope.fields ).success(function (json) {
 
       // Error?
       if(! json.status)
@@ -117,29 +138,10 @@ app.controller('UserAddCtrl', function ($scope, $http, $routeParams, $location, 
       } else
       {
         $scope.saving = false;
-
-        toaster.pop({ type: 'success', body: 'New user added.', toasterId: 'toaster-activity' });
-
+        toaster.pop({ type: 'success', body: toast_message, toasterId: 'toaster-activity' });
         $location.path('/users');
       }
       
     });
   }
-  
-  // Load data for this page.
-  $scope.refresh = function ()
-  {
-    $http.get('/api/ptypes?order=PTypesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
-      $scope.ptypes = json.data;
-    });
-  }
-  
-  // Load functions on page load.
-  if ( $scope.ptypes.length === 0 )
-    $scope.refresh();
-});
-
-app.controller('UserEditCtrl', function ($scope, $http, $routeParams, $location, toaster)
-{
-  $scope.action = 'Edit';
 });
