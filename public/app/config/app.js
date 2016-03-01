@@ -1,6 +1,7 @@
 var app = angular.module('app', [
   'ngRoute',
   'ui.bootstrap',
+  'angular-momentjs',
   'ngAnimate',
   'textAngular',
   'toaster',

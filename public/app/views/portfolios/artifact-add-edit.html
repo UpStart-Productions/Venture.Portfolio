@@ -2,19 +2,17 @@
 
   <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-lg-10">
-      <h2>Intervener Certification: <span class="text-info">Foundations</span></h2>
+      <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
       <ol class="breadcrumb">
         <li>Portfolios</li>
-        <li><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></li>
-        <li class="active"><a href="/portfolios/intervener-cert/foundations"><strong>Foundations</strong></a></li>
+        <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
+        <li class="active"><a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}"><strong ng-bind="artifact.ArtifactsTitle"></strong></a></li>
       </ol>
+
     </div>
 
     <div class="col-lg-2 m-t-lg">
-      <!-- Cancel takes user back to artifact view for Standard -->
-      <!-- Done takes the user to the VIEW page for this artifact -->
-      <a href class="btn btn-white">Cancel</a>
-      <a href class="btn btn-primary">Done</a>
+      <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
     </div>
   </div>
 
@@ -24,49 +22,12 @@
     <div class="fh-column">
       <div class="full-height-scroll" full-scroll>
         <ul class="list-group elements-list">
-          <li class="list-group-item active">
-            <a href="#">
-              <small class="pull-right text-muted">3 hrs ago</small>
-              <strong>Work Sample</strong>
+          <li class="list-group-item active" ng-repeat="row in artifacts">
+            <a ng-href="/portfolios/artifact-edit/{{ row.ArtifactsPortfolioId }}/{{ row.ArtifactsId }}">
+              <small class="pull-right text-muted" am-time-ago="row.ArtifactsCreatedAt | dateToISO"></small>
+              <strong ng-bind="row.ArtifactsTitle"></strong>
               <p class="m-t-sm">
-                <small>SEP1K2: Basic educational term...</small><br />
-                <small>DBI1K1: Definition of deafblindness</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">2 days ago</small>
-              <strong>Course Work</strong>
-              <p class="m-t-sm">
-                <small>SEP1K1: Purpose of programs for...</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">Jan 9</small>
-              <strong>Calendar Systems</strong>
-              <p class="m-t-sm">
-                <small>DBI1K2: Differences between con...</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">Jan 9</small>
-              <strong>Work Sample</strong>
-              <p class="m-t-sm">
-                <small>DBI1K3: Implication of the age...</small>
-              </p>
-            </a>
-          </li>
-          <li class="list-group-item">
-            <a href="#">
-              <small class="pull-right text-muted">Dec 15, 2015</small>
-              <strong>In-Service</strong>
-              <p class="m-t-sm">
-                <small>DBI1K4: Anatomy and function...</small>
+                <div ng-repeat="row2 in row.Competencies"><small ng-bind="row2.CompetenciesTitle"></small></div>
               </p>
             </a>
           </li>
@@ -82,7 +43,7 @@
           <!-- Artifact Title -->
           <div class="form-group">
             <div class="col-sm-8">
-              <input type="text" class="form-control" placeholder="Title of artifact">
+              <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-change="save()" />
             </div>
             <div class="clearfix"></div>
           </div>
@@ -92,11 +53,7 @@
           <div class="form-group">
             <div class="col-sm-8 m-b">
               <label>Standard</label>
-              <select id="standard" class="form-control" placeholder="Select a standard">
-                <option value="" selected>Foundations</option>
-                <option value="">Development of Learners</option>
-                <option value="">Collaboration</option>
-              </select>
+              <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="save()"></select>
             </div>
           </div>
 

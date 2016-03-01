@@ -94,6 +94,8 @@
     <!-- Directives -->
       <script src="/app/directives/directives.js"></script>
       <script src="/app/directives/directives-forms.js"></script>
+      <script src="/app/bower/moment/min/moment.min.js"></script>
+      <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>      
     
     <!-- Controllers -->
       <script src="/app/controllers/users.js"></script>
