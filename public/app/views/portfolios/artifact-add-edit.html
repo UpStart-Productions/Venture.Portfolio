@@ -85,6 +85,27 @@
 
             <div class="hr-line-dashed"></div>
 
+
+            
+            
+            <div style="padding: 15px; border: 1px solid black;">
+              <a href="" class="btn btn-primary" ngf-select="uploadFiles($files)" multiple="multiple">Upload Files</a>
+              
+              <ul>
+                <li ng-repeat="row in uploading_files">
+                  <span ng-bind="row.name"></span>
+                  (<span ng-bind="row.progress"></span>%)
+                </li>
+              </ul>
+            </div>
+
+
+
+
+
+
+
+
             <!-- Additional Information -->
             <h2 class="text-info">Additional Information</h2>
             <text-angular ng-model="htmlVariable" placeholder="Additional information"></text-angular>
@@ -94,30 +115,16 @@
 
             <!-- Documentation Asset Repeater -->
 
-            <div ng-repeat="doc in documents track by $index">
+            <div ng-repeat="row in artifact_documents">
               <div class="ibox float-e-margins">
                 <div class="ibox-content artifact-document">
                   <button class="btn btn-sm btn-danger"><i class="fa fa-close"></i> Delete Documentation</button>
-                  <div ng-include="'app/views/common/templates/document-types/' + doc.docType + '.html'" ng-init=""></div>
+                  <div ng-include="'app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
                 </div>
               </div>
             </div>
 
             <!-- End Documentation Asset Repeater -->
-
-            <!-- File Upload Widget -->
-            <form action="" class="dropzone" drop-zone id="file-dropzone">Drop files here.</form>
-
-            <div class="btn-group col-sm-12 m-b">
-              <a href="#" class="btn btn-primary btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
-              <a href="#" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
-              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> YouTube</a>
-              <!-- We'll do these later
-              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
-              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
-              -->
-            </div>
-            <div class="clearfix"></div>
 
           </div>
 

@@ -51,23 +51,57 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location)
 //
 // Artifacts - Add / Edit
 //
-app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $location)
+app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $location, Upload)
 {
-  // TEST
-  $scope.documents = [
-      { docType: 'video', docURL: 'https://www.youtube.com/embed/pQu3dufotPM?rel=0' }
-    ];
-
   $scope.standards = [];
   $scope.artifact = {}  
   $scope.portfolio = {}
-  $scope.artifacts = []  
+  $scope.artifacts = []
+  $scope.artifact_documents = []   
+  $scope.uploading_files = [];
+    
+  // For multiple files:
+  $scope.uploadFiles = function (files) 
+  {  
+    // Loop through the files and upload them.
+    if(files && files.length) 
+    {        
+      for(var i = 0; i < files.length; i++) 
+      {
+        // Add to the list of files we are uploading in the UI.
+        files[i].progress = 0;
+        $scope.uploading_files.push(files[i]);
+        
+        // Upload file
+        Upload.upload({
+          url: '/api/media/upload_file/artifacts',
+          data: { file: files[i] },
+          index: i 
+        }).then(function (resp) 
+        {          
+          // Add send AJAX request to server to store this.
+          $http.post('/api/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.section }).success(function (json) {
+            $scope.load_documents();
+          });
+          
+          $scope.uploading_files.splice(resp.config.index, 1);
+        }, function (resp) 
+        {
+          console.log('Error status: ' + resp.status);
+        }, function (evt) 
+        {
+          var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
+          $scope.uploading_files[evt.config.index].progress = progressPercentage;
+        });          
+      }
+    }
+  }   
   
   // Auto save
   $scope.save = function ()
   {
     $http.post('/api/artifacts/update/' + $routeParams.section + '?account_id=' + site.account_id, $scope.artifact).success(function (json) {
-      console.log(json);
+      //console.log(json);
     });
   }
   
@@ -88,7 +122,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     // Load the artifacts
     $http.get('/api/artifacts' + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifacts = json.data;      
-    });
+    });  
     
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/artifacts/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
@@ -96,6 +130,16 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     });    
   }
   
+  // Load documents
+  $scope.load_documents = function ()
+  {
+    // Load the artifact media
+    $http.get('/api/artifacts/get_media/' + $routeParams.section + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
+      $scope.artifact_documents = json.data;      
+    });     
+  }
+  
   // Load data.
   $scope.load_data();
+  $scope.load_documents();
 });

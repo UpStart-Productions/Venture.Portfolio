@@ -4,6 +4,7 @@ var app = angular.module('app', [
   'angular-momentjs',
   'ngAnimate',
   'textAngular',
+  'ngFileUpload',
   'toaster',
   'pdf'
 ]);
