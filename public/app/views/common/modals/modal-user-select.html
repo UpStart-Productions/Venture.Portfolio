@@ -1,86 +1,58 @@
-<div class="modal-header">
-  <div class="col-sm-6">
-    <h3 class="modal-title">{{ user_attach_type }} {{ user_type_text }}</h3>
-  </div>
-  <div class="col-sm-6">
-
-    <!-- User search form -->
-    <div class="input-group">
-      <input type="text" class="form-control" placeholder="Search users">
-      <span class="input-group-btn">
-        <button type="button" class="btn btn-primary">Go!</button>
-      </span>
+<div ng-controller="UsersSelectCtrl">
+  <div class="modal-header">
+    <div class="col-sm-6">
+      <h3 class="modal-title">{{ modal_title }}</h3>
     </div>
-    <!-- End user search form -->
+    <div class="col-sm-6">
 
-  </div>
-</div>
-<div class="modal-body">
+      <!-- User search form -->
+      <div class="input-group">
+        <input type="text" class="form-control" ng-model="search" placeholder="Search users">
+        <span class="input-group-btn">
+          <button type="button" class="btn btn-primary">Go!</button>
+        </span>
+      </div>
+      <!-- End user search form -->
 
-  <div class="full-height-scroll m-t" full-scroll>
-
-    <div class="table-responsive">
-        <table class="table table-striped table-hover">
-            <tbody>
-            <tr>
-              <td>
-                <div class="checkbox checkbox-info">
-                  <input type="checkbox" class="toggle-row-class" />
-                  <label></label>
-                </div>
-              </td>
-              <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
-              <td><a ng-click="client_show(row)" tooltip-placement="top" class="client-link">Jeff nnn Denton</a></td>
-              <td>TRI</td>
-              <td class="contact-type"><i class="fa fa-envelope"> </i></td>
-              <td>
-                <a href="">jeff@denton.com</a>
-              </td>
-              <td class="client-status"><span class="label label-primary">Reviewer</span></td>
-
-            </tr>
-            <tr>
-              <td>
-                <div class="checkbox checkbox-info">
-                  <input type="checkbox" checked  class="toggle-row-class" />
-                  <label></label>
-                </div>
-              </td>
-              <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
-              <td><a ng-click="client_show(row)" tooltip-placement="top" class="client-link">Jeff Denton</a></td>
-              <td>TRI</td>
-              <td class="contact-type"><i class="fa fa-envelope"> </i></td>
-              <td>
-                <a href="">jeff@denton.com</a>
-              </td>
-              <td class="client-status"><span class="label label-primary">Reviewer</span></td>
-
-            </tr>
-            <tr>
-              <td>
-                <div class="checkbox checkbox-info">
-                  <input type="checkbox" class="toggle-row-class" />
-                  <label></label>
-                </div>
-              </td>
-              <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
-              <td><a ng-click="client_show(row)" tooltip-placement="top" uib-tooltip="This is an image of some dude" class="client-link">Jeff Denton</a></td>
-              <td>TRI</td>
-              <td class="contact-type"><i class="fa fa-envelope"> </i></td>
-              <td>
-                <a href="">jeff@denton.com</a>
-              </td>
-              <td class="client-status"><span class="label label-primary">Reviewer</span></td>
-
-            </tr>
-          </tbody>
-      </table>
     </div>
   </div>
+  <div class="modal-body">
 
-</div>
+    <div class="full-height-scroll m-t" full-scroll>
 
-<div class="modal-footer">
-  <button type="button" class="btn btn-white" ng-click="cancel()">Cancel</button>
-  <button type="button" class="btn btn-primary" ng-click="save_selected_users()">Save Selections</button>
+      <div class="table-responsive">
+          <table class="table table-striped table-hover">
+              <tbody>
+              <tr ng-repeat="row in users | filter:search">
+                <td>
+                  <div class="checkbox checkbox-info">
+                    <input type="checkbox" ng-model="selected[row.UsersId]" class="toggle-row-class" />
+                    <label></label>
+                  </div>
+                </td>
+                <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
+                <td>
+                  {{ row.UsersFirstName }} {{ row.UsersLastName }}
+                  <small class="muted">{{ row.UsersInstitution }}</small><br />
+                  <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                </td>
+                <td class="client-status">
+                  <!-- TODO: make this a directive, we don't wanna have to write this 100 places -->
+                  <span ng-if="row.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
+                  <span ng-if="row.IsMentor == 'Yes'" class="label label-info">Mentor</span>
+                  <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
+                  <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
+                </td>
+              </tr>
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-white" ng-click="cancel()">Cancel</button>
+    <button type="button" class="btn btn-primary" ng-click="save_selected_users(user_type, ptype_id)">Save Selections</button>
+  </div>
 </div>

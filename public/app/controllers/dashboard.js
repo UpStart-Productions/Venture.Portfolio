@@ -19,8 +19,6 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
       if($scope.portfolios.length)
       {
         $scope.has_portfolios = true;
-
-        toaster.pop('success', '', 'Saved', null, 'trustedHtml');
       }
     });
   }

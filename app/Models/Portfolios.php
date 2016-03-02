@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Auth;
 use App;
+use DB;
 use App\Helpers\HelpersPortfolio;
 
 class Portfolios extends \App\Library\Model
@@ -148,6 +149,22 @@ class Portfolios extends \App\Library\Model
     } else {
       return false;
     }
+  }
+
+  //
+  // Get candidates for Portfolio Type
+  //
+  public function get_candidates_for_ptype( $ptypeid )
+  {
+    // TODO: we need to get mentors and reviewers who are
+    // assigned to this candidate.
+    $data = DB::table('Portfolios')
+      ->leftJoin( 'Users', 'UsersId', '=', 'PortfoliosUserId' )
+      ->where('PortfoliosPTypeId', $ptypeid)
+      ->orderBy( 'UsersLastName', 'ASC' )
+      ->get();
+
+    return $data;
   }
 }
 

@@ -17,6 +17,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/users
   Route::get('users', 'Users@get');
+  Route::get('users/type/{user_type}', 'Users@get');
   Route::get('users/me', 'Users@me');
   Route::get('users/{id}', 'Users@id');
   Route::post('users/create', 'Users@create');
@@ -30,6 +31,12 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::post('ptypes/create', 'PTypes@create');
   Route::post('ptypes/update/{id}', 'PTypes@update');
   
+  Route::get('ptypes/get_candidates_for_ptype/{ptypeid}', 'PTypes@get_candidates_for_ptype');
+  Route::get('ptypes/get_mentors_for_ptype/{ptypeid}', 'PTypes@get_mentors_for_ptype');
+  Route::get('ptypes/get_reviewers_for_ptype/{ptypeid}', 'PTypes@get_reviewers_for_ptype');
+  Route::post('ptypes/attach_user_to_ptype', 'PTypes@attach_user_to_ptype');
+  Route::post('ptypes/remove_user_from_ptype', 'PTypes@remove_user_from_ptype');
+
   // api/v1/portfolios
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
@@ -75,6 +82,7 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   // api/users
   Route::get('users', 'Users@get');
   Route::get('users/me', 'Users@me');
+  Route::get('users/type/{user_type}', 'Users@get');
   Route::get('users/{id}', 'Users@id');
   Route::post('users/create', 'Users@create'); 
   Route::post('users/delete/{id}', 'Users@delete'); 
@@ -85,7 +93,14 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::get('ptypes/{id}', 'PTypes@id');  
   Route::post('ptypes/create', 'PTypes@create'); 
   Route::post('ptypes/update/{id}', 'PTypes@update');  
-  Route::post('ptypes/delete/{id}', 'PTypes@delete');       
+  Route::post('ptypes/delete/{id}', 'PTypes@delete');
+
+  Route::get('ptypes/get_candidates_for_ptype/{ptypeid}', 'PTypes@get_candidates_for_ptype');
+  Route::get('ptypes/get_mentors_for_ptype/{ptypeid}', 'PTypes@get_mentors_for_ptype');
+  Route::get('ptypes/get_reviewers_for_ptype/{ptypeid}', 'PTypes@get_reviewers_for_ptype');
+
+  Route::post('ptypes/attach_user_to_ptype', 'PTypes@attach_user_to_ptype');
+  Route::post('ptypes/remove_user_from_ptype', 'PTypes@remove_user_from_ptype');
 
   // api/portfolios
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');

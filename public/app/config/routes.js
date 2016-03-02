@@ -1,17 +1,6 @@
 app.config(['$routeProvider', '$locationProvider', function($routeProvider, $locationProvider) {
   
 $routeProvider.
-
-  // DASHBOARDS - once we get roles in place, we can probably shorten all this to one route.
-  // /dashboard/:role
-  // These are just in pace now for nav purposes.
-  // /dashboard
-/*
-  when('/dashboard', {
-    templateUrl: '/app/views/dashboard/whatever-my-role-is.html',
-    controller: 'DashboardCtrl'
-  }).
-*/
   // /dashboard
   when('/dashboard', {
     templateUrl: '/app/views/dashboard/dashboard.html',

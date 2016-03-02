@@ -97,6 +97,9 @@
       <script src="/app/bower/moment/min/moment.min.js"></script>
       <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>      
     
+    <!-- Helpers -->
+      <script src="/app/helpers/helpers.js"></script>
+
     <!-- Controllers -->
       <script src="/app/controllers/users.js"></script>
       <script src="/app/controllers/users-manager.js"></script>
@@ -112,6 +115,7 @@
       <script src="/app/controllers/messages.js"></script>
       <script src="/app/controllers/notifications.js"></script>
       <script src="/app/controllers/users-resume.js"></script>
+      <script src="/app/controllers/users-select-assign.js"></script>
       <script src="/app/controllers/custom-questions.js"></script>
       <script src="/app/controllers/artifact.js"></script>
 

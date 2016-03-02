@@ -26,13 +26,34 @@ class Users extends \App\Library\ApiController
   //
   // Get all users for an account
   //
-  public function get()
+  public function get( $user_type = 'all' )
   {
     // Setup models
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
 
     // Get The users for this account.
     $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
+
+    if ( $user_type != 'all' )
+    {
+      // candidates, mentors, reviewers, admins
+      switch ( $user_type )
+      {
+        case 'candidates':
+          $acctuserslu_model->set_col('AcctUsersLuCandidate', 'Yes');
+          break;
+        case 'mentors';
+          $acctuserslu_model->set_col('AcctUsersLuMentor', 'Yes');
+          break;
+        case 'reviewers';
+          $acctuserslu_model->set_col('AcctUsersLuReviewer', 'Yes');
+          break;
+        case 'admins';
+          $acctuserslu_model->set_col('AcctUsersLuAdmin', 'Yes');
+          break;
+      }
+    }
+
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',

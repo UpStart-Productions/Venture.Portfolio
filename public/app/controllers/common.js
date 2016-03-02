@@ -31,26 +31,34 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 //
 // ModalUserSelectCtrl - Controller for displaying user search/select modal.
 //
-app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $log )
+app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
 {
-  $scope.open = function ( user_type, attach_to ) {
+  $scope.open = function ( user_type, ptype_id, title ) {
     // user_type = all, candidates, mentors, reviewers, admins
     // attach_to = ptype, candidate
-    $scope.item_obj = {
-      user_type: user_type,
-      attach_to: attach_to
-    }
 
-    var modalInstance = $uibModal.open({
-      animation: true,
-      templateUrl: '/app/views/common/modals/modal-user-select.html',
-      controller: 'ModalInstanceCtrl',
-      size: 'lg',
-      resolve: {
-        item_obj: function () {
-          return $scope.item_obj;
-        }
+    // Get users of user_type
+    $http.get('/api/users/type/' + user_type + '?account_id=' + site.account_id).success(function (json) {
+      $scope.users = json.data;
+
+      $scope.item_obj = {
+        user_type: user_type,
+        ptype_id: ptype_id,
+        title: title,
+        users: $scope.users
       }
+
+      var modalInstance = $uibModal.open({
+        animation: true,
+        templateUrl: '/app/views/common/modals/modal-user-select.html',
+        controller: 'ModalInstanceCtrl',
+        size: 'lg',
+        resolve: {
+          item_obj: function () {
+            return $scope.item_obj;
+          }
+        }
+      });
     });
   };
 
@@ -60,20 +68,25 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $log )
 // ModalInstanceCtrl - General Modal Controller
 //
 app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
+  // For deleting
   $scope.item_type = item_obj.item_type;
-  $scope.user_type_text = item_obj.user_type;
-  if ( item_obj.attach_to == 'ptype' )
-  {
-    $scope.user_attach_type = 'Select';
-  } else if ( item_obj.attach_to == 'candidate' ) {
-    $scope.user_attach_type = 'Assign';
-  }
-  if ( item_obj.user_type == 'all' )
-    $scope.user_type_text = 'from all users';
+
+  // For users selection
+  $scope.users = item_obj.users;
+  $scope.user_type = item_obj.user_type;
+  $scope.ptype_id = item_obj.ptype_id;
+
+  // Modal title
+  $scope.modal_title = item_obj.title;
 
   $scope.cancel = function () {
     $uibModalInstance.dismiss('cancel');
   };
+
+  // Close modal from another controller.
+  $rootScope.$on('close_modal', function (event, args) {
+    $uibModalInstance.close();
+  });
 
   $scope.delete = function () 
   {  
@@ -90,10 +103,6 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
 
     // Close the delete modal.
     $uibModalInstance.close();
-  };
-
-  $scope.save_selected_users = function() {
-
   };
 });
 

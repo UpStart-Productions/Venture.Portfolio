@@ -16,22 +16,13 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   {
     $scope.show_user = row;   
   }
-  
-  $scope.randString = function(x) {
-    var s = "";
-    while(s.length<x&&x>0){
-        var r = Math.random();
-        s+= (r<0.1?Math.floor(r*100):String.fromCharCode(Math.floor(r*26) + (r>0.5?97:65)));
-    }
-    return s;
-  }
 
   // Delete a user.
   $scope.delete_user = function ( users_id )
   {
     // Send delete request to server
     $http.post('/api/users/delete/' + users_id + '?account_id=' + site.account_id).success(function (json) {
-      $scope.get_users();
+      $scope.get_usehrs();
     });
   }
   

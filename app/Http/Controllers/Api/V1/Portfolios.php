@@ -17,6 +17,40 @@ class Portfolios extends \App\Library\ApiController
   public $validation_message = [];
 
   //
+  // Create new portfolio for candidate
+  //
+  public function create()
+  {
+    // Does this candidate already have a portfolio of PTypeId?
+    $new_portfolio = false;
+    $portfolio = (array) DB::table('Portfolios')
+      ->where('PortfoliosUserId', $this->request->input('PortfoliosUserId'))
+      ->where('PortfoliosPTypeId', $this->request->input('PortfoliosPTypeId'))
+      ->first();
+    if(! $portfolio )
+    {
+      // Create the portfolio
+      $portfolio_id = DB::table('Portfolios')->insertGetId([
+        'PortfoliosAccountId' => Auth::user()->AccountsId,
+        'PortfoliosUserId' => $this->request->input('PortfoliosUserId'),
+        'PortfoliosPTypeId' => $this->request->input('PortfoliosPTypeId'),
+        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s'),
+        'PortfoliosCreatedAt' => date('Y-m-d G:i:s')
+      ]);
+      $new_portfolio = true;
+    }
+
+    return $this->api_response([ 'new_portfolio' => $new_portfolio ]);
+  }
+
+  //
+  // Assign mentors and reviewers to a portfolio (candidate).
+  //
+  public function assign_user_to_portfolio()
+  {
+  }
+
+  //
   // Get dashboard
   //
   public function get_portfolios_for_dashboard()
