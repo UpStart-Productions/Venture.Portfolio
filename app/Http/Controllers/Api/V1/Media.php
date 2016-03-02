@@ -1,0 +1,102 @@
+<?php 
+
+namespace App\Http\Controllers\Api\V1;
+
+use DB;
+use Auth;
+use App;
+use Mail;
+use Hash;
+use Cache;
+use Storage;
+use Validator;
+
+class Media extends \App\Library\ApiController
+{
+	public $validation_create = [];
+	public $validation_update = [];	
+	public $validation_message = []; 
+
+  //
+  // Upload file. (example: http://portfolio.nationaldb.dev/api/media/upload_file/artifacts)
+  //
+  public function upload_file(\Illuminate\Http\Request $request, $type)
+  {    
+    // Figure out which directory this is to be stored in.
+    switch($type)
+    {
+      case 'artifacts':
+        $dir = 'artifacts';
+      break;
+      
+      default:
+        $dir = 'other';
+      break;
+    }
+    
+    // Build file name
+    $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());  
+    
+    // Insert into media table.
+    $media_id = $this->model->insert([
+      'MediaName' => $request->file('file')->getClientOriginalName(),
+      'MediaType' => $request->file('file')->getMimeType(),
+      'MediaSize' => $request->file('file')->getSize(),
+      'MediaPath' => ''  
+    ]);
+    
+    // Build storage path.
+    $storage_path = $dir . '/' . Auth::user()->AccountsId . '/' . $media_id . '_' . $name;
+    
+    // Update media table.
+    $this->model->update([ 'MediaPath' => $storage_path ], $media_id);
+    
+    // Send file to rackspace.
+    $cont = file_get_contents($request->file('file')->getRealPath());
+    Storage::put($storage_path, $cont);  
+    
+    // Put file in cache
+    Cache::put($storage_path, $cont, 10);   
+    
+    // Return the json object with all this data.
+    return $this->api_response([
+      'Id' => $media_id,
+      'Url' => url('api/media/file/' . $media_id . '/' . basename($storage_path))
+    ]);    
+  }
+
+  //
+  // Return file.
+  //
+  public function file($id, $name)
+  {
+    // Get the file 
+    if(! $media = $this->model->get_by_id($id))
+    {
+      abort(404);
+    }
+    
+    // Security check.
+    if(basename($media['MediaPath']) != $name)
+    {
+      abort(404);      
+    }
+    
+    // Check the cache first.
+    $content = Cache::get($media['MediaPath'], function() use ($media) {
+      $cont = Storage::get($media['MediaPath']);
+      Cache::put($media['MediaPath'], $cont, 10);
+      return $cont;
+    });
+    
+    // Build temp file.
+    $file = tempnam('/tmp', 'portfolio_');
+    file_put_contents($file, $content);
+    
+    // Return file
+    return response()->file($file);
+  }
+
+}
+
+/* End File */
