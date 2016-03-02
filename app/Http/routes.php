@@ -1,25 +1,5 @@
 <?php
 
-Route::post('test', function (Illuminate\Http\Request $request) {
-  
-  $media_model = App::make('App\Models\Media');
-  
-  $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());  
-  
-  // Insert into media table.
-  $media_id = $media_model->insert([
-    'MediaName' => $request->file('file')->getClientOriginalName(),
-    'MediaType' => $request->file('file')->getMimeType(),
-    'MediaSize' => $request->file('file')->getSize(),
-    'MediaPath' => 'artifacts/1/' . $name,
-    'MediaThumb' =>  ''   
-  ]);
-  
-  Storage::put('artifacts/1/' . $name, file_get_contents($request->file('file')->getRealPath()));  
-  
-  return $name;
-});
-
 // Auth Requests
 Route::group([ 'middleware' => [ 'web' ] ], function ()
 {
