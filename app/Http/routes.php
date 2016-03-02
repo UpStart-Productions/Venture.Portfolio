@@ -41,7 +41,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');
-  Route::get('artifacts/{id}', 'Artifacts@id');  
+  Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');
+  Route::get('artifacts/{id}', 'Artifacts@id');
+  Route::post('artifacts/add_media', 'Artifacts@add_media');  
   Route::post('artifacts/create', 'Artifacts@create'); 
   Route::post('artifacts/update/{id}', 'Artifacts@update');  
   Route::post('artifacts/delete/{id}', 'Artifacts@delete');  
@@ -110,8 +112,10 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   */
   
   // api/artifacts
-  Route::get('artifacts', 'Artifacts@get');
-  Route::get('artifacts/{id}', 'Artifacts@id');  
+  Route::get('artifacts', 'Artifacts@get');  
+  Route::get('artifacts/{id}', 'Artifacts@id');
+  Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');  
+  Route::post('artifacts/add_media', 'Artifacts@add_media');       
   Route::post('artifacts/create', 'Artifacts@create'); 
   Route::post('artifacts/update/{id}', 'Artifacts@update');  
   Route::post('artifacts/delete/{id}', 'Artifacts@delete');     

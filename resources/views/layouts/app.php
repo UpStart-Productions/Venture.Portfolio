@@ -82,6 +82,10 @@
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
+      
+      <!-- ng-file-upload -->      
+      <script src="/app/bower/ng-file-upload-shim/ng-file-upload-shim.min.js"></script>
+      <script src="/app/bower/ng-file-upload/ng-file-upload.min.js"></script>      
 
     <!-- App config files -->
       <script src="/app/config/app.js"></script>

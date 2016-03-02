@@ -3,7 +3,7 @@
 </div>
 -->
 <pdf-viewer
-    ng-controller="PDFCtrl" ng-init="render_pdf( doc.docURL, $index )"
+    ng-controller="PDFCtrl" ng-init="render_pdf( row.Url, $index )"
     delegate-handle="pdf-container-{{$index}}"
     url="pdfURL"
     scale="1"
