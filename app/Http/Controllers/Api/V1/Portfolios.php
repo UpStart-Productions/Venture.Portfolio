@@ -48,6 +48,36 @@ class Portfolios extends \App\Library\ApiController
   //
   public function assign_user_to_portfolio()
   {
+    // Is this mentor/reviewer already assigned to this Candidate?
+
+    // Let's see if this UserId is already assigned to a PortfolioId
+    $new_assignment = false;
+    $entry = (array) DB::table('PortfolioUserLu')
+      ->where('PortfolioUserLuUserId', $this->request->input('PortfolioUserLuUserId'))
+      ->where('PortfolioUserLuPortfolioId', $this->request->input('PortfolioUserLuPortfolioId'))
+      ->first();
+    if(! $entry )
+    {
+      // Create the entry in PTypeUserLu table.
+      $portfolio_id = DB::table('PortfolioUserLu')->insertGetId([
+        'PortfolioUserLuAccountId' => Auth::user()->AccountsId,
+        'PortfolioUserLuPortfolioId' => $this->request->input('PortfolioUserLuPortfolioId'),
+        'PortfolioUserLuUserId' => $this->request->input('PortfolioUserLuUserId'),
+        'PortfolioUserLuUserType' => $this->request->input('PortfolioUserLuUserType'),
+        'PortfolioUserLuUpdatedAt' => date('Y-m-d G:i:s'),
+        'PortfolioUserLuCreatedAt' => date('Y-m-d G:i:s')
+      ]);
+      $new_assignment = true;
+    }
+
+    return $this->api_response([ 'new_assignment' => $new_assignment ]);
+  }
+
+  //
+  // Remove mentor or reviewer from portfolio
+  //
+  public function remove_user_from_portfolio()
+  {
   }
 
   //

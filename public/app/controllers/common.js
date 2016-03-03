@@ -65,6 +65,38 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
 });
 
 //
+// ModalUserSelectCtrl - Controller for displaying user search/select modal.
+//
+app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( user_id, user_type, ptype_id ) {
+    // Get candidates (portfolios) for this portfolio type.
+    $http.get( '/api/ptypes/get_candidates_for_ptype/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+      $scope.users = json.data;
+
+      $scope.item_obj = {
+        user_id: user_id,
+        title: user_type,
+        users: $scope.users,
+        user_type: user_type
+      }
+
+      var modalInstance = $uibModal.open({
+        animation: true,
+        templateUrl: '/app/views/common/modals/modal-user-assign.html',
+        controller: 'ModalInstanceCtrl',
+        size: 'lg',
+        resolve: {
+          item_obj: function () {
+            return $scope.item_obj;
+          }
+        }
+      });
+    });
+  };
+});
+
+//
 // ModalInstanceCtrl - General Modal Controller
 //
 app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
@@ -75,6 +107,7 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
   $scope.users = item_obj.users;
   $scope.user_type = item_obj.user_type;
   $scope.ptype_id = item_obj.ptype_id;
+  $scope.user_id = item_obj.user_id;
 
   // Modal title
   $scope.modal_title = item_obj.title;

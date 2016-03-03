@@ -16,11 +16,13 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
           PortfoliosUserId: key,
           PortfoliosPTypeId: ptype_id
         }
+        // Save selected candidates (create portfolios for them)
         $http.post( '/api/portfolios/create?account_id=' + site.account_id, $scope.fields ).success(function (json) {
           if ( json.data.new_portfolio === true )
           {
             $rootScope.$emit( 'close_modal' );
             $rootScope.$emit( 'refresh_candidates' );
+
             toaster.pop({ type: 'success', body: 'Candidate portfolios were added.', toasterId: 'toaster-activity' });
           } else {
             // TODO: display error message.
@@ -43,6 +45,7 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
           PTypeUserLuPTypeId: ptype_id,
           PTypeUserLuUserType: PTypeUserLuUserType
         }
+        // Save selected users.
         $http.post( '/api/ptypes/attach_user_to_ptype?account_id=' + site.account_id, $scope.fields ).success(function (json) {
           if ( json.data.new_select_entry === true )
           {
@@ -65,8 +68,30 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
 //
 app.controller('UsersAssignCtrl', function( $scope, $rootScope, $http, toaster ) {
   $scope.selected = {};
-  $scope.save_assigned_users = function()
+  $scope.save_assigned_users = function( user_type, user_id )
   {
-    console.log($scope.selected);
+    angular.forEach( $scope.selected, function(value, key)
+    {
+      $scope.fields = {
+        PortfolioUserLuUserId: user_id,
+        PortfolioUserLuPortfolioId: key,
+        PortfolioUserLuUserType: user_type
+      };
+
+      // Save selected assignments (mentors and reviewers)
+      $http.post( '/api/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, $scope.fields ).success(function (json) {
+        if ( json.data.new_assignment === true )
+        {
+          $rootScope.$emit( 'close_modal' );
+          $rootScope.$emit( 'refresh_candidates' );
+          $rootScope.$emit( 'refresh_' + user_type + 's' );
+
+          toaster.pop({ type: 'success', body: user_type + ' assigned to candidate.', toasterId: 'toaster-activity' });
+        } else {
+          // TODO: display error message.
+          console.log('this user is already assigned to this candidate.');
+        }
+      })
+    });
   };
 });

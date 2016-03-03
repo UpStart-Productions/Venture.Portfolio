@@ -6,6 +6,7 @@ use Auth;
 use App;
 use DB;
 use App\Helpers\HelpersPortfolio;
+use App\Helpers\Helpers;
 
 class Portfolios extends \App\Library\Model
 {
@@ -156,15 +157,23 @@ class Portfolios extends \App\Library\Model
   //
   public function get_candidates_for_ptype( $ptypeid )
   {
-    // TODO: we need to get mentors and reviewers who are
-    // assigned to this candidate.
+    $portfolio_user_lu_model = App::make('App\Models\PortfolioUserLu');
     $data = DB::table('Portfolios')
       ->leftJoin( 'Users', 'UsersId', '=', 'PortfoliosUserId' )
       ->where('PortfoliosPTypeId', $ptypeid)
       ->orderBy( 'UsersLastName', 'ASC' )
       ->get();
 
-    return $data;
+    $new_data = [];
+    $data = Helpers::objToArray( $data );
+    foreach ( $data as $item )
+    {
+      $item['Assigned_users'] = $portfolio_user_lu_model->get_users_assigned_to_portfolio( $item['PortfoliosId'] );
+
+      $new_data[] = $item;
+    }
+
+    return $new_data;
   }
 }
 

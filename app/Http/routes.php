@@ -46,6 +46,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::get('portfolios', 'Portfolios@get');
   Route::get('portfolios/{id}', 'Portfolios@id');
   
+  Route::post('portfolios/assign_user_to_portfolio', 'Portfolios@assign_user_to_portfolio');
+  Route::post('portfolios/remove_user_from_portfolio', 'Portfolios@remove_user_from_portfolio');
+
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');
   Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');
@@ -117,14 +120,8 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::get('portfolios', 'Portfolios@get');
   Route::get('portfolios/{id}', 'Portfolios@id');
 
-  /*
-  Route::get('portfolios', 'Portfolios@get');
-  Route::get('portfolios/{id}', 'Portfolios@id');  
-  Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
-  Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
-  Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
-  Route::post('portfolios/create', 'Portfolios@create'); 
-  */
+  Route::post('portfolios/assign_user_to_portfolio', 'Portfolios@assign_user_to_portfolio');
+  Route::post('portfolios/remove_user_from_portfolio', 'Portfolios@remove_user_from_portfolio');
   
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');  

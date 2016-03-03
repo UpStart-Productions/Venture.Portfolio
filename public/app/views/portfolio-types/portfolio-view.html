@@ -23,7 +23,7 @@
           <div class="ibox-title">
             <h5 class="col-sm-9">Candidates</h5>
             <div class="col-sm-3">
-              <button ng-controller="ModalUserSelectCtrl" ng-click="open('candidates', 1, 'Select candidates for this portfolio')" class="btn btn-xs btn-primary">Select Candidates</button>
+              <button ng-controller="ModalUserSelectCtrl" ng-click="open('candidates', ptype_id, 'Select candidates for this portfolio')" class="btn btn-xs btn-primary">Select Candidates</button>
             </div>
           </div>
           <div class="ibox-content">
@@ -33,21 +33,47 @@
                 There are not any Candidates selected for this portfolio type.
               </div>
 
-              <table class="table table-striped table-hover">
+              <table class="table table-striped table-hover" style="table-layout: fixed;">
                 <tbody>
                   <tr ng-repeat="row in candidates">
-                    <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
-                    <td>
+                    <td class="col-sm-1 feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
+                    <td class="col-sm-3" style="overflow: hidden; white-space: nowrap;">
                       {{ row.UsersFirstName }} {{ row.UsersLastName }}
                       <small class="muted">{{ row.UsersInstitution }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
-                    <td class="client-status">
-                      <!-- TODO: make this a directive, we don't wanna have to write this 100 places -->
-                      <span ng-if="row.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-                      <span ng-if="row.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-                      <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-                      <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
+                    <td class="col-sm-3">
+                      <span><small class="text-muted">In progress</small></span>
+                      <div class="progress progress-mini">
+                        <div style="width: 78%;" class="progress-bar progress-bar-info"></div>
+                      </div>
+                    </td>
+                    <td class="col-sm-4">
+                      <!-- Candidate assignments go here -->
+                      <span ng-if="row.Assigned_users.length == 0">No mentors or reviewers</span>
+                      <div ng-if="row.Assigned_users.length > 0">
+                        <div>
+                          <p class="badge badge-info">Mentors</p>
+                          <div ng-repeat="u in row.Assigned_users">
+                            <span ng-if="u.PortfolioUserLuUserType == 'Mentor'">
+                              <a href ng-click="" title="Remove this mentor"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                            </span>
+                          </div>
+                        </div>
+                        <div>
+                          <p class="badge badge-warning">Reviewers</p>
+                          <div ng-repeat="u in row.Assigned_users">
+                            <span ng-if="u.PortfolioUserLuUserType == 'Reviewer'">
+                              <a href ng-click="" title="Remove this reviewer"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="col-sm-1">
+                      <div class="btn-group">
+                        <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -63,7 +89,7 @@
           <div class="ibox-title">
             <h5 class="col-sm-9">Mentors</h5>
             <div class="col-sm-3">
-              <button ng-controller="ModalUserSelectCtrl" ng-click="open('mentors', 1, 'Select mentors for this portfolio', 1)" class="btn btn-xs btn-primary">Select Mentors</button>
+              <button ng-controller="ModalUserSelectCtrl" ng-click="open('mentors', ptype_id, 'Select mentors for this portfolio', 1)" class="btn btn-xs btn-primary">Select Mentors</button>
             </div>
           </div>
           <div class="ibox-content">
@@ -76,18 +102,20 @@
               <table class="table table-striped table-hover">
                 <tbody>
                   <tr ng-repeat="row in mentors">
-                    <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
+                    <td class="col-sm-1 feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
                     <td>
                       {{ row.UsersFirstName }} {{ row.UsersLastName }}
                       <small class="muted">{{ row.UsersInstitution }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
-                    <td class="client-status">
-                      <!-- TODO: make this a directive, we don't wanna have to write this 100 places -->
-                      <span ng-if="row.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-                      <span ng-if="row.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-                      <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-                      <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
+                    <td class="col-sm-2">
+                      <a href class="icon-md icon-mentor-on m-r-sm" tooltip-placement="top" uib-tooltip="Candidates: Jeff Denton, Amy Parker"></a>
+                    </td>
+                    <td class="col-sm-2">
+                      <div class="btn-group">
+                        <a href ng-controller="ModalUserAssignCtrl" ng-click="open(row.UsersId, 'mentor', ptype_id)" class="btn btn-default btn-xs" title="Assign to candidates"><i class="fa fa-user-plus"></i> Assign</a>
+                        <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -104,7 +132,7 @@
           <div class="ibox-title">
             <h5 class="col-sm-9">Reviewers</h5>
             <div class="col-sm-3">
-              <button ng-controller="ModalUserSelectCtrl" ng-click="open('reviewers', 1, 'Select mentors for this portfolio')" class="btn btn-xs btn-primary">Select Reviewers</button>
+              <button ng-controller="ModalUserSelectCtrl" ng-click="open('reviewers', ptype_id, 'Select mentors for this portfolio')" class="btn btn-xs btn-primary">Select Reviewers</button>
             </div>
           </div>
           <div class="ibox-content">
@@ -123,12 +151,14 @@
                       <small class="muted">{{ row.UsersInstitution }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
-                    <td class="client-status">
-                      <!-- TODO: make this a directive, we don't wanna have to write this 100 places -->
-                      <span ng-if="row.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-                      <span ng-if="row.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-                      <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-                      <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
+                    <td class="col-sm-2">
+                      <a href class="icon-md icon-mentor-off m-r-sm" tooltip-placement="top" uib-tooltip="No assigned candidates"></a>
+                    </td>
+                    <td class="col-sm-2">
+                      <div class="btn-group">
+                        <a href ng-controller="ModalUserAssignCtrl" ng-click="open(row.UsersId, 'reviewer', ptype_id)" class="btn btn-default btn-xs" title="Assign to candidates"><i class="fa fa-user-plus"></i> Assign</a>
+                        <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
+                      </div>
                     </td>
                   </tr>
                 </tbody>

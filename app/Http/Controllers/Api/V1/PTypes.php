@@ -72,6 +72,7 @@ class PTypes extends \App\Library\ApiController
 
   //
   // Get all candidates for a given PTypeId.
+  // TODO: Exclude candidates that have already been selected.
   //
   public function get_candidates_for_ptype( $ptype_id )
   {
@@ -82,6 +83,7 @@ class PTypes extends \App\Library\ApiController
 
   //
   // Get all reviewers for a given PTypeId.
+  // TODO: Exclude reviewers that have already been selected.
   //
   public function get_reviewers_for_ptype( $ptype_id )
   {
@@ -92,6 +94,7 @@ class PTypes extends \App\Library\ApiController
 
   //
   // Get all mentors for a given PTypeId.
+  // TODO: Exclude mentors that have already been selected.
   //
   public function get_mentors_for_ptype( $ptype_id )
   {
