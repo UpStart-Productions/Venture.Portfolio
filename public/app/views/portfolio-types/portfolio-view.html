@@ -55,7 +55,7 @@
                           <p class="badge badge-info">Mentors</p>
                           <div ng-repeat="u in row.Assigned_users">
                             <span ng-if="u.PortfolioUserLuUserType == 'Mentor'">
-                              <a href ng-click="" title="Remove this mentor"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                              <a href ng-click="remove_assigned(u.PortfolioUserLuId)" title="Remove this mentor"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
                             </span>
                           </div>
                         </div>
@@ -67,7 +67,7 @@
                           <p class="badge badge-warning">Reviewers</p>
                           <div ng-repeat="u in row.Assigned_users">
                             <span ng-if="u.PortfolioUserLuUserType == 'Reviewer'">
-                              <a href ng-click="" title="Remove this reviewer"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                              <a href ng-click="remove_assigned(u.PortfolioUserLuId)" title="Remove this reviewer"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
                             </span>
                           </div>
                         </div>
@@ -112,7 +112,12 @@
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-2">
-                      <a href class="icon-md icon-mentor-on m-r-sm" tooltip-placement="top" uib-tooltip="Candidates: Jeff Denton, Amy Parker"></a>
+                      <div ng-if="row.Assigned_candidates.length > 0">
+                        <a href class="icon-md icon-mentor-on m-r-sm" tooltip-placement="top" uib-tooltip="Candidates: {{ row.Assigned_candidates_string }}"></a>
+                      </div>
+
+                      <span ng-if="row.Assigned_candidates.length == 0" class="icon-md icon-mentor-off m-r-sm" tooltip-placement="top" uib-tooltip="No assigned candidates"></span>
+
                     </td>
                     <td class="col-sm-2">
                       <div class="btn-group">
@@ -155,7 +160,12 @@
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-2">
-                      <a href class="icon-md icon-mentor-off m-r-sm" tooltip-placement="top" uib-tooltip="No assigned candidates"></a>
+                      <div ng-if="row.Assigned_candidates.length > 0">
+                        <a href class="icon-md icon-mentor-on m-r-sm" tooltip-placement="top" uib-tooltip="Candidates: {{ row.Assigned_candidates_string }}"></a>
+                      </div>
+
+                      <span ng-if="row.Assigned_candidates.length == 0" class="icon-md icon-mentor-off m-r-sm" tooltip-placement="top" uib-tooltip="No assigned candidates"></span>
+
                     </td>
                     <td class="col-sm-2">
                       <div class="btn-group">

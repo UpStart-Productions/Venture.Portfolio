@@ -168,6 +168,7 @@ class Portfolios extends \App\Library\Model
     $data = Helpers::objToArray( $data );
     foreach ( $data as $item )
     {
+      // Get mentors and reviewers assigned to this candidate (portfolio)
       $item['Assigned_users'] = $portfolio_user_lu_model->get_users_assigned_to_portfolio( $item['PortfoliosId'] );
 
       $new_data[] = $item;

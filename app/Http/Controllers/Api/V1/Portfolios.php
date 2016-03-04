@@ -76,8 +76,12 @@ class Portfolios extends \App\Library\ApiController
   //
   // Remove mentor or reviewer from portfolio
   //
-  public function remove_user_from_portfolio()
+  public function remove_user_from_portfolio( $portfolio_user_lu_id )
   {
+    $portfolio_user_lu_model = App::make('App\Models\PortfolioUserLu');
+    $portfolio_user_lu_model->delete_by_id( $portfolio_user_lu_id );
+
+    return $this->api_response([ 'portfolio_user_lu_id' => $portfolio_user_lu_id ]);
   }
 
   //
