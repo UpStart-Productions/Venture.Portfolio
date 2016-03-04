@@ -1,11 +1,16 @@
 //
 // Artifacts - View
 //
-app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location)
+app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location, $rootScope)
 {
   $scope.artifact = {}  
   $scope.portfolio = {}
   $scope.artifacts = []
+  
+  // Listen for emits
+  $rootScope.$on('delete_artifact', function(event, data) {
+    $http.post('/api/artifacts/delete/' + $routeParams.section + '?account_id=' + site.account_id, {})
+  });  
   
   // Create new artifact
   $scope.create_new = function ()
@@ -18,16 +23,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location)
   
   // Get data 
   $scope.get_artifact = function()
-  {
-    $scope.pdfURL = '/app/PSOTrainingSchedule.pdf';
-    
-    $scope.documents = [
-      { docType: 'video', docURL: 'https://www.youtube.com/embed/pQu3dufotPM?rel=0' },
-      { docType: 'pdf', docURL: 'http://5c2cabd466efc6790a0a-6728e7c952118b70f16620a9fc754159.r37.cf1.rackcdn.com/cms/PSO_Training_Schedule_3247.pdf' },
-      { docType: 'pdf', docURL: '/app/PSOTrainingSchedule.pdf' },
-      { docType: 'image', docURL: '/app/mac.png' }
-    ];
-    
+  {    
     // Load the portfilio
     $http.get('/api/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
@@ -41,7 +37,12 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location)
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/artifacts/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;      
-    });    
+    });   
+    
+    // Load the artifact media
+    $http.get('/api/artifacts/get_media/' + $routeParams.section + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
+      $scope.artifact_documents = json.data;      
+    });     
   }
 
   // Load page data
@@ -51,14 +52,22 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location)
 //
 // Artifacts - Add / Edit
 //
-app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $location, Upload)
+app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $location, Upload, toaster, $timeout)
 {
-  $scope.standards = [];
+  $scope.standards = []
+  $scope.competencies = []  
   $scope.artifact = {}  
   $scope.portfolio = {}
   $scope.artifacts = []
   $scope.artifact_documents = []   
-  $scope.uploading_files = [];
+  $scope.uploading_files = []
+  $scope.competencies_list = []
+  $scope.selected_competency = 0;
+    
+  // Watch for file drag and drop
+  $scope.$watch('files', function () {
+    $scope.uploadFiles($scope.files);
+  });      
     
   // For multiple files:
   $scope.uploadFiles = function (files) 
@@ -81,7 +90,8 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
         {          
           // Add send AJAX request to server to store this.
           $http.post('/api/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.section }).success(function (json) {
-            $scope.load_documents();
+            toaster.pop({ type: 'success', body: 'Saved.', toasterId: 'toaster-activity' });            
+            $scope.load_documents();        
           });
           
           $scope.uploading_files.splice(resp.config.index, 1);
@@ -100,9 +110,72 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   // Auto save
   $scope.save = function ()
   {
+    // Add in the Competencies
+    $scope.artifact.Competencies = [];
+    
+    for(var i in $scope.competencies_list)
+    {
+      $scope.artifact.Competencies.push($scope.competencies_list[i].CompetenciesId);
+    }
+    
+    // Send ajax call to the server
     $http.post('/api/artifacts/update/' + $routeParams.section + '?account_id=' + site.account_id, $scope.artifact).success(function (json) {
-      //console.log(json);
+      toaster.pop({ type: 'success', body: 'Saved.', toasterId: 'toaster-activity' });
     });
+  }
+  
+  // Add competency
+  $scope.save_competency = function (row)
+  {    
+    if(! $scope.selected_competency)
+    {
+      return false;
+    }
+    
+    $scope.competencies_list.push({ CompetenciesTitle: $scope.selected_competency.CompetenciesTitle, CompetenciesId: $scope.selected_competency.CompetenciesId });
+    
+    $scope.save();
+  }
+  
+  // Delete Document
+  $scope.delete_document = function (index, row)
+  {
+    $scope.artifact_documents.splice(index, 1);
+
+    $http.post('/api/artifactmedialu/delete/' + row.ArtifactMediaLuId + '?account_id=' + site.account_id).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Saved.', toasterId: 'toaster-activity' });      
+    });  
+  }
+
+  // Delete competency
+  $scope.delete_competency = function (index)
+  {
+    $scope.competencies_list.splice(index, 1);
+    $scope.save();    
+  }
+  
+  // Custom filter for competencies
+  $scope.filter_competencies = function() 
+  {
+    return function(row) 
+    {
+      for(var i in $scope.competencies_list)
+      {
+        if($scope.competencies_list[i].CompetenciesId == row.CompetenciesId)
+        {
+          return false;
+        }
+      }
+            
+      return true;
+    };
+  };  
+  
+  // Standard change.
+  $scope.standard_change = function ()
+  {
+    $scope.competencies_list = [];
+    $scope.save();
   }
   
   // Load the page data.
@@ -110,8 +183,12 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   {
     // Get standards
     $http.get('/api/standards' + '?order=StandardsTitle&account_id=' + site.account_id).success(function (json) {
-      $scope.standards = json.data;
-      //$scope.fields.ArtifactsStandardId = $scope.standards[0].StandardsId;      
+      $scope.standards = json.data;      
+    });
+    
+    // Get competencies
+    $http.get('/api/competencies?order=CompetenciesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
+      $scope.competencies = json.data;
     });
     
     // Load the portfilio
@@ -127,7 +204,19 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/artifacts/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;      
-    });    
+    });
+    
+    // Load the competencies assigned to this page.
+    $http.get('/api/artifactscompetlu?order=CompetenciesTitle&sort=asc&col_ArtifactsCompetLuArtifactId=' + $routeParams.section + '&account_id=' + site.account_id).success(function (json) {
+      
+      $scope.competencies_list = [];
+      
+      for(var i in json.data)
+      {
+        $scope.competencies_list.push({ CompetenciesTitle: json.data[i].CompetenciesTitle, CompetenciesId: json.data[i].CompetenciesId });        
+      }
+            
+    });        
   }
   
   // Load documents

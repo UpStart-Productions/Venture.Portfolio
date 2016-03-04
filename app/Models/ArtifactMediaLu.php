@@ -19,6 +19,22 @@ class ArtifactMediaLu extends \App\Library\Model
   }
   
   //
+  // Delete by id
+  //
+  public function delete_by_id($id)
+  {
+    $obj = $this->get_by_id($id);
+    
+    // Do this first just to make sure there are no errors after.
+    $rt = parent::delete_by_id($id);
+    
+    // Delete media
+    $this->media_model->delete_by_id($obj['ArtifactMediaLuMediaId']);
+    
+    return $rt;
+  }
+  
+  //
   // Format get.
   //
   public function _format_get(&$data)

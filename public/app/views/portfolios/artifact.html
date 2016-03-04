@@ -65,7 +65,7 @@
 
             <!-- Additional Information -->
             <h2 class="text-info">Additional Information</h2>
-            <p>Bacon ipsum dolor amet t-bone picanha cow, bresaola ham hock short loin pork chop. Turducken ham ribeye hamburger corned beef salami picanha pig turkey filet mignon pork belly shank kevin tenderloin cupim. Picanha boudin flank cow fatback corned beef beef ribs pork chop pork loin short loin rump ham.</p>
+            <p ng-bind-html="artifact.ArtifactsBody"></p>
 
             <div class="hr-line-dashed"></div>
 
@@ -73,10 +73,10 @@
 
             <h2 class="text-info">Documentation</h2>
 
-            <div ng-repeat="doc in documents track by $index">
+            <div ng-repeat="row in artifact_documents">
               <div class="ibox float-e-margins">
                 <div class="ibox-content artifact-document">
-                  <div ng-include="'app/views/common/templates/document-types/' + doc.docType + '.html'" ng-init=""></div>
+                  <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
                 </div>
               </div>
             </div>

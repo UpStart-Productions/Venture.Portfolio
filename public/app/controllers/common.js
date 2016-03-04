@@ -6,7 +6,15 @@
 // ModalDeleteCtrl - Controller for delete modal window
 //
 app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
-{
+{  
+  // Delete
+  $scope.delete = function () 
+  {
+    $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id }); 
+    $uibModalInstance.close();    
+  }
+  
+  // Open
   $scope.open = function ( item_type, item_id ) {
     $scope.item_obj = {
       item_type: item_type,

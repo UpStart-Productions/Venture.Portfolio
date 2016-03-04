@@ -45,7 +45,6 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::post('portfolios/create', 'Portfolios@create');
   Route::get('portfolios', 'Portfolios@get');
   Route::get('portfolios/{id}', 'Portfolios@id');
-  
   Route::post('portfolios/assign_user_to_portfolio', 'Portfolios@assign_user_to_portfolio');
   Route::post('portfolios/remove_user_from_portfolio', 'Portfolios@remove_user_from_portfolio');
 
@@ -75,6 +74,13 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::get('competencies', 'Competencies@get');
   Route::post('competencies/update/{id}', 'Competencies@update');   
   Route::post('competencies/delete/{id}', 'Competencies@delete'); 
+
+  // api/v1/artifactscompetlu
+  Route::get('artifactscompetlu', 'ArtifactsCompetLu@get');
+  
+  // api/v1/artifactmedialu
+  Route::get('artifactmedialu', 'ArtifactMediaLu@get');    
+  Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');  
   
   // api/v1/media
   Route::get('media/file/{id}/{name}', 'Media@file');  
@@ -151,6 +157,13 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::post('competencies/create', 'Competencies@create');
   Route::post('competencies/delete/{id}', 'Competencies@delete'); 
   
+  // api/artifactscompetlu
+  Route::get('artifactscompetlu', 'ArtifactsCompetLu@get');  
+
+  // api/artifactmedialu
+  Route::get('artifactmedialu', 'ArtifactMediaLu@get');    
+  Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');
+    
   // api/media
   Route::get('media/file/{id}/{name}', 'Media@file');
   Route::post('media/upload_file/{type}', 'Media@upload_file');         
