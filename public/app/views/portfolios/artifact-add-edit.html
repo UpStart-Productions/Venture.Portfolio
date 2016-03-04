@@ -1,3 +1,6 @@
+
+
+
 <div id="" class="gray-bg outlook" fit-height>
 
   <div class="row wrapper border-bottom white-bg page-heading">
@@ -45,7 +48,7 @@
           <div class="form-group">
             <div class="col-sm-12">
               <h2 class="text-info">Title</h2>
-              <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-change="save()" />
+              <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
             </div>
           </div>
           </div>
@@ -58,32 +61,65 @@
             <!-- Select Standard -->
             <div class="form-group">
               <label>Standard</label>
-              <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="save()"></select>
+              <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
             </div>
 
             <!-- Competencies Addressed by this Artifact -->
             <div class="form-group">
               <label>Competencies Addressed</label>
-              <select id="standard" class="form-control" placeholder="Select a standard">
-                <option value="" selected>SEP1K1: Purposes of programs for individuals with exceptional learning needs</option>
-                <option value="">SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities</option>
-                <option value="">DBI1K1: Definition of deafblindness</option>
+              <select id="standard" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()">
+                <option value="">Select Competency....</option>
               </select>
             </div>
 
             <!-- Selected Compentencies Show Up Here -->
 
             <!-- Selected Competencies Repeater -->
-            <div class="m-b">
-              <a href="" title="Remove this competency" class="fa fa-close text-danger"></a> SEP1K2: Basic educational terminology regarding individuals with exceptional learning needs, programs, roles, and instructional activities
-            </div>
-            <div>
-              <a href="" title="Remove this competency" class="fa fa-close text-danger"></a> DBI1K1: Definition of deafblindness
+            <div class="m-b" ng-repeat="row in competencies_list">
+              <a href="" title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row)"></a>
+              <span ng-bind="row.CompetenciesTitle"></span>
             </div>
             <!-- End Competencies List -->
             <div class="clearfix"></div>
 
             <div class="hr-line-dashed"></div>
+
+
+
+
+
+
+
+<!-- Jeff, you should delete this when you do real styling -->
+<style>
+  
+  
+  
+.button {
+    -moz-appearance: button;
+    /* Firefox */
+    -webkit-appearance: button;
+    /* Safari and Chrome */
+    padding: 10px;
+    margin: 10px;
+    width: 70px;
+}
+.drop-box {
+    background: #F8F8F8;
+    border: 5px dashed #DDD;
+    width: 200px;
+    height: 65px;
+    text-align: center;
+    padding-top: 25px;
+    margin: 10px;
+}
+.dragover {
+    border: 5px dashed blue;
+}  
+  
+  
+  
+</style>
 
 
             
@@ -97,7 +133,18 @@
                   (<span ng-bind="row.progress"></span>%)
                 </li>
               </ul>
+
+
+              Drop File:
+              <div ngf-drop ngf-select ng-model="files" class="drop-box" 
+                  ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
+                  accept="image/*,application/pdf" 
+                  ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>
+              <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
+
             </div>
+
+
 
 
 
@@ -108,7 +155,7 @@
 
             <!-- Additional Information -->
             <h2 class="text-info">Additional Information</h2>
-            <text-angular ng-model="htmlVariable" placeholder="Additional information"></text-angular>
+            <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
 
             <!-- Artifact Asset (Files, Videos, etc.) Column -->
             <h2 class="text-info">Documentation</h2>
@@ -118,8 +165,8 @@
             <div ng-repeat="row in artifact_documents">
               <div class="ibox float-e-margins">
                 <div class="ibox-content artifact-document">
-                  <button class="btn btn-sm btn-danger"><i class="fa fa-close"></i> Delete Documentation</button>
-                  <div ng-include="'app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
+                  <button class="btn btn-sm btn-danger" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
+                  <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
                 </div>
               </div>
             </div>

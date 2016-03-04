@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Storage;
+
 class Media extends \App\Library\Model
 {
   //
@@ -28,6 +30,17 @@ class Media extends \App\Library\Model
         break;        
       }
     }
+  }
+  
+  //
+  // Delete by id.
+  //
+  public function delete_by_id($id)
+  {
+    $obj = $this->get_by_id($id);
+    $rt = parent::delete_by_id($id);
+    Storage::delete($obj['MediaPath']);
+    return $rt;
   }
 }
 
