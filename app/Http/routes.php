@@ -132,9 +132,14 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::get('portfolios/remove_user_from_portfolio/{portfolio_user_lu_id}', 'Portfolios@remove_user_from_portfolio');
   
   // api/artifacts
+  // Get all artifacts
   Route::get('artifacts', 'Artifacts@get');  
+  // Get one artifact by id
   Route::get('artifacts/{id}', 'Artifacts@id');
+  // Get all artifacts for a standard
   Route::get('artifacts/get_artifacts_for_standard/{portfolioid}/{standardid}', 'Artifacts@get_artifacts_for_standard');
+  // Navigate to a specific artifact from somewhere else
+
   Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');  
   Route::post('artifacts/add_media', 'Artifacts@add_media');       
   Route::post('artifacts/create', 'Artifacts@create'); 

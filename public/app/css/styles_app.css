@@ -97,6 +97,10 @@ fieldset[disabled] .btn-gray.active {
   background-color: #fffbcc !important;
 }
 
+.clickable {
+  cursor: pointer;
+}
+
 /***** SOME MESSAGES BOX STYLES *****/
 .message-recipients-container {
   background-color: #2f4050;

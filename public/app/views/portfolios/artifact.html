@@ -1,55 +1,36 @@
-<div id="" class="gray-bg outlook" fit-height ng-controller="ArtifactCtrl">
-
-  <div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-      <h2><span ng-bind="standard.StandardsTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
-      <ol class="breadcrumb">
-        <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
-        <li><span ng-bind="standard.StandardsTitle"></span></li>
-        <li class="active"><strong ng-bind="artifact.ArtifactsTitle"></strong></li>
-      </ol>
-    </div>
-
-    <div class="col-lg-2">
-      <a href="" class="btn btn-outline btn-primary m-t-md" ng-click="create_new()">Create new Artifact</a>
-    </div>
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2><span ng-bind="standard.StandardsTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
+    <ol class="breadcrumb">
+      <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
+      <li><span ng-bind="standard.StandardsTitle"></span></li>
+      <li class="active"><strong ng-bind="artifact.ArtifactsTitle"></strong></li>
+    </ol>
   </div>
 
-  <div class="fh-breadcrumb">
+  <div class="col-lg-2">
+    <a href class="btn btn-outline btn-primary m-t-md" ng-click="create_new()">Create new Artifact</a>
+  </div>
+</div>
 
-    <!-- Artifacts for this Standard show up here in this column -->
-    <div class="fh-column">
+  <div class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
 
-      <!-- Existing artifact column -->
-      <div class="full-height-scroll" full-scroll>
-        <ul class="list-group elements-list">
-          <li class="list-group-item active" ng-repeat="row in artifacts">
-            <a ng-href="/portfolios/artifact/{{ row.ArtifactsPortfolioId }}/{{ row.ArtifactsId }}">
-              <small class="pull-right text-muted" am-time-ago="row.ArtifactsCreatedAt | dateToISO"></small>
-              <strong ng-bind="row.ArtifactsTitle"></strong>
-              <p class="m-t-sm">
-                <div ng-repeat="row2 in row.Competencies"><small ng-bind="row2.CompetenciesTitle"></small></div>
-              </p>
-            </a>
-          </li>
-        </ul>
+      <!-- Artifacts for this Standard show up here in this column -->
+      <div class="col-sm-3">
+        <div ng-include="'app/views/common/templates/tpl-artifact-column.html'"></div>
       </div>
 
-    </div>
-
-    <!-- Artifact content shows up here in this column -->
-    <div class="full-height">
-      <div class="full-height-scroll white-bg border-left" full-scroll>
+      <!-- Artifact content shows up here in this column -->
+      <div class="col-sm-9 border-left">
         <div class="element-detail-box">
 
           <!-- Artifact Title -->
-          <div class="col-sm-12">
-            <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
-            <div class="col-sm-4 btn-group">
-              <a href="/portfolios/artifact-edit/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary btn-sm"><i class="fa fa-wrench"></i> Edit</a>
-              <a href="#" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> Download PDF</a>
-              <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('artifact', 1)" class="btn btn-danger btn-sm"><i class="fa fa-close"></i> Delete</a>
-            </div>
+          <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
+
+          <div class="col-sm-4 btn-group">
+            <a href="/portfolios/artifact-edit/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-white btn-sm"><i class="fa fa-wrench"></i> Edit</a>
+            <a href="#" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> PDF</a>
+            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('artifact', 1)" class="btn btn-danger btn-sm"><i class="fa fa-close"></i> Delete</a>
           </div>
           <div class="clearfix"></div>
           <div class="hr-line-dashed"></div>
@@ -137,6 +118,4 @@
 
         </div>
       </div>
-    </div>
-  </div> <!-- End fh-breadcrumb -->
-</div>
+  </div>

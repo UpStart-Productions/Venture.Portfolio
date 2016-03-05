@@ -6,6 +6,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   $scope.artifact = {}  
   $scope.portfolio = {}
   $scope.artifacts = []
+  $scope.selected_artifact = null;
   
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {
@@ -21,8 +22,8 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
     });
   }
   
-  // Get data 
-  $scope.get_artifact = function()
+  // Get artifacts for standard
+  $scope.get_artifacts = function()
   {    
     // Load the portfolio data
     $http.get('/api/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
@@ -36,22 +37,31 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
 
     // Load the artifacts for the standard page.
     $http.get('/api/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
-      $scope.artifacts = json.data;      
+      $scope.artifacts = json.data;
+
+      // Load up the first artifact in the list for this standard
+      $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
+      $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
     });
+  }
+
+  $scope.get_artifact = function( artifact_id )
+  {
+    $scope.selected_artifact = artifact_id;
     
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
-    $http.get('/api/artifacts/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;      
     });   
     
     // Load the artifact media
-    $http.get('/api/artifacts/get_media/' + $routeParams.section + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/artifacts/get_media/' + artifact_id + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;      
     });     
   }
 
   // Load page data
-  $scope.get_artifact();
+  $scope.get_artifacts();
 });
 
 //
