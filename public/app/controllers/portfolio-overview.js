@@ -14,6 +14,8 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $http, $routeParams)
     $http.get('/api/portfolios/get_portfolio_menu/' + $routeParams.portfolio_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio_data = json.data;
     });
+
+    $scope.portfolio_id = $routeParams.portfolio_id;
   }
 
   $scope.get_portfolio_data();

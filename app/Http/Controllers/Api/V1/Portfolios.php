@@ -17,6 +17,27 @@ class Portfolios extends \App\Library\ApiController
   public $validation_message = [];
 
   //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->Portfolios_model = App::make('App\Models\Portfolios');
+  }
+
+  //
+  // Get one portfolio by id.
+  //
+  public function id($id)
+  {
+    $portfolio = $this->Portfolios_model->get_by_id( $id );
+
+    return $this->api_response( $portfolio );
+  }
+
+  //
   // Create new portfolio for candidate
   //
   public function create()
@@ -38,6 +59,9 @@ class Portfolios extends \App\Library\ApiController
         'PortfoliosCreatedAt' => date('Y-m-d G:i:s')
       ]);
       $new_portfolio = true;
+
+      // TODO: Send email to candidate notifying them that a
+      // portfolio has been created for them.  Also, add notification to their acct.
     }
 
     return $this->api_response([ 'new_portfolio' => $new_portfolio ]);
@@ -68,6 +92,9 @@ class Portfolios extends \App\Library\ApiController
         'PortfolioUserLuCreatedAt' => date('Y-m-d G:i:s')
       ]);
       $new_assignment = true;
+
+      // TODO: Send email to mentor/reviewer notifying them that they
+      // have been assigned to the candidate.  Also, add notification to their acct.
     }
 
     return $this->api_response([ 'new_assignment' => $new_assignment ]);

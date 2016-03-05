@@ -79,7 +79,7 @@ class Artifacts extends \App\Library\Model
   }
 
   //
-  // Artifacts for Competency
+  // Artifact for Competency
   //
   public function get_artifact_for_competency( $comp_id, $portfolio_id )
   {

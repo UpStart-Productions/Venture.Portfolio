@@ -44,6 +44,20 @@ class Artifacts extends \App\Library\ApiController
     // Return happy.
     return $this->api_response([ 'Id' => $id ]);
   }
+
+  //
+  // Get artifacts for standard
+  //
+  public function get_artifacts_for_standard( $portfolioid, $standardid )
+  {
+    $artifact_model = App::make('App\Models\Artifacts');
+    $artifact_model->set_col( 'ArtifactsStandardId', $standardid );
+    $artifact_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
+    $artifacts = $artifact_model->get();
+
+    return $this->api_response( $artifacts );
+  }
+
 }
 
 /* End File */

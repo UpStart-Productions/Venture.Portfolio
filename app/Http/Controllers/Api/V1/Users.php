@@ -71,13 +71,6 @@ class Users extends \App\Library\ApiController
   //
   public function id($id)
   {
-    /*
-    $users_model = App::make('App\Models\Users');
-    $users_model->set_col( 'UsersId', Auth::user()->UsersId );
-    $users_model->set_col( 'UsersId', $id );
-    $user = $users_model->get();
-    return $this->api_response( $user[0] );
-    */
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     $accounts_model = App::make('App\Models\Accounts');
 

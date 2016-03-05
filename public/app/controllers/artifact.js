@@ -24,13 +24,18 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   // Get data 
   $scope.get_artifact = function()
   {    
-    // Load the portfilio
+    // Load the portfolio data
     $http.get('/api/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
     });
     
-    // Load the artifacts
-    $http.get('/api/artifacts' + '?account_id=' + site.account_id).success(function (json) {
+    // Load the standard data
+    $http.get('/api/standards/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
+      $scope.standard = json.data;
+    });
+
+    // Load the artifacts for the standard page.
+    $http.get('/api/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifacts = json.data;      
     });
     

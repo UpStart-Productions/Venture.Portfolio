@@ -52,6 +52,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   Route::get('artifacts', 'Artifacts@get');
   Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');
   Route::get('artifacts/{id}', 'Artifacts@id');
+  Route::get('artifacts/get_artifacts_for_standard/{portfolioid}/{standardid}', 'Artifacts@get_artifacts_for_standard');
   Route::post('artifacts/add_media', 'Artifacts@add_media');  
   Route::post('artifacts/create', 'Artifacts@create'); 
   Route::post('artifacts/update/{id}', 'Artifacts@update');  
@@ -65,6 +66,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/standards
   Route::get('standards', 'Standards@get');
+  Route::get('standards/{id}', 'Standards@id');
   Route::post('standards/update/{id}', 'Standards@update');  
   Route::post('standards/create', 'Standards@create'); 
   Route::post('standards/delete/{id}', 'Standards@delete');
@@ -119,12 +121,12 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::post('ptypes/remove_user_from_ptype', 'PTypes@remove_user_from_ptype');
 
   // api/portfolios
+  Route::get('portfolios/{id}', 'Portfolios@id');
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
   Route::post('portfolios/create', 'Portfolios@create');
   Route::get('portfolios', 'Portfolios@get');
-  Route::get('portfolios/{id}', 'Portfolios@id');
 
   Route::post('portfolios/assign_user_to_portfolio', 'Portfolios@assign_user_to_portfolio');
   Route::get('portfolios/remove_user_from_portfolio/{portfolio_user_lu_id}', 'Portfolios@remove_user_from_portfolio');
@@ -132,6 +134,7 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');  
   Route::get('artifacts/{id}', 'Artifacts@id');
+  Route::get('artifacts/get_artifacts_for_standard/{portfolioid}/{standardid}', 'Artifacts@get_artifacts_for_standard');
   Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');  
   Route::post('artifacts/add_media', 'Artifacts@add_media');       
   Route::post('artifacts/create', 'Artifacts@create'); 
@@ -146,6 +149,7 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
 
   // api/v1/standards
   Route::get('standards', 'Standards@get');
+  Route::get('standards/{id}', 'Standards@id');
   Route::post('standards/update/{id}', 'Standards@update');
   Route::post('standards/create', 'Standards@create');
   Route::post('standards/delete/{id}', 'Standards@delete');  

@@ -12,27 +12,46 @@ use App\Helpers\HelpersPortfolio;
 
 class Standards extends \App\Library\ApiController
 {
-	public $validation_create = [
-    'StandardsTitle' => 'required'	
-	];
-	
-	public $validation_update = [
-    'StandardsTitle' => 'required' 	
-	];
-	
-	public $validation_message = []; 
+  public $validation_create = [
+  'StandardsTitle' => 'required'
+  ];
 
-    public function get_standards_with_competencies( $id )
-    {
-      $standards_model = App::make('App\Models\Standards');
-      $data = $standards_model->get_standards_with_competencies( $id );
+  public $validation_update = [
+  'StandardsTitle' => 'required'
+  ];
 
-      return $this->api_response($data);
-    }
+  public $validation_message = [];
 
-    private function check_competency_completion( $competency_id )
-    {
-    }
+  //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->Standards_model = App::make('App\Models\Standards');
+  }
+
+  //
+  // Get a standard by id
+  //
+  public function id( $id )
+  {
+    $data = $this->Standards_model->get_by_id( $id );
+    return $this->api_response($data);
+  }
+
+  public function get_standards_with_competencies( $id )
+  {
+    $data = $this->Standards_model->get_standards_with_competencies( $id );
+
+    return $this->api_response($data);
+  }
+
+  private function check_competency_completion( $competency_id )
+  {
+  }
 }
 
 /* End File */

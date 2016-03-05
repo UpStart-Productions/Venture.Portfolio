@@ -58,6 +58,9 @@ class PTypes extends \App\Library\ApiController
         'PTypeUserLuCreatedAt' => date('Y-m-d G:i:s')
       ]);
       $new_select_entry = true;
+
+      // TODO: Send email to mentor/reviewer notifying them that they
+      // have been added to the ptype.  Also, add notification to their acct.
     }
 
     return $this->api_response([ 'new_select_entry' => $new_select_entry ]);
