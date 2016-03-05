@@ -2,7 +2,7 @@
   <div class="col-lg-10">
     <h2>Portfolio View: <span class="text-info">Intervener Certification</span></h2>
     <ol class="breadcrumb">
-      <li><a href="/portfolio-types/portfolio-manager">Portfolios</a></li>
+      <li><a href="/portfolio-types/portfolio-manager">Portfolio Manager</a></li>
       <li>View Portfolio</li>
     </ol>
   </div>
@@ -190,29 +190,7 @@
     <div class="col-sm-4">
       <div class="ibox">
         <div class="ibox-content">
-          <div class="row">
-            <h3 class="col-sm-6">Total Candidates: 100</h3>
-            <h3 class="text-info col-sm-6">Average Score: 86%</h3>
-          </div>
-          <p class="m-t">In progress (12)</p>
-          <div class="progress progress-mini">
-            <div style="width: 12%;" class="progress-bar progress-bar-info"></div>
-          </div>
-
-          <p class="m-t">Ready for review (78)</p>
-          <div class="progress progress-mini">
-            <div style="width: 78%;" class="progress-bar progress-bar-primary"></div>
-          </div>
-
-          <p class="m-t">In review (38)</p>
-          <div class="progress progress-mini">
-            <div style="width: 38%;" class="progress-bar progress-bar-warning"></div>
-          </div>
-
-          <p class="m-t">Scored (24)</p>
-          <div class="progress progress-mini">
-            <div style="width: 28%;" class="progress-bar progress-bar-success"></div>
-          </div>
+          <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-stats.html'" ng-controller="PortfolioTypeViewStatsCtrl" ng-init="get_ptype_stats( ptype_id )">
         </div>
       </div>
     </div>

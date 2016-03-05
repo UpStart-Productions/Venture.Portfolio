@@ -103,6 +103,17 @@ class PTypes extends \App\Library\ApiController
     return $this->api_response( $mentors );
   }
 
+  //
+  // Get PType stats
+  //
+  public function get_ptype_stats( $ptype_id )
+  {
+    $ptypes_model = App::make('App\Models\PTypes');
+    $data = $ptypes_model->get_ptype_stats( $ptype_id );
+
+    return $this->api_response( $data );
+  }
+
 }
 
 /* End File */

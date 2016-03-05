@@ -21,7 +21,7 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
           if ( json.data.new_portfolio === true )
           {
             $rootScope.$emit( 'close_modal' );
-            $rootScope.$emit( 'refresh_candidates' );
+            $rootScope.$emit( 'refresh_candidates', { ptypeid: ptype_id } );
 
             toaster.pop({ type: 'success', body: 'Candidate portfolios were added.', toasterId: 'toaster-activity' });
           } else {

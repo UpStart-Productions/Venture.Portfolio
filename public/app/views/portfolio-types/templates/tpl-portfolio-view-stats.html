@@ -1,0 +1,23 @@
+<div class="row">
+  <h3 class="col-sm-6">Candidates: {{ data.Candidates }}</h3>
+  <h3 class="text-info col-sm-6">Average Score: {{ data.AverageScore }}%</h3>
+</div>
+<p class="m-t">In progress ({{ data.InProgress }})</p>
+<div class="progress progress-mini">
+  <div style="width: {{ data.InProgressPercentage }}%;" class="progress-bar progress-bar-info"></div>
+</div>
+
+<p class="m-t">Ready for review ({{ data.ReadyForReview }})</p>
+<div class="progress progress-mini">
+  <div style="width: {{ data.ReadyForReviewPercentage }}%;" class="progress-bar progress-bar-primary"></div>
+</div>
+
+<p class="m-t">In review ({{ data.InReview }})</p>
+<div class="progress progress-mini">
+  <div style="width: {{ data.InReviewPercentage }}%;" class="progress-bar progress-bar-warning"></div>
+</div>
+
+<p class="m-t">Scored ({{ data.Scored }})</p>
+<div class="progress progress-mini">
+  <div style="width: {{ data.ScoredPercentage }}%;" class="progress-bar progress-bar-success"></div>
+</div>

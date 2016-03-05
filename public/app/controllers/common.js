@@ -7,6 +7,10 @@
 //
 app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 {  
+  // TODO: Figure out what kind of modal/template/Ctrl we need to
+  // accommodate DELETE and REMOVE.  Modal titles, messages, button labels
+  // are all going to be different.
+
   // Delete
   $scope.delete = function () 
   {
@@ -15,7 +19,7 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
   }
   
   // Open
-  $scope.open = function ( item_type, item_id ) {
+  $scope.open = function ( item_type, item_id, action ) {
     $scope.item_obj = {
       item_type: item_type,
       item_id: item_id
@@ -108,8 +112,9 @@ app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
 // ModalInstanceCtrl - General Modal Controller
 //
 app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
-  // For deleting
+  // For deleting and removing
   $scope.item_type = item_obj.item_type;
+  $scope.action = item_obj.action;
 
   // For users selection
   $scope.users = item_obj.users;

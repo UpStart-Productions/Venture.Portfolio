@@ -18,6 +18,7 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
       $scope.candidates = json.data;
       if ( json.data.length > 0 )
         $scope.has_candidates = true;
+        $rootScope.$emit('got_candidates');
     });
   }
 
@@ -61,4 +62,18 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
       $scope.get_reviewers();
     });
   }
+});
+
+app.controller('PortfolioTypeViewStatsCtrl', function ($scope, $http, $rootScope, $routeParams, toaster)
+{
+  $scope.get_ptype_stats = function( ptype_id )
+  {
+    $http.get( '/api/ptypes/get_ptype_stats/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+      $scope.data = json.data;
+    });
+  }
+
+  $rootScope.$on( 'refresh_candidates', function (event, args) {
+    $scope.get_ptype_stats( args.ptypeid );
+  });
 });
