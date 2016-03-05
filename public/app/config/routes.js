@@ -29,7 +29,7 @@ $routeProvider.
     controller: 'ArtifactCtrl'
   }).
 
-when('/portfolios/artifact/:portfolio/:section/:id', {
+when('/portfolios/artifact/:portfolio/:section/:artifactid', {
     templateUrl: '/app/views/portfolios/artifact.html',
     controller: 'ArtifactCtrl'
   }).

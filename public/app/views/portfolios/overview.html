@@ -35,7 +35,7 @@
                         'checkmark-empty': row.Completion == 'incomplete',
                         }
                       "><strong>{{ comp.Title }}</strong><br />
-                      <a href="portfolios/artifact/{{ comp.Artifact[0].ArtifactsId }}" ng-show="comp.Artifact[0]" title="View this artifact">In artifact {{ comp.Artifact[0].ArtifactsTitle }}</a>
+                      <a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ comp.Artifact[0].ArtifactsId }}" ng-show="comp.Artifact[0]" title="View this artifact">In artifact {{ comp.Artifact[0].ArtifactsTitle }}</a>
 
                       <a href="portfolios/artifact/{{ comp.Artifact[0].ArtifactsId }}" ng-hide="comp.Artifact[0]" title="Create artifact"><i class="fa fa-plus-circle"></i> Create an artifact</a>
 

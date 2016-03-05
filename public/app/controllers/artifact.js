@@ -40,8 +40,16 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
       $scope.artifacts = json.data;
 
       // Load up the first artifact in the list for this standard
-      $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
-      $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
+      // if we weren't passed an artifactid
+      // Load artifact data if we're passed an artifactid
+      if ( $routeParams.artifactid )
+      {
+        $scope.get_artifact( $routeParams.artifactid );
+        $scope.selected_artifact = $routeParams.artifactid;
+      } else {
+        $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
+        $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
+      }
     });
   }
 
