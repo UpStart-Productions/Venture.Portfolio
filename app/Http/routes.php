@@ -66,6 +66,8 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => [ 
   
   // api/v1/standards
   Route::get('standards', 'Standards@get');
+  // Get standards for ptype
+  Route::get('standards/get_standards/{ptypeid}', 'Standards@get_standards');
   Route::get('standards/{id}', 'Standards@id');
   Route::post('standards/update/{id}', 'Standards@update');  
   Route::post('standards/create', 'Standards@create'); 
@@ -121,8 +123,8 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
   Route::post('ptypes/remove_user_from_ptype', 'PTypes@remove_user_from_ptype');
 
   // api/portfolios
-  Route::get('portfolios/{id}', 'Portfolios@id');
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
+  Route::get('portfolios/{id}', 'Portfolios@id');
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
   Route::post('portfolios/create', 'Portfolios@create');
@@ -153,6 +155,8 @@ Route::group([ 'prefix' => 'api', 'namespace' => 'Api\V1', 'middleware' => [ 'we
 
   // api/v1/standards
   Route::get('standards', 'Standards@get');
+  // Get standards for ptype
+  Route::get('standards/get_standards/{ptype_id}', 'Standards@get_standards');
   Route::get('standards/{id}', 'Standards@id');
   Route::post('standards/update/{id}', 'Standards@update');
   Route::post('standards/create', 'Standards@create');

@@ -42,6 +42,14 @@ class Standards extends \App\Library\ApiController
     return $this->api_response($data);
   }
 
+  public function get_standards( $ptype_id )
+  {
+    $this->Standards_model->set_col( 'StandardsPTypesId', $ptype_id );
+    $this->Standards_model->set_order( 'StandardsOrder', 'ASC' );
+    $data = $this->Standards_model->get();
+    return $this->api_response($data);
+  }
+
   public function get_standards_with_competencies( $id )
   {
     $data = $this->Standards_model->get_standards_with_competencies( $id );

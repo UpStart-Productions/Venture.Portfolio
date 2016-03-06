@@ -13,6 +13,14 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
     $http.post('/api/artifacts/delete/' + $routeParams.section + '?account_id=' + site.account_id, {})
   });  
   
+  // Get standards
+  $scope.get_standards = function( ptypeid )
+  {
+    $http.get('/api/standards/get_standards/' + ptypeid + '?account_id=' + site.account_id).success(function (json) {
+      $scope.standards = json.data;
+    });
+  }
+
   // Create new artifact
   $scope.create_new = function ()
   {
@@ -28,6 +36,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
     // Load the portfolio data
     $http.get('/api/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
+      $scope.get_standards( $scope.portfolio.PortfoliosPTypeId );
     });
     
     // Load the standard data

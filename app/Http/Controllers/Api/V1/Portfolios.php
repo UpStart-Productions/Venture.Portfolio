@@ -116,10 +116,9 @@ class Portfolios extends \App\Library\ApiController
   //
   public function get_portfolios_for_dashboard()
   {
-    $portfolio_model = App::make('App\Models\Portfolios');
-    $portfolio_model->set_col('PortfoliosAccountId', Auth::user()->AccountsId);
-    $portfolio_model->set_col('PortfoliosUserId', Auth::user()->UsersId);
-    $portfolios_array = $portfolio_model->get();
+    $this->Portfolios_model->set_col('PortfoliosAccountId', Auth::user()->AccountsId);
+    $this->Portfolios_model->set_col('PortfoliosUserId', Auth::user()->UsersId);
+    $portfolios_array = $this->Portfolios_model->get();
 
     return $this->api_response( $portfolios_array );
   }
@@ -129,8 +128,7 @@ class Portfolios extends \App\Library\ApiController
   //
   public function get_portfolio_menu( $portfolio_id )
   {
-    $portfolio_model = App::make('App\Models\Portfolios');
-    $portfolio_menu = $portfolio_model->calculate_portfolio_progress( $portfolio_id );
+    $portfolio_menu = $this->Portfolios_model->calculate_portfolio_progress( $portfolio_id );
 
     // What if we have no standards or competencies?
     if ( $portfolio_menu === false )

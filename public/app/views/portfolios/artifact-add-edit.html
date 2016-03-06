@@ -10,7 +10,8 @@
   </div>
 
   <div class="col-lg-2 m-t-lg">
-    <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
+    <a href ng-click="cancel()" class="btn btn-white">Cancel</a>
+    <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsStandardId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
   </div>
 </div>
 

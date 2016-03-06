@@ -154,6 +154,11 @@ fieldset[disabled] .btn-gray.active {
   padding-top: 25px;
   border-radius: 12px;
 }
+
+.file-drop-list {
+
+}
+
 .dragover {
   border: 5px dashed #1ab394;
 }

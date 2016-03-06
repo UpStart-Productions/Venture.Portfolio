@@ -129,11 +129,6 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   // Load the page data.
   $scope.load_data = function ()
   {
-    // Get standards
-    $http.get('/api/standards' + '?order=StandardsOrder&account_id=' + site.account_id).success(function (json) {
-      $scope.standards = json.data;
-    });
-
     // Get competencies
     $http.get('/api/competencies?order=CompetenciesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
       $scope.competencies = json.data;
@@ -142,6 +137,10 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     // Load the portfilio
     $http.get('/api/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
+
+      $http.get('/api/standards/get_standards/' + $scope.portfolio.PortfoliosPTypeId + '?account_id=' + site.account_id).success(function (json) {
+        $scope.standards = json.data;
+      });
     });
 
     // Load the artifacts
@@ -174,6 +173,11 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     $http.get('/api/artifacts/get_media/' + $routeParams.section + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;
     });
+  }
+
+  $scope.cancel = function()
+  {
+    window.history.back();
   }
 
   // Load data.
