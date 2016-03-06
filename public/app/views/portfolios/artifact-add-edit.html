@@ -58,7 +58,7 @@
 
           <!-- Selected Competencies Repeater -->
           <div class="m-b" ng-repeat="row in competencies_list">
-            <a href="" title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row)"></a>
+            <a href title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row)"></a>
             <span ng-bind="row.CompetenciesTitle"></span>
           </div>
           <!-- End Competencies List -->
@@ -86,14 +86,17 @@
           <!-- End Documentation Asset Repeater -->
 
           <div>
-            <ul>
-              <li ng-repeat="row in uploading_files">
-                <span ng-bind="row.name"></span>
-                (<span ng-bind="row.progress"></span>%)
-              </li>
-            </ul>
+            <div class="file-drop-list" ng-repeat="row in uploading_files">
+              <div class="col-sm-4"><strong ng-bind="row.name"></strong></div>
+              <div class="col-sm-4">
+                <div class="progress progress-mini">
+                  <div style="width: {{ row.progress }}%;" class="progress-bar progress-bar-primary"></div>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </div>
 
-            <div ngf-drop ngf-select ng-model="files" class="col-sm-12 file-drop-zone"
+            <div ngf-drop ngf-select ng-model="files" class="col-sm-12 m-t file-drop-zone"
                 ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
                 accept="image/*,application/pdf"
                 ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>

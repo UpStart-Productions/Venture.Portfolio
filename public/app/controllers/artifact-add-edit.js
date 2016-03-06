@@ -24,7 +24,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     // Loop through the files and upload them.
     if(files && files.length)
     {
-      for(var i = 0; i < files.length; i++)
+      for( var i = 0; i < files.length; i++ )
       {
         // Add to the list of files we are uploading in the UI.
         files[i].progress = 0;
@@ -39,18 +39,16 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
         {
           // Add send AJAX request to server to store this.
           $http.post('/api/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.section }).success(function (json) {
-            toaster.pop({ type: 'success', body: 'Saved.', toasterId: 'toaster-activity' });
+            toaster.pop({ type: 'success', body: 'Document uploaded.', toasterId: 'toaster-activity' });
             $scope.load_documents();
           });
-
           $scope.uploading_files.splice(resp.config.index, 1);
         }, function (resp)
         {
-          console.log('Error status: ' + resp.status);
+          console.log(resp);
         }, function (evt)
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
-          console.log(progressPercentage);
           $scope.uploading_files[evt.config.index].progress = progressPercentage;
         });
       }
@@ -93,7 +91,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     $scope.artifact_documents.splice(index, 1);
 
     $http.post('/api/artifactmedialu/delete/' + row.ArtifactMediaLuId + '?account_id=' + site.account_id).success(function (json) {
-      toaster.pop({ type: 'success', body: 'Saved.', toasterId: 'toaster-activity' });
+      toaster.pop({ type: 'danger', body: 'Document removed.', toasterId: 'toaster-activity' });
     });
   }
 
@@ -132,7 +130,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   $scope.load_data = function ()
   {
     // Get standards
-    $http.get('/api/standards' + '?order=StandardsTitle&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/standards' + '?order=StandardsOrder&account_id=' + site.account_id).success(function (json) {
       $scope.standards = json.data;
     });
 

@@ -50,6 +50,10 @@
       <script src="/app/bower/angular/angular-animate.min.js"></script>
 
     <!-- Plugins -->
+      <!-- ng-file-upload -->
+      <script src="/app/bower/ng-file-upload-shim/ng-file-upload-shim.min.js"></script>
+      <script src="/app/bower/ng-file-upload/ng-file-upload.min.js"></script>
+
       <!-- Plugin for the side menu : may be optional (http://mm.onokumus.com/) -->
       <script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>
 
@@ -70,9 +74,6 @@
       <script src="/app/plugins/textAngular/textAngular-sanitize.min.js"></script>
       <script src="/app/plugins/textAngular/textAngular.min.js"></script>
 
-      <!-- Dragon drop file uploader -->
-      <script src="/app/plugins/dropzone/dropzone_new.js"></script>
-
       <!-- We all know who this is -->
       <script src="/app/plugins/moment/moment.min.js"></script>
 
@@ -82,10 +83,6 @@
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
-      
-      <!-- ng-file-upload -->      
-      <script src="/app/bower/ng-file-upload-shim/ng-file-upload-shim.min.js"></script>
-      <script src="/app/bower/ng-file-upload/ng-file-upload.min.js"></script>      
 
     <!-- App config files -->
       <script src="/app/config/app.js"></script>
