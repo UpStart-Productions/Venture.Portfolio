@@ -122,6 +122,7 @@
       <script src="/app/controllers/users-select-assign.js"></script>
       <script src="/app/controllers/custom-questions.js"></script>
       <script src="/app/controllers/artifact.js"></script>
+      <script src="/app/controllers/artifact-add-edit.js"></script>
 
     <!-- Custom jQuery stuff -->
       <script src="/app/jquery/app-jquery.js"></script>

@@ -1,236 +1,191 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
+    <ol class="breadcrumb">
+      <li>Portfolios</li>
+      <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
+      <li class="active"><a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}"><strong ng-bind="artifact.ArtifactsTitle"></strong></a></li>
+    </ol>
 
-
-
-<div id="" class="gray-bg outlook" fit-height>
-
-  <div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-      <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
-      <ol class="breadcrumb">
-        <li>Portfolios</li>
-        <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
-        <li class="active"><a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}"><strong ng-bind="artifact.ArtifactsTitle"></strong></a></li>
-      </ol>
-
-    </div>
-
-    <div class="col-lg-2 m-t-lg">
-      <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
-    </div>
   </div>
 
-  <div class="fh-breadcrumb">
+  <div class="col-lg-2 m-t-lg">
+    <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
+  </div>
+</div>
 
-    <!-- Artifacts for this Standard show up here in this column -->
-    <div class="fh-column">
-      <div class="full-height-scroll" full-scroll>
-        <ul class="list-group elements-list">
-          <li class="list-group-item active" ng-repeat="row in artifacts">
-            <a ng-href="/portfolios/artifact-edit/{{ row.ArtifactsPortfolioId }}/{{ row.ArtifactsId }}">
-              <small class="pull-right text-muted" am-time-ago="row.ArtifactsCreatedAt | dateToISO"></small>
-              <strong ng-bind="row.ArtifactsTitle"></strong>
-              <p class="m-t-sm">
-                <div ng-repeat="row2 in row.Competencies"><small ng-bind="row2.CompetenciesTitle"></small></div>
-              </p>
-            </a>
-          </li>
-        </ul>
+<div class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
+
+  <!-- Artifacts for this Standard show up here in this column -->
+  <div class="col-sm-3">
+    <div ng-include="'app/views/common/templates/tpl-artifact-column.html'"></div>
+  </div>
+
+  <!-- Artifact content shows up here in this column -->
+  <div class="col-sm-9 border-left">
+    <div class="element-detail-box">
+
+      <!-- Artifact Title -->
+      <div class="row">
+      <div class="form-group">
+        <div class="col-sm-12">
+          <h2 class="text-info">Title</h2>
+          <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
+        </div>
       </div>
-    </div>
+      </div>
+      <div class="hr-line-dashed"></div>
 
-    <!-- Artifact content shows up here in this column -->
-    <div class="full-height">
-      <div class="full-height-scroll white-bg border-left" full-scroll>
-        <div class="element-detail-box">
+      <div class="row">
+        <div class="col-sm-8 m-b">
+          <h2 class="text-info">Standard and Competencies</h2>
 
-          <!-- Artifact Title -->
-          <div class="row">
+          <!-- Select Standard -->
           <div class="form-group">
-            <div class="col-sm-12">
-              <h2 class="text-info">Title</h2>
-              <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
-            </div>
+            <label>Standard</label>
+            <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
           </div>
+
+          <!-- Competencies Addressed by this Artifact -->
+          <div class="form-group">
+            <label>Competencies Addressed</label>
+            <select id="standard" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()">
+              <option value="">Select Competency....</option>
+            </select>
           </div>
+
+          <!-- Selected Competencies Repeater -->
+          <div class="m-b" ng-repeat="row in competencies_list">
+            <a href="" title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row)"></a>
+            <span ng-bind="row.CompetenciesTitle"></span>
+          </div>
+          <!-- End Competencies List -->
+          <div class="clearfix"></div>
+
           <div class="hr-line-dashed"></div>
 
-        <div class="row">
-          <div class="col-sm-8 m-b">
-            <h2 class="text-info">Standard and Competencies</h2>
-
-            <!-- Select Standard -->
-            <div class="form-group">
-              <label>Standard</label>
-              <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
-            </div>
-
-            <!-- Competencies Addressed by this Artifact -->
-            <div class="form-group">
-              <label>Competencies Addressed</label>
-              <select id="standard" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()">
-                <option value="">Select Competency....</option>
-              </select>
-            </div>
-
-            <!-- Selected Compentencies Show Up Here -->
-
-            <!-- Selected Competencies Repeater -->
-            <div class="m-b" ng-repeat="row in competencies_list">
-              <a href="" title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row)"></a>
-              <span ng-bind="row.CompetenciesTitle"></span>
-            </div>
-            <!-- End Competencies List -->
-            <div class="clearfix"></div>
-
-            <div class="hr-line-dashed"></div>
-
-
-
-
-
-
-
-<!-- Jeff, you should delete this when you do real styling -->
-<style>
+          <!-- Jeff, you should delete this when you do real styling -->
+          <style>
   
-  
-  
-.button {
-    -moz-appearance: button;
-    /* Firefox */
-    -webkit-appearance: button;
-    /* Safari and Chrome */
-    padding: 10px;
-    margin: 10px;
-    width: 70px;
-}
-.drop-box {
-    background: #F8F8F8;
-    border: 5px dashed #DDD;
-    width: 200px;
-    height: 65px;
-    text-align: center;
-    padding-top: 25px;
-    margin: 10px;
-}
-.dragover {
-    border: 5px dashed blue;
-}  
-  
-  
-  
-</style>
-
-
+          .button {
+              -moz-appearance: button;
+              /* Firefox */
+              -webkit-appearance: button;
+              /* Safari and Chrome */
+              padding: 10px;
+              margin: 10px;
+              width: 70px;
+          }
+          .drop-box {
+              background: #F8F8F8;
+              border: 5px dashed #DDD;
+              width: 200px;
+              height: 65px;
+              text-align: center;
+              padding-top: 25px;
+              margin: 10px;
+          }
+          .dragover {
+              border: 5px dashed blue;
+          }
+          </style>
             
-            
-            <div style="padding: 15px; border: 1px solid black;">
-              <a href="" class="btn btn-primary" ngf-select="uploadFiles($files)" multiple="multiple">Upload Files</a>
-              
-              <ul>
-                <li ng-repeat="row in uploading_files">
-                  <span ng-bind="row.name"></span>
-                  (<span ng-bind="row.progress"></span>%)
-                </li>
-              </ul>
+          <div style="padding: 15px; border: 1px solid black;">
+            <a href="" class="btn btn-primary" ngf-select="uploadFiles($files)" multiple="multiple">Upload Files</a>
+
+            <ul>
+              <li ng-repeat="row in uploading_files">
+                <span ng-bind="row.name"></span>
+                (<span ng-bind="row.progress"></span>%)
+              </li>
+            </ul>
 
 
-              Drop File:
-              <div ngf-drop ngf-select ng-model="files" class="drop-box" 
-                  ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
-                  accept="image/*,application/pdf" 
-                  ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>
-              <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
-
-            </div>
-
-
-
-
-
-
-
-
-
-
-            <!-- Additional Information -->
-            <h2 class="text-info">Additional Information</h2>
-            <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
-
-            <!-- Artifact Asset (Files, Videos, etc.) Column -->
-            <h2 class="text-info">Documentation</h2>
-
-            <!-- Documentation Asset Repeater -->
-
-            <div ng-repeat="row in artifact_documents">
-              <div class="ibox float-e-margins">
-                <div class="ibox-content artifact-document">
-                  <button class="btn btn-sm btn-danger" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
-                  <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- End Documentation Asset Repeater -->
+            Drop File:
+            <div ngf-drop ngf-select ng-model="files" class="drop-box"
+                ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
+                accept="image/*,application/pdf"
+                ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>
+            <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
 
           </div>
 
-            <!-- Artifact Extras Column -->
-            <div class="col-sm-4">
-              <h2 class="text-info">Artifact Questions</h2>
+          <!-- Additional Information -->
+          <h2 class="text-info">Additional Information</h2>
+          <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
 
-              <!-- All the form fields here get populated from the ArtifactExtras table for this portfolio -->
-              <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
+          <!-- Artifact Asset (Files, Videos, etc.) Column -->
+          <h2 class="text-info">Documentation</h2>
 
-              <div class="ibox float-e-margins">
-                <div class="ibox-content">
+          <!-- Documentation Asset Repeater -->
 
-                  <!-- ArtifactExtras Repeater -->
-                  <h3>What format is it in?</h3>
-                  <div class="checkbox checkbox-info">
-                    <input type="checkbox">
-                    <label>Course Catalog Description</label><br />
-                    <input type="checkbox">
-                    <label>Syllabi</label>
-                  </div>
-                  <div class="form-group">
-                    <input type="text" class="form-control" placeholder="Other">
-                  </div>
+          <div ng-repeat="row in artifact_documents">
+            <div class="ibox float-e-margins">
+              <div class="ibox-content artifact-document">
+                <button class="btn btn-sm btn-danger" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
+                <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
+              </div>
+            </div>
+          </div>
 
-                  <h3>Does it have?</h3>
-                  <div class="checkbox checkbox-info">
-                    <input type="checkbox">
-                    <label>When and where it was taken</label><br />
-                    <input type="checkbox">
-                    <label>Type of program</label><br />
-                    <input type="checkbox">
-                    <label>Instructor's name</label><br />
-                    <input type="checkbox">
-                    <label>Official notice of successful completion.</label>
-                  </div>
-                  <div class="form-group">
-                    <input type="text" class="form-control" placeholder="Other">
-                  </div>
+          <!-- End Documentation Asset Repeater -->
 
-                  <div class="form-group">
-                    <textarea class="form-control" rows="5" placeholder="What did you take away from this course?"></textarea>
-                  </div>
+        </div>
 
-                  <div class="form-group">
-                    <textarea class="form-control" rows="5" placeholder="How do you apply this information?"></textarea>
-                  </div>
+        <!-- Artifact Extras Column -->
+        <div class="col-sm-4">
+          <h2 class="text-info">Artifact Questions</h2>
 
-                </div>
+          <!-- All the form fields here get populated from the ArtifactExtras table for this portfolio -->
+          <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
+
+          <div class="ibox float-e-margins">
+            <div class="ibox-content">
+
+              <!-- ArtifactExtras Repeater -->
+              <h3>What format is it in?</h3>
+              <div class="checkbox checkbox-info">
+                <input type="checkbox">
+                <label>Course Catalog Description</label><br />
+                <input type="checkbox">
+                <label>Syllabi</label>
+              </div>
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="Other">
               </div>
 
+              <h3>Does it have?</h3>
+              <div class="checkbox checkbox-info">
+                <input type="checkbox">
+                <label>When and where it was taken</label><br />
+                <input type="checkbox">
+                <label>Type of program</label><br />
+                <input type="checkbox">
+                <label>Instructor's name</label><br />
+                <input type="checkbox">
+                <label>Official notice of successful completion.</label>
+              </div>
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="Other">
+              </div>
 
-              <!-- End AritfactExtras Repeater -->
+              <div class="form-group">
+                <textarea class="form-control" rows="5" placeholder="What did you take away from this course?"></textarea>
+              </div>
+
+              <div class="form-group">
+                <textarea class="form-control" rows="5" placeholder="How do you apply this information?"></textarea>
+              </div>
 
             </div>
           </div>
+
+
+          <!-- End AritfactExtras Repeater -->
 
         </div>
       </div>
+
     </div>
-  </div> <!-- End fh-breadcrumb -->
+  </div>
 </div>
