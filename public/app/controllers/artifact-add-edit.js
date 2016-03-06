@@ -50,6 +50,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
         }, function (evt)
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
+          console.log(progressPercentage);
           $scope.uploading_files[evt.config.index].progress = progressPercentage;
         });
       }

@@ -17,12 +17,14 @@
 <div class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
 
   <!-- Artifacts for this Standard show up here in this column -->
+  <!--
   <div class="col-sm-3">
     <div ng-include="'app/views/common/templates/tpl-artifact-column.html'"></div>
   </div>
+  -->
 
   <!-- Artifact content shows up here in this column -->
-  <div class="col-sm-9 border-left">
+  <div class="col-sm-12 border-left">
     <div class="element-detail-box">
 
       <!-- Artifact Title -->
@@ -61,54 +63,7 @@
           </div>
           <!-- End Competencies List -->
           <div class="clearfix"></div>
-
           <div class="hr-line-dashed"></div>
-
-          <!-- Jeff, you should delete this when you do real styling -->
-          <style>
-  
-          .button {
-              -moz-appearance: button;
-              /* Firefox */
-              -webkit-appearance: button;
-              /* Safari and Chrome */
-              padding: 10px;
-              margin: 10px;
-              width: 70px;
-          }
-          .drop-box {
-              background: #F8F8F8;
-              border: 5px dashed #DDD;
-              width: 200px;
-              height: 65px;
-              text-align: center;
-              padding-top: 25px;
-              margin: 10px;
-          }
-          .dragover {
-              border: 5px dashed blue;
-          }
-          </style>
-            
-          <div style="padding: 15px; border: 1px solid black;">
-            <a href="" class="btn btn-primary" ngf-select="uploadFiles($files)" multiple="multiple">Upload Files</a>
-
-            <ul>
-              <li ng-repeat="row in uploading_files">
-                <span ng-bind="row.name"></span>
-                (<span ng-bind="row.progress"></span>%)
-              </li>
-            </ul>
-
-
-            Drop File:
-            <div ngf-drop ngf-select ng-model="files" class="drop-box"
-                ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
-                accept="image/*,application/pdf"
-                ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>
-            <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
-
-          </div>
 
           <!-- Additional Information -->
           <h2 class="text-info">Additional Information</h2>
@@ -130,6 +85,30 @@
 
           <!-- End Documentation Asset Repeater -->
 
+          <div>
+            <ul>
+              <li ng-repeat="row in uploading_files">
+                <span ng-bind="row.name"></span>
+                (<span ng-bind="row.progress"></span>%)
+              </li>
+            </ul>
+
+            <div ngf-drop ngf-select ng-model="files" class="col-sm-12 file-drop-zone"
+                ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
+                accept="image/*,application/pdf"
+                ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>
+            <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
+
+          </div>
+          <div class="btn-group col-sm-12 m-b">
+            <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-primary btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
+            <a href class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
+            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> YouTube</a>
+            <!-- We'll do these later
+            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
+            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
+            -->
+          </div>
         </div>
 
         <!-- Artifact Extras Column -->

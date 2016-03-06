@@ -144,3 +144,16 @@ fieldset[disabled] .btn-gray.active {
   min-height: 200px !important;
   height: 200px !important;
 }
+
+/***** File Drop Styles *****/
+.file-drop-zone {
+  background: #F8F8F8;
+  border: 5px dashed #DDD;
+  min-height: 85px;
+  text-align: center;
+  padding-top: 25px;
+  border-radius: 12px;
+}
+.dragover {
+  border: 5px dashed #1ab394;
+}
