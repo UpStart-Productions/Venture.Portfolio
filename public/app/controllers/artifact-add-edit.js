@@ -123,6 +123,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   $scope.standard_change = function ()
   {
     $scope.competencies_list = [];
+    get_selected_standard();
     $scope.save();
   }
 
@@ -140,6 +141,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
 
       $http.get('/api/standards/get_standards/' + $scope.portfolio.PortfoliosPTypeId + '?account_id=' + site.account_id).success(function (json) {
         $scope.standards = json.data;
+        get_selected_standard();
       });
     });
 
@@ -178,6 +180,18 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   $scope.cancel = function()
   {
     window.history.back();
+  }
+
+  function get_selected_standard()
+  {
+    console.log($scope.standards);
+    for ( a=0; a<=$scope.standards.length-1; a++ )
+    {
+      if ( $scope.standards[a].StandardsId == $scope.artifact.ArtifactsStandardId )
+      {
+        $scope.selected_standard = $scope.standards[a].StandardsTitle;
+      }
+    }
   }
 
   // Load data.

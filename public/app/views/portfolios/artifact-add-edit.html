@@ -1,9 +1,9 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
+    <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span ng-bind="selected_standard"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
     <ol class="breadcrumb">
-      <li>Portfolios</li>
       <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
+      <li><span ng-bind="selected_standard"></span></li>
       <li class="active"><a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}"><strong ng-bind="artifact.ArtifactsTitle"></strong></a></li>
     </ol>
 
