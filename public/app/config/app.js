@@ -5,8 +5,7 @@ var app = angular.module('app', [
   'ngAnimate',
   'textAngular',
   'ngFileUpload',
-  'toaster',
-  'pdf'
+  'toaster'
 ]);
 
 app.run(function($rootScope, $templateCache) {

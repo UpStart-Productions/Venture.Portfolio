@@ -27,7 +27,22 @@ class Media extends \App\Library\Model
         
         case 'application/pdf':                
           $data['Type'] = 'pdf';
-        break;        
+        break;
+
+        case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+        case 'application/msword':
+          $data['Type'] = 'doc';
+        break;
+
+        case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
+        case 'application/vnd.ms-excel':
+          $data['Type'] = 'excel';
+        break;
+
+        case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+        case 'application/vnd.ms-powerpointtd':
+          $data['Type'] = 'power-point';
+        break;
       }
     }
   }

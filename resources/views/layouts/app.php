@@ -77,10 +77,6 @@
       <!-- We all know who this is -->
       <script src="/app/plugins/moment/moment.min.js"></script>
 
-      <!-- Angular PDF -->
-      <!--<script src="/app/plugins/angular-pdf/angular-pdf.js"></script>-->
-      <script src="/app/plugins/angular-pdf-viewer/angular-pdf-viewer.min.js"></script>
-
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
 

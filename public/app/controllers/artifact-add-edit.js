@@ -184,7 +184,6 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
 
   function get_selected_standard()
   {
-    console.log($scope.standards);
     for ( a=0; a<=$scope.standards.length-1; a++ )
     {
       if ( $scope.standards[a].StandardsId == $scope.artifact.ArtifactsStandardId )

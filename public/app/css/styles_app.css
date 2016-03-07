@@ -135,8 +135,10 @@ fieldset[disabled] .btn-gray.active {
 
 /***** Artifact Styles *****/
 .artifact-document {
-  border: solid 5px #ccc;
+  border-bottom: 2px dashed #e7eaec;
+  border-top: none !important;
   overflow: scroll;
+  padding: 0;
 }
 
 /***** textAngular Styles *****/
@@ -148,15 +150,11 @@ fieldset[disabled] .btn-gray.active {
 /***** File Drop Styles *****/
 .file-drop-zone {
   background: #F8F8F8;
-  border: 5px dashed #DDD;
+  border: 5px dashed #e7eaec;
   min-height: 85px;
   text-align: center;
   padding-top: 25px;
   border-radius: 12px;
-}
-
-.file-drop-list {
-
 }
 
 .dragover {

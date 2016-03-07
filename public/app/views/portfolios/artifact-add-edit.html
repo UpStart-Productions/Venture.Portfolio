@@ -76,12 +76,13 @@
           <!-- Documentation Asset Repeater -->
 
           <div ng-repeat="row in artifact_documents">
-            <div class="ibox float-e-margins">
+            <div class="ibox float-e-margins m-t-lg m-b-lg">
               <div class="ibox-content artifact-document">
-                <button class="btn btn-sm btn-danger" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
+                <button class="btn btn-xs btn-danger pull-right m-t" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
                 <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
               </div>
             </div>
+            <div class="clearfix"></div>
           </div>
 
           <!-- End Documentation Asset Repeater -->
@@ -99,8 +100,8 @@
 
             <div ngf-drop ngf-select ng-model="files" class="col-sm-12 m-t file-drop-zone"
                 ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
-                accept="image/*,application/pdf"
-                ngf-pattern="'image/*,application/pdf'">Drop pdfs or images here or click to upload</div>
+                accept="image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx"
+                ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx'">Drop pdfs or images here or click to upload</div>
             <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
 
           </div>
