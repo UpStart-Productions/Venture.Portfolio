@@ -34,7 +34,7 @@ class Auth
     {
       return false;
     }
-    
+
     // Validate password.
     if(Hash::check($user['UsersPassword'], $user['UsersPassword']))
     {
@@ -97,7 +97,7 @@ class Auth
     {
       $accounts[] = (array) $row;
     }
-    
+
     // Add the accounts to the user obj.
     $user['Accounts'] = $accounts;
       
@@ -130,10 +130,10 @@ class Auth
       }
     } else
     {
-      $user['AcctUsersLuReviewer'] = $account[0]['AcctUsersLuReviewer'];
-      $user['AcctUsersLuMentor'] = $account[0]['AcctUsersLuMentor'];
-      $user['AcctUsersLuCandidate'] = $account[0]['AcctUsersLuCandidate'];
-      $user['AcctUsersLuAdmin'] = $account[0]['AcctUsersLuAdmin'];          
+      $user['AcctUsersLuReviewer'] = $accounts[0]['AcctUsersLuReviewer'];
+      $user['AcctUsersLuMentor'] = $accounts[0]['AcctUsersLuMentor'];
+      $user['AcctUsersLuCandidate'] = $accounts[0]['AcctUsersLuCandidate'];
+      $user['AcctUsersLuAdmin'] = $accounts[0]['AcctUsersLuAdmin'];          
       Me::set_account($accounts[0]);
       session([ 'AccountsId' => $accounts[0]['AccountsId'] ]); 
     }

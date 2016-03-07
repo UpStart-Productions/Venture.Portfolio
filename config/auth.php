@@ -66,7 +66,7 @@ return [
 
     'providers' => [
         'users' => [
-            'driver' => 'porfolioauth',
+            'driver' => 'eloquent',
             'model' => App\User::class,
         ],
     ],
