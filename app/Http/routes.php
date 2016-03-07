@@ -39,6 +39,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('ptypes/delete/{id}', 'PTypes@delete');        
   Route::post('ptypes/create', 'PTypes@create');
   Route::post('ptypes/update/{id}', 'PTypes@update');
+  Route::get('ptypes/get_ptype_stats/{ptype_id}', 'PTypes@get_ptype_stats');
   
   Route::get('ptypes/get_candidates_for_ptype/{ptypeid}', 'PTypes@get_candidates_for_ptype');
   Route::get('ptypes/get_mentors_for_ptype/{ptypeid}', 'PTypes@get_mentors_for_ptype');
