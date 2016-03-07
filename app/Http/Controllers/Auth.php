@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use DB;
-use Auth as AuthClass;
 use Input;
 use Validator;
 use Hash;
+use App\Library\Me;
+use App\Library\Auth as AuthClass;
 use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -42,7 +43,7 @@ class Auth extends Controller
   public function login_post(Request $request)
   {
     // Try to login.
-    if(AuthClass::attempt([ 'email' => $request->input('UsersEmail'), 'password' => $request->input('UsersPassword') ]))
+    if(AuthClass::attempt($request->input('UsersEmail'), $request->input('UsersPassword')))
     {
       return [ 'status' => 1 ];
     } else

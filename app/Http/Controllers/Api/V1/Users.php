@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Api\V1;
 
 use DB;
-use Auth;
 use App;
 use Mail;
 use Hash;
 use Validator;
+use App\Library\Me;
 
 class Users extends \App\Library\ApiController
 {
@@ -32,7 +32,7 @@ class Users extends \App\Library\ApiController
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
 
     // Get The users for this account.
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
 
     if ( $user_type != 'all' )
     {
@@ -75,7 +75,7 @@ class Users extends \App\Library\ApiController
     $accounts_model = App::make('App\Models\Accounts');
 
     $acctuserslu_model->set_col('AcctUsersLuUserId', $id);
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
@@ -109,8 +109,8 @@ class Users extends \App\Library\ApiController
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     $accounts_model = App::make('App\Models\Accounts');
 
-    $acctuserslu_model->set_col('AcctUsersLuUserId', Auth::user()->UsersId);
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Auth::user()->AccountsId);
+    $acctuserslu_model->set_col('AcctUsersLuUserId', Me::get_id());
+    $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
@@ -120,7 +120,7 @@ class Users extends \App\Library\ApiController
 
     // Is this user an account owner?
     $is_account_owner = 'No';
-    $accounts_model->set_col('AccountsOwnerId', Auth::user()->UsersId);
+    $accounts_model->set_col('AccountsOwnerId', Me::get_id());
     $account_owner = $accounts_model->get();
 
     if ( count($account_owner) > 0 )
@@ -154,7 +154,7 @@ class Users extends \App\Library\ApiController
 
     // Update record in AcctUsersLu table (permissions)
     DB::table('AcctUsersLu')
-      ->where( 'AcctUsersLuAcctId', Auth::user()->AccountsId )
+      ->where( 'AcctUsersLuAcctId', Me::get_account_id() )
       ->where( 'AcctUsersLuUserId', $id )
       ->update([
         'AcctUsersLuAdmin' => $this->request->input('AcctUsersLuAdmin'),
@@ -205,7 +205,7 @@ class Users extends \App\Library\ApiController
 
     // Now that we have the user lets add them to the account.
     DB::table('AcctUsersLu')->insert([
-      'AcctUsersLuAcctId' => Auth::user()->AccountsId,
+      'AcctUsersLuAcctId' => Me::get_account_id(),
       'AcctUsersLuUserId' => $user['UsersId'],
       'AcctUsersLuAdmin' => $this->request->input('AcctUsersLuAdmin'),
       'AcctUsersLuCandidate' => $this->request->input('AcctUsersLuCandidate'),
@@ -217,16 +217,16 @@ class Users extends \App\Library\ApiController
 
     // Setup sender.
     $sender = [
-      'UsersFirstName' => Auth::user()->UsersFirstName,
-      'UsersLastName' => Auth::user()->UsersLastName,
-      'UsersEmail' => Auth::user()->UsersEmail
+      'UsersFirstName' => Me::get_id('UsersFirstName'),
+      'UsersLastName' => Me::get_id('UsersLastName'),
+      'UsersEmail' => Me::get_id('UsersEmail')
     ];
 
     // Setup object for mailing.
     $mailing = [
       'user' => $user,
       'sender' => $sender,
-      'account' => (array) DB::table('Accounts')->where('AccountsId', Auth::user()->AccountsId)->first()
+      'account' => (array) DB::table('Accounts')->where('AccountsId', Me::get_account_id())->first()
     ];
 
     // If we have a new user send them an email inviting them to set a password.
@@ -263,13 +263,13 @@ class Users extends \App\Library\ApiController
     // Delete any AcctUsersLu for this account.
     DB::table('AcctUsersLu')
        ->where('AcctUsersLuUserId', $_id)
-       ->where('AcctUsersLuAcctId', Auth::user()->AccountsId)
+       ->where('AcctUsersLuAcctId', Me::get_account_id())
        ->delete();
 
     // Delete any PTypeUserLu for this account.
     DB::table('PTypeUserLu')
        ->where('PTypeUserLuUserId', $_id)
-       ->where('PTypeUserLuAccountId', Auth::user()->AccountsId)
+       ->where('PTypeUserLuAccountId', Me::get_account_id())
        ->delete();
 
     // See if we should delete the user.

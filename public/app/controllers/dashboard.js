@@ -13,7 +13,7 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
   {
     $scope.has_portfolios = false;
 
-    $http.get('/api/portfolios/get_portfolios_for_dashboard?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/portfolios/get_portfolios_for_dashboard?account_id=' + site.account_id).success(function (json) {
       $scope.portfolios = json.data;
 
       if($scope.portfolios.length)

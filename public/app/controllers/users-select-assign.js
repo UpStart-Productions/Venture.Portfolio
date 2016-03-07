@@ -17,7 +17,7 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
           PortfoliosPTypeId: ptype_id
         }
         // Save selected candidates (create portfolios for them)
-        $http.post( '/api/portfolios/create?account_id=' + site.account_id, $scope.fields ).success(function (json) {
+        $http.post( '/api/v1/portfolios/create?account_id=' + site.account_id, $scope.fields ).success(function (json) {
           if ( json.data.new_portfolio === true )
           {
             $rootScope.$emit( 'close_modal' );
@@ -46,7 +46,7 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
           PTypeUserLuUserType: PTypeUserLuUserType
         }
         // Save selected users.
-        $http.post( '/api/ptypes/attach_user_to_ptype?account_id=' + site.account_id, $scope.fields ).success(function (json) {
+        $http.post( '/api/v1/ptypes/attach_user_to_ptype?account_id=' + site.account_id, $scope.fields ).success(function (json) {
           if ( json.data.new_select_entry === true )
           {
             $rootScope.$emit( 'close_modal' );
@@ -79,7 +79,7 @@ app.controller('UsersAssignCtrl', function( $scope, $rootScope, $http, toaster )
       };
 
       // Save selected assignments (mentors and reviewers)
-      $http.post( '/api/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, $scope.fields ).success(function (json) {
+      $http.post( '/api/v1/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, $scope.fields ).success(function (json) {
         if ( json.data.new_assignment === true )
         {
           $rootScope.$emit( 'close_modal' );

@@ -9,7 +9,7 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
   $rootScope.$on('delete_portfolio', function(event, data) 
   {    
     // Send delete request to server
-    $http.post('/api/ptypes/delete/' + data.Id + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/v1/ptypes/delete/' + data.Id + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh();
     });
   });
@@ -18,7 +18,7 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
   $scope.refresh = function ()
   {
     // Get pytypes
-    $http.get('/api/ptypes?order=PTypesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/ptypes?order=PTypesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
       $scope.ptypes = json.data;
     });    
   }
@@ -59,7 +59,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, $
     $scope.page_title = 'Update Portfolio Type';
     
     // Get data on server.
-    $http.get('/api/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.fields = json.data;
       
       // Becuase the stupid ui has buttons.
@@ -104,10 +104,10 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, $
     // Figure out url
     if(! $scope.edit)
     {
-      var url = '/api/ptypes/create?account_id=' + site.account_id;
+      var url = '/api/v1/ptypes/create?account_id=' + site.account_id;
     } else
     {
-      var url = '/api/ptypes/update/' + $routeParams.id + '?account_id=' + site.account_id;
+      var url = '/api/v1/ptypes/update/' + $routeParams.id + '?account_id=' + site.account_id;
     }
     
     // Send data to server.
@@ -150,7 +150,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   {
     $scope.errors = {}
     
-    $http.post('/api/standards/create?account_id=' + site.account_id, { StandardsPTypesId: $routeParams.id, StandardsTitle: $scope.new_standard }).success(function (json) {
+    $http.post('/api/v1/standards/create?account_id=' + site.account_id, { StandardsPTypesId: $routeParams.id, StandardsTitle: $scope.new_standard }).success(function (json) {
       
       // Deal with errors. 
       if(! json.status)
@@ -171,7 +171,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.update_standards = function (row)
   {
     // Send request to server.    
-    $http.post('/api/standards/update/' + row.StandardsId + '?account_id=' + site.account_id, { StandardsTitle: row.StandardsTitle }).success(function (json) {
+    $http.post('/api/v1/standards/update/' + row.StandardsId + '?account_id=' + site.account_id, { StandardsTitle: row.StandardsTitle }).success(function (json) {
       
       // Deal with errors. 
       if(! json.status)
@@ -189,7 +189,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.standard_delete = function (row)
   {
     // Send delete request to server
-    $http.post('/api/standards/delete/' + row.StandardsId + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/v1/standards/delete/' + row.StandardsId + '?account_id=' + site.account_id).success(function (json) {
       $scope.active_competency = false;
       $scope.refresh_standards();
     });
@@ -201,7 +201,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
     $scope.new_competencies_error = '';
     
     // Send request to server.    
-    $http.post('/api/competencies/create?account_id=' + site.account_id, { CompetenciesStandardsId: $scope.active_competency.StandardsId, CompetenciesTitle: $scope.new_competency }).success(function (json) {
+    $http.post('/api/v1/competencies/create?account_id=' + site.account_id, { CompetenciesStandardsId: $scope.active_competency.StandardsId, CompetenciesTitle: $scope.new_competency }).success(function (json) {
       
       // Deal with errors. 
       if(! json.status)
@@ -219,7 +219,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.update_competency = function (row)
   {
     // Send request to server.    
-    $http.post('/api/competencies/update/' + row.CompetenciesId + '?account_id=' + site.account_id, { CompetenciesTitle: row.CompetenciesTitle }).success(function (json) {
+    $http.post('/api/v1/competencies/update/' + row.CompetenciesId + '?account_id=' + site.account_id, { CompetenciesTitle: row.CompetenciesTitle }).success(function (json) {
       
       // Deal with errors. 
       if(! json.status)
@@ -237,7 +237,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.competency_delete = function (row)
   {
     // Send delete request to server
-    $http.post('/api/competencies/delete/' + row.CompetenciesId + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/v1/competencies/delete/' + row.CompetenciesId + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh_competencies();
     });
   }  
@@ -254,7 +254,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.refresh_competencies = function ()
   {
     // Get the competencies from the API.
-    $http.get('/api/competencies?order=CompetenciesOrder&sort=asc&&col_CompetenciesStandardsId=' + $scope.active_competency.StandardsId + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/competencies?order=CompetenciesOrder&sort=asc&&col_CompetenciesStandardsId=' + $scope.active_competency.StandardsId + '&account_id=' + site.account_id).success(function (json) {
       $scope.competencies = json.data;
     });
   }  
@@ -262,13 +262,13 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   // Refresh standards
   $scope.refresh_standards = function ()
   {
-    $http.get('/api/standards?order=StandardsOrder&sort=asc&col_StandardsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/standards?order=StandardsOrder&sort=asc&col_StandardsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.standards = json.data;           
     });    
   }
   
   // Get portfolio data on server.
-  $http.get('/api/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+  $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;           
   });
   
@@ -298,7 +298,7 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
   {
     $scope.errors = {}
 
-    $http.post('/api/artifactextraelements/create?account_id=' + site.account_id, $scope.new).success(function (json) {
+    $http.post('/api/v1/artifactextraelements/create?account_id=' + site.account_id, $scope.new).success(function (json) {
 
       // Deal with errors.
       if(! json.status)
@@ -324,7 +324,7 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
   // Get the refresh_artifactextraelements data.
   $scope.refresh_artifactextraelements = function ()
   {
-    $http.get('/api/artifactextraelements?order=ArtifactExtraElementsLabel&sort=asc&col_ArtifactExtraElementsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/artifactextraelements?order=ArtifactExtraElementsLabel&sort=asc&col_ArtifactExtraElementsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.artifactextraelements = json.data;
     });
   }
@@ -333,7 +333,7 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
   $scope.update_artifactextraelement = function (row)
   {
     // Send request to server.
-    $http.post('/api/artifactextraelements/update/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id, { ArtifactExtraElementsLabel: row.ArtifactExtraElementsLabel, ArtifactExtraElementsType: row.ArtifactExtraElementsType, ArtifactExtraElementsValues: row.ArtifactExtraElementsValues  }).success(function (json) {
+    $http.post('/api/v1/artifactextraelements/update/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id, { ArtifactExtraElementsLabel: row.ArtifactExtraElementsLabel, ArtifactExtraElementsType: row.ArtifactExtraElementsType, ArtifactExtraElementsValues: row.ArtifactExtraElementsValues  }).success(function (json) {
 
       // Deal with errors.
       if(! json.status)
@@ -354,13 +354,13 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
   $scope.artifactextraelements_delete = function (row)
   {
     // Send delete request to server
-    $http.post('/api/artifactextraelements/delete/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/v1/artifactextraelements/delete/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh_artifactextraelements();
     });
   }
 
   // Get portfolio data on server.
-  $http.get('/api/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+  $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
   });
 

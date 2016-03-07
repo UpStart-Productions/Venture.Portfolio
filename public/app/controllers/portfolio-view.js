@@ -14,7 +14,7 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
 
   $scope.get_candidates = function()
   {
-    $http.get( '/api/ptypes/get_candidates_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+    $http.get( '/api/v1/ptypes/get_candidates_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.candidates = json.data;
       if ( json.data.length > 0 )
         $scope.has_candidates = true;
@@ -24,7 +24,7 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
 
   $scope.get_mentors = function()
   {
-    $http.get( '/api/ptypes/get_mentors_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+    $http.get( '/api/v1/ptypes/get_mentors_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.mentors = json.data;
       if ( json.data.length > 0 )
         $scope.has_mentors = true;
@@ -33,7 +33,7 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
 
   $scope.get_reviewers = function()
   {
-    $http.get( '/api/ptypes/get_reviewers_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+    $http.get( '/api/v1/ptypes/get_reviewers_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.reviewers = json.data;
       if ( json.data.length > 0 )
         $scope.has_reviewers = true;
@@ -56,7 +56,7 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
 
   $scope.remove_assigned = function( portfolioUserLuId )
   {
-    $http.get( '/api/portfolios/remove_user_from_portfolio/' + portfolioUserLuId + '?account_id=' + site.account_id ).success(function (json) {
+    $http.get( '/api/v1/portfolios/remove_user_from_portfolio/' + portfolioUserLuId + '?account_id=' + site.account_id ).success(function (json) {
       $scope.get_candidates();
       $scope.get_mentors();
       $scope.get_reviewers();
@@ -68,7 +68,7 @@ app.controller('PortfolioTypeViewStatsCtrl', function ($scope, $http, $rootScope
 {
   $scope.get_ptype_stats = function( ptype_id )
   {
-    $http.get( '/api/ptypes/get_ptype_stats/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+    $http.get( '/api/v1/ptypes/get_ptype_stats/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.data = json.data;
     });
   }

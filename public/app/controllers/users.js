@@ -21,7 +21,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   $scope.delete_user = function ( users_id )
   {
     // Send delete request to server
-    $http.post('/api/users/delete/' + users_id + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/v1/users/delete/' + users_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.get_usehrs();
     });
   }
@@ -29,7 +29,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   // Get the users to display on page.
   $scope.get_users = function ()
   {
-    $http.get('/api/users?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/users?account_id=' + site.account_id).success(function (json) {
       $scope.users = json.data;
       
       if($scope.users.length)
@@ -53,7 +53,7 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
   // Get the user to display
   $scope.get_user = function ()
   {
-    $http.get('/api/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.user = json.data;
     });
   }
@@ -74,7 +74,7 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
   $scope.page_title = 'Create New User';
   $scope.button_title = 'Create User';
   var toast_message = 'New user added.';
-  var api_endpoint = '/api/users/create?account_id=' + site.account_id;
+  var api_endpoint = '/api/v1/users/create?account_id=' + site.account_id;
   
   $scope.fields = {
     UsersFirstName: '',
@@ -96,10 +96,10 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     toast_message = 'User has been updated.';
 
     // API Endpoint
-    api_endpoint = '/api/users/update/' + $routeParams.id + '?account_id=' + site.account_id;
+    api_endpoint = '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id;
 
     // Get user data
-    $http.get('/api/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.fields = json.data;
       // Update page title
       $scope.page_title = 'Edit User: ' + $scope.fields.UsersFirstName + ' ' + $scope.fields.UsersLastName;

@@ -50,7 +50,7 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
     // attach_to = ptype, candidate
 
     // Get users of user_type
-    $http.get('/api/users/type/' + user_type + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/users/type/' + user_type + '?account_id=' + site.account_id).success(function (json) {
       $scope.users = json.data;
 
       $scope.item_obj = {
@@ -83,7 +83,7 @@ app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
 {
   $scope.open = function ( user_id, user_type, ptype_id ) {
     // Get candidates (portfolios) for this portfolio type.
-    $http.get( '/api/ptypes/get_candidates_for_ptype/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+    $http.get( '/api/v1/ptypes/get_candidates_for_ptype/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.users = json.data;
 
       $scope.item_obj = {
