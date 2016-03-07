@@ -10,13 +10,13 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {
-    $http.post('/api/artifacts/delete/' + $routeParams.section + '?account_id=' + site.account_id, {})
+    $http.post('/api/v1/artifacts/delete/' + $routeParams.section + '?account_id=' + site.account_id, {})
   });  
   
   // Get standards
   $scope.get_standards = function( ptypeid )
   {
-    $http.get('/api/standards/get_standards/' + ptypeid + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/standards/get_standards/' + ptypeid + '?account_id=' + site.account_id).success(function (json) {
       $scope.standards = json.data;
     });
   }
@@ -25,7 +25,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   $scope.create_new = function ()
   {
     // Send request and get the new id.
-    $http.post('/api/artifacts/create' + '?account_id=' + site.account_id, { ArtifactsTitle: 'New Artifact', ArtifactsStandardId: $routeParams.section, ArtifactsPortfolioId: $routeParams.portfolio }).success(function (json) {
+    $http.post('/api/v1/artifacts/create' + '?account_id=' + site.account_id, { ArtifactsTitle: 'New Artifact', ArtifactsStandardId: $routeParams.section, ArtifactsPortfolioId: $routeParams.portfolio }).success(function (json) {
       $location.path('/portfolios/artifact-edit/' + $routeParams.portfolio + '/' + json.data.Id);
     });
   }
@@ -34,18 +34,18 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   $scope.get_artifacts = function()
   {    
     // Load the portfolio data
-    $http.get('/api/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
       $scope.get_standards( $scope.portfolio.PortfoliosPTypeId );
     });
     
     // Load the standard data
-    $http.get('/api/standards/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/standards/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.standard = json.data;
     });
 
     // Load the artifacts for the standard page.
-    $http.get('/api/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifacts = json.data;
 
       // Load up the first artifact in the list for this standard
@@ -67,12 +67,12 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
     $scope.selected_artifact = artifact_id;
     
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
-    $http.get('/api/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;      
     });   
     
     // Load the artifact media
-    $http.get('/api/artifacts/get_media/' + artifact_id + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/artifacts/get_media/' + artifact_id + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;      
     });     
   }

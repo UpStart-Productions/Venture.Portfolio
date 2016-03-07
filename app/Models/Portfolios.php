@@ -5,6 +5,7 @@ namespace App\Models;
 use Auth;
 use App;
 use DB;
+use App\Library\Me;
 use App\Helpers\HelpersPortfolio;
 use App\Helpers\Helpers;
 
@@ -20,9 +21,9 @@ class Portfolios extends \App\Library\Model
   public function get()
   {
     // Only admins see all ports
-    if(Auth::user()->AcctUsersLuAdmin != 'Yes')
+    if(Me::get('AcctUsersLuAdmin') != 'Yes')
     {
-      $this->set_col('PortfoliosUserId', Auth::user()->UsersId);
+      $this->set_col('PortfoliosUserId', Me::get_id());
     }
     
     return parent::get();

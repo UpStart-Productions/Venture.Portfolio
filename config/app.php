@@ -155,10 +155,7 @@ return [
         App\Providers\AuthServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        
-        // Porfolio added
-        App\Providers\PorfolioAuthProvider::class        
-
+              
     ],
 
     /*

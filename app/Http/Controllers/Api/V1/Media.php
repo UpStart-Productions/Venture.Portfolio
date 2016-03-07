@@ -10,6 +10,7 @@ use Hash;
 use Cache;
 use Storage;
 use Validator;
+use App\Library\Me;
 
 class Media extends \App\Library\ApiController
 {
@@ -46,7 +47,7 @@ class Media extends \App\Library\ApiController
     ]);
     
     // Build storage path.
-    $storage_path = $dir . '/' . Auth::user()->AccountsId . '/' . $media_id . '_' . $name;
+    $storage_path = $dir . '/' . Me::get_account_id() . '/' . $media_id . '_' . $name;
     
     // Update media table.
     $this->model->update([ 'MediaPath' => $storage_path ], $media_id);

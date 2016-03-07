@@ -33,8 +33,8 @@
       // should go here
       ?>
       var site = {
-        account_id: <?=Auth::user()->AccountsId?>,
-        user_id: <?=Auth::user()->UsersId?>
+        account_id: <?=App\Library\Me::get_account_id()?>,
+        user_id: <?=App\Library\Me::get_id()?>
       }
     </script>
     

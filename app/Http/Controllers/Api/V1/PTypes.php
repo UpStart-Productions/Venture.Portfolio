@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Api\V1;
 
 use DB;
-use Auth;
 use App;
 use Mail;
 use Hash;
 use Validator;
+use App\Library\Me;
 	
 class PTypes extends \App\Library\ApiController
 {	
@@ -50,7 +50,7 @@ class PTypes extends \App\Library\ApiController
     {
       // Create the entry in PTypeUserLu table.
       $portfolio_id = DB::table('PTypeUserLu')->insertGetId([
-        'PTypeUserLuAccountId' => Auth::user()->AccountsId,
+        'PTypeUserLuAccountId' => Me::get_account_id(),
         'PTypeUserLuPTypeId' => $this->request->input('PTypeUserLuPTypeId'),
         'PTypeUserLuUserId' => $this->request->input('PTypeUserLuUserId'),
         'PTypeUserLuUserType' => $this->request->input('PTypeUserLuUserType'),

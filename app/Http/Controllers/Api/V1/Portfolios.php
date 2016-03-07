@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Api\V1;
 
 use DB;
-use Auth;
 use App;
 use Mail;
 use Hash;
 use Validator;
+use App\Library\Me;
 use App\Helpers\Helpers;
 	
 class Portfolios extends \App\Library\ApiController
@@ -52,7 +52,7 @@ class Portfolios extends \App\Library\ApiController
     {
       // Create the portfolio
       $portfolio_id = DB::table('Portfolios')->insertGetId([
-        'PortfoliosAccountId' => Auth::user()->AccountsId,
+        'PortfoliosAccountId' => Me::get_account_id(),
         'PortfoliosUserId' => $this->request->input('PortfoliosUserId'),
         'PortfoliosPTypeId' => $this->request->input('PortfoliosPTypeId'),
         'PortfoliosUpdatedAt' => date('Y-m-d G:i:s'),
@@ -84,7 +84,7 @@ class Portfolios extends \App\Library\ApiController
     {
       // Create the entry in PTypeUserLu table.
       $portfolio_id = DB::table('PortfolioUserLu')->insertGetId([
-        'PortfolioUserLuAccountId' => Auth::user()->AccountsId,
+        'PortfolioUserLuAccountId' => Me::get_account_id(),
         'PortfolioUserLuPortfolioId' => $this->request->input('PortfolioUserLuPortfolioId'),
         'PortfolioUserLuUserId' => $this->request->input('PortfolioUserLuUserId'),
         'PortfolioUserLuUserType' => $this->request->input('PortfolioUserLuUserType'),
@@ -116,8 +116,8 @@ class Portfolios extends \App\Library\ApiController
   //
   public function get_portfolios_for_dashboard()
   {
-    $this->Portfolios_model->set_col('PortfoliosAccountId', Auth::user()->AccountsId);
-    $this->Portfolios_model->set_col('PortfoliosUserId', Auth::user()->UsersId);
+    $this->Portfolios_model->set_col('PortfoliosAccountId', Me::get_account_id());
+    $this->Portfolios_model->set_col('PortfoliosUserId', Me::get_id());
     $portfolios_array = $this->Portfolios_model->get();
 
     return $this->api_response( $portfolios_array );

@@ -11,7 +11,7 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $http, $routeParams)
   // Get portfolio data: standards, competencies, completion, etc.
   $scope.get_portfolio_data = function ()
   {
-    $http.get('/api/portfolios/get_portfolio_menu/' + $routeParams.portfolio_id + '?account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/portfolios/get_portfolio_menu/' + $routeParams.portfolio_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio_data = json.data;
     });
 
