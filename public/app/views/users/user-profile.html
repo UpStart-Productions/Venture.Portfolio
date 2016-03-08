@@ -26,6 +26,8 @@
               <form ng-submit="update_user()" name="update_profile">
                 <div>
                   <div class="file-drop-zone-user"
+                      tooltip-placement="top"
+                      uib-tooltip="Drag your photo here to upload. Click to select a photo from your computer."
                       background-image="{{ user.UsersAvatarImageUrl }}"
                       style="background-image"
                       ngf-drop="uploadAvatar($file)"
@@ -90,7 +92,7 @@
 
               <div class="m-b-sm">
                 <img alt="image" class="img-circle" ng-src="{{ user.UsersAvatarImageUrl }}"
-                     style="width: 80px">
+                     style="width: 100px">
               </div>
 
               <p><strong>{{ user.UsersTitle }}</strong></p>

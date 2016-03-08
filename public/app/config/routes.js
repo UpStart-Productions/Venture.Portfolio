@@ -122,6 +122,12 @@ when('/portfolios/artifact/:portfolio/:section/:artifactid', {
     controller: ''
   }).
 
+  // Help and Tutorials
+  when('/logout', {
+    templateUrl: '',
+    controller: 'LogoutCtrl'
+  }).
+
   otherwise({ redirectTo: '/' });
 
 // HTML 5 Mode

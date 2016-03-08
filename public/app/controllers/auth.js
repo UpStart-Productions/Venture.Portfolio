@@ -28,7 +28,6 @@ app.controller('AuthLoginCtrl', function ($scope, $http)
 
     });
   }
-
 });
 
 //
