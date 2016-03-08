@@ -93,6 +93,71 @@ fieldset[disabled] .btn-gray.active {
   background: url(../images/file-icons/gif.png) left no-repeat;
 }
 
+.circle-icon {
+  display: inline-block;
+  float: left;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  position: relative;
+  margin-right: 5px;
+  color: #fff;
+}
+
+.circle-icon.pdf {
+  background-color: #cd0000;
+}
+.circle-icon.pdf:before {
+  content: "\f1c1";
+}
+
+.circle-icon.image {
+  background-color: #e48600;
+}
+.circle-icon.image:before {
+  content: "\f1c5";
+}
+
+.circle-icon.doc {
+  background-color: #007dce;
+}
+.circle-icon.doc:before {
+  content: "\f1c2";
+}
+
+.circle-icon.power-point {
+  background-color: #d354e6;
+}
+.circle-icon.power-point:before {
+  content: "\f1c4";
+}
+
+.circle-icon.video {
+  background-color: #74b8b8;
+}
+.circle-icon.video:before {
+  content: "\f16a";
+}
+
+.circle-icon.excel {
+  background-color: #78ae00;
+}
+.circle-icon.excel:before {
+  content: "\f1c3";
+}
+
+.circle-icon:before {
+  font-family: FontAwesome;
+  font-size: 1.2em;
+  left: 5px;
+  position: absolute;
+  top: 2px;
+}
+
+.circle-icon.pdf {
+
+}
+
 .highlight-row {
   background-color: #fffbcc !important;
 }
