@@ -73,27 +73,39 @@ class Users extends \App\Library\ApiController
   {
     $acctuserslu_model = App::make('App\Models\AcctUsersLu');
     $accounts_model = App::make('App\Models\Accounts');
+    $media_model = App::make('App\Models\Media');
 
     $acctuserslu_model->set_col('AcctUsersLuUserId', $id);
     $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
-      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
+      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersAvatarId', 'UsersCreatedAt',
       'AcctUsersLuReviewer', 'AcctUsersLuMentor', 'AcctUsersLuCandidate', 'AcctUsersLuAdmin'
     ]);
     $user = $acctuserslu_model->get();
+    $user = $user[0];
 
     // Is this user an account owner?
     $is_account_owner = 'No';
     $accounts_model->set_col('AccountsOwnerId', $id);
     $account_owner = $accounts_model->get();
 
+    // Get avatar URL
+    $user['UsersAvatarImageUrl'] = 0;
+    if ( $user['UsersAvatarId'] > 0 )
+    {
+      $avatar = $media_model->get_by_id( $user['UsersAvatarId'] );
+      $media_model->add_meta_data( $avatar );
+
+      $user['UsersAvatarImageUrl'] = $avatar['Url'];
+    }
+
+
     if ( count($account_owner) > 0 )
     {
       $is_account_owner = 'Yes';
     }
 
-    $user = $user[0];
     $user['AcctUsersLuAdmin'] = $is_account_owner;
 
     // Return happy!
@@ -149,6 +161,7 @@ class Users extends \App\Library\ApiController
         'UsersEmail' => $this->request->input('UsersEmail'),
         'UsersTitle' => $this->request->input('UsersTitle'),
         'UsersInstitution' => $this->request->input('UsersInstitution'),
+        'UsersAvatarId' => $this->request->input('UsersAvatarId'),
         'UsersUpdatedAt' => date('Y-m-d G:i:s')
       ]);
 

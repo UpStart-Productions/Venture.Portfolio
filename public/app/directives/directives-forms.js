@@ -13,6 +13,18 @@ angular
     }
   })
 
+  .directive('backgroundImg', function()
+  {
+    return function(scope, element, attrs) {
+      attrs.$observe('backImg', function(value) {
+        element.css({
+          'background-image': 'url(' + value +')',
+          'background-size' : 'cover'
+        });
+      });
+    };
+  })
+
   //
   // Bind keys to form elements.
   // Use Example: key-bind="{ enter: 'update_standards(row)', tab: 'update_standards(row)' }

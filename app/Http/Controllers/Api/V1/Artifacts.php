@@ -16,7 +16,7 @@ class Artifacts extends \App\Library\ApiController
 	public $validation_message = []; 
 	
   //
-  // Get media
+  // Get media for an artifact by ArtifactId
   //
   public function get_media($id)
   {

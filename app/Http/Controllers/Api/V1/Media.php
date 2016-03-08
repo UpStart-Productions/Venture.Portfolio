@@ -30,6 +30,10 @@ class Media extends \App\Library\ApiController
         $dir = 'artifacts';
       break;
       
+      case 'users':
+        $dir = 'users';
+      break;
+
       default:
         $dir = 'other';
       break;

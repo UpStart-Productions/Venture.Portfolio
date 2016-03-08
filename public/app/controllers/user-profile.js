@@ -1,7 +1,7 @@
 //
 // Users Profile
 //
-app.controller('UserProfileCtrl', function ($scope, $http, $routeParams)
+app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload, toaster, $timeout)
 {
   $scope.edit = false;
 
@@ -25,4 +25,73 @@ app.controller('UserProfileCtrl', function ($scope, $http, $routeParams)
 
   // Load data for page.
   $scope.get_user();
+
+  // Updating user
+  $scope.uploadAvatar = function ( file )
+  {
+    if(file)
+    {
+      Upload.upload({
+          url: '/api/v1/media/upload_file/users',
+          data: {file: file}
+      }).then(function (resp) {
+        // Update user record in database.
+        $scope.user.UsersAvatarId = parseInt(resp.data.data.Id);
+        $http.post( '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id, $scope.user ).success(function (json)
+        {
+          toaster.pop({ type: 'success', body: 'Your photo was updated.', toasterId: 'toaster-activity' });
+        });
+      }, function (resp) {
+          console.log('Error status: ' + resp.status);
+      }, function (evt) {
+          var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
+          console.log('progress: ' + progressPercentage + '% ' + evt.config.data.file.name);
+      });
+    }
+  }
+
+  $scope.update_user = function()
+  {
+    $http.post( '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id, $scope.user ).success(function (json)
+    {
+      toaster.pop({ type: 'success', body: 'Profile has been updated.', toasterId: 'toaster-activity' });
+      $scope.edit = false;
+    });
+  }
+});
+
+app.controller('UserProfileEditCtrl', function ($scope, $http, $routeParams, Upload, toaster, $timeout)
+{
+
+  $scope.fields = {
+    UsersFirstName: '',
+    UsersLastName: '',
+    UsersEmail: '',
+    UsersTitle: '',
+    UsersInstitution: ''
+  }
+
+  $scope.uploadAvatar = function ( file )
+  {
+    if(file)
+    {
+      Upload.upload({
+          url: '/api/v1/media/upload_file/users',
+          data: {file: file}
+      }).then(function (resp) {
+        // Update user record in database.
+        console.log(resp.data.data);
+      }, function (resp) {
+          console.log('Error status: ' + resp.status);
+      }, function (evt) {
+          var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
+          console.log('progress: ' + progressPercentage + '% ' + evt.config.data.file.name);
+      });
+    }
+  }
+
+  $scope.update_user = function()
+  {
+    console.log('Saving');
+  }
 });

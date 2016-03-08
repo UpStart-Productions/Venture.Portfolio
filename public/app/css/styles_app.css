@@ -157,6 +157,18 @@ fieldset[disabled] .btn-gray.active {
   border-radius: 12px;
 }
 
+.file-drop-zone-user {
+  background: #F8F8F8;
+  border: 5px dashed #e7eaec;
+  height: 80px;
+  width: 80px;
+  border-radius: 40px !important;
+  text-align: center;
+  padding-top: 25px;
+  border-radius: 12px;
+  margin-left: 50%;
+}
+
 .dragover {
   border: 5px dashed #1ab394;
 }

@@ -82,6 +82,7 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     UsersEmail: '',
     UsersTitle: '',
     UsersInstitution: '',
+    UsersAvatarId: '',
     AcctUsersLuCandidate: 'No',
     AcctUsersLuMentor: 'No',
     AcctUsersLuReviewer: 'No',
