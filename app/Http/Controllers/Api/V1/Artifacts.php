@@ -55,7 +55,17 @@ class Artifacts extends \App\Library\ApiController
     $artifact_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
     $artifacts = $artifact_model->get();
 
-    return $this->api_response( $artifacts );
+    $new_data = [];
+    foreach ( $artifacts as $artifact )
+    {
+      $artifactmedialu_model = App::make('App\Models\ArtifactMediaLu');
+      $artifactmedialu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
+      $media = $artifactmedialu_model->get();
+      $artifact['Media'] = $media;
+      $new_data[] = $artifact;
+    }
+
+    return $this->api_response( $new_data );
   }
 
 }
