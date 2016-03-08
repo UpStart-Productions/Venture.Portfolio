@@ -1,10 +1,11 @@
 <ul class="list-group elements-list">
-  <li class="list-group-item clickable" ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" ng-click="get_artifact(row.ArtifactsId)" ng-repeat="row in artifacts">
+  <li class="list-group-item clickable" style="padding: 10px 0 10px 2px;" ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" ng-click="get_artifact(row.ArtifactsId)" ng-repeat="row in artifacts">
     <strong ng-bind="row.ArtifactsTitle"></strong><br />
     <small class="text-info" am-time-ago="row.ArtifactsUpdatedAt | dateToISO"></small>
 
     <p class="m-t-sm">
       <div ng-repeat="row2 in row.Competencies"><small ng-bind="row2.CompetenciesTitle"></small></div>
     </p>
+    <div ng-repeat="row3 in row.Media"><small ng-bind="row3.Type"></small></div>
   </li>
 </ul>
