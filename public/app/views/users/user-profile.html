@@ -28,7 +28,7 @@
                   <div class="file-drop-zone-user"
                       tooltip-placement="top"
                       uib-tooltip="Drag your photo here to upload. Click to select a photo from your computer."
-                      background-image="{{ user.UsersAvatarImageUrl }}"
+                      background-img="{{ user.UsersAvatarImageUrl }}"
                       style="background-image"
                       ngf-drop="uploadAvatar($file)"
                       ngf-select="uploadAvatar($file)"
@@ -92,17 +92,22 @@
 
               <div class="m-b-sm">
                 <img alt="image" class="img-circle" ng-src="{{ user.UsersAvatarImageUrl }}"
-                     style="width: 100px">
+                     style="width: 100px;">
               </div>
 
               <p><strong>{{ user.UsersTitle }}</strong></p>
             </div>
             <div class="col-lg-6">
-              <span class="label label-warning">Reviewer</span>
+              <span ng-if="user.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
+              <span ng-if="user.IsMentor == 'Yes'" class="label label-info">Mentor</span>
+              <span ng-if="user.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
+              <span ng-if="user.IsAdmin == 'Yes'" class="label label-success">Admin</span>
             </div>
             <div class="col-lg-6">
-              <p>Joined: {{ user.UsersCreatedAt | dateToISO | date:'m/d/yyyy' }}</p>
+              <p>Joined: {{ user.UsersCreatedAt | dateToISO | date:'MMM d, yyyy' }}</p>
             </div>
+            <div class="clearfix"></div>
+            <div class="hr-line-dashed"></div>
 
             <div class="col-lg-12 m-t">
               <p>{{ user.UsersInstitution}}</p>

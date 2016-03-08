@@ -37,6 +37,8 @@ app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload,
       }).then(function (resp) {
         // Update user record in database.
         $scope.user.UsersAvatarId = parseInt(resp.data.data.Id);
+        $scope.user.UsersAvatarImageUrl = resp.data.data.Url;
+
         $http.post( '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id, $scope.user ).success(function (json)
         {
           toaster.pop({ type: 'success', body: 'Your photo was updated.', toasterId: 'toaster-activity' });
@@ -45,7 +47,6 @@ app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload,
           console.log('Error status: ' + resp.status);
       }, function (evt) {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
-          console.log('progress: ' + progressPercentage + '% ' + evt.config.data.file.name);
       });
     }
   }
