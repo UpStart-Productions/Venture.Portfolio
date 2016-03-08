@@ -11,7 +11,7 @@ class Media extends \App\Library\Model
   //
   public function add_meta_data(&$data)
   {
-    $data['Url'] = url('/api/media/file/' . $data['MediaId'] . '/' . basename($data['MediaPath']));
+    $data['Url'] = url('/api/v1/media/file/' . $data['MediaId'] . '/' . basename($data['MediaPath']));
     
     // Add a type
     if(isset($data['MediaType']))
