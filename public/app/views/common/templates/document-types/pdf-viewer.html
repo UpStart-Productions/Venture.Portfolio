@@ -10,11 +10,11 @@
     <nav class="col-sm-12 nav navbar-fixed-top" ng-cloak>
       <div class="navbar-header">
         <div class="btn-group">
-          <button class="btn btn-sm btn-primary fa fa-rotate-left" ng-click="pdfviewer.rotateLeft()"></button>
-          <button class="btn btn-sm btn-primary fa fa-rotate-right" ng-click="pdfviewer.rotateRight()"></button>
-          <button class="btn btn-sm btn-primary fa fa-arrow-left" ng-click="pdfviewer.previousPage()"></button>
-          <button class="btn btn-sm btn-primary fa fa-arrow-right" ng-click="pdfviewer.nextPage()"></button>
-          <a ng-href="{{pdfUrl}}" target="_blank" class="btn btn-sm btn-info fa fa-cloud-download" ng-click="pdfviewer.nextPage()"></a>
+          <button class="btn btn-sm btn-primary fa fa-rotate-left"title="Rotate left" ng-click="pdfviewer.rotateLeft()"></button>
+          <button class="btn btn-sm btn-primary fa fa-rotate-right" title="Rotate right" ng-click="pdfviewer.rotateRight()"></button>
+          <button class="btn btn-sm btn-primary fa fa-arrow-left" title="Previous page" ng-click="pdfviewer.previousPage()"></button>
+          <button class="btn btn-sm btn-primary fa fa-arrow-right" title="Next page" ng-click="pdfviewer.nextPage()"></button>
+          <a ng-href="{{pdfUrl}}" title="Download PDF" target="_blank" class="btn btn-sm btn-info fa fa-cloud-download" ng-click="pdfviewer.nextPage()"></a>
           <input type="number" ng-model="pdfviewer.page" min="1" max="{{pdfviewer.total}}" /> / {{pdfviewer.total}}
         </div>
         <div class="pull-right m-l-lg" ng-if="pdfviewer.loading">

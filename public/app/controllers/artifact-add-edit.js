@@ -1,7 +1,7 @@
 //
 // Artifacts - Add / Edit
 //
-app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $location, Upload, toaster, $timeout)
+app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $rootScope, $location, Upload, toaster, $timeout)
 {
   $scope.standards = []
   $scope.competencies = []
@@ -12,6 +12,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
   $scope.uploading_files = []
   $scope.competencies_list = []
   $scope.selected_competency = 0;
+  $scope.video_embed = false;
 
   // Watch for file drag and drop
   $scope.$watch('files', function () {
@@ -83,6 +84,52 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $lo
     $scope.competencies_list.push({ CompetenciesTitle: $scope.selected_competency.CompetenciesTitle, CompetenciesId: $scope.selected_competency.CompetenciesId });
 
     $scope.save();
+  }
+
+  // Add a video embed
+  $scope.save_video_url = function()
+  {
+    // Which kind of URL do we have? YouTube or Vimeo.
+    var pat_vimeo = /(?:http?s?:\/\/)?(?:www\.)?(?:vimeo\.com)\/?(.+)/g;
+    var pat_yt = /(?:http?s?:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?(.+)/g;
+    var embed_url = '', media_name = '', media_type = '';
+
+    if( pat_vimeo.test( $scope.video_url ) )
+    {
+      var repl = '//player.vimeo.com/video/$1';
+      embed_url = $scope.video_url.replace(pat_vimeo, repl);
+      media_name = 'Vimeo video';
+      media_type = 'video/vimeo';
+    } else if ( pat_yt.test( $scope.video_url ) ) {
+      var repl = 'http://www.youtube.com/embed/$1';
+      embed_url = $scope.video_url.replace(pat_yt, repl);
+      media_name = 'YouTube video';
+      media_type = 'video/youtube';
+    } else {
+      // Catch error here
+      return;
+    }
+
+    var fields = {
+      MediaName: media_name,
+      MediaType: media_type,
+      MediaPath: embed_url,
+      ArtifactsId: $scope.artifact.ArtifactsId,
+
+    };
+    // TODO: Send post request to server and save
+    // in Media and ArtifactsMediaLu tables.
+    // Then show toaster, load docs, and close modal.
+    $http.post('/api/v1/media/save_video' + '?account_id=' + site.account_id, fields).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Video saved.', toasterId: 'toaster-activity' });
+      $scope.video_embed = false;
+      $scope.load_documents();
+    });
+  }
+
+  $scope.close_video_url = function()
+  {
+    $scope.video_embed = false;
   }
 
   // Delete Document

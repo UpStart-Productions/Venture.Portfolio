@@ -14,7 +14,7 @@ app.filter('dateToISO', function() {
   };
 });
 
-app.filter('youtubeEmbedUrl', function ( $sce ) {
+app.filter('videoEmbedUrl', function ( $sce ) {
   return function( videoURL ) {
     return $sce.trustAsResourceUrl( videoURL );
   };

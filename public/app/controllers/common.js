@@ -10,13 +10,6 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
   // TODO: Figure out what kind of modal/template/Ctrl we need to
   // accommodate DELETE and REMOVE.  Modal titles, messages, button labels
   // are all going to be different.
-
-  // Delete
-  $scope.delete = function () 
-  {
-    $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id }); 
-    $uibModalInstance.close();    
-  }
   
   // Open
   $scope.open = function ( item_type, item_id, action ) {
@@ -115,6 +108,9 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
   // For deleting and removing
   $scope.item_type = item_obj.item_type;
   $scope.action = item_obj.action;
+
+  // For YouTube Embed
+  $scope.artifact_id = item_obj.artifact_id;
 
   // For users selection
   $scope.users = item_obj.users;

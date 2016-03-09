@@ -10,7 +10,9 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {
-    $http.post('/api/v1/artifacts/delete/' + $routeParams.section + '?account_id=' + site.account_id, {})
+    $http.post('/api/v1/artifacts/delete/' + data.Id + '?account_id=' + site.account_id, {}).success(function(json) {
+      $scope.get_artifacts();
+    });
   });  
   
   // Get standards

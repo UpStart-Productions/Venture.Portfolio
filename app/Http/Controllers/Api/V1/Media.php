@@ -81,27 +81,51 @@ class Media extends \App\Library\ApiController
       abort(404);
     }
     
-    // Security check.
-    if(basename($media['MediaPath']) != $name)
+    if ( $media['MediaType'] == 'video/vimeo' || $media['MediaType'] == 'video/youtube' )
     {
-      abort(404);      
+      $media['Type'] = 'video';
+      return $this->api_response( $media );
+    } else {
+      // Security check.
+      if(basename($media['MediaPath']) != $name)
+      {
+        abort(404);
+      }
+
+      // Check the cache first.
+      $content = Cache::get($media['MediaPath'], function() use ($media) {
+        $cont = Storage::get($media['MediaPath']);
+        Cache::put($media['MediaPath'], $cont, 10);
+        return $cont;
+      });
+
+      // Build temp file.
+      $file = tempnam('/tmp', 'portfolio_');
+      file_put_contents($file, $content);
+
+      // Return file
+      return response()->file($file);
     }
-    
-    // Check the cache first.
-    $content = Cache::get($media['MediaPath'], function() use ($media) {
-      $cont = Storage::get($media['MediaPath']);
-      Cache::put($media['MediaPath'], $cont, 10);
-      return $cont;
-    });
-    
-    // Build temp file.
-    $file = tempnam('/tmp', 'portfolio_');
-    file_put_contents($file, $content);
-    
-    // Return file
-    return response()->file($file);
   }
 
+  public function save_video()
+  {
+    // Save to Media table.
+    $media_id = $this->model->insert([
+      'MediaName' => $this->request->input('MediaName'),
+      'MediaType' => $this->request->input('MediaType'),
+      'MediaPath' => $this->request->input('MediaPath')
+    ]);
+    
+    // Save to ArtifactMediaLu table.
+    $artifactmedialu_model = App::make('App\Models\ArtifactMediaLu');
+    $artifactmedialu_model->insert([
+      'ArtifactMediaLuAccountId' => Me::get_account_id(),
+      'ArtifactMediaLuArtifactId' => $this->request->input('ArtifactsId'),
+      'ArtifactMediaLuMediaId' => $media_id
+    ]);
+    return $this->api_response( ['MediaId' => $media_id] );
+  }
 }
 
 /* End File */

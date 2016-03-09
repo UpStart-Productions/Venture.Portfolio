@@ -62,14 +62,14 @@ class Artifacts extends \App\Library\Model
     $rt = parent::delete_by_id($id);
     
     // Delete ArtifactsCompetLus
-    $this->ArtifactsCompetLu_model->set('ArtifactsCompetLuArtifactId', $id);
+    $this->ArtifactsCompetLu_model->set_col('ArtifactsCompetLuArtifactId', $id);
     foreach($this->ArtifactsCompetLu_model->get() AS $key => $row)
     {
       $this->ArtifactsCompetLu_model->delete_by_id($row['ArtifactsCompetLuId']);
     }
     
      // Delete ArtifactMediaLu
-    $this->ArtifactMediaLu_model->set('ArtifactMediaLuArtifactId', $id);
+    $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $id);
     foreach($this->ArtifactMediaLu_model->get() AS $key => $row)
     {
       $this->ArtifactMediaLu_model->delete_by_id($row['ArtifactMediaLuId']);

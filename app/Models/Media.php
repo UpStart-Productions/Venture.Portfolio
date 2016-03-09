@@ -24,6 +24,11 @@ class Media extends \App\Library\Model
         case 'image/jpeg':                
           $data['Type'] = 'image';
         break;
+
+        case 'video/youtube':
+        case 'video/vimeo':
+          $data['Type'] = 'video';
+        break;
         
         case 'application/pdf':                
           $data['Type'] = 'pdf';
