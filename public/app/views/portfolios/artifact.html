@@ -13,7 +13,7 @@
   </div>
 </div>
 
-<div class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
+<div ng-show="artifacts.length > 0" class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
 
   <!-- Artifacts for this Standard show up here in this column -->
   <div class="col-sm-2" style="padding: 0;">
@@ -119,3 +119,9 @@
         </div>
       </div>
   </div>
+
+<div ng-show="artifacts.length == 0" class="row wrapper wrapper-content animated fadeInRight white-bg" style="text-align:center; min-height: 500px;">
+  <h1>You have no artifacts for this Standard.</h1>
+  <a href class="btn btn-lg btn-primary m-t-xl" ng-click="create_new()">Create an artifact now</a>
+</div>
+
