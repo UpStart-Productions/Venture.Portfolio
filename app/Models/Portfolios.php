@@ -149,7 +149,7 @@ class Portfolios extends \App\Library\Model
 
       return $progress_array;
     } else {
-      return false;
+      return ['PortfolioType' => $portfolio, 'data' => []];
     }
   }
 

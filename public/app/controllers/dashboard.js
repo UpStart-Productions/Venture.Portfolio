@@ -3,6 +3,9 @@
 //
 app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
 {
+  $scope.mentor_candidates = [];
+  $scope.review_candidates = [];
+
   // Who are we?
   $scope.$on('me_loaded', function (event, args) {
     $scope.me = $scope.$parent.me;
@@ -23,6 +26,23 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
     });
   }
 
+  // If we're a mentor or reviewer, get candidates to which I'm assigned
+  $scope.get_my_candidates = function ( user_type )
+  {
+    $http.get('/api/v1/portfolios/get_portfolios_for_mentor_reviewer/' + user_type + '?account_id=' + site.account_id).success(function (json) {
+      if ( user_type == 'Mentor' )
+      {
+        $scope.mentor_candidates = json.data;
+      }
+      if ( user_type == 'Reviewer' )
+      {
+        $scope.reviewer_candidates = json.data;
+      }
+    });
+  }
+
   // Load data for page.
+  $scope.get_my_candidates( 'Mentor' );
+  $scope.get_my_candidates( 'Reviewer' );
   $scope.get_portfolios();
 });

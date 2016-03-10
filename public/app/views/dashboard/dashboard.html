@@ -38,46 +38,38 @@
 
       <!-- MENTORING CANDIDATES -->
 
-      <div class="ibox" ng-if="me.IsMentor == 'Yes' || me.IsReviewer == 'Yes'">
+      <div class="ibox" ng-if="me.IsMentor == 'Yes'">
         <div class="ibox-title">
           <h2>Candidates You Are Mentoring</h2>
         </div>
         <div class="ibox-content">
-          <div class="table-responsive m-t">
+
+          <div class="alert alert-info" ng-show="mentor_candidates.length == 0">
+            You are not mentoring any candidates right now.
+          </div>
+
+          <div class="table-responsive m-t" ng-show="mentor_candidates.length > 0">
               <table class="table table-striped table-hover">
                 <tbody>
-                  <tr>
-                    <td class="feed-element col-sm-1">
+                  <tr ng-repeat="row in mentor_candidates">
+                    <td class="col-sm-1 feed-element">
                       <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50">
                     </td>
-                    <td class="col-sm-5">
-                      <a ng-click="client_show(row)" class="client-link">Jeff Denton: The Research Institute</a><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:">chiefupstart@gmail.com</a>
+                    <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
+                      {{ row.UsersFirstName }} {{ row.UsersLastName }}
+                      <small class="muted">{{ row.UsersInstitution }}</small><br />
+                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
-                    <td class="col-sm-3">
-                      <span><small class="text-muted">In progress</small></span>
-                      <div class="progress progress-mini">
-                        <div style="width: 78%;" class="progress-bar progress-bar-info"></div>
+                    <td class="col-sm-5">
+                      <div class="m-t-sm" tooltip-placement="top" uib-tooltip="{{ row.PortfoliosStatus }}, {{ row.PortfoliosCompletionPercentage }}% Complete">
+                        <span><small class="text-muted">{{ row.PortfoliosStatus }}</small></span>
+                        <div class="progress progress-mini">
+                          <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
+                        </div>
                       </div>
                     </td>
-                    <td class="col-sm-3">
-                      <a href class="btn btn-sm btn-white">View Portfolio</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feed-element col-sm-1">
-                      <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50">
-                    </td>
-                    <td class="col-sm-5">
-                      <a ng-click="client_show(row)" class="client-link">Jeff Denton: The Research Institute</a><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:">chiefupstart@gmail.com</a>
-                    </td>
-                    <td class="col-sm-3">
-                      <span><small class="text-muted">Score</small></span>
-                      <span class="h3 text-success text-bold">95%</span>
-                    </td>
-                    <td class="col-sm-3">
-                      <a href class="btn btn-sm btn-white">View Portfolio</a>
+                    <td class="col-sm-1">
+                      <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="btn btn-white">View Portfolio</a>
                     </td>
                   </tr>
                 </tbody>
@@ -88,46 +80,38 @@
 
       <!-- REVIEWING CANDIDATES -->
 
-      <div class="ibox" ng-if="me.IsMentor == 'Yes' || me.IsReviewer == 'Yes'">
+      <div class="ibox" ng-if="me.IsReviewer == 'Yes'">
         <div class="ibox-title">
           <h2>Candidates You Are Reviewing</h2>
         </div>
         <div class="ibox-content">
-          <div class="table-responsive m-t">
+
+          <div class="alert alert-info" ng-show="reviewer_candidates.length == 0">
+            You are not reviewing any candidate portfolios right now.
+          </div>
+
+          <div class="table-responsive m-t" ng-show="reviewer_candidates.length > 0">
               <table class="table table-striped table-hover">
                 <tbody>
-                  <tr>
-                    <td class="feed-element col-sm-1">
+                  <tr ng-repeat="row in reviewer_candidates">
+                    <td class="col-sm-1 feed-element">
                       <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50">
                     </td>
-                    <td class="col-sm-5">
-                      <a ng-click="client_show(row)" class="client-link">Jeff Denton: The Research Institute</a><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:">chiefupstart@gmail.com</a>
+                    <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
+                      {{ row.UsersFirstName }} {{ row.UsersLastName }}
+                      <small class="muted">{{ row.UsersInstitution }}</small><br />
+                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
-                    <td class="col-sm-3">
-                      <span><small class="text-muted">In progress</small></span>
-                      <div class="progress progress-mini">
-                        <div style="width: 78%;" class="progress-bar progress-bar-info"></div>
+                    <td class="col-sm-5">
+                      <div class="m-t-sm" tooltip-placement="top" uib-tooltip="{{ row.PortfoliosStatus }}, {{ row.PortfoliosCompletionPercentage }}% Complete">
+                        <span><small class="text-muted">{{ row.PortfoliosStatus }}</small></span>
+                        <div class="progress progress-mini">
+                          <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
+                        </div>
                       </div>
                     </td>
-                    <td class="col-sm-3">
-                      <a href class="btn btn-sm btn-white">View Portfolio</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feed-element col-sm-1">
-                      <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50">
-                    </td>
-                    <td class="col-sm-5">
-                      <a ng-click="client_show(row)" class="client-link">Jeff Denton: The Research Institute</a><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:">chiefupstart@gmail.com</a>
-                    </td>
-                    <td class="col-sm-3">
-                      <span><small class="text-muted">Score</small></span>
-                      <span class="h3 text-success text-bold">95%</span>
-                    </td>
-                    <td class="col-sm-3">
-                      <a href class="btn btn-sm btn-white">View Portfolio</a>
+                    <td class="col-sm-1">
+                      <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="btn btn-white">View Portfolio</a>
                     </td>
                   </tr>
                 </tbody>

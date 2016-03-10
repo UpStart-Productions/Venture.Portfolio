@@ -25,6 +25,7 @@ class Portfolios extends \App\Library\ApiController
 
     // Load shared modals
     $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
   }
 
   //
@@ -121,6 +122,15 @@ class Portfolios extends \App\Library\ApiController
     $portfolios_array = $this->Portfolios_model->get();
 
     return $this->api_response( $portfolios_array );
+  }
+
+  //
+  // Get portfolios (candidates) that you are mentoring or reviewing
+  //
+  public function get_portfolios_for_mentor_reviewer( $user_type )
+  {
+    $data = $this->PortfolioUserLu_model->get_portfolios_assigned_to_user_account( $user_type );
+    return $this->api_response( $data );
   }
 
   //

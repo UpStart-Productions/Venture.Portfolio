@@ -48,6 +48,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('ptypes/remove_user_from_ptype', 'PTypes@remove_user_from_ptype');
 
   // api/v1/portfolios
+  Route::get('portfolios/get_portfolios_for_mentor_reviewer/{user_type}', 'Portfolios@get_portfolios_for_mentor_reviewer');
   Route::get('portfolios/get_portfolios_for_dashboard', 'Portfolios@get_portfolios_for_dashboard');
   Route::get('portfolios/get_portfolio_menu/{portfolio_id}', 'Portfolios@get_portfolio_menu');
   Route::get('portfolios/get_portfolio_progress/{portfolio_id}', 'Portfolios@get_portfolio_progress');
@@ -55,7 +56,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('portfolios', 'Portfolios@get');
   Route::get('portfolios/{id}', 'Portfolios@id');
   Route::post('portfolios/assign_user_to_portfolio', 'Portfolios@assign_user_to_portfolio');
-  Route::get('portfolios/remove_user_from_portfolio', 'Portfolios@remove_user_from_portfolio');
+  Route::get('portfolios/remove_user_from_portfolio/{user_id}', 'Portfolios@remove_user_from_portfolio');
 
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');

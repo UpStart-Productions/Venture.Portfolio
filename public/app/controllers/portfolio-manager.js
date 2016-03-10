@@ -30,13 +30,15 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
 //
 // Add View.
 //
-app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, $routeParams)
+app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, toaster, $routeParams)
 {
   $scope.errors = {}
   $scope.edit = false;
-  $scope.btn_saving = 'Save';
-  $scope.page_title = '';
-    
+
+  // TODO: figure out why the hell create page title isn't working!! Humph!!!
+  $scope.page_title = 'Create New Portfolio Type';
+  console.log('Title' + $scope.page_title);
+
   // Starter data.
   $scope.fields = {
     PTypesTitle: '',
@@ -87,9 +89,6 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, $
         $scope.fields.PTypesSharing = false;        
       }            
     });
-  } else
-  {
-    $scope.page_title = 'Create New Portfolio Type';
   }
   
   // Submit.
@@ -97,17 +96,16 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, $
   {
     // Clear past errors
     $scope.errors = {}
-    
-    // Update save button.
-     $scope.btn_saving = 'Saving...';
-    
+
     // Figure out url
     if(! $scope.edit)
     {
       var url = '/api/v1/ptypes/create?account_id=' + site.account_id;
+      var toaster_message = 'Portfolio type has bee updated.';
     } else
     {
       var url = '/api/v1/ptypes/update/' + $routeParams.id + '?account_id=' + site.account_id;
+      var toaster_message = 'New portfolio type has been created.';
     }
     
     // Send data to server.
@@ -120,11 +118,9 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, $
         {
           $scope.errors[json.errors[i].field] = json.errors[i].error;
         }
-      
-        // Put save button back.
-        $scope.btn_saving = 'Save';
       } else
       {
+        toaster.pop({ type: 'success', body: toaster_message, toasterId: 'toaster-activity' });
         $location.path('/portfolio-types/portfolio-manager');
       }
 

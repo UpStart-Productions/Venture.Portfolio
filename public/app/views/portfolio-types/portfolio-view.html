@@ -1,13 +1,13 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>Portfolio View: <span class="text-info">Intervener Certification</span></h2>
+    <h2>Portfolio View: <span class="text-info" ng-bind="ptype.PTypesTitle"></span></h2>
     <ol class="breadcrumb">
       <li><a href="/portfolio-types/portfolio-manager">Portfolio Manager</a></li>
       <li>View Portfolio</li>
     </ol>
   </div>
   <div class="col-lg-2">
-    <a href="/portfolio-types/portfolio-add-edit" class="btn btn-block btn-outline btn-primary m-t-md">Edit Portfolio</a>
+    <a href="/portfolio-types/portfolio-add-edit/{{ ptype.PTypesId }}" class="btn btn-block btn-outline btn-primary m-t-md">Edit Portfolio</a>
   </div>
 </div>
 
@@ -50,7 +50,7 @@
                       </div>
                     </td>
                     <td class="col-sm-3">
-                      <div ng-if="row.Assigned_users.length > 0">
+                      <div ng-if="row.Assigned_users.length > 0 && ptype.PTypesMentor == 'Yes'">
                         <div>
                           <p class="badge badge-info">Mentors</p>
                           <div ng-repeat="u in row.Assigned_users">
@@ -87,7 +87,7 @@
       </div>
 
       <!-- Mentors -->
-      <div class="col-sm-12">
+      <div class="col-sm-12" ng-show="ptype.PTypesMentor == 'Yes'">
         <div class="ibox">
           <div class="ibox-title">
             <h5 class="col-sm-9">Mentors</h5>

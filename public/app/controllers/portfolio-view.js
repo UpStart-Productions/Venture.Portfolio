@@ -4,6 +4,11 @@
 app.controller('PortfolioTypeViewCtrl', function ($scope, $http, $rootScope, $routeParams, toaster)
 {
   $scope.ptype_id = $routeParams.ptype_id;
+
+  // Get ptype information
+  $http.get('/api/v1/ptypes/' + $scope.ptype_id + '&account_id=' + site.account_id).success(function (json) {
+    $scope.ptype = json.data;
+  });
 });
 
 app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope, $routeParams, toaster)
