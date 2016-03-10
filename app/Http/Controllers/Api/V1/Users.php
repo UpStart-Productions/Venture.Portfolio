@@ -57,7 +57,7 @@ class Users extends \App\Library\ApiController
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
-      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin', 'MediaPath AS AvatarPath'
+      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin', 'MediaPath AS UsersAvatarImageUrl'
     ]);
     $acctuserslu_model->set_order( 'UsersLastName', 'ASC' );
     $accts = $acctuserslu_model->get();
@@ -79,8 +79,9 @@ class Users extends \App\Library\ApiController
     $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
-      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersAvatarId', 'UsersCreatedAt',
-      'AcctUsersLuReviewer', 'AcctUsersLuMentor', 'AcctUsersLuCandidate', 'AcctUsersLuAdmin'
+      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
+      'AcctUsersLuReviewer', 'AcctUsersLuMentor', 'AcctUsersLuCandidate', 'AcctUsersLuAdmin',
+      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin', 'MediaPath AS UsersAvatarImageUrl'
     ]);
     $user = $acctuserslu_model->get();
     $user = $user[0];
@@ -90,27 +91,14 @@ class Users extends \App\Library\ApiController
     $accounts_model->set_col('AccountsOwnerId', $id);
     $account_owner = $accounts_model->get();
 
-    // Get avatar URL
-    $user['UsersAvatarImageUrl'] = 0;
-    if ( $user['UsersAvatarId'] > 0 )
-    {
-      $avatar = $media_model->get_by_id( $user['UsersAvatarId'] );
-      $media_model->add_meta_data( $avatar );
-
-      $user['UsersAvatarImageUrl'] = $avatar['Url'];
-    }
-
-
     if ( count($account_owner) > 0 )
     {
       $is_account_owner = 'Yes';
     }
-
-    $user['AcctUsersLuAdmin'] = $is_account_owner;
+    $user['IsAccountOwner'] = $is_account_owner;
 
     // Return happy!
     return $this->api_response( $user );
-
   }
 
   //
