@@ -61,9 +61,14 @@ class Model
 	//
 	// Set join
 	//
-	public function set_join($table, $left, $right)
+	public function set_join($table, $left, $right, $type = null)
 	{
-		$this->db->join($table, $left, '=', $right);
+        if ( $type == 'left' )
+        {
+          $this->db->leftJoin($table, $left, '=', $right);
+        } else {
+          $this->db->join($table, $left, '=', $right);
+        }
 	 	return $this;		
 	}		
 	
@@ -242,7 +247,11 @@ class Model
 		{
 			foreach($this->joins AS $key => $row)
 			{
-				$this->set_join($row['table'], $row['left'], $row['right']);
+                if (! isset($row['type']))
+                {
+                  $row['type'] = null;
+                }
+				$this->set_join($row['table'], $row['left'], $row['right'], $row['type']);
 			}
 		}		
 		
@@ -392,7 +401,11 @@ class Model
 		{
 			foreach($this->joins AS $key => $row)
 			{
-				$this->set_join($row['table'], $row['left'], $row['right']);
+                if (! isset($row['type']))
+                {
+                  $row['type'] = null;
+                }
+				$this->set_join($row['table'], $row['left'], $row['right'], $row['type']);
 			}
 		}
 		

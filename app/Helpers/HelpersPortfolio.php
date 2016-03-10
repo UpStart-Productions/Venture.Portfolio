@@ -18,16 +18,21 @@ class HelpersPortfolio
    */
   public static function is_artifact_complete( $artifact )
   {
-    $artifact_complete = false;
+    $artifact_complete = 'incomplete';
 
     if ( empty( $artifact ) )
     {
       return $artifact_complete;
     } else {
-      // TODO: See if this artifact has at least one file and if all questions are answered.
-      $artifact_complete = true;
+      // If artifact has at least one document, we'll call it partially complete
+      if ( isset($artifact['Media']) && count($artifact['Media']) > 0 )
+      {
 
-      // TODO: We also need to figure out partially complete.
+        $artifact_complete = 'partially-complete';
+      }
+
+      // Check for entirely complete.
+      //$artifact_complete = true;
     }
 
     return $artifact_complete;

@@ -39,21 +39,31 @@
                 <tr ng-repeat="comp in row.Competencies">
                   <td class="col-sm-9">
                     <p class="checkmark" ng-class="
-                        {'checkmark-full': row.Completion == 'complete',
-                        'checkmark-half': row.Completion == 'partially-complete',
-                        'checkmark-empty': row.Completion == 'incomplete',
+                        {'checkmark-full': comp.Completion == 'complete',
+                        'checkmark-half': comp.Completion == 'partially-complete',
+                        'checkmark-empty': comp.Completion == 'incomplete',
                         }
-                      "><strong>{{ comp.Title }}</strong><br />
-                      <a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ comp.Artifact[0].ArtifactsId }}" ng-show="comp.Artifact[0]" title="View this artifact">In artifact {{ comp.Artifact[0].ArtifactsTitle }}</a>
+                      "><strong>{{ comp.Title }}</strong><br /><br />
+                      <span ng-show="comp.Artifact">
+                        <small class="muted">In artifact </small>
+                        <a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ comp.Artifact.ArtifactsId }}" title="View this artifact">
+                          <strong>{{ comp.Artifact.ArtifactsTitle }}</strong>
+                        </a>
+                      </span>
 
-                      <a href="portfolios/artifact/{{ comp.Artifact[0].ArtifactsId }}" ng-hide="comp.Artifact[0]" title="Create artifact"><i class="fa fa-plus-circle"></i> Create an artifact</a>
+                      <a href="portfolios/artifact/{{ comp.Artifact.ArtifactsId }}" ng-hide="comp.Artifact" title="Create artifact"><i class="fa fa-plus-circle"></i> Create an artifact</a>
 
                     </p>
                   </td>
                   <td class="col-sm-3">
                     <!-- Artifact file repeater -->
+                    <div ng-repeat="file in comp.Artifact.Media">
+                      <span class="file-icon file-icon-{{ file.Type }}" tooltip-placement="top" uib-tooltip="{{ file.MediaName }}" title="{{ file.MediaName }}"></span>
+                    </div>
+                    <!--
                     <span class="file-icon file-icon-pdf" tooltip-placement="top" uib-tooltip="filename_01.pdf 37k" title="filename_01.pdf 37k"></span>
                     <span class="file-icon file-icon-gif" tooltip-placement="top" uib-tooltip="my sunny vacation.gif 432k" title="my sunny vacation.gif 432k"></span>
+                    -->
                   </td>
                 </tr>
               </tbody>

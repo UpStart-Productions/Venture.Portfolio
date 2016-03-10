@@ -40,6 +40,11 @@ class Portfolios extends \App\Library\Model
    */
   public function calculate_portfolio_progress( $portfolio_id )
   {
+
+    // TODO: This method sucks - refactor! We need something like:
+    // function get_competency_status
+    // function get_standard_status
+
     $artifacts_model = App::make('App\Models\Artifacts');
 
     // Get some portfolio information
@@ -83,13 +88,19 @@ class Portfolios extends \App\Library\Model
             $completion_status = 'incomplete';
             $artifact = $artifacts_model->get_artifact_for_competency( $competency['Id'], $portfolio_id );
 
-            if ( HelpersPortfolio::is_artifact_complete( $artifact ) )
+            $artifact_completion_status = HelpersPortfolio::is_artifact_complete( $artifact );
+            if ( $artifact_completion_status == 'complete' )
             {
               $completion_status = 'complete';
               $competency_complete_count++;
-            } else {
-              //$standard_completion = 'incomplete';
-              $standard_completion = 'partially-complete';
+            } elseif ( $artifact_completion_status == 'partially-complete' ) {
+              $completion_status = 'partially-complete';
+            }
+
+            // If even one artifact is not complete, then standard is not complete
+            if ( $completion_status != 'complete' || $artifact == false )
+            {
+              $standard_completion = 'incomplete';
             }
 
             $competency['Completion'] = $completion_status;

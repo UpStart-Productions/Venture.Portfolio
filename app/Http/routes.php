@@ -102,6 +102,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('media/upload_file/{type}', 'Media@upload_file');
   Route::post('media/save_video', 'Media@save_video');
   
+  // api/v1/messages
+  Route::get('messages/get_my_recipients', 'Messages@get_my_recipients');
+
 });
 
 // ------- App Routes -------------------- //

@@ -57,7 +57,7 @@ class Users extends \App\Library\ApiController
     $acctuserslu_model->set_select([
       'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
       'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
-      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin'
+      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin', 'MediaPath AS AvatarPath'
     ]);
     $acctuserslu_model->set_order( 'UsersLastName', 'ASC' );
     $accts = $acctuserslu_model->get();

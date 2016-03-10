@@ -89,9 +89,17 @@ class Artifacts extends \App\Library\Model
             ->where('ArtifactsPortfolioId', $portfolio_id)
             ->get();
 
-    // Get any files too...
+    if ( isset($data[0]) )
+    {
+      $data = $data[0];
+      // Get any files too...
+      $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $data->ArtifactsId);
+      $media = $this->ArtifactMediaLu_model->get();
+      $data->Media = $media;
+      return Helpers::objToArray( $data );
+    }
 
-    return $data;
+    return false;
   }
   
   // --------------------- Helper Functions -------------- //

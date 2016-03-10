@@ -120,7 +120,7 @@
       </div>
   </div>
 
-<div ng-show="artifacts.length == 0" class="row wrapper wrapper-content animated fadeInRight white-bg" style="text-align:center; min-height: 500px;">
+<div ng-show="!has_artifacts" class="row wrapper wrapper-content animated fadeInRight white-bg" style="text-align:center; min-height: 500px;">
   <h1>You have no artifacts for this Standard.</h1>
   <a href class="btn btn-lg btn-primary m-t-xl" ng-click="create_new()">Create an artifact now</a>
 </div>

@@ -7,6 +7,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   $scope.portfolio = {}
   $scope.artifacts = []
   $scope.selected_artifact = null;
+  $scope.has_artifacts = true;
   
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {
@@ -49,6 +50,11 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
     // Load the artifacts for the standard page.
     $http.get('/api/v1/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifacts = json.data;
+
+      if ( $scope.artifacts.length == 0 )
+      {
+        $scope.has_artifacts = false;
+      }
 
       // Load up the first artifact in the list for this standard
       // if we weren't passed an artifactid
