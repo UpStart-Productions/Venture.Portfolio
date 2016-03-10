@@ -69,7 +69,7 @@
                       </div>
                     </td>
                     <td class="col-sm-1">
-                      <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="btn btn-white">View Portfolio</a>
+                      <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="btn btn-sm btn-white">View Portfolio</a>
                     </td>
                   </tr>
                 </tbody>
@@ -111,7 +111,7 @@
                       </div>
                     </td>
                     <td class="col-sm-1">
-                      <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="btn btn-white">View Portfolio</a>
+                      <a href="/portfolios/overview/{{ row.PortfoliosId }}" ng-show="row.PortfoliosStatus == 'Submitted for Review'" class="btn btn-sm btn-white">View Portfolio</a>
                     </td>
                   </tr>
                 </tbody>

@@ -58,8 +58,11 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
         $scope.get_artifact( $routeParams.artifactid );
         $scope.selected_artifact = $routeParams.artifactid;
       } else {
-        $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
-        $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
+        if ( $scope.artifacts.length > 0 )
+        {
+          $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
+          $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
+        }
       }
     });
   }

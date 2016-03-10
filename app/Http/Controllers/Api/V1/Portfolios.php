@@ -68,6 +68,16 @@ class Portfolios extends \App\Library\ApiController
     return $this->api_response([ 'new_portfolio' => $new_portfolio ]);
   }
 
+  public function update_status()
+  {
+    DB::table('Portfolios')
+      ->where( 'PortfoliosId', $this->request->input('PortfoliosId') )
+      ->update([
+        'PortfoliosStatus' => $this->request->input('PortfoliosStatus'),
+        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
+  }
+
   //
   // Assign mentors and reviewers to a portfolio (candidate).
   //

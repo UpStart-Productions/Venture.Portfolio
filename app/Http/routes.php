@@ -57,6 +57,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('portfolios/{id}', 'Portfolios@id');
   Route::post('portfolios/assign_user_to_portfolio', 'Portfolios@assign_user_to_portfolio');
   Route::get('portfolios/remove_user_from_portfolio/{user_id}', 'Portfolios@remove_user_from_portfolio');
+  Route::post('portfolios/update_status', 'Portfolios@update_status');
 
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');

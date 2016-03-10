@@ -42,6 +42,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
           $http.post('/api/v1/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.section }).success(function (json) {
             toaster.pop({ type: 'success', body: 'Document uploaded.', toasterId: 'toaster-activity' });
             $scope.load_documents();
+            $scope.update_portfolio_status();
           });
           $scope.uploading_files.splice(resp.config.index, 1);
         }, function (resp)
@@ -70,6 +71,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     // Send ajax call to the server
     $http.post('/api/v1/artifacts/update/' + $routeParams.section + '?account_id=' + site.account_id, $scope.artifact).success(function (json) {
       toaster.pop({ type: 'success', body: 'Saved.', toasterId: 'toaster-activity' });
+      $scope.update_portfolio_status();
     });
   }
 
@@ -117,12 +119,11 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       ArtifactsId: $scope.artifact.ArtifactsId,
 
     };
-    // TODO: Send post request to server and save
-    // in Media and ArtifactsMediaLu tables.
-    // Then show toaster, load docs, and close modal.
+
     $http.post('/api/v1/media/save_video' + '?account_id=' + site.account_id, fields).success(function (json) {
       toaster.pop({ type: 'success', body: 'Video saved.', toasterId: 'toaster-activity' });
       $scope.video_embed = false;
+      $scope.update_portfolio_status();
       $scope.load_documents();
     });
   }
@@ -130,6 +131,15 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.close_video_url = function()
   {
     $scope.video_embed = false;
+  }
+
+  $scope.update_portfolio_status = function()
+  {
+    var fields = {
+      PortfoliosId: $scope.portfolio.PortfoliosId,
+      PortfoliosStatus: 'In Progress'
+    };
+    $http.post('/api/v1/portfolios/update_status?account_id=' + site.account_id, fields).success(function (json) {});
   }
 
   // Delete Document

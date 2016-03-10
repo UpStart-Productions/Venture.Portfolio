@@ -35,10 +35,6 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
   $scope.errors = {}
   $scope.edit = false;
 
-  // TODO: figure out why the hell create page title isn't working!! Humph!!!
-  $scope.page_title = 'Create New Portfolio Type';
-  console.log('Title' + $scope.page_title);
-
   // Starter data.
   $scope.fields = {
     PTypesTitle: '',
@@ -56,14 +52,14 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
   {
     // We are in edit mode.
     $scope.edit = true;
-    
-    // Update page title
-    $scope.page_title = 'Update Portfolio Type';
-    
+
     // Get data on server.
     $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.fields = json.data;
       
+      // Update page title
+      $scope.page_title = 'Update Portfolio Type: ' + $scope.fields.PTypesTitle;
+
       // Becuase the stupid ui has buttons.
       if($scope.fields.PTypesMentor == 'Yes')
       {
@@ -89,6 +85,8 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
         $scope.fields.PTypesSharing = false;        
       }            
     });
+  } else {
+    $scope.page_title = 'Create New Portfolio Type';
   }
   
   // Submit.
@@ -101,11 +99,14 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
     if(! $scope.edit)
     {
       var url = '/api/v1/ptypes/create?account_id=' + site.account_id;
-      var toaster_message = 'Portfolio type has bee updated.';
+      var toaster_message = 'New portfolio type has been created.';
+      var return_path = '/portfolio-types/portfolio-manager';
     } else
     {
       var url = '/api/v1/ptypes/update/' + $routeParams.id + '?account_id=' + site.account_id;
-      var toaster_message = 'New portfolio type has been created.';
+      var toaster_message = 'Portfolio type has been updated.';
+      var return_path = '/portfolio-types/portfolio-manager';
+      var return_path = '/portfolio-types/portfolio-view/' + $routeParams.id;
     }
     
     // Send data to server.
@@ -121,7 +122,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
       } else
       {
         toaster.pop({ type: 'success', body: toaster_message, toasterId: 'toaster-activity' });
-        $location.path('/portfolio-types/portfolio-manager');
+        $location.path( return_path );
       }
 
     });
