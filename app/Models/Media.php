@@ -11,7 +11,7 @@ class Media extends \App\Library\Model
   //
   public function add_meta_data(&$data)
   {
-    $data['Url'] = url('/api/v1/media/file/' . $data['MediaId'] . '/' . basename($data['MediaPath']));
+    $data['MediaUrl'] = url('/api/v1/media/file/' . $data['MediaId'] . '/' . basename($data['MediaPath']));
     
     // Add a type
     if(isset($data['MediaType']))
@@ -22,31 +22,31 @@ class Media extends \App\Library\Model
         case 'image/gif':        
         case 'image/jpg':
         case 'image/jpeg':                
-          $data['Type'] = 'image';
+          $data['MediaTypeShort'] = 'image';
         break;
 
         case 'video/youtube':
         case 'video/vimeo':
-          $data['Type'] = 'video';
+          $data['MediaTypeShort'] = 'video';
         break;
         
         case 'application/pdf':                
-          $data['Type'] = 'pdf';
+          $data['MediaTypeShort'] = 'pdf';
         break;
 
         case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
         case 'application/msword':
-          $data['Type'] = 'doc';
+          $data['MediaTypeShort'] = 'doc';
         break;
 
         case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
         case 'application/vnd.ms-excel':
-          $data['Type'] = 'excel';
+          $data['MediaTypeShort'] = 'excel';
         break;
 
         case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
         case 'application/vnd.ms-powerpointtd':
-          $data['Type'] = 'power-point';
+          $data['MediaTypeShort'] = 'power-point';
         break;
       }
     }
@@ -61,6 +61,14 @@ class Media extends \App\Library\Model
     $rt = parent::delete_by_id($id);
     Storage::delete($obj['MediaPath']);
     return $rt;
+  }
+
+  //
+  // Format get.
+  //
+  public function _format_get(&$data)
+  {
+    $this->add_meta_data($data);
   }
 }
 

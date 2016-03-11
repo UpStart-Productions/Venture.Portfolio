@@ -53,12 +53,6 @@ class Users extends \App\Library\ApiController
           break;
       }
     }
-
-    $acctuserslu_model->set_select([
-      'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
-      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
-      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin', 'MediaPath AS UsersAvatarImageUrl'
-    ]);
     $acctuserslu_model->set_order( 'UsersLastName', 'ASC' );
     $accts = $acctuserslu_model->get();
 
@@ -111,11 +105,6 @@ class Users extends \App\Library\ApiController
 
     $acctuserslu_model->set_col('AcctUsersLuUserId', Me::get_id());
     $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
-    $acctuserslu_model->set_select([
-      'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
-      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
-      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin'
-    ]);
     $user = $acctuserslu_model->get();
 
     // Is this user an account owner?

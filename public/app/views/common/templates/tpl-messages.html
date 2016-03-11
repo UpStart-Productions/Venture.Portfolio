@@ -1,135 +1,109 @@
 <div class="panel-body" ng-controller="MessagesCtrl">
-                <div class="row message-recipients-container">
-                  <!-- IF use can select from multiple recipients... -->
+  <div class="row message-recipients-container">
+    <!-- IF use can select from multiple recipients... -->
 
-                  <div class="col-sm-1 m-t-xs">
-                    <button class="btn btn-primary btn-circle" ng-click="toggle_recipients('open')"><i class="fa fa-user-plus"></i></button>
-                  </div>
-                  <div class="col-sm-10 m-t-sm m-l m-b-sm">
-                    Jeff Denton, Gretchen Krause, Karen Kruze
-                  </div>
-                  <div class="clearfix"></div>
+    <div class="col-sm-1 m-t-xs">
+      <button class="btn btn-primary btn-circle" ng-click="select_recipients = !select_recipients"><i class="fa fa-user-plus"></i></button>
+    </div>
+    <div class="col-sm-10 m-t-sm m-l m-b-sm">
+      Jeff Denton, Gretchen Krause, Karen Kruze
+    </div>
+    <div class="clearfix"></div>
 
-                  <!-- ELSE if user can only send to 1 recipient -->
-                  <!--
-                  <div class="col-sm-11 m-t-sm m-b-sm">
-                    <i class="fa fa-user m-r-sm"></i> Jeff Denton
-                  </div>
-                  -->
+  </div>
+  <div id="panel-messages" ng-show="select_recipients == false">
+    <div class="row">
+      <textarea name="messagebox" ng-model="messagebox" class="form-control col-sm-12" placeholder="Write your message"></textarea>
+      <button ng-click="send_message()" class="btn btn-primary pull-right btn-xs m-t-xs">
+        <i class="fa fa-send"></i> Send</button>
+    </div>
 
-                </div>
-                <div id="panel-messages" ng-show="view_messages == true">
-                  <div class="row">
-                    <textarea name="message" class="form-control col-sm-12" placeholder="Write your message"></textarea>
-                    <button class="btn btn-primary pull-right btn-sm m-t-xs">Send</button>
-                  </div>
+    <!-- Messages go here -->
 
-                  <!-- Messages go here -->
+    <div class="row social-footer">
 
-                  <div class="row social-footer">
+      <!-- Message -->
+      <div class="social-comment m-b" ng-repeat="row in messages">
+        <a class="pull-left">
+          <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+        </a>
+        <div class="media-body">
+          <a href="#">{{ row.UsersFirstName }} {{ row.UsersLastName }}</a>
+          {{ row.MessagesBody }}
+          <br/>
+          <div class="row">
+            <div class="col-sm-8">
+              <a href="#" class="small">Mark as read</a> -
+              <small title="{{ row.MessagesCreatedAt | amDateFormat: 'dddd, MMMM Do YYYY, h:mm a' }}" class="text-muted" am-time-ago="row.MessagesCreatedAt"></small>
+            </div>
+            <div ng-show="me.UsersId != row.UsersId" class="col-sm-4">
+              <a href class="btn btn-xs btn-white" ng-click="show_reply_box = ! show_reply_box">
+                <i class="fa fa-mail-reply"></i> Reply</a>
+            </div>
+          </div>
 
-                    <!-- Message -->
-                    <div class="social-comment">
-                      <a href="" class="pull-left">
-                          <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d53">
-                      </a>
-                      <div class="media-body">
-                          <a href="#">Jeff Denton</a>
-                          Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words.
-                          <br/>
-                          <small class="text-muted">3 hrs</small>
-                      </div>
-                    </div>
-                    <!-- End Message -->
+          <!-- Replies go here -->
+          <div class="social-comment m-b" ng-repeat="r in row.Replies" style="margin-left: 0;">
+            <a class="pull-left">
+              <img alt="image" class="img-circle" ng-src="{{ r.MediaUrl }}" title="{{ r.UsersFirstName }} {{ r.UsersLastName }}" />
+            </a>
+            <div class="media-body">
+              <a href="#">{{ r.UsersFirstName }} {{ r.UsersLastName }}</a>
+              {{ r.MessagesBody }}
+            </div>
+            <div class="clearfix"></div>
+          </div>
+          <!-- End Replies -->
 
-                    <!-- Another Message -->
-                    <div class="social-comment">
-                      <a href="" class="pull-left">
-                          <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c18d53">
-                      </a>
-                      <div class="media-body">
-                        <a href="#">Spicer Matthews</a>
-                        Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.
-                        <br/>
-                        <a href="#" class="small">Mark as read</a> -
-                        <small class="text-muted">4 hrs</small>
+          <!-- Reply box -->
+          <div class="social-comment" ng-show="show_reply_box || row.Replies.length > 0" style="margin-left: 0;">
+            <a href class="pull-left">
+              <img alt="image" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
+            </a>
+            <div class="media-body">
+              <textarea ng-model="replybox[$index]" class="form-control" placeholder="Write a reply..."></textarea>
+            </div>
+            <a href class="pull-right m-t-sm" ng-click="send_reply(row.MessagesId, $index)">
+                <i class="fa fa-send"></i> Send</a>
+          </div>
+          <!-- End reply box -->
 
-                        <!-- Some Message Replies -->
-                        <div class="social-comment" style="margin-left: 0;">
-                          <a href="" class="pull-left">
-                              <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e260b479e2e5b48aec07710c18d53">
-                          </a>
-                          <div class="media-body">
-                              <a href="#">
-                                  Andrew Williams
-                              </a>
-                              Making this the first true generator on the Internet. It uses a dictionary of.
-                              <br/>
-                              <a href="#" class="small">Mark as read</a> -
-                              <small class="text-muted">15 min</small>
-                          </div>
-                        </div>
+        </div>
+        <div class="hr-line-dashed"></div>
+      </div>
 
-                        <div class="social-comment" style="margin-left: 0;">
-                            <a href="" class="pull-left">
-                                <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e260b479e2e5b48aec07710c18d53">
-                            </a>
-                            <div class="media-body">
-                                <textarea class="form-control" placeholder="Write a reply..."></textarea>
-                            </div>
-                        </div>
-                        <!-- End message replies -->
-                      </div>
-                    </div>
-                    <!-- End Another message -->
-                  </div>
+      <!-- End Message -->
 
-                  <!-- End messages -->
-                </div>
-                <div id="panel-recipients" ng-show="select_recipients == true">
-                  <table class="table table-striped table-hover">
-                    <tbody>
-                      <tr>
-                        <td>
-                          <div class="checkbox checkbox-info">
-                            <input type="checkbox" class="toggle-row-class" />
-                            <label></label>
-                          </div>
-                        </td>
-                        <td>
-                          <img alt="image" class="img-circle" style="width: 32px;" src="http://www.avatarpro.biz/avatar/205e260b479e3e5b48aec07710c18d53">
-                        </td>
-                        <td>Jeff Denton <span class="label label-warning pull-right">Candidate</span></td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <div class="checkbox checkbox-info">
-                            <input type="checkbox" class="toggle-row-class" />
-                            <label></label>
-                          </div>
-                        </td>
-                        <td>
-                          <img alt="image" class="img-circle" style="width: 32px;" src="http://www.avatarpro.biz/avatar/2052260b479e3e5b48aec07710c18d53">
-                        </td>
-                        <td>Charles Shaw <span class="label label-plain pull-right">Mentor</span></td>
-                      </tr>
-                      <tr>
-                        <td style="width: 40px;">
-                          <div class="checkbox checkbox-info">
-                            <input type="checkbox" class="toggle-row-class" />
-                            <label></label>
-                          </div>
-                        </td>
-                        <td>
-                          <img alt="image" class="img-circle" style="width: 32px;" src="http://www.avatarpro.biz/avatar/2054260b479e3e5b48aec07710c18d53">
-                        </td>
-                        <td>Charles Shaw <span class="label label-success pull-right">Reviewer</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div>
-                    <a class="btn btn-default btn-sm m-t-xs" ng-click="toggle_recipients('close')">Cancel</a>
-                    <a class="btn btn-primary btn-sm m-t-xs" ng-click="save_recipients()">Select</a>
-                  </div>
-                </div>
-              </div>
+    </div>
+
+    <!-- End messages -->
+  </div>
+
+  <!-- Recipients Panel -->
+  <div id="panel-recipients" ng-show="select_recipients == true">
+    <input type="text" class="form-control" placeholder="Search users" ng-model="search" />
+    <table class="table table-striped table-hover">
+      <tbody>
+        <tr ng-repeat="row in recips | filter:search">
+          <td>
+            <div class="checkbox checkbox-info">
+              <input type="checkbox" name="selected_recips"
+                     ng-checked="is_selected()"
+                     ng-click=""
+                     class="toggle-row-class" />
+              <label></label>
+            </div>
+          </td>
+          <td>
+            <img alt="image" class="img-circle" style="width: 32px;" src="http://www.avatarpro.biz/avatar/205e260b479e3e5b48aec07710c18d53">
+          </td>
+          <td>{{ row.UsersFirstName }} {{ row.UsersLastName }}<span class="label label-warning pull-right">Candidate</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div>
+      <a class="btn btn-default btn-sm m-t-xs" ng-click="select_recipients = !select_recipients">Cancel</a>
+      <a class="btn btn-primary btn-sm m-t-xs" ng-click="save_recipients()">Select</a>
+    </div>
+  </div>
+</div>

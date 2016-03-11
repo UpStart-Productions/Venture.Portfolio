@@ -57,7 +57,7 @@
             <div ng-repeat="row in artifact_documents">
               <div class="ibox float-e-margins">
                 <div class="ibox-content artifact-document">
-                  <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
+                  <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
                 </div>
               </div>
             </div>

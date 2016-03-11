@@ -104,7 +104,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   
   // api/v1/messages
   Route::get('messages/get_my_recipients', 'Messages@get_my_recipients');
-
+  Route::post('messages/send', 'Messages@send');
+  Route::get('messages/get_messages/{start}/{limit}', 'Messages@get_messages');
+  Route::get('messages/get/{id}', 'Messages@get');
 });
 
 // ------- App Routes -------------------- //

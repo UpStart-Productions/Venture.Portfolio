@@ -75,7 +75,7 @@
       <script src="/app/plugins/textAngular/textAngular.min.js"></script>
 
       <!-- We all know who this is -->
-      <script src="/app/plugins/moment/moment.min.js"></script>
+      <script src="/app/bower/moment/min/moment.min.js"></script>
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
@@ -91,7 +91,6 @@
     <!-- Directives -->
       <script src="/app/directives/directives.js"></script>
       <script src="/app/directives/directives-forms.js"></script>
-      <script src="/app/bower/moment/min/moment.min.js"></script>
       <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>      
     
     <!-- Helpers -->
