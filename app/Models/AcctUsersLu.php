@@ -28,9 +28,11 @@ class AcctUsersLu extends \App\Library\Model
     $data['IsAdmin'] = $data['AcctUsersLuAdmin'];
 
     // Add media
-    if(isset($data['MediaId']))
+    if(isset($data['MediaId']) && $data['MediaId'] > 0)
     {
       $this->media_model->add_meta_data($data);
+    } else {
+      $data['MediaUrl'] = '/app/images/avatar-default.png';
     }
   }
 }

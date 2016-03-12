@@ -24,6 +24,20 @@ class PTypes extends \App\Library\ApiController
   ];
 
   //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
+    $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->PTypeUserLu_model = App::make('App\Models\PTypeUserLu');
+    $this->Media_model = App::make('App\Models\Media');
+  }
+
+  //
   // Select mentors and reviewers for a PType.
   //
   public function attach_user_to_ptype()
@@ -68,8 +82,7 @@ class PTypes extends \App\Library\ApiController
   //
   public function get_candidates_for_ptype( $ptype_id )
   {
-    $portfolios_model = App::make('App\Models\Portfolios');
-    $candidates = $portfolios_model->get_candidates_for_ptype( $ptype_id );
+    $candidates = $this->Portfolios_model->get_candidates_for_ptype( $ptype_id );
     return $this->api_response( $candidates );
   }
 
@@ -79,8 +92,7 @@ class PTypes extends \App\Library\ApiController
   //
   public function get_reviewers_for_ptype( $ptype_id )
   {
-    $ptype_userlu_model = App::make('App\Models\PTypeUserLu');
-    $reviewers = $ptype_userlu_model->get_ptype_users( 'Reviewer', $ptype_id );
+    $reviewers = $this->PTypeUserLu_model->get_ptype_users( 'Reviewer', $ptype_id );
     return $this->api_response( $reviewers );
   }
 
@@ -90,8 +102,7 @@ class PTypes extends \App\Library\ApiController
   //
   public function get_mentors_for_ptype( $ptype_id )
   {
-    $ptype_userlu_model = App::make('App\Models\PTypeUserLu');
-    $mentors = $ptype_userlu_model->get_ptype_users( 'Mentor', $ptype_id );
+    $mentors = $this->PTypeUserLu_model->get_ptype_users( 'Mentor', $ptype_id );
     return $this->api_response( $mentors );
   }
 

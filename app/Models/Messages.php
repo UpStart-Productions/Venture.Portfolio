@@ -60,7 +60,7 @@ class Messages extends \App\Library\Model
       {
         $message = $messages[$a];
         $this->set_col( 'MessagesReplyToId', $message['MessagesId'] );
-        $this->set_order( 'MessagesCreatedAt', 'DESC' );
+        $this->set_order( 'MessagesCreatedAt', 'ASC' );
         $message['Replies'] = $this->get();
 
         $new_messages[] = $message;
@@ -200,6 +200,8 @@ class Messages extends \App\Library\Model
     if(isset($data['MediaId']))
     {
       $this->Media_model->add_meta_data($data);
+    } else {
+      $data['MediaUrl'] = '/app/images/avatar-default.png';
     }
   }
 }

@@ -37,7 +37,7 @@
               <small title="{{ row.MessagesCreatedAt | amDateFormat: 'dddd, MMMM Do YYYY, h:mm a' }}" class="text-muted" am-time-ago="row.MessagesCreatedAt"></small>
             </div>
             <div ng-show="me.UsersId != row.UsersId" class="col-sm-4">
-              <a href class="btn btn-xs btn-white" ng-click="show_reply_box = ! show_reply_box">
+              <a href class="btn btn-xs btn-white" ng-show="row.Replies.length == 0" ng-click="show_reply_box = ! show_reply_box">
                 <i class="fa fa-mail-reply"></i> Reply</a>
             </div>
           </div>
@@ -63,7 +63,7 @@
             <div class="media-body">
               <textarea ng-model="replybox[$index]" class="form-control" placeholder="Write a reply..."></textarea>
             </div>
-            <a href class="pull-right m-t-sm" ng-click="send_reply(row.MessagesId, $index)">
+            <a href class="pull-right m-t-sm" ng-click="send_reply(row.MessagesId, $index, row)">
                 <i class="fa fa-send"></i> Send</a>
           </div>
           <!-- End reply box -->
@@ -95,7 +95,7 @@
             </div>
           </td>
           <td>
-            <img alt="image" class="img-circle" style="width: 32px;" src="http://www.avatarpro.biz/avatar/205e260b479e3e5b48aec07710c18d53">
+            <img alt="image" style="width: 48px;" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
           </td>
           <td>{{ row.UsersFirstName }} {{ row.UsersLastName }}<span class="label label-warning pull-right">Candidate</span></td>
         </tr>

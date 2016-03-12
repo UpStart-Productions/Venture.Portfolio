@@ -12,9 +12,23 @@ use App\Helpers\Helpers;
 class Portfolios extends \App\Library\Model
 {
   public $joins = [
-    [ 'table' => 'PTypes', 'left' => 'PTypesId', 'right' => 'PortfoliosPTypeId' ]
+    [ 'table' => 'PTypes', 'left' => 'PTypesId', 'right' => 'PortfoliosPTypeId' ],
+    [ 'table' => 'Users', 'left' => 'UsersId', 'right' => 'PortfoliosUserId' ],
+    [ 'table' => 'Media', 'left' => 'UsersAvatarId', 'right' => 'MediaId', 'type' => 'left' ]
   ];
   
+  //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
+    $this->Media_model = App::make('App\Models\Media');
+  }
+
   //
   // Get.
   //
@@ -167,26 +181,34 @@ class Portfolios extends \App\Library\Model
   //
   // Get candidates for Portfolio Type
   //
-  public function get_candidates_for_ptype( $ptypeid )
+  public function get_candidates_for_ptype( $ptype_id )
   {
-    $portfolio_user_lu_model = App::make('App\Models\PortfolioUserLu');
-    $data = DB::table('Portfolios')
-      ->leftJoin( 'Users', 'UsersId', '=', 'PortfoliosUserId' )
-      ->where('PortfoliosPTypeId', $ptypeid)
-      ->orderBy( 'UsersLastName', 'ASC' )
-      ->get();
+    $this->set_col( 'PortfoliosPTypeId', $ptype_id);
+    $this->set_order( 'UsersLastName', 'ASC' );
+    $data = $this->get();
 
     $new_data = [];
     $data = Helpers::objToArray( $data );
     foreach ( $data as $item )
     {
-      // Get mentors and reviewers assigned to this candidate (portfolio)
-      $item['Assigned_users'] = $portfolio_user_lu_model->get_users_assigned_to_portfolio( $item['PortfoliosId'] );
+      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuPortfolioId', $item['PortfoliosId'] );
+      $item['Assigned_users'] = $this->PortfolioUserLu_model->get();
 
       $new_data[] = $item;
     }
 
     return $new_data;
+  }
+
+  public function _format_get( &$data )
+  {
+    // Add media
+    if(isset($data['MediaId']) && $data['MediaId'] > 0)
+    {
+      $this->Media_model->add_meta_data($data);
+    } else {
+      $data['MediaUrl'] = '/app/images/avatar-default.png';
+    }
   }
 }
 

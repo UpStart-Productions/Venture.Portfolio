@@ -38,7 +38,9 @@
               <table class="table table-striped table-hover">
                   <tbody>
                   <tr ng-repeat="row in users | filter:search">
-                    <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/JpwtGJEystGw1z8nt7DMFHoJyDyJvGy4"></td>
+                    <td class="feed-element">
+                      <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                    </td>
                     <td>
                       <a ng-click="client_show(row)" tooltip-placement="top" uib-tooltip="This is an image of some dude" class="client-link">{{ row.UsersFirstName }} {{ row.UsersLastName }}
                       </a> <small class="muted">{{ row.UsersInstitution }}</small><br />
@@ -80,8 +82,7 @@
               <h2>{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}</h2>
 
               <div class="m-b-sm">
-                <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d53"
-                     style="width: 62px">
+                <img alt="image" style="width: 62px;" class="img-circle" ng-src="{{ show_user.MediaUrl }}" title="{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}" />
               </div>
             </div>
             <div class="col-lg-8">
