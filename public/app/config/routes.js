@@ -29,7 +29,7 @@ $routeProvider.
     controller: 'ArtifactCtrl'
   }).
 
-when('/portfolios/artifact/:portfolio/:section/:artifactid', {
+  when('/portfolios/artifact/:portfolio/:section/:artifactid', {
     templateUrl: '/app/views/portfolios/artifact.html',
     controller: 'ArtifactCtrl'
   }).
@@ -37,6 +37,11 @@ when('/portfolios/artifact/:portfolio/:section/:artifactid', {
   when('/portfolios/artifact-edit/:portfolio/:section', {
     templateUrl: '/app/views/portfolios/artifact-add-edit.html',
     controller: 'ArtifactAddEditCtrl'
+  }).
+
+  when('/portfolios/aboutme/:portfolio', {
+    templateUrl: '/app/views/portfolios/about-me.html',
+    controller: 'UsersResumeCtrl'
   }).
 
   //

@@ -123,6 +123,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // portfolios
   Route::get('/portfolios', 'AppController@template');
   Route::get('/portfolios/overview/{id}', 'AppController@template');
+  Route::get('/portfolios/aboutme/{portfolioid}', 'AppController@template');
 
   // artifacts
   Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');

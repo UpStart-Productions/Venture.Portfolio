@@ -30,7 +30,9 @@
                     <label></label>
                   </div>
                 </td>
-                <td class="feed-element"><img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50"> </td>
+                <td class="feed-element">
+                  <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                </td>
                 <td>
                   {{ row.UsersFirstName }} {{ row.UsersLastName }}
                   <small class="muted">{{ row.UsersInstitution }}</small><br />

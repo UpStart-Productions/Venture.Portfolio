@@ -24,15 +24,25 @@ class Users extends \App\Library\ApiController
 	];
 
   //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
+    $this->Accounts_model = App::make('App\Models\Accounts');
+    $this->Portfolios_model = App::make('App\Models\Portfolios');
+  }
+
+  //
   // Get all users for an account
   //
   public function get( $user_type = 'all' )
   {
-    // Setup models
-    $acctuserslu_model = App::make('App\Models\AcctUsersLu');
-
     // Get The users for this account.
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+    $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
 
     if ( $user_type != 'all' )
     {
@@ -40,21 +50,21 @@ class Users extends \App\Library\ApiController
       switch ( $user_type )
       {
         case 'candidates':
-          $acctuserslu_model->set_col('AcctUsersLuCandidate', 'Yes');
+          $this->AcctUsersLu_model->set_col('AcctUsersLuCandidate', 'Yes');
           break;
         case 'mentors';
-          $acctuserslu_model->set_col('AcctUsersLuMentor', 'Yes');
+          $this->AcctUsersLu_model->set_col('AcctUsersLuMentor', 'Yes');
           break;
         case 'reviewers';
-          $acctuserslu_model->set_col('AcctUsersLuReviewer', 'Yes');
+          $this->AcctUsersLu_model->set_col('AcctUsersLuReviewer', 'Yes');
           break;
         case 'admins';
-          $acctuserslu_model->set_col('AcctUsersLuAdmin', 'Yes');
+          $this->AcctUsersLu_model->set_col('AcctUsersLuAdmin', 'Yes');
           break;
       }
     }
-    $acctuserslu_model->set_order( 'UsersLastName', 'ASC' );
-    $accts = $acctuserslu_model->get();
+    $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
+    $accts = $this->AcctUsersLu_model->get();
 
     // Return happy!
     return $this->api_response($accts);
@@ -65,25 +75,14 @@ class Users extends \App\Library\ApiController
   //
   public function id($id)
   {
-    $acctuserslu_model = App::make('App\Models\AcctUsersLu');
-    $accounts_model = App::make('App\Models\Accounts');
-    $media_model = App::make('App\Models\Media');
-
-    $acctuserslu_model->set_col('AcctUsersLuUserId', $id);
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
-    $acctuserslu_model->set_select([
-      'UsersId', 'UsersFirstName', 'UsersLastName', 'UsersEmail',
-      'UsersTitle', 'UsersInstitution', 'UsersUpdatedAt', 'UsersCreatedAt',
-      'AcctUsersLuReviewer', 'AcctUsersLuMentor', 'AcctUsersLuCandidate', 'AcctUsersLuAdmin',
-      'AcctUsersLuReviewer AS IsReviewer', 'AcctUsersLuMentor AS IsMentor', 'AcctUsersLuCandidate AS IsCandidate', 'AcctUsersLuAdmin AS IsAdmin', 'MediaPath AS UsersAvatarImageUrl'
-    ]);
-    $user = $acctuserslu_model->get();
-    $user = $user[0];
+    $this->AcctUsersLu_model->set_col('AcctUsersLuUserId', $id);
+    $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+    $user = $this->AcctUsersLu_model->get();
 
     // Is this user an account owner?
     $is_account_owner = 'No';
-    $accounts_model->set_col('AccountsOwnerId', $id);
-    $account_owner = $accounts_model->get();
+    $this->Accounts_model->set_col('AccountsOwnerId', $id);
+    $account_owner = $this->Accounts_model->get();
 
     if ( count($account_owner) > 0 )
     {
@@ -100,17 +99,14 @@ class Users extends \App\Library\ApiController
   //
   public function me()
   {
-    $acctuserslu_model = App::make('App\Models\AcctUsersLu');
-    $accounts_model = App::make('App\Models\Accounts');
-
-    $acctuserslu_model->set_col('AcctUsersLuUserId', Me::get_id());
-    $acctuserslu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
-    $user = $acctuserslu_model->get();
+    $this->AcctUsersLu_model->set_col('AcctUsersLuUserId', Me::get_id());
+    $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+    $user = $this->AcctUsersLu_model->get();
 
     // Is this user an account owner?
     $is_account_owner = 'No';
-    $accounts_model->set_col('AccountsOwnerId', Me::get_id());
-    $account_owner = $accounts_model->get();
+    $this->Accounts_model->set_col('AccountsOwnerId', Me::get_id());
+    $account_owner = $this->Accounts_model->get();
 
     if ( count($account_owner) > 0 )
     {
@@ -119,6 +115,11 @@ class Users extends \App\Library\ApiController
 
     $user = $user[0];
     $user['IsAccountOwner'] = $is_account_owner;
+
+    // Add ptypes that I'm assigned to
+    $this->Portfolios_model->set_col( 'PortfoliosUserId', Me::get_id() );
+    $this->Portfolios_model->set_select([ 'PortfoliosId', 'PTypesTitle' ]);
+    $user['Portfolios'] = $this->Portfolios_model->get();
 
     // Return happy!
     return $this->api_response( $user );

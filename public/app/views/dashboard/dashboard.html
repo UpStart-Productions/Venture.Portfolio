@@ -53,7 +53,7 @@
                 <tbody>
                   <tr ng-repeat="row in mentor_candidates">
                     <td class="col-sm-1 feed-element">
-                      <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50">
+                      <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
                     <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
                       {{ row.UsersFirstName }} {{ row.UsersLastName }}
@@ -95,7 +95,7 @@
                 <tbody>
                   <tr ng-repeat="row in reviewer_candidates">
                     <td class="col-sm-1 feed-element">
-                      <img alt="image" class="img-circle" src="http://www.avatarpro.biz/avatar/205e460b479e2e5b48aec07710c08d50">
+                      <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
                     <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
                       {{ row.UsersFirstName }} {{ row.UsersLastName }}

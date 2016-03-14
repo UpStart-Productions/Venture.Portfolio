@@ -4,8 +4,13 @@
 // About Me, Who do I Serve...anything an account owner puts into the
 // PType Resume Questions section.
 //
-app.controller('UsersResumeCtrl', function ($scope, $http)
+app.controller('UsersResumeCtrl', function ($scope, $http, $routeParams)
 {
+  // Load the portfolio type data.
+  $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
+    $scope.portfolio = json.data;
+  });
+
   // Test
   $scope.questions = [
     { questionType: 'heading', questionLabel: 'Heading 1', questionValues: '' },
