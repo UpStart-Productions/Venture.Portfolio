@@ -79,6 +79,7 @@
             <div class="ibox float-e-margins m-t-lg m-b-lg">
               <div class="ibox-content artifact-document">
                 <button class="btn btn-xs btn-danger pull-right m-t" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
+                <div class="clearfix"></div>
                 <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
               </div>
             </div>
