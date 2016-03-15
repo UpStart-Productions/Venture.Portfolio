@@ -29,18 +29,19 @@
       <!-- About Me -->
       <div class="ibox float-e-margins">
         <div class="ibox-title">
-          <div class="col-sm-1">
+          <div class="col-sm-1 m-r">
             <a href="portfolios/aboutme/{{ portfolio_id }}">
               <img alt="image" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
             </a>
           </div>
-          <h4><a href="portfolios/aboutme/{{ portfolio_id }}">About Me</a></h4></div>
+          <h3 class="m-l"><a href="portfolios/aboutme/{{ portfolio_id }}">About Me</a></h3>
+        </div>
       </div>
 
       <!-- Standard Repeater -->
       <div class="ibox float-e-margins" ng-show="portfolio_data.data.length > 0" ng-repeat="row in portfolio_data.data">
         <div class="ibox-title">
-          <h4><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h4>
+          <h3><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
         </div>
         <div class="ibox-content">
           <div class="table-responsive">

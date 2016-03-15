@@ -94,7 +94,7 @@ class Messages extends \App\Library\Model
     $new_recipients = [];
     foreach ( $recipients as $recip )
     {
-      $recip['RecipientType'] = 'Account Admin';
+      $recip['RecipientType'] = 'Admin';
       $new_recipients[] = $recip;
     }
     $recipients = $new_recipients;

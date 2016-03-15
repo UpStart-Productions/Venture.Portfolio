@@ -19,8 +19,8 @@
       </ul>
       <!-- End navbar-nav -->
 
-      <ul class="nav navbar-right" style="width: 180px;">
-        <li class="dropdown" uib-dropdown style="float: left; width: 32px;">
+      <ul class="nav navbar-right col-sm-2" style="margin-top: 6px;">
+        <li class="dropdown" uib-dropdown style="float: left;">
           <a class="dropdown-toggle" href uib-dropdown-toggle style="padding: 0;">
             <img alt="image" style="width: 32px;" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
           </a>
@@ -30,7 +30,7 @@
             <li><a href="/logout">Logout</a></li>
           </ul>
         </li>
-        <li style="float: right; width: 130px;">
+        <li style="float: right;">
           <span class="clear">
             <span class="block m-t-xs">
               <strong class="font-bold">{{ me.UsersFirstName }} {{ me.UsersLastName }}</strong>
