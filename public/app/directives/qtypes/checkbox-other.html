@@ -1,0 +1,14 @@
+<h3 ng-bind="row.QTypesLabel"></h3>
+
+<div class="checkbox checkbox-info">
+  <ul>
+    <li ng-repeat="row2 in row.Values">
+      <input type="checkbox" ng-change="qtype_change(row.QTypesId)" ng-model="answers[row.QTypesId].values[$index]" ng-true-value="'Yes'" ng-false-value="'No'" />
+      <label ng-bind="row2"></label>
+    </li>
+  </ul>
+</div>
+
+<div class="form-group">
+  <input type="text" class="form-control" placeholder="Other" ng-blur="qtype_change(row.QTypesId)" ng-model="answers[row.QTypesId].other" />
+</div>

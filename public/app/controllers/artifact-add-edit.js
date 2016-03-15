@@ -195,7 +195,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       $http.get('/api/v1/standards/get_standards/' + $scope.portfolio.PortfoliosPTypeId + '?account_id=' + site.account_id).success(function (json) {
         $scope.standards = json.data;
         get_selected_standard();
-      });
+      });         
 
       // Get competencies
       $http.get('/api/v1/competencies/get_competencies_for_artifact_edit/' + $scope.portfolio.PortfoliosPTypeId + '/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
@@ -235,6 +235,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     });
   }
 
+  // Cancel request.
   $scope.cancel = function()
   {
     window.history.back();

@@ -69,11 +69,17 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('artifacts/update/{id}', 'Artifacts@update');  
   Route::post('artifacts/delete/{id}', 'Artifacts@delete');  
 
-  // api/v1/artifactextraelements
-  Route::get('artifactextraelements', 'ArtifactExtraElements@get');
-  Route::post('artifactextraelements/update/{id}', 'ArtifactExtraElements@update');
-  Route::post('artifactextraelements/create', 'ArtifactExtraElements@create');
-  Route::post('artifactextraelements/delete/{id}', 'ArtifactExtraElements@delete');
+  // api/v1/qtypes
+  Route::get('qtypes', 'QTypes@get');
+  Route::post('qtypes/update/{id}', 'QTypes@update');
+  Route::post('qtypes/create', 'QTypes@create');
+  Route::post('qtypes/delete/{id}', 'QTypes@delete');
+
+  // api/v1/qanswers
+  Route::get('qanswers', 'QAnswers@get');
+  Route::post('qanswers/update/{id}', 'QAnswers@update');
+  Route::post('qanswers/create', 'QAnswers@create');
+  Route::post('qanswers/delete/{id}', 'QAnswers@delete');
   
   // api/v1/standards
   Route::get('standards', 'Standards@get');

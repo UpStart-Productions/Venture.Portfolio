@@ -139,41 +139,8 @@
 
           <div class="ibox float-e-margins">
             <div class="ibox-content">
-
-              <!-- ArtifactExtras Repeater -->
-              <h3>What format is it in?</h3>
-              <div class="checkbox checkbox-info">
-                <input type="checkbox">
-                <label>Course Catalog Description</label><br />
-                <input type="checkbox">
-                <label>Syllabi</label>
-              </div>
-              <div class="form-group">
-                <input type="text" class="form-control" placeholder="Other">
-              </div>
-
-              <h3>Does it have?</h3>
-              <div class="checkbox checkbox-info">
-                <input type="checkbox">
-                <label>When and where it was taken</label><br />
-                <input type="checkbox">
-                <label>Type of program</label><br />
-                <input type="checkbox">
-                <label>Instructor's name</label><br />
-                <input type="checkbox">
-                <label>Official notice of successful completion.</label>
-              </div>
-              <div class="form-group">
-                <input type="text" class="form-control" placeholder="Other">
-              </div>
-
-              <div class="form-group">
-                <textarea class="form-control" rows="5" placeholder="What did you take away from this course?"></textarea>
-              </div>
-
-              <div class="form-group">
-                <textarea class="form-control" rows="5" placeholder="How do you apply this information?"></textarea>
-              </div>
+              
+              <qtypes type="artifacts" ptype="{{ portfolio.PortfoliosPTypeId }}"></qtypes>
 
             </div>
           </div>
