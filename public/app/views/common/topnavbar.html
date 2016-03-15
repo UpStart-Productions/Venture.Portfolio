@@ -9,14 +9,12 @@
         <li ng-if="me.IsCandidate == 'Yes'" class="dropdown" uib-dropdown>
           <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
-              <li><a href="/portfolios/overview/intervener-cert">Intervener Certification</a></li>
-              <li><a href="#">Teachers of the Deafblind</a></li>
+              <li ng-repeat="p in me.Portfolios"><a href="/portfolios/overview/{{ p.PortfoliosId }}">{{ p.PTypesTitle }}</a></li>
           </ul>
         </li>
         <li ng-if="me.IsCandidate == 'Yes'"><a href="/files">My Files</a></li>
         <li ng-if="me.IsAccountOwner == 'Yes'"><a href="/portfolio-types/portfolio-manager">Portfolio Manager</a></li>
         <li ng-if="me.IsAdmin == 'Yes'"><a href="/users">Users</a></li>
-        <!--<li ng-if="me.IsAdmin == 'Yes'"><a href="/admin/account-manager">Accounts</a></li>-->
         <li><a href="/help">Help &amp; Tutorials</a></li>
       </ul>
       <!-- End navbar-nav -->
@@ -24,10 +22,10 @@
       <ul class="nav navbar-right" style="width: 180px;">
         <li class="dropdown" uib-dropdown style="float: left; width: 32px;">
           <a class="dropdown-toggle" href uib-dropdown-toggle style="padding: 0;">
-            <img alt="image" class="img-circle" style="width: 32px; height: 32px;" src="app/images/a4.jpg" />
+            <img alt="image" style="width: 32px;" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
           </a>
           <ul role="menu" class="dropdown-menu">
-            <li><a href="/users/profile/{{ me.UsersId }}">About Me</a></li>
+            <li><a href="/users/profile/{{ me.UsersId }}">My Profile</a></li>
             <li class="divider"></li>
             <li><a href="/logout">Logout</a></li>
           </ul>

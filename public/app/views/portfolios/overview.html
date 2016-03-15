@@ -26,6 +26,17 @@
         </div>
       </div>
 
+      <!-- About Me -->
+      <div class="ibox float-e-margins">
+        <div class="ibox-title">
+          <div class="col-sm-1">
+            <a href="portfolios/aboutme/{{ portfolio_id }}">
+              <img alt="image" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
+            </a>
+          </div>
+          <h4><a href="portfolios/aboutme/{{ portfolio_id }}">About Me</a></h4></div>
+      </div>
+
       <!-- Standard Repeater -->
       <div class="ibox float-e-margins" ng-show="portfolio_data.data.length > 0" ng-repeat="row in portfolio_data.data">
         <div class="ibox-title">
@@ -58,7 +69,7 @@
                   <td class="col-sm-3">
                     <!-- Artifact file repeater -->
                     <div ng-repeat="file in comp.Artifact.Media">
-                      <span class="file-icon file-icon-{{ file.Type }}" tooltip-placement="top" uib-tooltip="{{ file.MediaName }}" title="{{ file.MediaName }}"></span>
+                      <span class="file-icon file-icon-{{ file.MediaTypeShort }}" tooltip-placement="top" uib-tooltip="{{ file.MediaName }}" title="{{ file.MediaName }}"></span>
                     </div>
                     <!--
                     <span class="file-icon file-icon-pdf" tooltip-placement="top" uib-tooltip="filename_01.pdf 37k" title="filename_01.pdf 37k"></span>

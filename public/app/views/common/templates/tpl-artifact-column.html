@@ -6,7 +6,7 @@
     <p class="m-t-sm">
       <div ng-repeat="row2 in row.Competencies"><small ng-bind="row2.CompetenciesTitle"></small></div>
     </p>
-    <div ng-repeat="row3 in row.Media"><span tooltip-placement="top" uib-tooltip="{{row3.MediaName}}" class="circle-icon {{ row3.Type }}"></span></div>
+    <div ng-repeat="row3 in row.Media"><span tooltip-placement="top" uib-tooltip="{{row3.MediaName}}" class="circle-icon {{ row3.MediaTypeShort }}"></span></div>
     <div class="clearfix"></div>
   </li>
 </ul>

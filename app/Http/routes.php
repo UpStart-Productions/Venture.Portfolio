@@ -93,6 +93,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
 
   // api/v1/competencies
   Route::get('competencies', 'Competencies@get');
+  Route::get('competencies/get_competencies_for_artifact_edit/{ptype_id}/{portfolio_id}', 'Competencies@get_competencies_for_artifact_edit');
   Route::post('competencies/update/{id}', 'Competencies@update');   
   Route::post('competencies/delete/{id}', 'Competencies@delete'); 
 
@@ -110,7 +111,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   
   // api/v1/messages
   Route::get('messages/get_my_recipients', 'Messages@get_my_recipients');
-
+  Route::post('messages/send', 'Messages@send');
+  Route::get('messages/get_messages/{start}/{limit}', 'Messages@get_messages');
+  Route::get('messages/get/{id}', 'Messages@get');
 });
 
 // ------- App Routes -------------------- //
@@ -127,6 +130,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // portfolios
   Route::get('/portfolios', 'AppController@template');
   Route::get('/portfolios/overview/{id}', 'AppController@template');
+  Route::get('/portfolios/aboutme/{portfolioid}', 'AppController@template');
 
   // artifacts
   Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');

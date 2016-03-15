@@ -1,3 +1,6 @@
+<!-- Portfolio progress template -->
+<div ng-include="'app/views/common/templates/tpl-portfolio-menu-artifacts.html'"></div>
+
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
     <h2><span ng-bind="standard.StandardsTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
@@ -57,7 +60,7 @@
             <div ng-repeat="row in artifact_documents">
               <div class="ibox float-e-margins">
                 <div class="ibox-content artifact-document">
-                  <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
+                  <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
                 </div>
               </div>
             </div>

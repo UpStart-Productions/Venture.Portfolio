@@ -83,7 +83,7 @@ class Media extends \App\Library\ApiController
     
     if ( $media['MediaType'] == 'video/vimeo' || $media['MediaType'] == 'video/youtube' )
     {
-      $media['Type'] = 'video';
+      $media['MediaTypeShort'] = 'video';
       return $this->api_response( $media );
     } else {
       // Security check.
@@ -102,6 +102,15 @@ class Media extends \App\Library\ApiController
       // Build temp file.
       $file = tempnam('/tmp', 'portfolio_');
       file_put_contents($file, $content);
+
+      // TODO: Find some way to force download Word, Excel, PP, and other files.
+      if ( $media['MediaTypeShort'] == 'doc' || $media['MediaTypeShort'] == 'excel' )
+      {
+        header("Content-Disposition: attachment; filename=\"" . basename($media['MediaName']) . "\"");
+        header("Content-Type: application/force-download");
+        header("Content-Length: " . filesize($file));
+        header("Connection: close");
+      }
 
       // Return file
       return response()->file($file);

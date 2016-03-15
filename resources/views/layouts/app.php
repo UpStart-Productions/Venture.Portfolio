@@ -75,7 +75,7 @@
       <script src="/app/plugins/textAngular/textAngular.min.js"></script>
 
       <!-- We all know who this is -->
-      <script src="/app/plugins/moment/moment.min.js"></script>
+      <script src="/app/bower/moment/min/moment.min.js"></script>
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
@@ -92,7 +92,6 @@
       <script src="/app/directives/qtypes.js"></script>
       <script src="/app/directives/directives.js"></script>
       <script src="/app/directives/directives-forms.js"></script>
-      <script src="/app/bower/moment/min/moment.min.js"></script>
       <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>      
     
     <!-- Helpers -->
@@ -103,6 +102,7 @@
       <script src="/app/controllers/user-profile.js"></script>
       <script src="/app/controllers/dashboard.js"></script>
       <script src="/app/controllers/common.js"></script>
+      <script src="/app/controllers/modals.js"></script>
       <script src="/app/controllers/accounts.js"></script>
       <script src="/app/controllers/portfolio.js"></script>
       <script src="/app/controllers/portfolio-overview.js"></script>

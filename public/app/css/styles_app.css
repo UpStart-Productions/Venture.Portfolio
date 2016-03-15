@@ -76,7 +76,7 @@ fieldset[disabled] .btn-gray.active {
 .file-icon-doc {
   background: url(../images/file-icons/doc.png) left no-repeat;
 }
-.file-icon-xls {
+.file-icon-excel {
   background: url(../images/file-icons/xls.png) left no-repeat;
 }
 .file-icon-jpg, .file-icon-image {
@@ -240,4 +240,16 @@ fieldset[disabled] .btn-gray.active {
 
 .dragover {
   border: 5px dashed #1ab394;
+}
+
+.dragover img {
+  -webkit-filter: grayscale(100%);
+  -webkit-filter: grayscale(1);
+  filter: grayscale(100%);
+  filter: gray;
+  opacity: .75;
+
+  -webkit-transition: .5s ease-in-out;
+  -moz-transition: .5s ease-in-out;
+  -o-transition: .5s ease-in-out;
 }

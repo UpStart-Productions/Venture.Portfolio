@@ -6,7 +6,9 @@ use Auth;
 
 class Competencies extends \App\Library\Model
 {
-  public $joins = [];
+  public $joins = [
+    [ 'table' => 'Standards', 'left' => 'StandardsId', 'right' => 'CompetenciesStandardsId' ]
+  ];
 
 
 }

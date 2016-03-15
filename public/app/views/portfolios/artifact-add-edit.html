@@ -79,7 +79,8 @@
             <div class="ibox float-e-margins m-t-lg m-b-lg">
               <div class="ibox-content artifact-document">
                 <button class="btn btn-xs btn-danger pull-right m-t" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
-                <div ng-include="'/app/views/common/templates/document-types/' + row.Type + '.html'" ng-init=""></div>
+                <div class="clearfix"></div>
+                <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
               </div>
             </div>
             <div class="clearfix"></div>
@@ -101,7 +102,10 @@
             <div ngf-drop ngf-select ng-model="files" class="col-sm-12 m-t file-drop-zone"
                 ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
                 accept="image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx"
-                ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx'">Drop pdfs or images here or click to upload</div>
+                ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx'">
+
+              <img src="/app/images/drag-n-drop-icon.png" style="margin-bottom: 24px;" alt="Drag and drop files here to add documentation." />
+            </div>
             <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
 
           </div>
@@ -114,11 +118,11 @@
             <input type="text" class="form-control" ng-model="video_url" placeholder="Enter your video URL here." />
           </div>
           <div class="btn-group col-sm-12 m-b">
-            <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-info btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
+            <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
 
-            <a href class="btn btn-info btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
+            <a href class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
 
-            <a href ng-click="video_embed = !video_embed" class="btn btn-info btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> Embed a Video</a>
+            <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> Embed a Video</a>
             <!-- We'll do these later
             <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
             <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>

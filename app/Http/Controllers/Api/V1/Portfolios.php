@@ -34,7 +34,6 @@ class Portfolios extends \App\Library\ApiController
   public function id($id)
   {
     $portfolio = $this->Portfolios_model->get_by_id( $id );
-
     return $this->api_response( $portfolio );
   }
 
@@ -139,7 +138,11 @@ class Portfolios extends \App\Library\ApiController
   //
   public function get_portfolios_for_mentor_reviewer( $user_type )
   {
-    $data = $this->PortfolioUserLu_model->get_portfolios_assigned_to_user_account( $user_type );
+    $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', Me::get_id() );
+    $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuAccountId', Me::get_account_id() );
+    $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', $user_type );
+    $data = $this->PortfolioUserLu_model->get();
+
     return $this->api_response( $data );
   }
 
