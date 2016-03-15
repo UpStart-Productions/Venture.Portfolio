@@ -1,0 +1,182 @@
+//
+// ModalDeleteCtrl - Controller for delete modal window
+//
+app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
+{
+  // TODO: Figure out what kind of modal/template/Ctrl we need to
+  // accommodate DELETE and REMOVE.  Modal titles, messages, button labels
+  // are all going to be different.
+
+  // Open
+  $scope.open = function ( item_type, item_id, action ) {
+    $scope.item_obj = {
+      item_type: item_type,
+      item_id: item_id
+    }
+
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-delete.html',
+      controller: 'ModalInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+
+});
+
+//
+// ModalUserSelectCtrl - Controller for displaying user search/select modal.
+//
+app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( user_type, ptype_id, title ) {
+    // user_type = all, candidates, mentors, reviewers, admins
+    // attach_to = ptype, candidate
+
+    // Get users of user_type
+    $http.get('/api/v1/users/type/' + user_type + '?account_id=' + site.account_id).success(function (json) {
+      $scope.users = json.data;
+
+      // See if this user is already selected for this ptype
+      // Gotta loop through the object backward 'cause we're
+      // removing items as we go.
+      for ( var i = $scope.users.length - 1; i >= 0; i-- )
+      {
+        var user = $scope.users[i];
+        angular.forEach(user.PTypes, function(p) {
+          if ( p.PortfoliosPTypeId == ptype_id )
+          {
+            // Then we need to pop this user off of the list object
+            var index = $scope.users.indexOf( user );
+            $scope.users.splice(index, 1);
+          }
+        });
+      };
+
+      $scope.item_obj = {
+        user_type: user_type,
+        ptype_id: ptype_id,
+        title: title,
+        users: $scope.users
+      }
+
+      var modalInstance = $uibModal.open({
+        animation: true,
+        templateUrl: '/app/views/common/modals/modal-user-select.html',
+        controller: 'ModalInstanceCtrl',
+        size: 'lg',
+        resolve: {
+          item_obj: function () {
+            return $scope.item_obj;
+          }
+        }
+      });
+    });
+  };
+
+});
+
+//
+// ModalUserSelectCtrl - Controller for displaying user search/select modal.
+//
+app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( user_id, user_type, ptype_id ) {
+    // Get candidates (portfolios) for this portfolio type.
+    $http.get( '/api/v1/ptypes/get_candidates_for_ptype/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+      $scope.users = json.data;
+
+      // Exclude candidates who are already assigned to this user_type and user_id
+      for ( var i = $scope.users.length - 1; i >= 0; i-- )
+      {
+        var assigned = $scope.users[i].Assigned_users;
+        var user = $scope.users[i];
+        angular.forEach(assigned, function(a) {
+          if (
+              (user_type == 'mentor' &&
+              a.PortfolioUserLuUserType == 'Mentor' &&
+              a.UsersId == user_id) ||
+              (user_type == 'reviewer' &&
+              a.PortfolioUserLuUserType == 'Reviewer' &&
+              a.UsersId == user_id)
+            ) {
+              // Then we need to pop this candidate off of the list object
+              var index = $scope.users.indexOf( user );
+              $scope.users.splice(user, 1);
+            }
+        });
+      };
+
+      $scope.item_obj = {
+        user_id: user_id,
+        title: user_type,
+        users: $scope.users,
+        user_type: user_type
+      }
+
+      var modalInstance = $uibModal.open({
+        animation: true,
+        templateUrl: '/app/views/common/modals/modal-user-assign.html',
+        controller: 'ModalInstanceCtrl',
+        size: 'lg',
+        resolve: {
+          item_obj: function () {
+            return $scope.item_obj;
+          }
+        }
+      });
+    });
+  };
+});
+
+//
+// ModalInstanceCtrl - General Modal Controller
+//
+app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
+  // For deleting and removing
+  $scope.item_type = item_obj.item_type;
+  $scope.action = item_obj.action;
+
+  // For YouTube Embed
+  $scope.artifact_id = item_obj.artifact_id;
+
+  // For users selection
+  $scope.users = item_obj.users;
+  $scope.user_type = item_obj.user_type;
+  $scope.ptype_id = item_obj.ptype_id;
+  $scope.user_id = item_obj.user_id;
+
+  // Modal title
+  $scope.modal_title = item_obj.title;
+
+  $scope.cancel = function () {
+    $uibModalInstance.dismiss('cancel');
+  };
+
+  // Close modal from another controller.
+  $rootScope.$on('close_modal', function (event, args) {
+    $uibModalInstance.close();
+  });
+
+  $scope.delete = function ()
+  {
+    switch( item_obj.item_type )
+    {
+      case 'user':
+        $rootScope.$emit('delete_user', { UsersId: item_obj.item_id });
+      break;
+
+      default:
+        $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id });
+      break;
+    }
+
+    // Close the delete modal.
+    $uibModalInstance.close();
+  };
+});

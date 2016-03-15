@@ -78,7 +78,6 @@ class PTypes extends \App\Library\ApiController
 
   //
   // Get all candidates for a given PTypeId.
-  // TODO: Exclude candidates that have already been selected.
   //
   public function get_candidates_for_ptype( $ptype_id )
   {

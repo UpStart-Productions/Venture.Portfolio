@@ -39,10 +39,7 @@ class PTypeUserLu extends \App\Library\Model
     foreach ( $data as $item )
     {
       // Get candidates assigned to this mentor or reviewer ( $userid, $user_type, $ptypeid )
-      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', $item['PTypeUserLuUserId']);
-      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', $user_type);
-      $this->PortfolioUserLu_model->set_col( 'PortfoliosPTypeId', $ptypeid);
-      $assigned_candidates = $this->PortfolioUserLu_model->get();
+      $assigned_candidates = $this->PortfolioUserLu_model->get_portfolios_assigned_to_user( $item['PTypeUserLuUserId'], $user_type, $ptypeid );
 
       $assigned_candidates_string = '';
       foreach ( Helpers::objToArray( $assigned_candidates ) as $candidate )

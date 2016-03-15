@@ -34,6 +34,7 @@ class Users extends \App\Library\ApiController
     $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
     $this->Accounts_model = App::make('App\Models\Accounts');
     $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->PTypeUserLu_model = App::make('App\Models\PTypeUserLu');
   }
 
   //
@@ -41,7 +42,7 @@ class Users extends \App\Library\ApiController
   //
   public function get( $user_type = 'all' )
   {
-    // Get The users for this account.
+    // Get users for this account.
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
 
     if ( $user_type != 'all' )
@@ -63,11 +64,38 @@ class Users extends \App\Library\ApiController
           break;
       }
     }
+
     $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
     $accts = $this->AcctUsersLu_model->get();
 
+    $accts_new = [];
+    foreach ( $accts as $acct )
+    {
+      $ptypes = [];
+      // See if this user is assigned to any PTypes
+      if ( $user_type == 'candidates' )
+      {
+        $this->Portfolios_model->set_col( 'PortfoliosUserId', $acct['UsersId'] );
+        $this->Portfolios_model->set_select( 'PortfoliosPTypeId' );
+        $acct['PTypes'] = $this->Portfolios_model->get();
+      } elseif ( $user_type == 'mentors' ) {
+        $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserId', $acct['UsersId'] );
+        $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserType', 'Mentor' );
+        $this->PTypeUserLu_model->set_select( 'PTypeUserLuPTypeId' );
+        $acct['PTypes'] = $this->PTypeUserLu_model->get();
+      } elseif ( $user_type == 'reviewers' ) {
+        $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserId', $acct['UsersId'] );
+        $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserType', 'Reviewer' );
+        $this->PTypeUserLu_model->set_select( 'PTypeUserLuPTypeId' );
+        $acct['PTypes'] = $this->PTypeUserLu_model->get();
+      }
+
+
+      $accts_new[] = $acct;
+    }
+
     // Return happy!
-    return $this->api_response($accts);
+    return $this->api_response($accts_new);
   }
 
   //
@@ -78,6 +106,7 @@ class Users extends \App\Library\ApiController
     $this->AcctUsersLu_model->set_col('AcctUsersLuUserId', $id);
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $user = $this->AcctUsersLu_model->get();
+    $user = $user[0];
 
     // Is this user an account owner?
     $is_account_owner = 'No';
