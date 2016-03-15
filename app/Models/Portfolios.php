@@ -34,8 +34,14 @@ class Portfolios extends \App\Library\Model
   //
   public function get()
   {
-    // Only admins see all ports
-    if(Me::get('AcctUsersLuAdmin') != 'Yes')
+    // Restrict access for users who are not Mentors,
+    // Reviewers, or Admins
+    //print_r(Me::get());
+    if(
+      Me::get('AcctUsersLuAdmin') != 'Yes' &&
+      Me::get('AcctUsersLuMentor') != 'Yes' &&
+      Me::get('AcctUsersLuReviewer') != 'Yes'
+    )
     {
       $this->set_col('PortfoliosUserId', Me::get_id());
     }
