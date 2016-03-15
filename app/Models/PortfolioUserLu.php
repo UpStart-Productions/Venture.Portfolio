@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use DB;
+use App;
 use App\Helpers\Helpers;
 use App\Library\Me;
 
@@ -13,6 +14,17 @@ class PortfolioUserLu extends \App\Library\Model
     [ 'table' => 'Portfolios', 'left' => 'PortfoliosId', 'right' => 'PortfolioUserLuPortfolioId' ],
     [ 'table' => 'Media', 'left' => 'UsersAvatarId', 'right' => 'MediaId', 'type' => 'left' ]
   ];
+
+  //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->Media_model = App::make('App\Models\Media');
+  }
 
   //
   // Get candidates (portfolios) assigned to a user (mentor, reviewer)
@@ -27,5 +39,17 @@ class PortfolioUserLu extends \App\Library\Model
       ->where('PortfoliosPTypeId', $ptypeid)
       ->get();
     return $data;
+  }
+
+  //
+  // Format get.
+  //
+  public function _format_get(&$data)
+  {
+    // Add media
+    if(isset($data['MediaId']))
+    {
+      $this->Media_model->add_meta_data($data);
+    }
   }
 }
