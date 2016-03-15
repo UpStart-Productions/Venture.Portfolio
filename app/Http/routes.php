@@ -87,6 +87,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
 
   // api/v1/competencies
   Route::get('competencies', 'Competencies@get');
+  Route::get('competencies/get_competencies_for_artifact_edit/{ptype_id}/{portfolio_id}', 'Competencies@get_competencies_for_artifact_edit');
   Route::post('competencies/update/{id}', 'Competencies@update');   
   Route::post('competencies/delete/{id}', 'Competencies@delete'); 
 

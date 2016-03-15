@@ -155,6 +155,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   // Delete competency
   $scope.delete_competency = function (index)
   {
+    console.log(index);
     $scope.competencies_list.splice(index, 1);
     $scope.save();
   }
@@ -187,11 +188,6 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   // Load the page data.
   $scope.load_data = function ()
   {
-    // Get competencies
-    $http.get('/api/v1/competencies?order=CompetenciesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
-      $scope.competencies = json.data;
-    });
-
     // Load the portfilio
     $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
@@ -199,6 +195,11 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       $http.get('/api/v1/standards/get_standards/' + $scope.portfolio.PortfoliosPTypeId + '?account_id=' + site.account_id).success(function (json) {
         $scope.standards = json.data;
         get_selected_standard();
+      });
+
+      // Get competencies
+      $http.get('/api/v1/competencies/get_competencies_for_artifact_edit/' + $scope.portfolio.PortfoliosPTypeId + '/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
+        $scope.competencies = json.data;
       });
     });
 

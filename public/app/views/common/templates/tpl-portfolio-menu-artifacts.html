@@ -1,0 +1,13 @@
+<div>
+  <!--
+  <div class="col-sm-2">
+    <div style="width: {{ portfolio_progress_percentage }}%;" class="progress-bar progress-bar-warning">{{ portfolio_progress_percentage }}% Complete</div>
+  </div>
+  -->
+  <!-- Portfolio standards - show which ones are complete (we'll have to figure out what that means) link standards to appropriate portfolio section -->
+  <div style="margin-top: -20px;" class="m-b">
+    <span ng-repeat="row in standards">
+      <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ row.StandardsId }}" ng-class="{'btn-info': row.StandardsId == selected_standard, 'btn-white btn-sm': row.StandardsId != selected_standard}" class="btn m-b-sm m-r-sm">{{ row.StandardsTitle }}</a>
+    </span>
+  </div>
+</div>

@@ -8,6 +8,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   $scope.artifacts = []
   $scope.selected_artifact = null;
   $scope.has_artifacts = true;
+  $scope.selected_standard = $routeParams.section;
   
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {

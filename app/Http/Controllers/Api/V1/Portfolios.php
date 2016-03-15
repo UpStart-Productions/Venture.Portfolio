@@ -34,7 +34,6 @@ class Portfolios extends \App\Library\ApiController
   public function id($id)
   {
     $portfolio = $this->Portfolios_model->get_by_id( $id );
-
     return $this->api_response( $portfolio );
   }
 
