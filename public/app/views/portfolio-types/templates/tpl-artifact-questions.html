@@ -1,75 +1,75 @@
-<form method="get" class="form-horizontal" ng-controller="PortfolioArtifactElementMngrCtrl">
+<form method="get" class="form-horizontal" ng-controller="QTypeMngrCtrl">
 
-    <div class="row">
+  <div class="row">
 
-        <div class="ibox float-e-margins">
-        <div class="ibox-title">
-          <h5>Additional Artifact Elements
-            <small>By default, all artifacts contain a Title, File(s), and Additional Information. You can add other form elements to each artifact here.</small>
-          </h5>
-        </div>
-        <div class="ibox-content">
-          <div class="form-group">
-            <div class="col-sm-12">
+    <div class="ibox float-e-margins">
+    <div class="ibox-title">
+      <h5>Additional Artifact Elements
+        <small>By default, all artifacts contain a Title, File(s), and Additional Information. You can add other form elements to each artifact here.</small>
+      </h5>
+    </div>
+    <div class="ibox-content">
+      <div class="form-group">
+        <div class="col-sm-12">
 
-              <!-- Add new artifact element -->
-              <div class="row m-b">
-                <div class="col-sm-3">
-                  <input type="text" class="form-control" placeholder="Element label" ng-model="new.ArtifactExtraElementsLabel" />
-                  <field-error message="{{ errors.ArtifactExtraElementsLabel }}"></field-error>
-                </div>
-                <div class="col-sm-3">
-                  <select class="form-control" ng-model="new.ArtifactExtraElementsType">
-                    <option value="">Element type</option>
-                    <option ng-repeat="item in questionTypes" value="{{item.type}}">{{ item.displayName }}</option>
-                  </select>
-                  <field-error message="{{ errors.ArtifactExtraElementsType }}"></field-error>
-                </div>
-                <div class="input-group col-sm-6">
-                  <input type="text" class="form-control" placeholder="Element values: separate with commas" ng-model="new.ArtifactExtraElementsValues" />
-                  <field-error message="{{ errors.ArtifactExtraElementsValues }}"></field-error>
-                  <span class="input-group-btn">
-                    <a href="" ng-click="add_new_artifact_extra_elements()" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
-                  </span>
-                </div>
-              </div>
-              <div class="hr-line-dashed"></div>
-              <!-- End add new artifact element -->
-
-              <!-- Artifact element repeater -->
-              <div class="row">
-                <div class="col-sm-3"><h3>Element Label</h3></div>
-                <div class="col-sm-3"><h3>Element Type</h3></div>
-                <div class="col-sm-6"><h3>Element Values</h3></div>
-              </div>
-
-              <div class="row" ng-repeat="row in artifactextraelements">
-                <div class="col-sm-3">
-                  <input type="text" class="form-control" value="What format is it in?" ng-model="row.ArtifactExtraElementsLabel" />
-                  <field-error message="{{ row.error_ArtifactExtraElementsLabel }}"></field-error>
-                </div>
-                <div class="col-sm-3">
-                  <select class="form-control" ng-model="row.ArtifactExtraElementsType">
-                    <option value="">Element type</option>
-                    <option ng-repeat="item in questionTypes" value="{{item.type}}">{{ item.displayName }}</option>
-                  </select>
-                  <field-error message="{{ row.error_ArtifactExtraElementsType }}"></field-error>
-                </div>
-                <div class="input-group col-sm-6">
-                  <textarea rows="1" class="form-control" ng-model="row.ArtifactExtraElementsValues"></textarea>
-                  <field-error message="{{ row.error_ArtifactExtraElementsValues }}"></field-error>
-
-                  <span class="input-group-btn">
-                    <a href="" ng-click="update_artifactextraelement(row)" class="btn btn-primary" title="Save entry"><i class="fa fa-check"></i></a>
-                    <a href="" ng-click="artifactextraelements_delete(row)" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
-                  </span>
-                </div>
-              </div>
-              <!-- End artifact element repeater -->
-
+          <!-- Add new artifact element -->
+          <div class="row m-b">
+            <div class="col-sm-3">
+              <input type="text" class="form-control" placeholder="Element label" ng-model="new.QTypesLabel" />
+              <field-error message="{{ errors.QTypesLabel }}"></field-error>
+            </div>
+            <div class="col-sm-3">
+              <select class="form-control" ng-model="new.QTypesType">
+                <option value="">Element type</option>
+                <option ng-repeat="row in questionTypes" value="{{ row.type }}">{{ row.displayName }}</option>
+              </select>
+              <field-error message="{{ errors.QTypesType }}"></field-error>
+            </div>
+            <div class="input-group col-sm-6">
+              <input type="text" class="form-control" placeholder="Element values: separate with commas" ng-model="new.QTypesValues" />
+              <field-error message="{{ errors.QTypesValues }}"></field-error>
+              <span class="input-group-btn">
+                <a href="" ng-click="add_new_question('Artifacts')" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
+              </span>
             </div>
           </div>
+          <div class="hr-line-dashed"></div>
+          <!-- End add new artifact element -->
+
+          <!-- Artifact element repeater -->
+          <div class="row">
+            <div class="col-sm-3"><h3>Element Label</h3></div>
+            <div class="col-sm-3"><h3>Element Type</h3></div>
+            <div class="col-sm-6"><h3>Element Values</h3></div>
+          </div>
+
+          <div class="row" ng-repeat="row in elements | filter:{ QTypesWhich: 'Artifacts' }">
+            <div class="col-sm-3">
+              <input type="text" class="form-control" value="What format is it in?" ng-model="row.QTypesLabel" />
+              <field-error message="{{ row.error_QTypesLabel }}"></field-error>
+            </div>
+            <div class="col-sm-3">
+              <select class="form-control" ng-model="row.QTypesType">
+                <option value="">Element type</option>
+                <option ng-repeat="row in questionTypes" value="{{ row.type }}">{{ row.displayName }}</option>
+              </select>
+              <field-error message="{{ row.error_QTypesType }}"></field-error>
+            </div>
+            <div class="input-group col-sm-6">
+              <textarea rows="1" class="form-control" ng-model="row.QTypesValues"></textarea>
+              <field-error message="{{ row.error_QTypesValues }}"></field-error>
+
+              <span class="input-group-btn">
+                <a href="" ng-click="update_element(row)" class="btn btn-primary" title="Save entry"><i class="fa fa-check"></i></a>
+                <a href="" ng-click="element_delete(row)" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
+              </span>
+            </div>
+          </div>
+          <!-- End artifact element repeater -->
+
         </div>
       </div>
-      </div> <!-- End row -->
-    </form>
+    </div>
+  </div>
+  </div> <!-- End row -->
+</form>

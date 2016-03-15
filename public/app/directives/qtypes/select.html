@@ -1,0 +1,5 @@
+<h3 ng-bind="row.QTypesLabel"></h3>
+
+<div class="checkbox checkbox-info">
+  <select ng-options="row2 for row2 in row.Values" ng-model="answers[row.QTypesId].value" ng-blur="qtype_change(row.QTypesId)"></select>
+</div>

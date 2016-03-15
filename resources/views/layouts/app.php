@@ -89,6 +89,7 @@
       <script src="/app/filters/filters.js"></script>
 
     <!-- Directives -->
+      <script src="/app/directives/qtypes.js"></script>
       <script src="/app/directives/directives.js"></script>
       <script src="/app/directives/directives-forms.js"></script>
       <script src="/app/bower/moment/min/moment.min.js"></script>

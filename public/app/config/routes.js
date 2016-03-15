@@ -49,11 +49,6 @@ when('/portfolios/artifact/:portfolio/:section/:artifactid', {
     controller: 'PortfolioTypeMngrCtrl'
   }).
   
-  when('/portfolio-types/portfolio-add-edit', {
-    templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
-    controller: ''
-  }).
-  
   when('/portfolio-types/portfolio-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
     controller: 'PortfolioTypeAddEditCtrl'

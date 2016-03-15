@@ -141,7 +141,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.active_competency = false;
   $scope.new_competencies_error = '';
   $scope.competencies = [];
-  
+
   // Submit new standard
   $scope.new_standard_submit = function ()
   {
@@ -274,28 +274,31 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
 });
 
 //
-// Portfolio Artifact Element Mngr Ctrl
+// Qtype Mngr Ctrl
 //
-app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS)
+app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS)
 {
   $scope.errors = {}
   $scope.portfolio = {}
+  $scope.elements = []
 
   $scope.questionTypes = CONSTANTS.questionTypes;
 
   $scope.new = {
-    ArtifactExtraElementsPTypesId: $routeParams.id,
-    ArtifactExtraElementsLabel: '',
-    ArtifactExtraElementsType: '',
-    ArtifactExtraElementsValues: ''
+    QTypesPTypesId: $routeParams.id,
+    QTypesLabel: '',
+    QTypesType: '',
+    QTypesValues: ''
   }
 
   // Add a new element
-  $scope.add_new_artifact_extra_elements = function ()
+  $scope.add_new_question= function (which)
   {
     $scope.errors = {}
+    
+    $scope.new.QTypesWhich = which;
 
-    $http.post('/api/v1/artifactextraelements/create?account_id=' + site.account_id, $scope.new).success(function (json) {
+    $http.post('/api/v1/qtypes/create?account_id=' + site.account_id, $scope.new).success(function (json) {
 
       // Deal with errors.
       if(! json.status)
@@ -307,30 +310,31 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
       } else
       {
         $scope.new = {
-          ArtifactExtraElementsPTypesId: $routeParams.id,
-          ArtifactExtraElementsLabel: '',
-          ArtifactExtraElementsType: '',
-          ArtifactExtraElementsValues: ''
+          QTypesPTypesId: $routeParams.id,
+          QTypesLabel: '',
+          QTypesType: '',
+          QTypesValues: '',
+          QTypesWhich: ''
         }
 
-        $scope.refresh_artifactextraelements();
+        $scope.refresh_elements();
       }
     });
   }
 
-  // Get the refresh_artifactextraelements data.
-  $scope.refresh_artifactextraelements = function ()
+  // Get the refresh_elements data.
+  $scope.refresh_elements = function ()
   {
-    $http.get('/api/v1/artifactextraelements?order=ArtifactExtraElementsLabel&sort=asc&col_ArtifactExtraElementsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
-      $scope.artifactextraelements = json.data;
+    $http.get('/api/v1/qtypes?order=QTypesLabel&sort=asc&col_QTypesPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+      $scope.elements = json.data;
     });
   }
 
-  // Update the Artifactextraelement
-  $scope.update_artifactextraelement = function (row)
-  {
+  // Update the update_element
+  $scope.update_element = function (row)
+  {    
     // Send request to server.
-    $http.post('/api/v1/artifactextraelements/update/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id, { ArtifactExtraElementsLabel: row.ArtifactExtraElementsLabel, ArtifactExtraElementsType: row.ArtifactExtraElementsType, ArtifactExtraElementsValues: row.ArtifactExtraElementsValues  }).success(function (json) {
+    $http.post('/api/v1/qtypes/update/' + row.QTypesId + '?account_id=' + site.account_id, { QTypesLabel: row.QTypesLabel, QTypesType: row.QTypesType, QTypesValues: row.QTypesValues  }).success(function (json) {
 
       // Deal with errors.
       if(! json.status)
@@ -341,18 +345,18 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
         }
       } else
       {
-        $scope.refresh_artifactextraelements();
+        $scope.refresh_elements();
       }
 
     });
   }
 
   // Delete a artifactextraelements.
-  $scope.artifactextraelements_delete = function (row)
+  $scope.element_delete = function (row)
   {
     // Send delete request to server
-    $http.post('/api/v1/artifactextraelements/delete/' + row.ArtifactExtraElementsId + '?account_id=' + site.account_id).success(function (json) {
-      $scope.refresh_artifactextraelements();
+    $http.post('/api/v1/qtypes/delete/' + row.QTypesId + '?account_id=' + site.account_id).success(function (json) {
+      $scope.refresh_elements();
     });
   }
 
@@ -362,5 +366,5 @@ app.controller('PortfolioArtifactElementMngrCtrl', function ($scope, $http, $rou
   });
 
   // Load data on page load.
-  $scope.refresh_artifactextraelements();
+  $scope.refresh_elements();
 });
