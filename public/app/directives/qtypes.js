@@ -8,7 +8,8 @@ app.directive('qtypes', function() {
     
     scope: { 
       type: '@',
-      ptype: '@'
+      ptype: '@',
+      disabled: '='
     },
     
     templateUrl: '/app/directives/qtypes/index.html',
@@ -19,15 +20,15 @@ app.directive('qtypes', function() {
       $scope.answers = {}
 
       // On change.
-      $scope.qtype_change = function (QTypesId)
-      {
+      $scope.qtype_change = function (QTypesId, QAnswersId)
+      {        
         var post = {
-          QAnswersValues: $scope.answers[QTypesId],
+          QAnswersValues: $scope.answers[QTypesId].QAnswersValues,
           account_id: site.account_id
         }
         
         // Send update to server.
-        $http.post('/api/v1/qanswers/update/' + QTypesId, post).success(function (json) {
+        $http.post('/api/v1/qanswers/update/' + QAnswersId, post).success(function (json) {
           //console.log(json);
         });        
       }
@@ -51,7 +52,13 @@ app.directive('qtypes', function() {
             });
           } else
           {
-            $scope.answers[QTypesId] = json.data[0].QAnswersValues;
+            
+            console.log(QTypesId);
+            console.log(json.data[0]);
+            
+            $scope.answers[json.data[0].QAnswersQTypesId] = json.data[0];
+            
+            console.log($scope.answers);
           }
         });
       }
