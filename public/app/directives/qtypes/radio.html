@@ -1,9 +1,9 @@
 <h3 ng-bind="row.QTypesLabel"></h3>
 
-<div class="checkbox checkbox-info">
+<div class="radio radio-info">
   <ul>
     <li ng-repeat="row2 in row.Values">
-      <input type="radio" ng-change="qtype_change(row.QTypesId)" ng-model="answers[row.QTypesId].value" value="{{ row2 }}" />
+      <input type="radio" ng-change="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.values[$index]" value="{{ row2 }}" ng-disabled="disabled" />
       <label ng-bind="row2"></label>
     </li>
   </ul>
