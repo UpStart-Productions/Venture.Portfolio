@@ -121,6 +121,7 @@ app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
       {
         var assigned = $scope.users[i].Assigned_users;
         var user = $scope.users[i];
+        console.log(user);
         angular.forEach(assigned, function(a) {
           if (
               (user_type == 'mentor' &&
@@ -132,7 +133,7 @@ app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
             ) {
               // Then we need to pop this candidate off of the list object
               var index = $scope.users.indexOf( user );
-              $scope.users.splice(user, 1);
+              $scope.users.splice(index, 1);
             }
         });
       };

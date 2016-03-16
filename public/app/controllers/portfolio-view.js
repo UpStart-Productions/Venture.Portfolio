@@ -91,6 +91,6 @@ app.controller('PortfolioTypeViewStatsCtrl', function ($scope, $http, $rootScope
   }
 
   $rootScope.$on( 'refresh_candidates', function (event, args) {
-    $scope.get_ptype_stats( args.ptypeid );
+    //$scope.get_ptype_stats( args.ptypeid );
   });
 });
