@@ -74,20 +74,26 @@ class PTypes extends \App\Library\ApiController
   //
   public function remove_user_from_ptype()
   {
-    if ( $this->request->input('UsersType') == 'candidate' )
+    if ( $this->request->input('UserType') == 'candidate' )
     {
       // Set this portfolio Status = Inactive. We don't want to delete the portfolio
+      DB::table('Portfolios')
+      ->where( 'PortfoliosId', $this->request->input('ItemId') )
+      ->update([
+        'PortfoliosStatus' => 'Inactive',
+        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
     } else {
       // Just remove this user from the PTypesUserLu table
       $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserId', $this->request->input('UsersId') );
-      $this->PTypeUserLu_model->set_col( 'PTypeUserLuPTypeId', $this->request->input('PTypeId') );
+      $this->PTypeUserLu_model->set_col( 'PTypeUserLuPTypeId', $this->request->input('ItemId') );
       $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserType', $this->request->input('UserType') );
       $this->PTypeUserLu_model->delete_all();
 
       // Delete any records in PortfolioUserLu
       $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', $this->request->input('UsersId') );
       $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', $this->request->input('UserType') );
-      $this->PortfolioUserLu_model->set_col( 'PortfoliosPTypeId', $this->request->input('PTypeId') );
+      $this->PortfolioUserLu_model->set_col( 'PortfoliosPTypeId', $this->request->input('ItemId') );
       $userlu = $this->PortfolioUserLu_model->get();
 
       // Can't use delete_all on this query for some reason.

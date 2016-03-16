@@ -32,11 +32,11 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 app.controller('ModalRemoveCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
-  $scope.open = function ( user_id, user_type, ptype_id ) {
+  $scope.open = function ( user_id, user_type, item_id ) {
     $scope.item_obj = {
       user_id: user_id,
       user_type: user_type,
-      ptype_id: ptype_id
+      item_id: item_id
     }
 
     var modalInstance = $uibModal.open({
@@ -121,7 +121,7 @@ app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
       {
         var assigned = $scope.users[i].Assigned_users;
         var user = $scope.users[i];
-        console.log(user);
+
         angular.forEach(assigned, function(a) {
           if (
               (user_type == 'mentor' &&
@@ -176,6 +176,7 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
   $scope.user_type = item_obj.user_type;
   $scope.ptype_id = item_obj.ptype_id;
   $scope.user_id = item_obj.user_id;
+  $scope.item_id = item_obj.item_id;
 
   // Modal title
   $scope.modal_title = item_obj.title;
@@ -210,7 +211,7 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
   {
     $rootScope.$emit('remove_user', {
       UsersId: $scope.user_id,
-      PTypeId: $scope.ptype_id,
+      ItemId: $scope.item_id,
       UserType: $scope.user_type
     });
 

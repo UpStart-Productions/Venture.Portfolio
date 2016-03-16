@@ -36,7 +36,6 @@ class Portfolios extends \App\Library\Model
   {
     // Restrict access for users who are not Mentors,
     // Reviewers, or Admins
-    //print_r(Me::get());
     if(
       Me::get('AcctUsersLuAdmin') != 'Yes' &&
       Me::get('AcctUsersLuMentor') != 'Yes' &&
@@ -46,6 +45,8 @@ class Portfolios extends \App\Library\Model
       $this->set_col('PortfoliosUserId', Me::get_id());
     }
     
+    // Only return Portfolios that ARE NOT marked Inactive
+    $this->set_col( 'PortfoliosStatus', 'Inactive', '<>' );
     return parent::get();
   }
 
