@@ -74,6 +74,28 @@ class PTypes extends \App\Library\ApiController
   //
   public function remove_user_from_ptype()
   {
+    if ( $this->request->input('UsersType') == 'candidate' )
+    {
+      // Set this portfolio Status = Inactive. We don't want to delete the portfolio
+    } else {
+      // Just remove this user from the PTypesUserLu table
+      $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserId', $this->request->input('UsersId') );
+      $this->PTypeUserLu_model->set_col( 'PTypeUserLuPTypeId', $this->request->input('PTypeId') );
+      $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserType', $this->request->input('UserType') );
+      $this->PTypeUserLu_model->delete_all();
+
+      // Delete any records in PortfolioUserLu
+      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', $this->request->input('UsersId') );
+      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', $this->request->input('UserType') );
+      $this->PortfolioUserLu_model->set_col( 'PortfoliosPTypeId', $this->request->input('PTypeId') );
+      $userlu = $this->PortfolioUserLu_model->get();
+
+      // Can't use delete_all on this query for some reason.
+      foreach ( $userlu as $user )
+      {
+        $this->PortfolioUserLu_model->delete_by_id( $user['PortfolioUserLuId'] );
+      }
+    }
   }
 
   //

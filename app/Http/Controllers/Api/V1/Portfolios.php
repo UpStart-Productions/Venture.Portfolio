@@ -111,7 +111,7 @@ class Portfolios extends \App\Library\ApiController
   }
 
   //
-  // Remove mentor or reviewer from portfolio
+  // Remove mentor or reviewer from candidate portfolio
   //
   public function remove_user_from_portfolio( $portfolio_user_lu_id )
   {

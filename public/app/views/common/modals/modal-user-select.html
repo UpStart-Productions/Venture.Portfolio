@@ -20,6 +20,10 @@
 
     <div class="full-height-scroll m-t" full-scroll>
 
+      <div class="alert alert-info" ng-if="users.length == 0">
+        There is nobody here for you to select.
+      </div>
+
       <div class="table-responsive">
           <table class="table table-striped table-hover">
               <tbody>

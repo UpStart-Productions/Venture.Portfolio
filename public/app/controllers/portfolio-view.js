@@ -58,10 +58,22 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   $rootScope.$on( 'refresh_reviewers', function (event, args) {
     $scope.get_reviewers();
   });
+  $rootScope.$on( 'remove_user', function (event, args) {
+    $scope.remove_selected( args );
+  });
 
   $scope.remove_assigned = function( portfolioUserLuId )
   {
     $http.get( '/api/v1/portfolios/remove_user_from_portfolio/' + portfolioUserLuId + '?account_id=' + site.account_id ).success(function (json) {
+      $scope.get_candidates();
+      $scope.get_mentors();
+      $scope.get_reviewers();
+    });
+  }
+
+  $scope.remove_selected = function( user_obj )
+  {
+    $http.post( '/api/v1/ptypes/remove_user_from_ptype' + '?account_id=' + site.account_id, user_obj ).success(function (json) {
       $scope.get_candidates();
       $scope.get_mentors();
       $scope.get_reviewers();

@@ -3,10 +3,6 @@
 //
 app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 {
-  // TODO: Figure out what kind of modal/template/Ctrl we need to
-  // accommodate DELETE and REMOVE.  Modal titles, messages, button labels
-  // are all going to be different.
-
   // Open
   $scope.open = function ( item_type, item_id, action ) {
     $scope.item_obj = {
@@ -17,6 +13,35 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
     var modalInstance = $uibModal.open({
       animation: true,
       templateUrl: '/app/views/common/modals/modal-delete.html',
+      controller: 'ModalInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+
+});
+
+//
+// ModalRemoveCtrl - Controller for modal window to remove a
+// user from a PType
+//
+app.controller('ModalRemoveCtrl', function ( $scope, $uibModal, $log )
+{
+  // Open
+  $scope.open = function ( user_id, user_type, ptype_id ) {
+    $scope.item_obj = {
+      user_id: user_id,
+      user_type: user_type,
+      ptype_id: ptype_id
+    }
+
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-remove.html',
       controller: 'ModalInstanceCtrl',
       size: 'lg',
       resolve: {
@@ -49,7 +74,7 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
       {
         var user = $scope.users[i];
         angular.forEach(user.PTypes, function(p) {
-          if ( p.PortfoliosPTypeId == ptype_id )
+          if ( p.PTypeUserLuPTypeId == ptype_id )
           {
             // Then we need to pop this user off of the list object
             var index = $scope.users.indexOf( user );
@@ -175,6 +200,18 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
         $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id });
       break;
     }
+
+    // Close the delete modal.
+    $uibModalInstance.close();
+  };
+
+  $scope.remove = function ()
+  {
+    $rootScope.$emit('remove_user', {
+      UsersId: $scope.user_id,
+      PTypeId: $scope.ptype_id,
+      UserType: $scope.user_type
+    });
 
     // Close the delete modal.
     $uibModalInstance.close();
