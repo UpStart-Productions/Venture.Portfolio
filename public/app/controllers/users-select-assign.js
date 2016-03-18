@@ -72,26 +72,29 @@ app.controller('UsersAssignCtrl', function( $scope, $rootScope, $http, toaster )
   {
     angular.forEach( $scope.selected, function(value, key)
     {
-      $scope.fields = {
-        PortfolioUserLuUserId: user_id,
-        PortfolioUserLuPortfolioId: key,
-        PortfolioUserLuUserType: user_type
-      };
+      if ( value === true )
+      {
+        $scope.fields = {
+          PortfolioUserLuUserId: user_id,
+          PortfolioUserLuPortfolioId: key,
+          PortfolioUserLuUserType: user_type
+        };
 
-      // Save selected assignments (mentors and reviewers)
-      $http.post( '/api/v1/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, $scope.fields ).success(function (json) {
-        if ( json.data.new_assignment === true )
-        {
-          $rootScope.$emit( 'close_modal' );
-          $rootScope.$emit( 'refresh_candidates' );
-          $rootScope.$emit( 'refresh_' + user_type + 's' );
+        // Save selected assignments (mentors and reviewers)
+        $http.post( '/api/v1/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, $scope.fields ).success(function (json) {
+          if ( json.data.new_assignment === true )
+          {
+            $rootScope.$emit( 'close_modal' );
+            $rootScope.$emit( 'refresh_candidates' );
+            $rootScope.$emit( 'refresh_' + user_type + 's' );
 
-          toaster.pop({ type: 'success', body: user_type + ' assigned to candidate.', toasterId: 'toaster-activity' });
-        } else {
-          // TODO: display error message.
-          console.log('this user is already assigned to this candidate.');
-        }
-      })
+            toaster.pop({ type: 'success', body: user_type + ' assigned to candidate.', toasterId: 'toaster-activity' });
+          } else {
+            // TODO: display error message.
+            console.log('this user is already assigned to this candidate.');
+          }
+        });
+      }
     });
   };
 });
