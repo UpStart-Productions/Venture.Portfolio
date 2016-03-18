@@ -26,6 +26,7 @@ class Portfolios extends \App\Library\ApiController
     // Load shared modals
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
+    $this->Users_model = App::make('App\Models\Users');
   }
 
   //
@@ -135,6 +136,7 @@ class Portfolios extends \App\Library\ApiController
 
   //
   // Get portfolios (candidates) that you are mentoring or reviewing
+  // user_type: mentor - I am mentoring candidates, reviewer - I am reviewing
   //
   public function get_portfolios_for_mentor_reviewer( $user_type )
   {
@@ -143,7 +145,14 @@ class Portfolios extends \App\Library\ApiController
     $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', $user_type );
     $data = $this->PortfolioUserLu_model->get();
 
-    return $this->api_response( $data );
+    $new_data = [];
+    foreach ( $data as $row )
+    {
+      $row['PortfolioUser'] = $this->Users_model->get_by_id( $row['PortfoliosUserId'] );
+      $new_data[] = $row;
+    }
+
+    return $this->api_response( $new_data );
   }
 
   //

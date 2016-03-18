@@ -30,8 +30,8 @@
               <tr ng-repeat="row in users | filter:search">
                 <td>
                   <div class="checkbox checkbox-info">
-                    <input type="checkbox" ng-model="selected[row.UsersId]" class="toggle-row-class" />
-                    <label></label>
+                    <input type="checkbox" ng-model="selected[row.UsersId]" id="select-user{{$index}}" class="toggle-row-class" />
+                    <label for="select-user{{$index}}"></label>
                   </div>
                 </td>
                 <td class="feed-element">

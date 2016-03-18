@@ -53,12 +53,12 @@
                 <tbody>
                   <tr ng-repeat="row in mentor_candidates">
                     <td class="col-sm-1 feed-element">
-                      <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                      <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
                     <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
-                      {{ row.UsersFirstName }} {{ row.UsersLastName }}
-                      <small class="muted">{{ row.UsersInstitution }}</small><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                      {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
+                      <small class="muted">{{ row.PortfolioUser.UsersInstitution }}</small><br />
+                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-5">
                       <div class="m-t-sm" tooltip-placement="top" uib-tooltip="{{ row.PortfoliosStatus }}, {{ row.PortfoliosCompletionPercentage }}% Complete">
