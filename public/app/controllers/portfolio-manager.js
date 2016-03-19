@@ -132,7 +132,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
 //
 // Manage Standards and Competencies.
 //
-app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $routeParams)
+app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $routeParams, toaster)
 {
   $scope.errors = {}
   $scope.standards = [];
@@ -141,6 +141,23 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.active_competency = false;
   $scope.new_competencies_error = '';
   $scope.competencies = [];
+
+  $scope.sortableOptionsStandards = {
+    orderChanged: function (event) {
+      $http.post('/api/v1/standards/update_order?account_id=' + site.account_id, { Standards: $scope.standards }).success(function (json) {
+      });
+    }
+  };
+
+  $scope.sortableOptionsComp = {
+    containment: '',
+    itemMoved: function (event) {
+    },
+    orderChanged: function (event) {
+      $http.post('/api/v1/competencies/update_order?account_id=' + site.account_id, { Competencies: $scope.competencies }).success(function (json) {
+      });
+    },
+  };
 
   // Submit new standard
   $scope.new_standard_submit = function ()
@@ -160,6 +177,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
       {   
         $scope.new_standard = '';  
         $scope.refresh_standards();
+        toaster.pop({ type: 'success', body: 'New standard created.', toasterId: 'toaster-activity' });
       }      
     });
   }
@@ -177,6 +195,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
       } else
       {     
         $scope.refresh_standards();
+        toaster.pop({ type: 'success', body: 'Standard has been updated.', toasterId: 'toaster-activity' });
       }
       
     });
@@ -189,6 +208,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
     $http.post('/api/v1/standards/delete/' + row.StandardsId + '?account_id=' + site.account_id).success(function (json) {
       $scope.active_competency = false;
       $scope.refresh_standards();
+      toaster.pop({ type: 'info', body: 'Standard has been deleted.', toasterId: 'toaster-activity' });
     });
   }
   
@@ -208,6 +228,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
       {   
         $scope.new_competency = '';  
         $scope.refresh_competencies();
+        toaster.pop({ type: 'success', body: 'New competency created.', toasterId: 'toaster-activity' });
       }      
     });    
   }
@@ -225,6 +246,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
       } else
       {     
         $scope.refresh_competencies();
+        toaster.pop({ type: 'success', body: 'Competency has been updated.', toasterId: 'toaster-activity' });
       }
       
     });
@@ -236,6 +258,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
     // Send delete request to server
     $http.post('/api/v1/competencies/delete/' + row.CompetenciesId + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh_competencies();
+      toaster.pop({ type: 'info', body: 'Competency has been deleted.', toasterId: 'toaster-activity' });
     });
   }  
   

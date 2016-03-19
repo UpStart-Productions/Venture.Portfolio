@@ -90,12 +90,15 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('standards/create', 'Standards@create'); 
   Route::post('standards/delete/{id}', 'Standards@delete');
   Route::get('standards/standards-with-competencies/{id}', 'Standards@get_standards_with_competencies');
+  Route::post('standards/update_order', 'Standards@update_order');
 
   // api/v1/competencies
   Route::get('competencies', 'Competencies@get');
   Route::get('competencies/get_competencies_for_artifact_edit/{ptype_id}/{portfolio_id}', 'Competencies@get_competencies_for_artifact_edit');
   Route::post('competencies/update/{id}', 'Competencies@update');   
+  Route::post('competencies/create', 'Competencies@create');
   Route::post('competencies/delete/{id}', 'Competencies@delete'); 
+  Route::post('competencies/update_order', 'Competencies@update_order');
 
   // api/v1/artifactscompetlu
   Route::get('artifactscompetlu', 'ArtifactsCompetLu@get');

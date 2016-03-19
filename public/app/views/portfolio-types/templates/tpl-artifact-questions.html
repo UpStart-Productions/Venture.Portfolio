@@ -46,7 +46,7 @@
           <div class="row" ng-repeat="row in elements | filter:{ QTypesWhich: 'Artifacts' }">
 
             <div class="col-sm-3">
-              <span class="draghandle-field" title="Drag to Reorder"><i class="fa fa-ellipsis-v"></i></span>
+              <span class="draghandle-field" title="Drag to Reorder"></span>
               <input type="text" class="form-control" value="What format is it in?" ng-model="row.QTypesLabel" />
               <field-error message="{{ row.error_QTypesLabel }}"></field-error>
             </div>

@@ -21,6 +21,7 @@
     <link href="/app/css/plugins/datepicker/angular-datepicker.min.css" rel="stylesheet">
     <link href="/app/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
     <link href="/app/css/plugins/textAngular/textAngular.css" rel="stylesheet">
+    <link href="/app/css/plugins/ng-sortable/ng-sortable.css" rel="stylesheet">
     
     <!-- App specific styles -->
     <link href="/app/css/styles_app.css" rel="stylesheet">
@@ -73,6 +74,9 @@
       <script src="/app/plugins/textAngular/textAngular-rangy.min.js"></script>
       <script src="/app/plugins/textAngular/textAngular-sanitize.min.js"></script>
       <script src="/app/plugins/textAngular/textAngular.min.js"></script>
+
+      <!-- NG-Sortable for drag and drop reordering -->
+      <script src="/app/plugins/ng-sortable/ng-sortable.min.js"></script>
 
       <!-- We all know who this is -->
       <script src="/app/bower/moment/min/moment.min.js"></script>

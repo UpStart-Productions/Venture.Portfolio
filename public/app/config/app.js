@@ -5,7 +5,8 @@
   'ngAnimate',
   'textAngular',
   'ngFileUpload',
-  'toaster'
+  'toaster',
+  'as.sortable'
 ]);
 
 app.run(function($rootScope, $templateCache) {

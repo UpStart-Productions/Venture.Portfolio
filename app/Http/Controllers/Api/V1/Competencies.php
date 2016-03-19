@@ -67,6 +67,16 @@ class Competencies extends \App\Library\ApiController
     }
     return $this->api_response( $new_data );
   }
+
+  public function update_order()
+  {
+    $competencies = $this->request->input('Competencies');
+    foreach ( $competencies as $key => $comp )
+    {
+      DB::table('Competencies')->where('CompetenciesId', $comp['CompetenciesId'])->update([
+      'CompetenciesOrder' => $key+1]);
+    }
+  }
 }
 
 /* End File */

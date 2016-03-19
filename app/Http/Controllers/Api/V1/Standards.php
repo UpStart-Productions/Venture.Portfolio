@@ -60,6 +60,16 @@ class Standards extends \App\Library\ApiController
   private function check_competency_completion( $competency_id )
   {
   }
+
+  public function update_order()
+  {
+    $standards = $this->request->input('Standards');
+    foreach ( $standards as $key => $standard )
+    {
+      DB::table('Standards')->where('StandardsId', $standard['StandardsId'])->update([
+      'StandardsOrder' => $key+1]);
+    }
+  }
 }
 
 /* End File */
