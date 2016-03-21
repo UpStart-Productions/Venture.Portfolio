@@ -20,7 +20,9 @@ class Messages extends \App\Library\ApiController
     parent::__construct();
 
     // Load shared modals
+    $this->Users_model = App::make('App\Models\Users');
     $this->Messages_model = App::make('App\Models\Messages');
+    $this->MessageRecipientLu_model = App::make('App\Models\MessageRecipientLu');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
   }
 
@@ -51,18 +53,52 @@ class Messages extends \App\Library\ApiController
       'MessagesCreatedAt' => date('Y-m-d G:i:s')
     ]);
 
+    $sender = [
+      'UsersName' => Me::get('UsersFirstName') . ' ' . Me::get('UsersLastName'),
+      'UsersEmail' => Me::get('UsersEmail')
+    ];
+
     // Insert message recipients
-    foreach ( $this->request->input('MessageRecipients') as $recip_id )
+    foreach ( $this->request->input('MessageRecipients') as $recip )
     {
       DB::table('MessageRecipientLu')->insertGetId([
         'MessageRecipientLuAccountId' => Me::get_account_id(),
         'MessageRecipientLuMessageId' => $message_id,
-        'MessageRecipientLuUserId' => $recip_id,
+        'MessageRecipientLuUserId' => $recip['UsersId'],
         'MessageRecipientLuUpdatedAt' => date('Y-m-d G:i:s'),
         'MessageRecipientLuCreatedAt' => date('Y-m-d G:i:s')
       ]);
+
+      $user = $this->Users_model->get_by_id( $recip['UsersId'] );
+
+      $mailing = [
+        'user' => $user,
+        'sender' => $sender,
+        'message_text' => $this->request->input('MessagesBody')
+      ];
+
+      // Send email to recipient
+      Mail::send('emails.send-message', $mailing, function ($message) use ($user) {
+        $message->from('support@nationaldb.org', 'Portfolio Support');
+        $message->to($user['UsersEmail']);
+        $message->subject('You received a message');
+      });
     }
 
+  }
+
+  //
+  // mark_as_read
+  //
+  public function mark_as_read()
+  {
+    DB::table('MessageRecipientLu')
+      ->where( 'MessageRecipientLuUserId', $this->request->input('UsersId') )
+      ->where( 'MessageRecipientLuMessageId', $this->request->input('MessagesId') )
+      ->update([
+        'MessageRecipientLuHasRead' => 'Yes',
+        'MessageRecipientLuUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
   }
 
   /**

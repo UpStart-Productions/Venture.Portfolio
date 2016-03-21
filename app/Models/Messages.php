@@ -39,9 +39,11 @@ class Messages extends \App\Library\Model
     // Get messages to me...
     $this->MessageRecipientLu_model->set_col( 'MessageRecipientLuUserId', Me::get_id() );
     $messages_to_me = $this->MessageRecipientLu_model->get();
-
+    //print_r($messages_to_me);
     foreach ( $messages_to_me as $m )
     {
+      // Have I read this message?
+      //$this->MessageRecipientLu_model->set_col( '', );
       array_push( $messages, $m );
     }
 
@@ -133,7 +135,8 @@ class Messages extends \App\Library\Model
             'IsMentor' => $mentor['AcctUsersLuMentor'],
             'IsCandidate' => $mentor['AcctUsersLuCandidate'],
             'IsAdmin' => $mentor['AcctUsersLuAdmin'],
-            'UsersAvatarImageUrl' => $mentor['MediaPath'],
+            'MediaId' => $candidate['MediaId'],
+            'MediaUrl' => url('/api/v1/media/file/' . $candidate['MediaId'] . '/' . basename($candidate['MediaPath'])),
             'RecipientType' => 'Mentor'
           ];
           array_push( $recipients, $recip );
@@ -175,7 +178,8 @@ class Messages extends \App\Library\Model
           'IsMentor' => $candidate['AcctUsersLuMentor'],
           'IsCandidate' => $candidate['AcctUsersLuCandidate'],
           'IsAdmin' => $candidate['AcctUsersLuAdmin'],
-          'UsersAvatarImageUrl' => $candidate['MediaPath'],
+          'MediaId' => $candidate['MediaId'],
+          'MediaUrl' => url('/api/v1/media/file/' . $candidate['MediaId'] . '/' . basename($candidate['MediaPath'])),
           'RecipientType' => 'Candidate'
         ];
         array_push( $recipients, $recip );

@@ -16,6 +16,17 @@ class MessageRecipientLu extends \App\Library\Model
   ];
 
   //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->Media_model = App::make('App\Models\Media');
+  }
+
+  //
   // Format get.
   //
   public function _format_get(&$data)

@@ -1,12 +1,12 @@
 //
 // Messages
 //
-app.controller('MessagesCtrl', function ($scope, $http, $routeParams, toaster)
+app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope, toaster)
 {
   $scope.select_recipients = false;
   $scope.has_recips = false;
   $scope.has_messages = false;
-  $scope.selected_recips = {};
+  $scope.selected_recips = [];
   $scope.replybox = [];
 
   $scope.me = $scope.$parent.me;
@@ -39,8 +39,30 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, toaster)
       if($scope.messages.length)
       {
         $scope.has_messages = true;
+        angular.forEach($scope.messages, function(m) {
+          if ( m.MessageRecipientLuHasRead == 'No' )
+          {
+            $rootScope.messages_unread++;
+          }
+        });
       }
     });
+  }
+
+  $scope.update_recip_selection = function( $event, id, row )
+  {
+    var checkbox = $event.target;
+    if ( checkbox.checked )
+    {
+      var recip_obj = {
+        UsersId: row.UsersId,
+        UsersName: row.UsersFirstName + ' ' + row.UsersLastName
+      };
+      $scope.selected_recips.push( recip_obj );
+    } else {
+      $scope.selected_recips.splice($scope.selected_recips.indexOf(id), 1);
+    }
+    console.log($scope.selected_recips);
   }
 
   //
@@ -49,7 +71,7 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, toaster)
   $scope.send_message = function()
   {
     var fields = {
-      MessageRecipients: [9,5,2],
+      MessageRecipients: $scope.selected_recips,
       MessagesPTypeId: '',
       MessagesArtifactId: '',
       MessagesTitle: '',
@@ -60,10 +82,14 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, toaster)
     // Send delete request to server
     $http.post('/api/v1/messages/send?account_id=' + site.account_id, fields).success(function (json) {
       $scope.get_messages();
+      $scope.messagebox = '';
       toaster.pop({ type: 'success', body: 'Your message has been sent.', toasterId: 'toaster-activity' });
     });
   }
 
+  //
+  // Send a reply
+  //
   $scope.send_reply = function( message_id, index, data )
   {
     var message_body = $scope.replybox[index];
@@ -87,6 +113,25 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, toaster)
       toaster.pop({ type: 'success', body: 'Your message has been sent.', toasterId: 'toaster-activity' });
     });
   }
+
+  //
+  // Mark a message read
+  //
+  $scope.mark_message_read = function( users_id, message_id )
+  {
+    $rootScope.messages_unread--;
+
+    // Send update request
+    var fields = {
+      UsersId: users_id,
+      MessagesId: message_id
+    }
+    $http.post('/api/v1/messages/mark_as_read?account_id=' + site.account_id, fields).success(function (json) {
+    });
+
+    console.log( 'UsersId: ' + users_id + ' MessageId: ' + message_id);
+  }
+
 
   $scope.get_recipients();
   $scope.get_messages();

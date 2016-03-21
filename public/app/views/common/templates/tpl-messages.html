@@ -6,7 +6,7 @@
       <button class="btn btn-primary btn-circle" ng-click="select_recipients = !select_recipients"><i class="fa fa-user-plus"></i></button>
     </div>
     <div class="col-sm-10 m-t-sm m-l m-b-sm">
-      Jeff Denton, Gretchen Krause, Karen Kruze
+      <span ng-repeat="r in selected_recips">{{ r.UsersName }} &nbsp;</span>
     </div>
     <div class="clearfix"></div>
 
@@ -28,12 +28,14 @@
           <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
         </a>
         <div class="media-body">
-          <a href="#">{{ row.UsersFirstName }} {{ row.UsersLastName }}</a>
-          {{ row.MessagesBody }}
+          <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
+          <span ng-bind-html="row.MessagesBody | linky"></span>
           <br/>
           <div class="row">
             <div class="col-sm-8">
-              <a href="#" class="small">Mark as read</a> -
+              <span remove-me ng-show="me.UsersId != row.UsersId && row.MessageRecipientLuHasRead == 'No'" >
+                <a href ng-click="mark_message_read( me.UsersId, row.MessagesId )" class="small">Mark as read</a> -
+              </span>
               <small title="{{ row.MessagesCreatedAt | amDateFormat: 'dddd, MMMM Do YYYY, h:mm a' }}" class="text-muted" am-time-ago="row.MessagesCreatedAt"></small>
             </div>
             <div ng-show="me.UsersId != row.UsersId" class="col-sm-4">
@@ -48,8 +50,8 @@
               <img alt="image" class="img-circle" ng-src="{{ r.MediaUrl }}" title="{{ r.UsersFirstName }} {{ r.UsersLastName }}" />
             </a>
             <div class="media-body">
-              <a href="#">{{ r.UsersFirstName }} {{ r.UsersLastName }}</a>
-              {{ r.MessagesBody }}
+              <strong>{{ r.UsersFirstName }} {{ r.UsersLastName }}</strong>
+              <span ng-bind-html="r.MessagesBody | linky"></span>
             </div>
             <div class="clearfix"></div>
           </div>
@@ -88,10 +90,11 @@
           <td class="col-sm-1">
             <div class="checkbox checkbox-info">
               <input type="checkbox" name="selected_recips"
-                     ng-checked="is_selected()"
-                     ng-click=""
+                     id="select-recip{{$index}}"
+                     ng-checked="is_selected(row.UsersId)"
+                     ng-click="update_recip_selection($event, row.id, row)"
                      class="toggle-row-class" />
-              <label></label>
+              <label for="select-recip{{$index}}">&nbsp;</label>
             </div>
           </td>
           <td class="col-sm-1">

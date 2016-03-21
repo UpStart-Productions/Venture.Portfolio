@@ -55,6 +55,8 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
   $rootScope.me = {};
   $scope.standards = {};
   $rootScope.competencies = {};
+  $rootScope.messages_unread = 0;
+  $rootScope.new_notifications = 0;
 
   $scope.refresh_loggedin_user = function()
   {

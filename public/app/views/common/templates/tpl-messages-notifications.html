@@ -3,7 +3,7 @@
     <uib-tabset>
       <uib-tab>
         <uib-tab-heading>
-          <i class="fa fa-comment"></i> Messages <span class="badge badge-danger">2</span>
+          <i class="fa fa-comment"></i> Messages <span ng-show="messages_unread > 0" class="badge badge-danger">{{ messages_unread }}</span>
         </uib-tab-heading>
         <div ng-include="'app/views/common/templates/tpl-messages.html'" ng-init=""></div>
       </uib-tab>

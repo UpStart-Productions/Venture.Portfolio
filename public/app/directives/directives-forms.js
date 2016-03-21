@@ -25,6 +25,18 @@ angular
     };
   })
 
+// Remove DOM element on click
+.directive("removeMe", function($rootScope) {
+  return {
+    link:function(scope, element, attrs)
+    {
+      element.bind("click",function() {
+        element.remove();
+      });
+    }
+  }
+})
+
   //
   // Bind keys to form elements.
   // Use Example: key-bind="{ enter: 'update_standards(row)', tab: 'update_standards(row)' }
