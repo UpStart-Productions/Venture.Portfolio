@@ -1,4 +1,15 @@
-<div class="info-panel panel-body">
+<div class="panel-body" ng-controller="NotificationsCtrl">
+  <div class="info-panel row social-footer">
+    <div class="social-comment m-b" ng-repeat="row in notifications">
+      <div class="media-body">
+        <p><strong>{{ row.NotificationsTitle }}</strong></p>
+        <p ng-bind-html="row.NotificationsBody"></p>
+        <small title="{{ row.NotificationsCreatedAt | amDateFormat: 'dddd, MMMM Do YYYY, h:mm a' }}" class="text-muted" am-time-ago="row.NotificationsCreatedAt"></small>
+        <div class="hr-line-dashed"></div>
+      </div>
+    </div>
+  </div>
+</div>
               Notification Types:
                 <ul>
                   <li>To admin: When candidate begins a portfolio</li>
@@ -10,4 +21,3 @@
                   <li>To candidate: When portfolio is scored and closed</li>
                   <li>To candidate: When portfolio close date is approaching (3 weeks out, 2 weeks, 1 week)</li>
                 </ul>
-              </div>

@@ -25,8 +25,10 @@ class Portfolios extends \App\Library\ApiController
 
     // Load shared modals
     $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->PTypes_model = App::make('App\Models\PTypes');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
     $this->Users_model = App::make('App\Models\Users');
+    $this->Notifications_model = App::make('App\Models\Notifications');
   }
 
   //
@@ -63,6 +65,20 @@ class Portfolios extends \App\Library\ApiController
 
       // TODO: Send email to candidate notifying them that a
       // portfolio has been created for them.  Also, add notification to their acct.
+
+      // Add notification to candidate account.
+      // Get portfolioType info
+      $ptype = $this->PTypes_model->get_by_id( $this->request->input('PortfoliosPTypeId') );
+      $message = 'A new portfolio for <b>' . $ptype['PTypesTitle'] . '</b> has been created for you.';
+
+      $this->Notifications_model->insert([
+        'NotificationsAccountId' => Me::get_account_id(),
+        'NotificationsUserId' => $this->request->input('PortfoliosUserId'),
+        'NotificationsTitle' => 'New Portfolio Created',
+        'NotificationsBody' => $message,
+        'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+        'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+      ]);
     }
 
     return $this->api_response([ 'new_portfolio' => $new_portfolio ]);
@@ -106,6 +122,7 @@ class Portfolios extends \App\Library\ApiController
 
       // TODO: Send email to mentor/reviewer notifying them that they
       // have been assigned to the candidate.  Also, add notification to their acct.
+
     }
 
     return $this->api_response([ 'new_assignment' => $new_assignment ]);

@@ -10,7 +10,7 @@
 
       <uib-tab>
         <uib-tab-heading>
-          <i class="fa fa-bell"></i> Notifications <span class="badge badge-danger">2</span>
+          <i class="fa fa-bell"></i> Notifications <span ng-show="new_notifications > 0" class="badge badge-danger">{{ new_notifications }}</span>
         </uib-tab-heading>
         <div ng-include="'app/views/common/templates/tpl-notifications.html'" ng-init=""></div>
       </uib-tab>
