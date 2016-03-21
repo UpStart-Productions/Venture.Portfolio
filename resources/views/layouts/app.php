@@ -77,6 +77,7 @@
 
       <!-- NG-Sortable for drag and drop reordering -->
       <script src="/app/plugins/ng-sortable/ng-sortable.min.js"></script>
+      <!--<script src="/app/plugins/angular-sortable-view/angular-sortable-view.min.js"></script>-->
 
       <!-- We all know who this is -->
       <script src="/app/bower/moment/min/moment.min.js"></script>

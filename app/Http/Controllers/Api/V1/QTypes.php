@@ -23,6 +23,19 @@ class QTypes extends \App\Library\ApiController
 	];
 
 	public $validation_message = [];
+
+  //
+  // update_order
+  //
+  public function update_order()
+  {
+    $qtypes = $this->request->input('QTypes');
+    foreach ( $qtypes as $key => $q )
+    {
+      DB::table('QTypes')->where('QTypesId', $q['QTypesId'])->update([
+      'QTypesOrder' => $key+1]);
+    }
+  }
 }
 
 /* End File */

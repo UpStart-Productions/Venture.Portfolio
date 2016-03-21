@@ -25,49 +25,56 @@
               </select>
               <field-error message="{{ errors.QTypesType }}"></field-error>
             </div>
-            <div class="input-group col-sm-6">
-              <input type="text" class="form-control" placeholder="Element values: separate with commas" ng-model="new.QTypesValues" />
+            <div class="col-sm-5">
+              <textarea class="form-control" placeholder="Element values: separate with commas" ng-model="new.QTypesValues"></textarea>
               <field-error message="{{ errors.QTypesValues }}"></field-error>
-              <span class="input-group-btn">
-                <a href="" ng-click="add_new_question('Artifacts')" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
-              </span>
+            </div>
+            <div class="col-sm-1">
+              <a href ng-click="add_new_question('Artifacts')" class="btn btn-primary" title="Add new element"><i class="fa fa-plus"></i></a>
             </div>
           </div>
           <div class="hr-line-dashed"></div>
           <!-- End add new artifact element -->
 
           <!-- Artifact element repeater -->
-          <div class="row">
-            <div class="col-sm-3"><h3>Element Label</h3></div>
-            <div class="col-sm-3"><h3>Element Type</h3></div>
-            <div class="col-sm-6"><h3>Element Values</h3></div>
+          <div ng-show="elements.length > 0">
+            <div class="row">
+              <div class="col-sm-3"><h3>Element Label</h3></div>
+              <div class="col-sm-3"><h3>Element Type</h3></div>
+              <div class="col-sm-6"><h3>Element Values</h3></div>
+            </div>
+
+            <div ng-model="q_artifact" id="questions-container-artifact" as-sortable="sortableOptionsQuestionsArtifact">
+
+              <div class="row" ng-repeat="row in q_artifact" as-sortable-item>
+
+                <div class="col-sm-3">
+                  <span class="draghandle-field" as-sortable-item-handle title="Drag to Reorder"></span>
+                  <input type="text" class="form-control" value="What format is it in?" ng-model="row.QTypesLabel" />
+                  <field-error message="{{ row.error_QTypesLabel }}"></field-error>
+                </div>
+                <div class="col-sm-3">
+                  <select class="form-control" ng-model="row.QTypesType">
+                    <option value="">Element type</option>
+                    <option ng-repeat="row in questionTypes" value="{{ row.type }}">{{ row.displayName }}</option>
+                  </select>
+                  <field-error message="{{ row.error_QTypesType }}"></field-error>
+                </div>
+                <div class="col-sm-5">
+                  <textarea rows="3" class="form-control" ng-model="row.QTypesValues"></textarea>
+                  <field-error message="{{ row.error_QTypesValues }}"></field-error>
+                </div>
+                <div class="col-sm-1">
+                  <div class="btn-group">
+                    <a href ng-click="update_element(row)" class="btn btn-primary btn-sm" title="Save entry"><i class="fa fa-check"></i></a>
+                    <a href ng-click="element_delete(row)" class="btn btn-danger btn-sm" title="Delete this element"><i class="fa fa-close"></i></a>
+                  </div>
+                </div>
+              </div>
+              <!-- End artifact element repeater -->
+            </div>
+
           </div>
-
-          <div class="row" ng-repeat="row in elements | filter:{ QTypesWhich: 'Artifacts' }">
-
-            <div class="col-sm-3">
-              <span class="draghandle-field" title="Drag to Reorder"></span>
-              <input type="text" class="form-control" value="What format is it in?" ng-model="row.QTypesLabel" />
-              <field-error message="{{ row.error_QTypesLabel }}"></field-error>
-            </div>
-            <div class="col-sm-3">
-              <select class="form-control" ng-model="row.QTypesType">
-                <option value="">Element type</option>
-                <option ng-repeat="row in questionTypes" value="{{ row.type }}">{{ row.displayName }}</option>
-              </select>
-              <field-error message="{{ row.error_QTypesType }}"></field-error>
-            </div>
-            <div class="input-group col-sm-6">
-              <textarea rows="1" class="form-control" ng-model="row.QTypesValues"></textarea>
-              <field-error message="{{ row.error_QTypesValues }}"></field-error>
-
-              <span class="input-group-btn">
-                <a href="" ng-click="update_element(row)" class="btn btn-primary" title="Save entry"><i class="fa fa-check"></i></a>
-                <a href="" ng-click="element_delete(row)" class="btn btn-danger" title="Delete this element"><i class="fa fa-close"></i></a>
-              </span>
-            </div>
-          </div>
-          <!-- End artifact element repeater -->
 
         </div>
       </div>

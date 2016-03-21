@@ -279,3 +279,8 @@ fieldset[disabled] .btn-gray.active {
   color: #ccc;
   width: 20px;
 }
+
+.info-panel {
+  max-height: 600px;
+  overflow-y: scroll;
+}

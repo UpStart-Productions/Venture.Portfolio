@@ -142,6 +142,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.new_competencies_error = '';
   $scope.competencies = [];
 
+  // Handle sort order changes for Standards
   $scope.sortableOptionsStandards = {
     orderChanged: function (event) {
       $http.post('/api/v1/standards/update_order?account_id=' + site.account_id, { Standards: $scope.standards }).success(function (json) {
@@ -149,6 +150,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
     }
   };
 
+  // Handle sort order changes for Competencies
   $scope.sortableOptionsComp = {
     containment: '',
     itemMoved: function (event) {
@@ -299,7 +301,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
 //
 // Qtype Mngr Ctrl
 //
-app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS)
+app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS, $filter)
 {
   $scope.errors = {}
   $scope.portfolio = {}
@@ -313,6 +315,21 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
     QTypesType: '',
     QTypesValues: ''
   }
+
+  // Handle sort order changes for Questions
+  $scope.sortableOptionsQuestionsArtifact = {
+    orderChanged: function (event) {
+      $http.post('/api/v1/qtypes/update_order?account_id=' + site.account_id, { QTypes: $scope.q_artifact }).success(function (json) {
+      });
+    }
+  };
+
+  $scope.sortableOptionsQuestionsResume = {
+    orderChanged: function (event) {
+      $http.post('/api/v1/qtypes/update_order?account_id=' + site.account_id, { QTypes: $scope.q_resume }).success(function (json) {
+      });
+    }
+  };
 
   // Add a new element
   $scope.add_new_question= function (which)
@@ -348,8 +365,10 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
   // Get the refresh_elements data.
   $scope.refresh_elements = function ()
   {
-    $http.get('/api/v1/qtypes?order=QTypesLabel&sort=asc&col_QTypesPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/qtypes?order=QTypesOrder&sort=asc&col_QTypesPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.elements = json.data;
+      $scope.q_artifact = $filter('filter')( $scope.elements, 'Artifacts', 'QTypesWhich');
+      $scope.q_resume = $filter('filter')( $scope.elements, 'Resume', 'QTypesWhich');
     });
   }
 
