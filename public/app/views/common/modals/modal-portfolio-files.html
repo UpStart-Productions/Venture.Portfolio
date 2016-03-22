@@ -1,0 +1,35 @@
+<div ng-controller="ModalFilesCtrl">
+  <div class="modal-header">
+    <h3 class="modal-title">Your Portfolio Files</h3>
+  </div>
+  <div class="modal-body" id="modal-files">
+
+    <div ng-show="files.length == 0" class="alert alert-info">
+      You do not have any files uploaded yet.
+    </div>
+
+    <div class="file-box" ng-repeat="file in files">
+      <div class="file toggle-file-select" ng-click="toggle_file_select(file.MediaId, file.id)">
+          <a href="">
+              <span class="corner"></span>
+
+              <div class="image">
+                  <img alt="image" class="img-responsive" ng-src="{{ file.MediaUrl }}">
+              </div>
+              <div class="file-name">
+                {{ file.MediaName}}
+                <br/>
+                <small>Added: {{ file.MediaUpdatedAt | dateToISO | date:'MMM d, yyyy' }}</small>
+              </div>
+          </a>
+
+      </div>
+    </div>
+    <div class="clearfix"></div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-white" ng-click="cancel()">Cancel</button>
+    <button type="button" class="btn btn-primary" ng-click="add_selected_files()">Add Selected Files to Artifact</button>
+  </div>
+</div>

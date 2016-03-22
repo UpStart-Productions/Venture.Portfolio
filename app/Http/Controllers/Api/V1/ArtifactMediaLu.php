@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use DB;
 use Auth;
+use App\Library\Me;
 use App;
 use Mail;
 use Hash;
@@ -14,6 +15,38 @@ class ArtifactMediaLu extends \App\Library\ApiController
 	public $validation_create = [];
 	public $validation_update = [];
 	public $validation_message = []; 
+
+  //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->ArtifactMediaLu_model = App::make('App\Models\ArtifactMediaLu');
+  }
+
+  //
+  // save_files: save files to artifact from file modal window
+  //
+  public function save_files()
+  {
+    $files = $this->request->input('Files');
+    if ( count($files) > 0 )
+    {
+      foreach ( $files as $f )
+      {
+        $this->ArtifactMediaLu_model->insert([
+          'ArtifactMediaLuAccountId' => Me::get_account_id(),
+          'ArtifactMediaLuArtifactId' => $f['ArtifactId'],
+          'ArtifactMediaLuMediaId' => $f['MediaId'],
+          'ArtifactMediaLuUpdatedAt' => date('Y-m-d G:i:s'),
+          'ArtifactMediaLuCreatedAt' => date('Y-m-d G:i:s')
+        ]);
+      }
+    }
+  }
 }
 
 /* End File */

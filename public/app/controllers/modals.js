@@ -161,9 +161,40 @@ app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
 });
 
 //
+// ModalFilesCtrl - Controller for displaying files to select for artifact.
+//
+app.controller('ModalFilesCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( artifact_id ) {
+
+    // Get files for this user
+    $http.get('/api/v1/media?account_id=' + site.account_id).success(function (json) {
+      $scope.files = json.data;
+
+      var item_obj = {
+        files: $scope.files,
+        artifact_id: artifact_id
+      }
+
+      var modalInstance = $uibModal.open({
+        animation: true,
+        templateUrl: '/app/views/common/modals/modal-portfolio-files.html',
+        controller: 'ModalInstanceCtrl',
+        size: 'lg',
+        resolve: {
+          item_obj: function () {
+            return item_obj;
+          }
+        }
+      });
+    });
+  };
+});
+
+//
 // ModalInstanceCtrl - General Modal Controller
 //
-app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInstance, item_obj) {
+app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj) {
   // For deleting and removing
   $scope.item_type = item_obj.item_type;
   $scope.action = item_obj.action;
@@ -177,6 +208,30 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $uibModalInsta
   $scope.ptype_id = item_obj.ptype_id;
   $scope.user_id = item_obj.user_id;
   $scope.item_id = item_obj.item_id;
+
+  // For files
+  $scope.files = item_obj.files;
+  $scope.artifact_id = item_obj.artifact_id;
+  $scope.selected_files = [];
+
+  $scope.toggle_file_select = function( media_id, file_id )
+  {
+    var file_obj = {
+      ArtifactId: $scope.artifact_id,
+      MediaId: media_id
+    };
+    $scope.selected_files.push( file_obj );
+  }
+
+  $scope.add_selected_files = function()
+  {
+    $http.post('/api/v1/artifactmedialu/save_files?account_id=' + site.account_id, {'Files': $scope.selected_files}).success(function (json) {
+      $scope.cancel();
+      $rootScope.$emit('refresh_artifact_files');
+      $scope.selected_files = [];
+      toaster.pop({ type: 'success', body: 'Files have been saved to your artifact.', toasterId: 'toaster-activity' });
+    });
+  }
 
   // Modal title
   $scope.modal_title = item_obj.title;

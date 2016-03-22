@@ -12,4 +12,15 @@ app_jquery.init = function()
       $this.closest('tr').removeClass('highlight-row');
     }
   });
+
+  // Change row color on checkbox click
+  $('body').on('click', '.toggle-file-select', function() {
+    var $this = $(this);
+    if ( $this.hasClass('highlight-box') )
+    {
+      $this.removeClass('highlight-box');
+    } else {
+      $this.addClass('highlight-box');
+    }
+  });
 }

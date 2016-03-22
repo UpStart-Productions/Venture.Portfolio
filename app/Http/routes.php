@@ -106,9 +106,11 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   
   // api/v1/artifactmedialu
   Route::get('artifactmedialu', 'ArtifactMediaLu@get');    
-  Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');  
+  Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');
+  Route::post('artifactmedialu/save_files', 'ArtifactMediaLu@save_files');
   
   // api/v1/media
+  Route::get('media', 'Media@get');
   Route::get('media/file/{id}/{name}', 'Media@file');  
   Route::post('media/upload_file/{type}', 'Media@upload_file');
   Route::post('media/save_video', 'Media@save_video');

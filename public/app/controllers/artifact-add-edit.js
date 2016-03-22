@@ -255,4 +255,10 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   // Load data.
   $scope.load_data();
   $scope.load_documents();
+
+  // Refresh artifact documents when we add files through the
+  // file modal.
+  $rootScope.$on('refresh_artifact_files', function (event, args) {
+    $scope.load_documents();
+  });
 });

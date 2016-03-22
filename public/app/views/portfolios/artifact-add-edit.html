@@ -11,7 +11,7 @@
 
   <div class="col-lg-2 m-t-lg">
     <!--<a href ng-click="cancel()" class="btn btn-white">Cancel</a>-->
-    <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsStandardId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Spank the Monkey</a>
+    <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsStandardId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
   </div>
 </div>
 
@@ -120,7 +120,7 @@
           <div class="btn-group col-sm-12 m-b">
             <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
 
-            <a href class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-folder-open"></i> Portfolio Files</a>
+            <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
 
             <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> Embed a Video</a>
             <!-- We'll do these later

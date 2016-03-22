@@ -284,3 +284,26 @@ fieldset[disabled] .btn-gray.active {
   max-height: 600px;
   overflow-y: scroll;
 }
+
+#modal-files {
+  max-height: 400px;
+  overflow-y: scroll;
+}
+
+#modal-files div.file-box {
+  width: 205px;
+}
+
+#modal-files div.highlight-box {
+  border: 1px solid red;
+}
+
+#modal-files div.file-name {
+  height: 75px;
+  text-overflow: clip;
+  overflow: hidden;
+}
+
+#modal-files div.image {
+  height: 183px;
+}
