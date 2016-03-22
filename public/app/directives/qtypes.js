@@ -15,7 +15,7 @@ app.directive('qtypes', function() {
     templateUrl: '/app/directives/qtypes/index.html',
     
     // Constroller for the directive.
-    controller: function ($scope, $http) {
+    controller: function ($scope, $http, toaster) {
 
       $scope.answers = {}
 
@@ -30,6 +30,7 @@ app.directive('qtypes', function() {
         // Send update to server.
         $http.post('/api/v1/qanswers/update/' + QAnswersId, post).success(function (json) {
           //console.log(json);
+          toaster.pop({ type: 'success', body: $scope.type + ' saved.', toasterId: 'toaster-activity' });
         });        
       }
       
@@ -52,21 +53,15 @@ app.directive('qtypes', function() {
             });
           } else
           {
-            
-            console.log(QTypesId);
-            console.log(json.data[0]);
-            
             $scope.answers[json.data[0].QAnswersQTypesId] = json.data[0];
-            
-            console.log($scope.answers);
           }
         });
       }
 
       // Load the questions
       $scope.load_questions = function ()
-      {
-        $http.get('/api/v1/qtypes/?col_QTypesWhich=Artifacts&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json) 
+      {        
+        $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json) 
         {
           $scope.questions = json.data; 
           
