@@ -9,6 +9,10 @@
   </ul>
 </div>
 
-<div class="form-group">
+<div ng-show="disabled == false" class="form-group">
   <input type="text" class="form-control" placeholder="Other" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.other" ng-disabled="disabled" />
+</div>
+
+<div ng-show="disabled == true">
+  <p><strong>Other:</strong> <span ng-bind="answers[row.QTypesId].QAnswersValues.other"></span></p>
 </div>

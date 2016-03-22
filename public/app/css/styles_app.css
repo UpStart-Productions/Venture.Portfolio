@@ -343,3 +343,15 @@ div.file-box .file-icon {
 .checkbox ul li, .radio ul li {
   padding-bottom: 12px;
 }
+
+.checkbox input[type="checkbox"]:disabled + label, .checkbox input[type="radio"]:disabled + label {
+  opacity: 1 !important;
+}
+
+h4 {
+  line-height: 20px;
+}
+
+.text {
+  white-space: pre-line;
+}
