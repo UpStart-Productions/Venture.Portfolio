@@ -147,7 +147,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   {
     $scope.artifact_documents.splice(index, 1);
 
-    $http.post('/api/v1/artifactmedialu/delete/' + row.ArtifactMediaLuId + '?account_id=' + site.account_id).success(function (json) {
+    $http.post('/api/v1/artifactmedialu/remove/' + row.ArtifactMediaLuId + '?account_id=' + site.account_id).success(function (json) {
       toaster.pop({ type: 'danger', body: 'Document removed.', toasterId: 'toaster-activity' });
     });
   }

@@ -105,6 +105,14 @@ fieldset[disabled] .btn-gray.active {
   background: url(../images/file-icons/gif.png) left no-repeat;
 }
 
+div.file-box .file-icon {
+  margin: none;
+  width: 100%;
+  background-position: center center !important;
+  background-size: 54px 70px;
+  opacity: .6;
+}
+
 .circle-icon {
   display: inline-block;
   float: left;
@@ -294,11 +302,28 @@ fieldset[disabled] .btn-gray.active {
   width: 205px;
 }
 
-#modal-files div.highlight-box {
-  border: 1px solid red;
+#modal-files div.file-box img {
+  margin: auto;
 }
 
-#modal-files div.file-name {
+#modal-files div.highlight-box {
+  border: 1px solid #1ab394;
+  -webkit-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+  -moz-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+  box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+}
+
+#modal-files div.file span.check {
+  display: block;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  background: url(../images/checkmark-full.png) no-repeat;
+}
+
+#modal-files div.file-name, div.file-drop-list .file-name {
   height: 75px;
   text-overflow: clip;
   overflow: hidden;

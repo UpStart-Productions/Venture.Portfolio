@@ -47,6 +47,14 @@ class ArtifactMediaLu extends \App\Library\ApiController
       }
     }
   }
+
+  //
+  // remove - remove media from an artifact but don't DELETE the file.
+  //
+  public function remove( $media_lu_id )
+  {
+    DB::table('ArtifactMediaLu')->where('ArtifactMediaLuId', $media_lu_id)->delete();
+  }
 }
 
 /* End File */

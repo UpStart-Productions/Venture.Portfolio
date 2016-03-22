@@ -19,8 +19,10 @@ app_jquery.init = function()
     if ( $this.hasClass('highlight-box') )
     {
       $this.removeClass('highlight-box');
+      $this.find('.check').addClass('hide');
     } else {
       $this.addClass('highlight-box');
+      $this.find('.check').removeClass('hide');
     }
   });
 }

@@ -179,7 +179,7 @@ app.controller('ModalFilesCtrl', function ( $scope, $uibModal, $http )
       var modalInstance = $uibModal.open({
         animation: true,
         templateUrl: '/app/views/common/modals/modal-portfolio-files.html',
-        controller: 'ModalInstanceCtrl',
+        controller: 'ModalFilesInstanceCtrl',
         size: 'lg',
         resolve: {
           item_obj: function () {
@@ -188,6 +188,48 @@ app.controller('ModalFilesCtrl', function ( $scope, $uibModal, $http )
         }
       });
     });
+  };
+});
+
+//
+// ModalFilesInstanceCtrl - Modal controller for files modal
+//
+app.controller('ModalFilesInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj) {
+  $scope.files = item_obj.files;
+  $scope.artifact_id = item_obj.artifact_id;
+  $scope.selected_files = [];
+
+  $scope.toggle_file_select = function( file )
+  {
+    file.selected = !file.selected;
+  }
+
+  $scope.add_selected_files = function()
+  {
+    // Loop over $scope.files and see which one's we've selected
+    // then pass these to the server.
+    angular.forEach( $scope.files, function( value, key )
+    {
+      if ( value.selected === true )
+      {
+        var file_obj = {
+          MediaId: value.MediaId,
+          ArtifactId: $scope.artifact_id
+        }
+        $scope.selected_files.push( file_obj );
+      }
+    });
+
+    $http.post('/api/v1/artifactmedialu/save_files?account_id=' + site.account_id, {'Files': $scope.selected_files}).success(function (json) {
+      $scope.cancel();
+      $rootScope.$emit('refresh_artifact_files');
+      $scope.selected_files = [];
+      toaster.pop({ type: 'success', body: 'Files have been saved to your artifact.', toasterId: 'toaster-activity' });
+    });
+  }
+
+  $scope.cancel = function () {
+    $uibModalInstance.dismiss('cancel');
   };
 });
 
@@ -208,30 +250,6 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
   $scope.ptype_id = item_obj.ptype_id;
   $scope.user_id = item_obj.user_id;
   $scope.item_id = item_obj.item_id;
-
-  // For files
-  $scope.files = item_obj.files;
-  $scope.artifact_id = item_obj.artifact_id;
-  $scope.selected_files = [];
-
-  $scope.toggle_file_select = function( media_id, file_id )
-  {
-    var file_obj = {
-      ArtifactId: $scope.artifact_id,
-      MediaId: media_id
-    };
-    $scope.selected_files.push( file_obj );
-  }
-
-  $scope.add_selected_files = function()
-  {
-    $http.post('/api/v1/artifactmedialu/save_files?account_id=' + site.account_id, {'Files': $scope.selected_files}).success(function (json) {
-      $scope.cancel();
-      $rootScope.$emit('refresh_artifact_files');
-      $scope.selected_files = [];
-      toaster.pop({ type: 'success', body: 'Files have been saved to your artifact.', toasterId: 'toaster-activity' });
-    });
-  }
 
   // Modal title
   $scope.modal_title = item_obj.title;

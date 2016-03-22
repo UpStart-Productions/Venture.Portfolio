@@ -78,7 +78,7 @@
           <div ng-repeat="row in artifact_documents">
             <div class="ibox float-e-margins m-t-lg m-b-lg">
               <div class="ibox-content artifact-document">
-                <button class="btn btn-xs btn-danger pull-right m-t" ng-click="delete_document($index, row)"><i class="fa fa-close"></i> Delete Documentation</button>
+                <button class="btn btn-xs btn-danger pull-right m-t" ng-click="delete_document($index, row)"><i class="fa fa-minus-circle"></i> Remove Documentation</button>
                 <div class="clearfix"></div>
                 <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
               </div>
@@ -90,7 +90,7 @@
 
           <div ng-show="!video_embed">
             <div class="file-drop-list" ng-repeat="row in uploading_files">
-              <div class="col-sm-4"><strong ng-bind="row.name"></strong></div>
+              <div class="col-sm-6 file-name"><strong ng-bind="row.name"></strong></div>
               <div class="col-sm-4">
                 <div class="progress progress-mini">
                   <div style="width: {{ row.progress }}%;" class="progress-bar progress-bar-primary"></div>
