@@ -332,3 +332,14 @@ div.file-box .file-icon {
 #modal-files div.image {
   height: 183px;
 }
+
+/***** Some styles for forms *****/
+.checkbox ul, .radio ul {
+  list-style-type: none;
+  margin-left: 0px;
+  padding-left: 0px;
+}
+
+.checkbox ul li, .radio ul li {
+  padding-bottom: 12px;
+}

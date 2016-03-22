@@ -1,5 +1,5 @@
-<h3 ng-bind="row.QTypesLabel"></h3>
+<h4 ng-bind="row.QTypesLabel"></h4>
 
-<div class="checkbox checkbox-info">
-  <select ng-options="row2 for row2 in row.Values" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-disabled="disabled"></select>
+<div>
+  <select class="form-control" ng-options="row2 for row2 in row.Values" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-disabled="disabled"></select>
 </div>
