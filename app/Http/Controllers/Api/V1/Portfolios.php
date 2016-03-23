@@ -135,8 +135,44 @@ class Portfolios extends \App\Library\ApiController
       ]);
       $new_assignment = true;
 
-      // TODO: Send email to mentor/reviewer notifying them that they
-      // have been assigned to the candidate.  Also, add notification to their acct.
+      // Send notification to mentor and reviewer about assignment.
+      // Send notification to candidate IF a mentor is assugned (not a reviewer).
+      $portfolio = $this->Portfolios_model->get_by_id( $this->request->input('PortfolioUserLuPortfolioId') );
+      $assigned_user = $this->Users_model->get_by_id( $this->request->input('PortfolioUserLuUserId') );
+
+      if ( $this->request->input('PortfolioUserLuUserType') == 'mentor' )
+      {
+        $notification_type = 'assign-mentor';
+
+        // Send notification to candidate
+        $message = 'You have been assigned <b>' . $assigned_user['UsersFirstName'] . ' ' . $assigned_user['UsersLastName'] . '</b> as a mentor for your <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+        $this->Notifications_model->insert([
+          'NotificationsAccountId' => Me::get_account_id(),
+          'NotificationsUserId' => $portfolio['UsersId'],
+          'NotificationsTitle' => 'Mentor Assignment',
+          'NotificationsBody' => $message,
+          'NotificationsType' => $notification_type,
+          'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+          'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+        ]);
+
+        $message = 'You have been assigned as a <b>Mentor to ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '</b> and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+        // Send notification to candidate
+      } elseif ( $this->request->input('PortfolioUserLuUserType') == 'reviewer' ) {
+        $notification_type = 'assign-reviewer';
+        $message = 'You have been assigned as a <b>Reviewer to ' . $portfolio['UsersFirstName'] . '</b> ' . $portfolio['UsersLastName'] . ' and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+      }
+
+      // Notification to mentor/reviewer
+      $this->Notifications_model->insert([
+        'NotificationsAccountId' => Me::get_account_id(),
+        'NotificationsUserId' => $assigned_user['UsersId'],
+        'NotificationsTitle' => 'Candidate Assignment',
+        'NotificationsBody' => $message,
+        'NotificationsType' => $notification_type,
+        'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+        'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+      ]);
 
     }
 
