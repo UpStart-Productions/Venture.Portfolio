@@ -41,6 +41,12 @@ class Auth
       return false;
     }
     
+    // Make sure the user is Active
+    if ( $user['UsersStatus'] != 'Active' )
+    {
+      return false;
+    }
+
     // If we made it this far we assume they authed ok. Lets setup the session. 
     if(! static::login($user['UsersId']))
     {
