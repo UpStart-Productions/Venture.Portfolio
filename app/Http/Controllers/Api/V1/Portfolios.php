@@ -90,6 +90,7 @@ class Portfolios extends \App\Library\ApiController
         'NotificationsUserId' => $this->request->input('PortfoliosUserId'),
         'NotificationsTitle' => 'New Portfolio Created',
         'NotificationsBody' => $message,
+        'NotificationsType' => 'portfolio-new',
         'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
         'NotificationsCreatedAt' => date('Y-m-d G:i:s')
       ]);

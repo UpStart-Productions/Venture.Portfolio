@@ -240,6 +240,13 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     window.history.back();
   }
 
+  // If this is users' first artifact, let's notify
+  // admin that they have started their portfolio.
+  $scope.check_for_portfolio_start = function()
+  {
+
+  }
+
   function get_selected_standard()
   {
     for ( a=0; a<=$scope.standards.length-1; a++ )
