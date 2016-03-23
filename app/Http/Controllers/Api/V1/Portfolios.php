@@ -29,6 +29,7 @@ class Portfolios extends \App\Library\ApiController
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
     $this->Users_model = App::make('App\Models\Users');
     $this->Notifications_model = App::make('App\Models\Notifications');
+    $this->QTypes_model = App::make('App\Models\QTypes');
   }
 
   //
@@ -184,6 +185,19 @@ class Portfolios extends \App\Library\ApiController
     {
       $portfolio_menu = 'no standards';
     }
+
+    // Does this ptype have an About Me page?
+    $ptype_id = $portfolio_menu['PortfolioType']['PTypesId'];
+    $this->QTypes_model->set_col( 'QTypesPTypesId', $ptype_id );
+    $this->QTypes_model->set_col( 'QTypesWhich', 'Resume' );
+    $q = $this->QTypes_model->get();
+
+    $portfolio_menu['PortfolioHasAboutMePage'] = 'No';
+    if ( count( $q ) > 0 )
+    {
+      $portfolio_menu['PortfolioHasAboutMePage'] = 'Yes';
+    }
+
     return $this->api_response( $portfolio_menu );
   }
 

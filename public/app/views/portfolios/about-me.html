@@ -49,7 +49,7 @@
     <div class="col-sm-9" ng-controller="UsersResumeCtrl">
       <div class="ibox">
         <div class="ibox-content">
-          <div class="col-sm-12 m-b">
+          <div class="col-sm-12 m-b" ng-if="me.UsersId == portfolio.UsersId">
             <a href class="btn btn-primary pull-right" ng-if="edit_mode == false" ng-click="toggle_edit()">Edit Your About Me Page</a>
 
             <a href class="btn btn-primary pull-right" ng-if="edit_mode == true" ng-click="toggle_edit()">Done Editing</a>

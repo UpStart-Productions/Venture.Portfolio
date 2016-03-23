@@ -27,7 +27,7 @@
       </div>
 
       <!-- About Me -->
-      <div class="ibox float-e-margins">
+      <div ng-if="portfolio_data.PortfolioHasAboutMePage == 'Yes'" class="ibox float-e-margins">
         <div class="ibox-title">
           <div class="col-sm-1 m-r">
             <a href="portfolios/aboutme/{{ portfolio_id }}">
