@@ -9,14 +9,14 @@ app.directive('qtypes', function() {
     scope: { 
       type: '@',
       ptype: '@',
-      disabled: '='
+      disabled: '=',
+      userid: '='
     },
     
     templateUrl: '/app/directives/qtypes/index.html',
     
     // Constroller for the directive.
     controller: function ($scope, $http, toaster) {
-
       $scope.answers = {}
 
       // On change.
@@ -37,13 +37,13 @@ app.directive('qtypes', function() {
       // Check answers to see if we need to create them
       $scope.answers_check = function (QTypesId)
       {
-        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + site.user_id + '&account_id=' + site.account_id).success(function (json)
+        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + $scope.userid + '&account_id=' + site.account_id).success(function (json)
         {
           if(! json.data.length)
           {
             var post = {
               QAnswersQTypesId: QTypesId,
-              QAnswersUserId: site.user_id,
+              QAnswersUserId: $scope.userid,
               account_id: site.account_id,
               QAnswersValues: $scope.answers[QTypesId]
             }

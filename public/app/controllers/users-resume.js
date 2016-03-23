@@ -6,8 +6,15 @@
 //
 app.controller('UsersResumeCtrl', function ($scope, $http, $routeParams)
 {
+  $scope.edit_mode = false;
+
   // Load the portfolio type data.
   $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
   });
+
+  $scope.toggle_edit = function()
+  {
+    $scope.edit_mode = ! $scope.edit_mode;
+  }
 });
