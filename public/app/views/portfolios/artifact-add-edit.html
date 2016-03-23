@@ -59,7 +59,7 @@
 
           <!-- Selected Competencies Repeater -->
           <div class="m-b" ng-repeat="row in competencies_list">
-            <a href title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row)"></a>
+            <a href title="Remove this competency" class="fa fa-close text-danger" ng-click="delete_competency(row, $index)"></a>
             <span ng-bind="row.CompetenciesTitle"></span>
           </div>
           <!-- End Competencies List -->

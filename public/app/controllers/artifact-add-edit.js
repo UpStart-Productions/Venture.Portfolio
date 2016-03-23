@@ -153,9 +153,8 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   }
 
   // Delete competency
-  $scope.delete_competency = function (index)
+  $scope.delete_competency = function (row, index)
   {
-    console.log(index);
     $scope.competencies_list.splice(index, 1);
     $scope.save();
   }
