@@ -38,6 +38,19 @@ class Portfolios extends \App\Library\ApiController
   public function id($id)
   {
     $portfolio = $this->Portfolios_model->get_by_id( $id );
+
+    // Does this ptype have an About Me page?
+    $ptype_id = $portfolio['PortfoliosPTypeId'];
+    $this->QTypes_model->set_col( 'QTypesPTypesId', $ptype_id );
+    $this->QTypes_model->set_col( 'QTypesWhich', 'Resume' );
+    $q = $this->QTypes_model->get();
+
+    $portfolio['PortfolioHasAboutMePage'] = 'No';
+    if ( count( $q ) > 0 )
+    {
+      $portfolio['PortfolioHasAboutMePage'] = 'Yes';
+    }
+
     return $this->api_response( $portfolio );
   }
 
