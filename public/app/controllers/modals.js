@@ -4,10 +4,11 @@
 app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
-  $scope.open = function ( item_type, item_id, action ) {
+  $scope.open = function ( item_type, item_id, item_index ) {
     $scope.item_obj = {
       item_type: item_type,
-      item_id: item_id
+      item_id: item_id,
+      item_index: item_index
     }
 
     var modalInstance = $uibModal.open({
@@ -268,11 +269,11 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
     switch( item_obj.item_type )
     {
       case 'user':
-        $rootScope.$emit('delete_user', { UsersId: item_obj.item_id });
+        $rootScope.$emit('delete_user', { UsersId: item_obj.item_id, ItemIndex: item_obj.item_index });
       break;
 
       default:
-        $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id });
+        $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id, ItemIndex: item_obj.item_index });
       break;
     }
 

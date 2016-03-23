@@ -5,7 +5,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 {
   // Listen for emits
   $rootScope.$on('delete_user', function( event, data ) {
-    $scope.delete_user( data.UsersId );
+    $scope.delete_user( data.UsersId, data.ItemIndex );
   });
 
   $scope.users = [];
@@ -18,12 +18,14 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   }
 
   // Delete a user.
-  $scope.delete_user = function ( users_id )
+  $scope.delete_user = function ( users_id, index )
   {
     // Send delete request to server
     $http.post('/api/v1/users/delete/' + users_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.get_users();
     });
+
+    $scope.users.splice( index, 1 );
   }
   
   // Get the users to display on page.
