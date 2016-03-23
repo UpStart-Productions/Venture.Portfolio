@@ -355,3 +355,11 @@ h4 {
 .text {
   white-space: pre-line;
 }
+
+.navbar-brand {
+  width: 200px;
+  height: 50px;
+  background: #0048e3 url(../images/logo.png) no-repeat !important;
+  background-size: contain !important;
+  margin-right: 20px;
+}
