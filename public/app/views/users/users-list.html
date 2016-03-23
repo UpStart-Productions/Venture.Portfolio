@@ -42,7 +42,7 @@
                       <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
                     <td>
-                      <a ng-click="client_show(row)" tooltip-placement="top" uib-tooltip="This is an image of some dude" class="client-link">{{ row.UsersFirstName }} {{ row.UsersLastName }}
+                      <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
                       </a> <small class="muted">{{ row.UsersInstitution }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
@@ -78,36 +78,44 @@
       <div class="ibox">
         <div class="ibox-content">
           <div class="row m-b-lg">
-            <div class="col-lg-4 text-center">
+            <div class="col-lg-12 text-center">
               <h2>{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}</h2>
 
               <div class="m-b-sm">
-                <img alt="image" style="width: 62px;" class="img-circle" ng-src="{{ show_user.MediaUrl }}" title="{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}" />
+                <img alt="image" class="img-circle" ng-src="{{ show_user.MediaUrl }}" alt="{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}" style="width: 100px;">
               </div>
+
+              <p><strong>{{ show_user.UsersTitle }}</strong></p>
             </div>
-            <div class="col-lg-8">
-              <span ng-if="show_user.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-              <span ng-if="show_user.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-              <span ng-if="show_user.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-              <span ng-if="show_user.IsAdmin == 'Yes'" class="label label-success">Admin</span>
-              <div class="m-t">
-                <p>Joined: {{ show_user.UsersCreatedAt | dateToISO | date:'m/d/yyyy' }}</p>
-                <p><i class="fa fa-envelope"> </i> <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a></p>
-                <p>Intervener Certification</p>
-                <div class="progress progress-mini">
-                  <div style="width: 78%;" class="progress-bar progress-bar-warning"></div>
-                </div>
-                <p class="m-t">Teachers of the Deafblind</p>
-                <div class="progress progress-mini">
-                  <div style="width: 15%;" class="progress-bar progress-bar-warning"></div>
+            <div class="col-lg-12">
+              <p>Joined: {{ show_user.UsersCreatedAt | dateToISO | date:'MMM d, yyyy' }}</p>
+            </div>
+            <div class="col-lg-12">
+              <span ng-if="show_user.IsCandidate == 'Yes'" class="label label-primary m-b-sm">Candidate</span>
+              <span ng-if="show_user.IsMentor == 'Yes'" class="label label-info m-b-sm">Mentor</span>
+              <span ng-if="show_user.IsReviewer == 'Yes'" class="label label-warning m-b-sm">Reviewer</span>
+              <span ng-if="show_user.IsAdmin == 'Yes'" class="label label-success m-b-sm">Admin</span>
+            </div>
+
+            <div class="clearfix"></div>
+            <div class="hr-line-dashed"></div>
+
+            <div class="col-lg-12 m-t">
+              <p>{{ show_user.UsersInstitution}}</p>
+              <p>
+                <i class="fa fa-envelope"> </i>
+                <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a>
+              </p>
+
+              <div ng-repeat="row in show_user.PTypes" class="m-b">
+                <p>{{ row.PTypesTitle }}</p>
+                <div class="progress progress-mini" tooltip-placement="top" uib-tooltip="Status: {{ row.PortfoliosStatus }}">
+                  <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-warning"></div>
                 </div>
               </div>
-              <a href="/users/profile/{{ show_user.UsersId }}" class="m-t btn btn-primary btn-block">
-                <i class="fa fa-user"></i> View Full Profile
-              </a>
             </div>
           </div>
-        </div>
+        </div><!-- end ibox-content -->
       </div>
     </div>
 

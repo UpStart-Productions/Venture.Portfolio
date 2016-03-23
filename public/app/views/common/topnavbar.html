@@ -12,7 +12,7 @@
               <li ng-repeat="p in me.Portfolios"><a href="/portfolios/overview/{{ p.PortfoliosId }}">{{ p.PTypesTitle }}</a></li>
           </ul>
         </li>
-        <li ng-if="me.IsCandidate == 'Yes'"><a href="/files">My Files</a></li>
+        <!--<li ng-if="me.IsCandidate == 'Yes'"><a href="/files">My Files</a></li>-->
         <li ng-if="me.IsAccountOwner == 'Yes'"><a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a></li>
         <li ng-if="me.IsAdmin == 'Yes'"><a href="/users">Users</a></li>
         <li><a href="/help">Help &amp; Tutorials</a></li>

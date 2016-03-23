@@ -76,7 +76,7 @@ class Users extends \App\Library\ApiController
       if ( $user_type == 'candidates' )
       {
         $this->Portfolios_model->set_col( 'PortfoliosUserId', $acct['UsersId'] );
-        $this->Portfolios_model->set_select( 'PortfoliosPTypeId' );
+        $this->Portfolios_model->set_select([ 'PortfoliosPTypeId', 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
         $acct['PTypes'] = $this->Portfolios_model->get();
       } elseif ( $user_type == 'mentors' ) {
         $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserId', $acct['UsersId'] );
@@ -88,8 +88,11 @@ class Users extends \App\Library\ApiController
         $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserType', 'Reviewer' );
         $this->PTypeUserLu_model->set_select( 'PTypeUserLuPTypeId' );
         $acct['PTypes'] = $this->PTypeUserLu_model->get();
+      } else {
+        $this->Portfolios_model->set_col( 'PortfoliosUserId', $acct['UsersId'] );
+        $this->Portfolios_model->set_select([ 'PortfoliosPTypeId', 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
+        $acct['PTypes'] = $this->Portfolios_model->get();
       }
-
 
       $accts_new[] = $acct;
     }
@@ -147,7 +150,7 @@ class Users extends \App\Library\ApiController
 
     // Add ptypes that I'm assigned to
     $this->Portfolios_model->set_col( 'PortfoliosUserId', Me::get_id() );
-    $this->Portfolios_model->set_select([ 'PortfoliosId', 'PTypesTitle' ]);
+    $this->Portfolios_model->set_select([ 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
     $user['Portfolios'] = $this->Portfolios_model->get();
 
     // Return happy!

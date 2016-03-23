@@ -96,15 +96,16 @@
 
               <p><strong>{{ user.UsersTitle }}</strong></p>
             </div>
-            <div class="col-lg-6">
-              <span ng-if="user.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-              <span ng-if="user.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-              <span ng-if="user.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-              <span ng-if="user.IsAdmin == 'Yes'" class="label label-success">Admin</span>
-            </div>
-            <div class="col-lg-6">
+            <div class="col-lg-12">
               <p>Joined: {{ user.UsersCreatedAt | dateToISO | date:'MMM d, yyyy' }}</p>
             </div>
+            <div class="col-lg-12">
+              <span ng-if="user.IsCandidate == 'Yes'" class="label label-primary m-b-sm">Candidate</span>
+              <span ng-if="user.IsMentor == 'Yes'" class="label label-info m-b-sm">Mentor</span>
+              <span ng-if="user.IsReviewer == 'Yes'" class="label label-warning m-b-sm">Reviewer</span>
+              <span ng-if="user.IsAdmin == 'Yes'" class="label label-success m-b-sm">Admin</span>
+            </div>
+
             <div class="clearfix"></div>
             <div class="hr-line-dashed"></div>
 
@@ -115,13 +116,11 @@
                 <a href="mailto:{{ user.UsersEmail }}">{{ user.UsersEmail }}</a>
               </p>
 
-              <p>Intervener Certification</p>
-              <div class="progress progress-mini">
-                <div style="width: 78%;" class="progress-bar progress-bar-warning"></div>
-              </div>
-              <p class="m-t">Teachers of the Deafblind</p>
-              <div class="progress progress-mini">
-                <div style="width: 15%;" class="progress-bar progress-bar-warning"></div>
+              <div ng-repeat="row in me.Portfolios" class="m-b">
+                <p>{{ row.PTypesTitle }}</p>
+                <div class="progress progress-mini" tooltip-placement="top" uib-tooltip="Status: {{ row.PortfoliosStatus }}">
+                  <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-warning"></div>
+                </div>
               </div>
             </div>
 
@@ -133,7 +132,7 @@
             </div>
 
           </div>
-        </div>
+        </div><!-- end ibox-content -->
       </div>
     </div>
 
