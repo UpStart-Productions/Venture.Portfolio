@@ -74,9 +74,18 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   $scope.remove_selected = function( user_obj )
   {
     $http.post( '/api/v1/ptypes/remove_user_from_ptype' + '?account_id=' + site.account_id, user_obj ).success(function (json) {
-      $scope.get_candidates();
-      $scope.get_mentors();
-      $scope.get_reviewers();
+      if ( user_obj.UserType == 'candidate' )
+      {
+        $scope.candidates.splice( user_obj.ItemIndex, 1 );
+      }
+      if ( user_obj.UserType == 'mentor' )
+      {
+        $scope.mentors.splice( user_obj.ItemIndex, 1 );
+      }
+      if ( user_obj.UserType == 'reviewer' )
+      {
+        $scope.reviewers.splice( user_obj.ItemIndex, 1 );
+      }
     });
   }
 });

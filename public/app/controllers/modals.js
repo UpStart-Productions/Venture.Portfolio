@@ -33,11 +33,12 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 app.controller('ModalRemoveCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
-  $scope.open = function ( user_id, user_type, item_id ) {
+  $scope.open = function ( user_id, user_type, item_id, item_index ) {
     $scope.item_obj = {
       user_id: user_id,
       user_type: user_type,
-      item_id: item_id
+      item_id: item_id,
+      item_index: item_index
     }
 
     var modalInstance = $uibModal.open({
@@ -286,7 +287,8 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
     $rootScope.$emit('remove_user', {
       UsersId: $scope.user_id,
       ItemId: $scope.item_id,
-      UserType: $scope.user_type
+      UserType: $scope.user_type,
+      ItemIndex: item_obj.item_index
     });
 
     // Close the delete modal.

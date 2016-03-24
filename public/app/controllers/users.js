@@ -22,7 +22,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   {
     // Send delete request to server
     $http.post('/api/v1/users/delete/' + users_id + '?account_id=' + site.account_id).success(function (json) {
-      $scope.get_users();
+      // Nothing to do here.
     });
 
     $scope.users.splice( index, 1 );
