@@ -26,6 +26,7 @@ class Portfolios extends \App\Library\ApiController
     // Load shared modals
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PTypes_model = App::make('App\Models\PTypes');
+    $this->Artifacts_model = App::make('App\Models\Artifacts');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
     $this->Users_model = App::make('App\Models\Users');
     $this->Notifications_model = App::make('App\Models\Notifications');
@@ -59,7 +60,8 @@ class Portfolios extends \App\Library\ApiController
   //
   public function create()
   {
-    // Does this candidate already have a portfolio of PTypeId?
+    // Does this candidate already have a portfolio of PTypeId but it's
+    // just marked INACTIVE?
     $new_portfolio = false;
     $portfolio = (array) DB::table('Portfolios')
       ->where('PortfoliosUserId', $this->request->input('PortfoliosUserId'))
@@ -67,7 +69,7 @@ class Portfolios extends \App\Library\ApiController
       ->first();
     if(! $portfolio )
     {
-      // Create the portfolio
+      // No portfolio...Create the portfolio
       $portfolio_id = DB::table('Portfolios')->insertGetId([
         'PortfoliosAccountId' => Me::get_account_id(),
         'PortfoliosUserId' => $this->request->input('PortfoliosUserId'),
@@ -94,6 +96,25 @@ class Portfolios extends \App\Library\ApiController
         'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
         'NotificationsCreatedAt' => date('Y-m-d G:i:s')
       ]);
+    } else {
+      $status = 'Not Started';
+      // Candidate has a portfolio but it's marked INAVTIVE. Change the status.
+      // What status? In Progress or Not Started? It depends on whether or not
+      // there are any Artifacts for this portfolios. Let's check that now.
+      $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolio['PortfoliosId'] );
+      $artifacts = $this->Artifacts_model->get();
+      if ( count( $artifacts ) > 0 )
+      {
+        $status = 'In Progress';
+      }
+
+      DB::table('Portfolios')
+      ->where('PortfoliosUserId', $this->request->input('PortfoliosUserId'))
+      ->where('PortfoliosPTypeId', $this->request->input('PortfoliosPTypeId'))
+      ->update([
+        'PortfoliosStatus' => $status,
+        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
     }
 
     return $this->api_response([ 'new_portfolio' => $new_portfolio ]);
@@ -116,7 +137,9 @@ class Portfolios extends \App\Library\ApiController
   {
     // Is this mentor/reviewer already assigned to this Candidate?
 
-    // Let's see if this UserId is already assigned to a PortfolioId
+    // Let's see if this UserId is already assigned to a PortfolioId but
+    // they're portfolio status is INACTIVE.  If so, just set it to
+    // In Progress
     $new_assignment = false;
     $entry = (array) DB::table('PortfolioUserLu')
       ->where('PortfolioUserLuUserId', $this->request->input('PortfolioUserLuUserId'))
@@ -136,7 +159,7 @@ class Portfolios extends \App\Library\ApiController
       $new_assignment = true;
 
       // Send notification to mentor and reviewer about assignment.
-      // Send notification to candidate IF a mentor is assugned (not a reviewer).
+      // Send notification to candidate IF a mentor is assigned (not a reviewer).
       $portfolio = $this->Portfolios_model->get_by_id( $this->request->input('PortfolioUserLuPortfolioId') );
       $assigned_user = $this->Users_model->get_by_id( $this->request->input('PortfolioUserLuUserId') );
 
@@ -184,9 +207,7 @@ class Portfolios extends \App\Library\ApiController
   //
   public function remove_user_from_portfolio( $portfolio_user_lu_id )
   {
-    $portfolio_user_lu_model = App::make('App\Models\PortfolioUserLu');
-    $portfolio_user_lu_model->delete_by_id( $portfolio_user_lu_id );
-
+    $this->PortfolioUserLu_model->delete_by_id( $portfolio_user_lu_id );
     return $this->api_response([ 'portfolio_user_lu_id' => $portfolio_user_lu_id ]);
   }
 

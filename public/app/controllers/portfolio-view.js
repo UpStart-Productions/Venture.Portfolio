@@ -77,14 +77,17 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
       if ( user_obj.UserType == 'candidate' )
       {
         $scope.candidates.splice( user_obj.ItemIndex, 1 );
+        $scope.get_candidates();
       }
       if ( user_obj.UserType == 'mentor' )
       {
         $scope.mentors.splice( user_obj.ItemIndex, 1 );
+        $scope.get_mentors();
       }
       if ( user_obj.UserType == 'reviewer' )
       {
         $scope.reviewers.splice( user_obj.ItemIndex, 1 );
+        $scope.get_reviewers();
       }
     });
   }

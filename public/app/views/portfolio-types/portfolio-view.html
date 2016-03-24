@@ -35,7 +35,7 @@
 
               <table class="table table-striped table-hover" style="table-layout: fixed;">
                 <tbody>
-                  <tr ng-repeat="row in candidates" class="repeat-item">
+                  <tr ng-repeat="row in candidates">
                     <td class="col-sm-1 feed-element">
                       <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
@@ -106,7 +106,7 @@
 
               <table class="table table-striped table-hover">
                 <tbody>
-                  <tr ng-repeat="row in mentors" class="repeat-item">
+                  <tr ng-repeat="row in mentors">
                     <td class="col-sm-1 feed-element">
                       <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
@@ -156,7 +156,7 @@
 
               <table class="table table-striped table-hover">
                 <tbody>
-                  <tr ng-repeat="row in reviewers" class="repeat-item">
+                  <tr ng-repeat="row in reviewers">
                     <td class="feed-element">
                       <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
