@@ -9,7 +9,8 @@ app.directive('qtypes', function() {
     scope: { 
       type: '@',
       ptype: '@',
-      disabled: '='
+      disabled: '=',
+      artifactid: '@'
     },
     
     templateUrl: '/app/directives/qtypes/index.html',
@@ -18,6 +19,8 @@ app.directive('qtypes', function() {
     controller: function ($scope, $http, toaster) {
 
       $scope.answers = {}
+
+           
 
       // On change.
       $scope.qtype_change = function (QTypesId, QAnswersId)
@@ -37,7 +40,7 @@ app.directive('qtypes', function() {
       // Check answers to see if we need to create them
       $scope.answers_check = function (QTypesId)
       {
-        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + site.user_id + '&account_id=' + site.account_id).success(function (json)
+        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + site.user_id + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
         {
           if(! json.data.length)
           {
@@ -45,7 +48,13 @@ app.directive('qtypes', function() {
               QAnswersQTypesId: QTypesId,
               QAnswersUserId: site.user_id,
               account_id: site.account_id,
-              QAnswersValues: $scope.answers[QTypesId]
+              QAnswersValues: $scope.answers[QTypesId],
+              QAnswersArtifactsId: 0
+            }
+            
+            if($scope.type == 'Artifacts')
+            {              
+              post.QAnswersArtifactsId = $scope.artifactid;
             }
             
             $http.post('/api/v1/qanswers/create', post).success(function (json) {
