@@ -355,3 +355,37 @@ h4 {
 .text {
   white-space: pre-line;
 }
+
+.navbar-brand {
+  width: 200px;
+  height: 50px;
+  background: #0048e3 url(../images/logo.png) no-repeat !important;
+  background-size: contain !important;
+  margin-right: 20px;
+}
+
+/***** TRANSITIONS *****/
+/* Fade out items in ng-repeat on delete */
+.repeat-item.ng-enter,
+.repeat-item.ng-leave {
+  -webkit-transition:0.8s linear all;
+  transition:0.8s linear all;
+}
+
+.repeat-item.ng-enter,
+.repeat-item.ng-leave.ng-leave-active {
+  opacity:0;
+
+}
+.repeat-item.ng-leave,
+.repeat-item.ng-enter.ng-enter-active {
+  opacity:1;
+}
+
+/*********/
+.uib-day button {
+  padding: 2px 4px;
+  margin: 0 3px 2px 0;
+  min-width: auto;
+
+}

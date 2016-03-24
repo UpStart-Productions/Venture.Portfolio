@@ -12,6 +12,8 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
     $http.post('/api/v1/ptypes/delete/' + data.Id + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh();
     });
+
+    $scope.ptypes.splice( data.ItemIndex, 1 );
   });
 
   // Get ptypes
@@ -47,6 +49,8 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
     PTypesSharing: false
   }
   
+  $scope.dates = {};
+
   // Are we in edit mode?
   if($routeParams.id)
   {
@@ -59,6 +63,18 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
       
       // Update page title
       $scope.page_title = 'Update Portfolio Type: ' + $scope.fields.PTypesTitle;
+
+      // Because the stupid date picker requires a JS Date object
+      var start_date = $scope.fields.PTypesStartDate;
+      var end_date = $scope.fields.PTypesEndDate;
+      if ( start_date != '0000-00-00' )
+      {
+        $scope.dates.start_date = new Date( start_date );
+      }
+      if ( end_date != '0000-00-00' )
+      {
+        $scope.dates.end_date = new Date( end_date );
+      }
 
       // Becuase the stupid ui has buttons.
       if($scope.fields.PTypesMentor == 'Yes')
@@ -109,6 +125,11 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
       var return_path = '/portfolio-types/portfolio-view/' + $routeParams.id;
     }
     
+    // Add in our datepickers
+    $scope.fields.PTypesStartDate = $scope.dates.start_date;
+    $scope.fields.PTypesEndDate = $scope.dates.end_date;
+    console.log($scope.fields);
+
     // Send data to server.
     $http.post(url, $scope.fields).success(function (json) {
 

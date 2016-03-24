@@ -10,14 +10,14 @@ app.directive('qtypes', function() {
       type: '@',
       ptype: '@',
       disabled: '=',
-      artifactid: '@'
+      artifactid: '@',
+      userid: '='
     },
     
     templateUrl: '/app/directives/qtypes/index.html',
     
     // Constroller for the directive.
     controller: function ($scope, $http, toaster) {
-
       $scope.answers = {}
 
            
@@ -46,7 +46,7 @@ app.directive('qtypes', function() {
           {
             var post = {
               QAnswersQTypesId: QTypesId,
-              QAnswersUserId: site.user_id,
+              QAnswersUserId: $scope.userid,
               account_id: site.account_id,
               QAnswersValues: $scope.answers[QTypesId],
               QAnswersArtifactsId: 0

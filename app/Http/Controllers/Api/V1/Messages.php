@@ -49,6 +49,7 @@ class Messages extends \App\Library\ApiController
       'MessagesTitle' => $this->request->input('MessagesTitle'),
       'MessagesBody' => $this->request->input('MessagesBody'),
       'MessagesReplyToId' => $this->request->input('MessagesReplyToId'),
+      'MessagesToString' => $this->request->input('MessagesToString'),
       'MessagesUpdatedAt' => date('Y-m-d G:i:s'),
       'MessagesCreatedAt' => date('Y-m-d G:i:s')
     ]);

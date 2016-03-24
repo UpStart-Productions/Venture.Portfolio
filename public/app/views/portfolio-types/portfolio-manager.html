@@ -11,7 +11,7 @@
   <div class="row">
 
     <!-- Portfolios for this account repeater - should put this in a partial template -->
-    <div class="col-lg-4" ng-repeat="row in ptypes">
+    <div class="col-lg-4 repeat-item" ng-repeat="row in ptypes">
       <div class="ibox">
         <div class="ibox-title">
           <!-- Button group -->
@@ -21,13 +21,11 @@
             </a></h5>
           <div class="pull-right btn-group">
 
-            <div class="btn-group" uib-dropdown>
-              <a href="/portfolio-types/portfolio-add-edit/{{ row.PTypesId }}" class="btn btn-default btn-xs" title="Edit this portfolio">
-                <i class="fa fa-wrench"></i> Edit
-              </a>
-            </div>
+            <a href="/portfolio-types/portfolio-add-edit/{{ row.PTypesId }}" class="btn btn-default btn-xs" title="Edit this portfolio">
+              <i class="fa fa-wrench"></i> Edit
+            </a>
 
-            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', row.PTypesId)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
+            <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', row.PTypesId, $index)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
         </div>
         

@@ -4,10 +4,11 @@
 app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
-  $scope.open = function ( item_type, item_id, action ) {
+  $scope.open = function ( item_type, item_id, item_index ) {
     $scope.item_obj = {
       item_type: item_type,
-      item_id: item_id
+      item_id: item_id,
+      item_index: item_index
     }
 
     var modalInstance = $uibModal.open({
@@ -32,11 +33,12 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
 app.controller('ModalRemoveCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
-  $scope.open = function ( user_id, user_type, item_id ) {
+  $scope.open = function ( user_id, user_type, item_id, item_index ) {
     $scope.item_obj = {
       user_id: user_id,
       user_type: user_type,
-      item_id: item_id
+      item_id: item_id,
+      item_index: item_index
     }
 
     var modalInstance = $uibModal.open({
@@ -74,7 +76,7 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
       {
         var user = $scope.users[i];
         angular.forEach(user.PTypes, function(p) {
-          if ( p.PTypeUserLuPTypeId == ptype_id )
+          if ( p.PTypeUserLuPTypeId == ptype_id || p.PortfoliosPTypeId == ptype_id )
           {
             // Then we need to pop this user off of the list object
             var index = $scope.users.indexOf( user );
@@ -268,11 +270,11 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
     switch( item_obj.item_type )
     {
       case 'user':
-        $rootScope.$emit('delete_user', { UsersId: item_obj.item_id });
+        $rootScope.$emit('delete_user', { UsersId: item_obj.item_id, ItemIndex: item_obj.item_index });
       break;
 
       default:
-        $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id });
+        $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id, ItemIndex: item_obj.item_index });
       break;
     }
 
@@ -285,7 +287,8 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
     $rootScope.$emit('remove_user', {
       UsersId: $scope.user_id,
       ItemId: $scope.item_id,
-      UserType: $scope.user_type
+      UserType: $scope.user_type,
+      ItemIndex: item_obj.item_index
     });
 
     // Close the delete modal.

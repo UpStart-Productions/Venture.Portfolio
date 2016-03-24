@@ -27,11 +27,11 @@
       </div>
 
       <!-- About Me -->
-      <div class="ibox float-e-margins">
+      <div ng-if="portfolio_data.PortfolioHasAboutMePage == 'Yes'" class="ibox float-e-margins">
         <div class="ibox-title">
           <div class="col-sm-1 m-r">
             <a href="portfolios/aboutme/{{ portfolio_id }}">
-              <img alt="image" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ portfolio_data.PortfolioType.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
+              <img alt="image" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ portfolio_data.PortfolioType.MediaUrl }}" title="{{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" />
             </a>
           </div>
           <h3 class="m-l"><a href="portfolios/aboutme/{{ portfolio_id }}">About Me</a></h3>

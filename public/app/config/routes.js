@@ -57,7 +57,12 @@ $routeProvider.
   when('/portfolio-types/portfolio-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
     controller: 'PortfolioTypeAddEditCtrl'
-  }).  
+  }).
+
+  when('/portfolio-types/portfolio-add-edit', {
+    templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
+    controller: 'PortfolioTypeAddEditCtrl'
+  }).
   
   when('/portfolio-types/standards-competencies-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/standards-competencies-add-edit.html',

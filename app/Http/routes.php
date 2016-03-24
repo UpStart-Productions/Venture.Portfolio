@@ -68,6 +68,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('artifacts/create', 'Artifacts@create'); 
   Route::post('artifacts/update/{id}', 'Artifacts@update');  
   Route::post('artifacts/delete/{id}', 'Artifacts@delete');  
+  Route::post('artifacts/check_for_portfolio_start/{ptypeid}', 'Artifacts@check_for_portfolio_start');
 
   // api/v1/qtypes
   Route::get('qtypes', 'QTypes@get');

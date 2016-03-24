@@ -18,16 +18,10 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
         }
         // Save selected candidates (create portfolios for them)
         $http.post( '/api/v1/portfolios/create?account_id=' + site.account_id, $scope.fields ).success(function (json) {
-          if ( json.data.new_portfolio === true )
-          {
-            $rootScope.$emit( 'close_modal' );
-            $rootScope.$emit( 'refresh_candidates', { ptypeid: ptype_id } );
+          $rootScope.$emit( 'close_modal' );
+          $rootScope.$emit( 'refresh_candidates', { ptypeid: ptype_id } );
 
-            toaster.pop({ type: 'success', body: 'Candidate portfolios were added.', toasterId: 'toaster-activity' });
-          } else {
-            // TODO: display error message.
-            console.log('you tried to add a candidate that already has a portfolio.');
-          }
+          toaster.pop({ type: 'success', body: 'Candidate portfolios were added.', toasterId: 'toaster-activity' });
         });
       });
     } else {

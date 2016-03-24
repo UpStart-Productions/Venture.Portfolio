@@ -30,6 +30,10 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   {
     // Send request and get the new id.
     $http.post('/api/v1/artifacts/create' + '?account_id=' + site.account_id, { ArtifactsTitle: 'New Artifact', ArtifactsStandardId: $routeParams.section, ArtifactsPortfolioId: $routeParams.portfolio }).success(function (json) {
+      // Let's see if this is users' first artifact.
+      /*
+      $http.get('/api/v1/artifacts/check_for_portfolio_start/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {});
+      */
       $location.path('/portfolios/artifact-edit/' + $routeParams.portfolio + '/' + json.data.Id);
     });
   }

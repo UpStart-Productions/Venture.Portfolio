@@ -154,9 +154,8 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   }
 
   // Delete competency
-  $scope.delete_competency = function (index)
+  $scope.delete_competency = function (row, index)
   {
-    console.log(index);
     $scope.competencies_list.splice(index, 1);
     $scope.save();
   }
@@ -240,6 +239,13 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.cancel = function()
   {
     window.history.back();
+  }
+
+  // If this is users' first artifact, let's notify
+  // admin that they have started their portfolio.
+  $scope.check_for_portfolio_start = function()
+  {
+
   }
 
   function get_selected_standard()

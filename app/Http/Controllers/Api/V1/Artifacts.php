@@ -8,21 +8,86 @@ use App;
 use Mail;
 use Hash;
 use Validator;
+use App\Library\Me;
 	
 class Artifacts extends \App\Library\ApiController
 {	
 	public $validation_create = [];
 	public $validation_update = [];
 	public $validation_message = []; 
-	
+
+  //
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->ArtifactMediaLu_model = App::make('App\Models\ArtifactMediaLu');
+    $this->Artifacts_model = App::make('App\Models\Artifacts');
+    $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
+    $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
+    $this->Notifications_model = App::make('App\Models\Notifications');
+    $this->PTypes_model = App::make('App\Models\PTypes');
+  }
+
+  //
+  // override create method so we can get a count
+  // of existing artifacts on create. This is so we
+  // can send a notification to account admins that a user
+  // has started their portfolio.
+  //
+  public function create()
+  {
+    $portfolioid = $this->request->input('ArtifactsPortfolioId');
+    $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
+    $artifacts = $this->Artifacts_model->get();
+    if ( count($artifacts) == 0 )
+    {
+      // Get mentors
+      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuPortfolioId', $portfolioid );
+      $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', 'Mentor' );
+      $mentors = $this->PortfolioUserLu_model->get();
+
+      // Get admins
+      $this->AcctUsersLu_model->set_col( 'AcctUsersLuAcctId', Me::get_account_id() );
+      $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
+      $admins = $this->AcctUsersLu_model->get();
+
+      $this->Portfolios_model->set_col( 'PortfoliosId', $portfolioid );
+      $portfolio = $this->Portfolios_model->get();
+
+      $message = '<b>' . Me::get('UsersFirstName') . ' ' . Me::get('UsersLastName') . '</b> has started their portfolio for <b>' . $portfolio[0]['PTypesTitle'] . '</b>.';
+
+      $recipients = array_merge( $mentors, $admins );
+      foreach ( $recipients as $recip )
+      {
+        $this->Notifications_model->insert([
+          'NotificationsAccountId' => Me::get_account_id(),
+          'NotificationsUserId' => $recip['UsersId'],
+          'NotificationsTitle' => 'Portfolio Started',
+          'NotificationsBody' => $message,
+          'NotificationsType' => 'portfolio-started',
+          'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+          'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+        ]);
+      }
+    }
+
+    return $this->api_response( parent::create() );
+  }
+
   //
   // Get media for an artifact by ArtifactId
   //
   public function get_media($id)
   {
-    $artifactmedialu_model = App::make('App\Models\ArtifactMediaLu');
-    $artifactmedialu_model->set_col('ArtifactMediaLuArtifactId', $id);
-    $media = $artifactmedialu_model->get();
+
+    $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $id);
+    $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $id);
+    $media = $this->ArtifactMediaLu_model->get();
     return $this->api_response($media);
   }
 	
@@ -32,11 +97,9 @@ class Artifacts extends \App\Library\ApiController
   public function add_media(\Illuminate\Http\Request $request)
   {
     $media_id = $request->input('MediaId');
-    
-    $artifactmedialu_model = App::make('App\Models\ArtifactMediaLu');
-    
+
     // Add the media to the look up table.
-    $id = $artifactmedialu_model->insert([
+    $id = $this->ArtifactMediaLu_model->insert([
       'ArtifactMediaLuArtifactId' => $request->input('ArtifactsId'),
       'ArtifactMediaLuMediaId' => $request->input('MediaId')
     ]);
@@ -50,17 +113,15 @@ class Artifacts extends \App\Library\ApiController
   //
   public function get_artifacts_for_standard( $portfolioid, $standardid )
   {
-    $artifact_model = App::make('App\Models\Artifacts');
-    $artifact_model->set_col( 'ArtifactsStandardId', $standardid );
-    $artifact_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
-    $artifacts = $artifact_model->get();
+    $this->Artifacts_model->set_col( 'ArtifactsStandardId', $standardid );
+    $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
+    $artifacts = $this->Artifacts_model->get();
 
     $new_data = [];
     foreach ( $artifacts as $artifact )
     {
-      $artifactmedialu_model = App::make('App\Models\ArtifactMediaLu');
-      $artifactmedialu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
-      $media = $artifactmedialu_model->get();
+      $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
+      $media = $this->ArtifactMediaLu_model->get();
       $artifact['Media'] = $media;
       $new_data[] = $artifact;
     }
@@ -68,6 +129,15 @@ class Artifacts extends \App\Library\ApiController
     return $this->api_response( $new_data );
   }
 
+  //
+  // check_for_portfolio_start: we hit this method whenever we
+  // land on the artifacts_add_entry screen.  We're gonna see if
+  // the user
+  //
+  public function check_for_portfolio_start( $ptypeid )
+  {
+
+  }
 }
 
 /* End File */

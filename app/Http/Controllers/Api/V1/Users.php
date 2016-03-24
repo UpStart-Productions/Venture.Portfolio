@@ -44,6 +44,8 @@ class Users extends \App\Library\ApiController
   {
     // Get users for this account.
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+    // Restrict to Active Users
+    $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
 
     if ( $user_type != 'all' )
     {
@@ -76,7 +78,7 @@ class Users extends \App\Library\ApiController
       if ( $user_type == 'candidates' )
       {
         $this->Portfolios_model->set_col( 'PortfoliosUserId', $acct['UsersId'] );
-        $this->Portfolios_model->set_select( 'PortfoliosPTypeId' );
+        $this->Portfolios_model->set_select([ 'PortfoliosPTypeId', 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
         $acct['PTypes'] = $this->Portfolios_model->get();
       } elseif ( $user_type == 'mentors' ) {
         $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserId', $acct['UsersId'] );
@@ -88,8 +90,11 @@ class Users extends \App\Library\ApiController
         $this->PTypeUserLu_model->set_col( 'PTypeUserLuUserType', 'Reviewer' );
         $this->PTypeUserLu_model->set_select( 'PTypeUserLuPTypeId' );
         $acct['PTypes'] = $this->PTypeUserLu_model->get();
+      } else {
+        $this->Portfolios_model->set_col( 'PortfoliosUserId', $acct['UsersId'] );
+        $this->Portfolios_model->set_select([ 'PortfoliosPTypeId', 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
+        $acct['PTypes'] = $this->Portfolios_model->get();
       }
-
 
       $accts_new[] = $acct;
     }
@@ -147,7 +152,7 @@ class Users extends \App\Library\ApiController
 
     // Add ptypes that I'm assigned to
     $this->Portfolios_model->set_col( 'PortfoliosUserId', Me::get_id() );
-    $this->Portfolios_model->set_select([ 'PortfoliosId', 'PTypesTitle' ]);
+    $this->Portfolios_model->set_select([ 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
     $user['Portfolios'] = $this->Portfolios_model->get();
 
     // Return happy!
@@ -237,9 +242,9 @@ class Users extends \App\Library\ApiController
 
     // Setup sender.
     $sender = [
-      'UsersFirstName' => Me::get_id('UsersFirstName'),
-      'UsersLastName' => Me::get_id('UsersLastName'),
-      'UsersEmail' => Me::get_id('UsersEmail')
+      'UsersFirstName' => Me::get('UsersFirstName'),
+      'UsersLastName' => Me::get('UsersLastName'),
+      'UsersEmail' => Me::get('UsersEmail')
     ];
 
     // Setup object for mailing.
@@ -281,10 +286,14 @@ class Users extends \App\Library\ApiController
   public function delete($_id = null)
   {
     // Delete any AcctUsersLu for this account.
+    // Let's keep the user in the account - we'll set their
+    // status = Disabled
+    /*
     DB::table('AcctUsersLu')
        ->where('AcctUsersLuUserId', $_id)
        ->where('AcctUsersLuAcctId', Me::get_account_id())
        ->delete();
+    */
 
     // Delete any PTypeUserLu for this account.
     DB::table('PTypeUserLu')
@@ -292,11 +301,27 @@ class Users extends \App\Library\ApiController
        ->where('PTypeUserLuAccountId', Me::get_account_id())
        ->delete();
 
+    // Delete any PortfolioUserLu for this account. (in case this user is a mentor or reviewer)
+    DB::table('PortfolioUserLu')
+       ->where('PortfolioUserLuUserId', $_id)
+       ->where('PortfolioUserLuAccountId', Me::get_account_id())
+       ->delete();
+
     // See if we should delete the user.
+    /*
     if(! DB::table('AcctUsersLu')->where('AcctUsersLuUserId', $_id)->get())
     {
       DB::table('Users')->where('UsersId', $_id)->delete();
     }
+    */
+
+    // Update user status
+    DB::table('Users')
+      ->where( 'UsersId', $_id )
+      ->update([
+        'UsersStatus' => 'Disabled',
+        'UsersUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
 
     // Return happy
     return $this->api_response();

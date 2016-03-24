@@ -26,9 +26,11 @@ class Portfolios extends \App\Library\ApiController
     // Load shared modals
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PTypes_model = App::make('App\Models\PTypes');
+    $this->Artifacts_model = App::make('App\Models\Artifacts');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
     $this->Users_model = App::make('App\Models\Users');
     $this->Notifications_model = App::make('App\Models\Notifications');
+    $this->QTypes_model = App::make('App\Models\QTypes');
   }
 
   //
@@ -37,6 +39,19 @@ class Portfolios extends \App\Library\ApiController
   public function id($id)
   {
     $portfolio = $this->Portfolios_model->get_by_id( $id );
+
+    // Does this ptype have an About Me page?
+    $ptype_id = $portfolio['PortfoliosPTypeId'];
+    $this->QTypes_model->set_col( 'QTypesPTypesId', $ptype_id );
+    $this->QTypes_model->set_col( 'QTypesWhich', 'Resume' );
+    $q = $this->QTypes_model->get();
+
+    $portfolio['PortfolioHasAboutMePage'] = 'No';
+    if ( count( $q ) > 0 )
+    {
+      $portfolio['PortfolioHasAboutMePage'] = 'Yes';
+    }
+
     return $this->api_response( $portfolio );
   }
 
@@ -45,7 +60,8 @@ class Portfolios extends \App\Library\ApiController
   //
   public function create()
   {
-    // Does this candidate already have a portfolio of PTypeId?
+    // Does this candidate already have a portfolio of PTypeId but it's
+    // just marked INACTIVE?
     $new_portfolio = false;
     $portfolio = (array) DB::table('Portfolios')
       ->where('PortfoliosUserId', $this->request->input('PortfoliosUserId'))
@@ -53,7 +69,7 @@ class Portfolios extends \App\Library\ApiController
       ->first();
     if(! $portfolio )
     {
-      // Create the portfolio
+      // No portfolio...Create the portfolio
       $portfolio_id = DB::table('Portfolios')->insertGetId([
         'PortfoliosAccountId' => Me::get_account_id(),
         'PortfoliosUserId' => $this->request->input('PortfoliosUserId'),
@@ -76,8 +92,28 @@ class Portfolios extends \App\Library\ApiController
         'NotificationsUserId' => $this->request->input('PortfoliosUserId'),
         'NotificationsTitle' => 'New Portfolio Created',
         'NotificationsBody' => $message,
+        'NotificationsType' => 'portfolio-new',
         'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
         'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+      ]);
+    } else {
+      $status = 'Not Started';
+      // Candidate has a portfolio but it's marked INAVTIVE. Change the status.
+      // What status? In Progress or Not Started? It depends on whether or not
+      // there are any Artifacts for this portfolios. Let's check that now.
+      $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolio['PortfoliosId'] );
+      $artifacts = $this->Artifacts_model->get();
+      if ( count( $artifacts ) > 0 )
+      {
+        $status = 'In Progress';
+      }
+
+      DB::table('Portfolios')
+      ->where('PortfoliosUserId', $this->request->input('PortfoliosUserId'))
+      ->where('PortfoliosPTypeId', $this->request->input('PortfoliosPTypeId'))
+      ->update([
+        'PortfoliosStatus' => $status,
+        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
       ]);
     }
 
@@ -101,7 +137,9 @@ class Portfolios extends \App\Library\ApiController
   {
     // Is this mentor/reviewer already assigned to this Candidate?
 
-    // Let's see if this UserId is already assigned to a PortfolioId
+    // Let's see if this UserId is already assigned to a PortfolioId but
+    // they're portfolio status is INACTIVE.  If so, just set it to
+    // In Progress
     $new_assignment = false;
     $entry = (array) DB::table('PortfolioUserLu')
       ->where('PortfolioUserLuUserId', $this->request->input('PortfolioUserLuUserId'))
@@ -120,8 +158,44 @@ class Portfolios extends \App\Library\ApiController
       ]);
       $new_assignment = true;
 
-      // TODO: Send email to mentor/reviewer notifying them that they
-      // have been assigned to the candidate.  Also, add notification to their acct.
+      // Send notification to mentor and reviewer about assignment.
+      // Send notification to candidate IF a mentor is assigned (not a reviewer).
+      $portfolio = $this->Portfolios_model->get_by_id( $this->request->input('PortfolioUserLuPortfolioId') );
+      $assigned_user = $this->Users_model->get_by_id( $this->request->input('PortfolioUserLuUserId') );
+
+      if ( $this->request->input('PortfolioUserLuUserType') == 'mentor' )
+      {
+        $notification_type = 'assign-mentor';
+
+        // Send notification to candidate
+        $message = 'You have been assigned <b>' . $assigned_user['UsersFirstName'] . ' ' . $assigned_user['UsersLastName'] . '</b> as a mentor for your <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+        $this->Notifications_model->insert([
+          'NotificationsAccountId' => Me::get_account_id(),
+          'NotificationsUserId' => $portfolio['UsersId'],
+          'NotificationsTitle' => 'Mentor Assignment',
+          'NotificationsBody' => $message,
+          'NotificationsType' => $notification_type,
+          'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+          'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+        ]);
+
+        $message = 'You have been assigned as a <b>Mentor to ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '</b> and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+        // Send notification to candidate
+      } elseif ( $this->request->input('PortfolioUserLuUserType') == 'reviewer' ) {
+        $notification_type = 'assign-reviewer';
+        $message = 'You have been assigned as a <b>Reviewer to ' . $portfolio['UsersFirstName'] . '</b> ' . $portfolio['UsersLastName'] . ' and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+      }
+
+      // Notification to mentor/reviewer
+      $this->Notifications_model->insert([
+        'NotificationsAccountId' => Me::get_account_id(),
+        'NotificationsUserId' => $assigned_user['UsersId'],
+        'NotificationsTitle' => 'Candidate Assignment',
+        'NotificationsBody' => $message,
+        'NotificationsType' => $notification_type,
+        'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+        'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+      ]);
 
     }
 
@@ -133,9 +207,7 @@ class Portfolios extends \App\Library\ApiController
   //
   public function remove_user_from_portfolio( $portfolio_user_lu_id )
   {
-    $portfolio_user_lu_model = App::make('App\Models\PortfolioUserLu');
-    $portfolio_user_lu_model->delete_by_id( $portfolio_user_lu_id );
-
+    $this->PortfolioUserLu_model->delete_by_id( $portfolio_user_lu_id );
     return $this->api_response([ 'portfolio_user_lu_id' => $portfolio_user_lu_id ]);
   }
 
@@ -184,6 +256,19 @@ class Portfolios extends \App\Library\ApiController
     {
       $portfolio_menu = 'no standards';
     }
+
+    // Does this ptype have an About Me page?
+    $ptype_id = $portfolio_menu['PortfolioType']['PTypesId'];
+    $this->QTypes_model->set_col( 'QTypesPTypesId', $ptype_id );
+    $this->QTypes_model->set_col( 'QTypesWhich', 'Resume' );
+    $q = $this->QTypes_model->get();
+
+    $portfolio_menu['PortfolioHasAboutMePage'] = 'No';
+    if ( count( $q ) > 0 )
+    {
+      $portfolio_menu['PortfolioHasAboutMePage'] = 'Yes';
+    }
+
     return $this->api_response( $portfolio_menu );
   }
 
