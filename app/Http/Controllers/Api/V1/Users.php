@@ -242,9 +242,9 @@ class Users extends \App\Library\ApiController
 
     // Setup sender.
     $sender = [
-      'UsersFirstName' => Me::get_id('UsersFirstName'),
-      'UsersLastName' => Me::get_id('UsersLastName'),
-      'UsersEmail' => Me::get_id('UsersEmail')
+      'UsersFirstName' => Me::get('UsersFirstName'),
+      'UsersLastName' => Me::get('UsersLastName'),
+      'UsersEmail' => Me::get('UsersEmail')
     ];
 
     // Setup object for mailing.
