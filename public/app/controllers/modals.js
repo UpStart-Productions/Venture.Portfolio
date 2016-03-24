@@ -75,7 +75,7 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
       {
         var user = $scope.users[i];
         angular.forEach(user.PTypes, function(p) {
-          if ( p.PTypeUserLuPTypeId == ptype_id )
+          if ( p.PTypeUserLuPTypeId == ptype_id || p.PortfoliosPTypeId == ptype_id )
           {
             // Then we need to pop this user off of the list object
             var index = $scope.users.indexOf( user );
