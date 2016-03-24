@@ -62,7 +62,6 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope
     } else {
       $scope.selected_recips.splice($scope.selected_recips.indexOf(id), 1);
     }
-    console.log($scope.selected_recips);
   }
 
   //
@@ -70,19 +69,27 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope
   //
   $scope.send_message = function()
   {
+    var recipient_array = [];
+    angular.forEach($scope.selected_recips, function(r) {
+      recipient_array.push(r.UsersName);
+    });
+    var recipient_string = recipient_array.join(', ');
+
     var fields = {
       MessageRecipients: $scope.selected_recips,
       MessagesPTypeId: '',
       MessagesArtifactId: '',
       MessagesTitle: '',
       MessagesBody: $scope.messagebox,
-      MessagesReplyToId: ''
+      MessagesReplyToId: '',
+      MessagesToString: recipient_string
     };
 
     // Send delete request to server
     $http.post('/api/v1/messages/send?account_id=' + site.account_id, fields).success(function (json) {
       $scope.get_messages();
       $scope.messagebox = '';
+      $scope.selected_recips = {};
       toaster.pop({ type: 'success', body: 'Your message has been sent.', toasterId: 'toaster-activity' });
     });
   }

@@ -6,7 +6,9 @@
       <button class="btn btn-primary btn-circle" ng-click="select_recipients = !select_recipients"><i class="fa fa-user-plus"></i></button>
     </div>
     <div class="col-sm-10 m-t-sm m-l m-b-sm">
-      <span ng-repeat="r in selected_recips">{{ r.UsersName }} &nbsp;</span>
+      <span ng-repeat="r in selected_recips">
+        {{ r.UsersName }} {{{true: '', false: ', '}[$last]}}
+      </span>
     </div>
     <div class="clearfix"></div>
 
@@ -28,9 +30,8 @@
           <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
         </a>
         <div class="media-body">
-          <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
-          <span ng-bind-html="row.MessagesBody | linky"></span>
-          <br/>
+          <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong> <i class="fa fa-angle-right"></i> <span class="text-info">{{ row.MessagesToString }}</span>
+          <p ng-bind-html="row.MessagesBody | linky"></p>
           <div class="row">
             <div class="col-sm-8">
               <span remove-me ng-show="me.UsersId != row.UsersId && row.MessageRecipientLuHasRead == 'No'" >
