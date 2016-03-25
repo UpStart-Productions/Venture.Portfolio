@@ -13,6 +13,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.competencies_list = []
   $scope.selected_competency = 0;
   $scope.video_embed = false;
+  $scope.artifact_id = $routeParams.section;
 
   // Watch for file drag and drop
   $scope.$watch('files', function () {
