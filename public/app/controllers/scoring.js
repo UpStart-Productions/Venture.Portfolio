@@ -4,5 +4,8 @@
 //
 app.controller('IntervenerCertScoringCtrl', function ($scope, $http)
 {
-  console.log('Loaded dude!!!');
+  $scope.close = function()
+  {
+    $scope.$parent.open_scoring_box = false;
+  }
 });

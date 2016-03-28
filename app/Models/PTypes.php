@@ -7,7 +7,7 @@ use App;
 class PTypes extends \App\Library\Model
 {
   public $joins = [
-    [ 'table' => 'ScoringPlugins', 'left' => 'ScoringPluginsId', 'right' => 'PTypesScoringId' ]
+    [ 'table' => 'ScoringPlugins', 'left' => 'ScoringPluginsId', 'right' => 'PTypesScoringId', 'type' => 'left' ]
   ];
   
   public function get_ptype_stats( $ptype_id )

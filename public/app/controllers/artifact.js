@@ -9,6 +9,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   $scope.selected_artifact = null;
   $scope.has_artifacts = true;
   $scope.selected_standard = $routeParams.section;
+  $scope.open_scoring_box = false;
   
   // Scoring
   $scope.user_can_score = true;
@@ -33,7 +34,8 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   {
     // Send request and get the new id.
     $http.post('/api/v1/artifacts/create' + '?account_id=' + site.account_id, { ArtifactsTitle: 'New Artifact', ArtifactsStandardId: $routeParams.section, ArtifactsPortfolioId: $routeParams.portfolio }).success(function (json) {
-      $location.path('/portfolios/artifact-edit/' + $routeParams.portfolio + '/' + json.data.Id);
+      console.log(json);
+      $location.path('/portfolios/artifact-edit/' + $routeParams.portfolio + '/' + json.data.ArtifactsId);
     });
   }
   

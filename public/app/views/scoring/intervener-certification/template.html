@@ -1,7 +1,74 @@
 <!-- Scoring Box -->
 <div id="box-scoring" class="fadeInRight animated" ng-show="open_scoring_box">
   <div ng-controller="IntervenerCertScoringCtrl">
+    <form>
+      <h4>Demonstration of Competencies (60% of total score)</h4>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-advanced1" />
+        <label for="rdo-advanced1">Advanced</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-proficient1" />
+        <label for="rdo-proficient1">Proficient</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-emergent1" />
+        <label for="rdo-emergent1">Emerging Mastery</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-none1" />
+        <label for="rdo-none1">None</label>
+      </div>
+      <h4>Explanation (40% of total score)</h4>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-advanced2" />
+        <label for="rdo-advanced2">Advanced</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-proficient2" />
+        <label for="rdo-proficient2">Proficient</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-emergent2" />
+        <label for="rdo-emergent2">Emerging Mastery</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-none2" />
+        <label for="rdo-none2">None</label>
+      </div>
 
+      <div>
+        <textarea class="form-control m-t" rows="3" placeholder="Reviewer Comments"></textarea>
+      </div>
+
+      <h4 class=m-t>Artifacts and Explanation</h4>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-advanced3" />
+        <label for="rdo-advanced3">Advanced</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-proficient3" />
+        <label for="rdo-proficient3">Proficient</label>
+      </div>
+      <div class="radio radio-info radio-inline">
+        <input type="radio" id="rdo-emergent3" />
+        <label for="rdo-emergent3">Emerging Mastery</label>
+      </div>
+
+      <div>
+        <textarea class="form-control m-t" rows="3" placeholder="Reviewer Comments"></textarea>
+      </div>
+      <div>
+        <textarea class="form-control m-t" rows="3" placeholder="Strengths"></textarea>
+      </div>
+      <div>
+        <textarea class="form-control m-t" rows="3" placeholder="Areas for Growth"></textarea>
+      </div>
+
+      <div class="col-sm-6 m-t pull-right">
+        <a href class="btn btn-white" ng-click="close()">Cancel</a>
+        <a href class="btn btn-primary">Save Score</a>
+      </div>
+    </form>
   </div>
-  I'm the scoring box.
 </div>

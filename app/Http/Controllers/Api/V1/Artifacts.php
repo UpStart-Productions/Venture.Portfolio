@@ -76,7 +76,16 @@ class Artifacts extends \App\Library\ApiController
       }
     }
 
-    return $this->api_response( parent::create() );
+    $artifact_id = DB::table('Artifacts')->insertGetId([
+      'ArtifactsAccountId' => Me::get_account_id(),
+      'ArtifactsPortfolioId' => $this->request->input('ArtifactsPortfolioId'),
+      'ArtifactsStandardId' => $this->request->input('ArtifactsStandardId'),
+      'ArtifactsTitle' => $this->request->input('ArtifactsTitle'),
+      'ArtifactsUpdatedAt' => date('Y-m-d G:i:s'),
+      'ArtifactsCreatedAt' => date('Y-m-d G:i:s')
+    ]);
+
+    return $this->api_response([ 'ArtifactsId' => $artifact_id ]);
   }
 
   //

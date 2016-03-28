@@ -41,7 +41,13 @@
       <!-- Standard Repeater -->
       <div class="ibox float-e-margins" ng-show="portfolio_data.data.length > 0" ng-repeat="row in portfolio_data.data">
         <div class="ibox-title">
-          <h3><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
+          <h3 class="col-sm-10"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
+          <!--
+          <div class="col-sm-2">
+            <a href="/portfolios/artifact-edit/{{ portfolio_id }}/{{ row.StandardsId }}" class="btn btn-sm btn-primary">Create Artifact</a>
+          </div>
+          -->
+          <div class="clearfix"></div>
         </div>
         <div class="ibox-content">
           <div class="table-responsive">
@@ -63,7 +69,11 @@
                         </a>
                       </span>
 
+                      <!--
                       <a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}" ng-hide="comp.Artifact" title="Create artifact"><i class="fa fa-plus-circle"></i> Create an artifact</a>
+                      -->
+
+                      <span ng-hide="comp.Artifact" class="text-danger"><i class="fa fa-warning"></i> Competency not addressed.</span>
 
                     </p>
                   </td>
