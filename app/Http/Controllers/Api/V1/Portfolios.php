@@ -31,6 +31,7 @@ class Portfolios extends \App\Library\ApiController
     $this->Users_model = App::make('App\Models\Users');
     $this->Notifications_model = App::make('App\Models\Notifications');
     $this->QTypes_model = App::make('App\Models\QTypes');
+    $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
   }
 
   //
@@ -80,7 +81,7 @@ class Portfolios extends \App\Library\ApiController
       $new_portfolio = true;
 
       // TODO: Send email to candidate notifying them that a
-      // portfolio has been created for them.  Also, add notification to their acct.
+      // portfolio has been created for them.
 
       // Add notification to candidate account.
       // Get portfolioType info
@@ -98,7 +99,7 @@ class Portfolios extends \App\Library\ApiController
       ]);
     } else {
       $status = 'Not Started';
-      // Candidate has a portfolio but it's marked INAVTIVE. Change the status.
+      // Candidate has a portfolio but it's marked INACTIVE. Change the status.
       // What status? In Progress or Not Started? It depends on whether or not
       // there are any Artifacts for this portfolios. Let's check that now.
       $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolio['PortfoliosId'] );
@@ -108,9 +109,9 @@ class Portfolios extends \App\Library\ApiController
         $status = 'In Progress';
       }
 
+      // TODO: Refactor this so it uses the dedicated update_status method below.
       DB::table('Portfolios')
-      ->where('PortfoliosUserId', $this->request->input('PortfoliosUserId'))
-      ->where('PortfoliosPTypeId', $this->request->input('PortfoliosPTypeId'))
+      ->where('PortfoliosId', $portfolio['PortfoliosId'])
       ->update([
         'PortfoliosStatus' => $status,
         'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
@@ -122,12 +123,24 @@ class Portfolios extends \App\Library\ApiController
 
   public function update_status()
   {
+    $portfolio_id = $this->request->input('PortfoliosId');
     DB::table('Portfolios')
-      ->where( 'PortfoliosId', $this->request->input('PortfoliosId') )
+      ->where( 'PortfoliosId', $portfolio_id )
       ->update([
         'PortfoliosStatus' => $this->request->input('PortfoliosStatus'),
         'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
       ]);
+
+    $portfolio_people = $this->Portfolios_model->get_portfolio_people( $portfolio_id );
+    print_r($portfolio_people);
+
+    switch ( $this->request->input('PortfoliosStatus') )
+    {
+      case 'Submitted for Review':
+        // Enter notifications for candidate, reviewers, and admins.
+        // Send emails to candiate, reviewers, and admins.
+        break;
+    }
   }
 
   //
