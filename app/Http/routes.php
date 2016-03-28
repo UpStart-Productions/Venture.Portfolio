@@ -129,6 +129,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   // api/v1/notifications
   Route::get('notifications', 'Notifications@get');
   Route::post('notifications/create', 'Notifications@create');
+
+  // api/v1/scoringplugins
+  Route::get('scoringplugins', 'ScoringPlugins@get');
 });
 
 // ------- App Routes -------------------- //

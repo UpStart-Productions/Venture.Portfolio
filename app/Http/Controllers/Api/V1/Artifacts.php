@@ -128,16 +128,6 @@ class Artifacts extends \App\Library\ApiController
 
     return $this->api_response( $new_data );
   }
-
-  //
-  // check_for_portfolio_start: we hit this method whenever we
-  // land on the artifacts_add_entry screen.  We're gonna see if
-  // the user
-  //
-  public function check_for_portfolio_start( $ptypeid )
-  {
-
-  }
 }
 
 /* End File */
