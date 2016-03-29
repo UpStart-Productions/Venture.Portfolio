@@ -1,0 +1,5 @@
+body.image-bg {
+  background-image: url(../images/bg-entry.png) !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
