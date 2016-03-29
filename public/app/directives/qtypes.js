@@ -40,7 +40,6 @@ app.directive('qtypes', function() {
       {
         $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + site.user_id + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
         {
-          /*
           if(! json.data.length)
           {
             var post = {
@@ -63,7 +62,6 @@ app.directive('qtypes', function() {
           {
             $scope.answers[json.data[0].QAnswersQTypesId] = json.data[0];
           }
-          */
         });
       }
 
