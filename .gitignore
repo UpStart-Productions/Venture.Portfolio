@@ -3,6 +3,5 @@
 /psd2html
 Homestead.yaml
 Homestead.json
-composer.lock
 .env
 .DS_Store
