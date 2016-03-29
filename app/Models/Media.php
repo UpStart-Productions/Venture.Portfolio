@@ -34,6 +34,7 @@ class Media extends \App\Library\Model
           $data['MediaTypeShort'] = 'pdf';
         break;
 
+        case 'application/zip':
         case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
         case 'application/msword':
           $data['MediaTypeShort'] = 'doc';
