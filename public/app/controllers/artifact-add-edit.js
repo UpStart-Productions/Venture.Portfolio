@@ -48,11 +48,19 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
           $scope.uploading_files.splice(resp.config.index, 1);
         }, function (resp)
         {
-          console.log(resp);
+          //console.log(resp);
         }, function (evt)
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
           $scope.uploading_files[evt.config.index].progress = progressPercentage;
+
+          /*
+          if ( evt.loaded == evt.total )
+          {
+            console.log('processing...');
+            $scope.uploading_files[evt.config.index].processing = true;
+          }
+          */
         });
       }
     }
