@@ -132,13 +132,31 @@ class Portfolios extends \App\Library\ApiController
       ]);
 
     $portfolio_people = $this->Portfolios_model->get_portfolio_people( $portfolio_id );
-    print_r($portfolio_people);
 
     switch ( $this->request->input('PortfoliosStatus') )
     {
       case 'Submitted for Review':
         // Enter notifications for candidate, reviewers, and admins.
         // Send emails to candiate, reviewers, and admins.
+        foreach ( $portfolio_people as $key => $people_type )
+        {
+          if ( $key == 'Candidate' )
+          {
+            $message_email = 'Congratulations! You submitted your portfolio for review. ';
+          }
+          print_r($people_type);
+          /*
+          $this->Notifications_model->insert([
+            'NotificationsAccountId' => Me::get_account_id(),
+            'NotificationsUserId' => $this->request->input('PortfoliosUserId'),
+            'NotificationsTitle' => 'New Portfolio Created',
+            'NotificationsBody' => $message,
+            'NotificationsType' => 'portfolio-new',
+            'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+            'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+          ]);
+          */
+        }
         break;
     }
   }
