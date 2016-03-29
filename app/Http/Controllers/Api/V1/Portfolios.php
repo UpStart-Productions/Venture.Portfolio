@@ -142,20 +142,38 @@ class Portfolios extends \App\Library\ApiController
         {
           if ( $key == 'Candidate' )
           {
-            $message_email = 'Congratulations! You submitted your portfolio for review. ';
+            $message_email = 'Congratulations! You submitted your portfolio for review.';
+            $message_notification = 'Congratulations! You submitted your portfolio for review.';
+          } else {
+            $candidate_name = $portfolio_people['Candidate'][0]['Name'];
+            $message_email = $candidate_name . ' submitted their portfolio for review.';
+            $message_notification = $candidate_name . ' submitted their portfolio for review.';
           }
-          print_r($people_type);
-          /*
-          $this->Notifications_model->insert([
-            'NotificationsAccountId' => Me::get_account_id(),
-            'NotificationsUserId' => $this->request->input('PortfoliosUserId'),
-            'NotificationsTitle' => 'New Portfolio Created',
-            'NotificationsBody' => $message,
-            'NotificationsType' => 'portfolio-new',
-            'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
-            'NotificationsCreatedAt' => date('Y-m-d G:i:s')
-          ]);
-          */
+
+          foreach ( $people_type as $person )
+          {
+            $this->Notifications_model->insert([
+              'NotificationsAccountId' => Me::get_account_id(),
+              'NotificationsUserId' => $person['UsersId'],
+              'NotificationsTitle' => 'Portfolio Submitted for Review',
+              'NotificationsBody' => $message_notification,
+              'NotificationsType' => 'portfolio-submit',
+              'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+              'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+            ]);
+
+            // Setup object for mailing.
+            $mailing = [
+              'recipient' => $person['Name'],
+              'message_text' => $message_email
+            ];
+            // Send email
+            Mail::send('emails.submit-portfolio', $mailing, function ($message) use ($person) {
+              $message->from('support@nationaldb.org', 'Portfolio Support');
+              $message->to( $person['Email'] );
+              $message->subject('Portfolio Submitted for Review');
+            });
+          }
         }
         break;
     }
