@@ -30,6 +30,37 @@ app.controller('AuthLoginCtrl', function ($scope, $http)
   }
 });
 
+
+//
+// Forgot Password Controller
+//
+app.controller('AuthForgotPasswordCtrl', function ($scope, $http)
+{
+  $scope.error_msg = '';
+  $scope.success_msg = false;
+
+  $scope.fields = {
+    UsersEmail: ''
+  }
+
+  // Submit password.
+  $scope.reset_submit = function ()
+  {
+    $http.post('/reset_password_post', $scope.fields).success(function (json) {
+      if(json.status)
+      {
+        $scope.error_msg = '';
+        $scope.fields.UsersEmail = '';
+        $scope.success_msg = true;
+      } else
+      {
+        $scope.error_msg = json.errors.UsersEmail;
+      }
+
+    });
+  }   
+});
+
 //
 // Login Controller
 //

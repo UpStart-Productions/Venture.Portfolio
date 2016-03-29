@@ -29,6 +29,20 @@ class Auth extends Controller
   }
 
   //
+  // Forget password.
+  //
+  public function forget_password()
+  {
+    // Already logged in?
+    if(AuthClass::check())
+    {
+      return redirect('dashboard');
+    }
+
+    return view('layouts.auth', [])->nest('body', 'auth.forget-password', []);
+  }
+
+  //
   // Logout
   //
   public function logout()
@@ -44,6 +58,21 @@ class Auth extends Controller
   {
     // Try to login.
     if(AuthClass::attempt($request->input('UsersEmail'), $request->input('UsersPassword')))
+    {
+      return [ 'status' => 1 ];
+    } else
+    {
+      return [ 'status' => 0 ];
+    }
+  }
+
+  //
+  // Login Post.
+  //
+  public function reset_password_post(Request $request)
+  {
+    // Try to reset password.
+    if(AuthClass::reset_password($request->input('UsersEmail')))
     {
       return [ 'status' => 1 ];
     } else
