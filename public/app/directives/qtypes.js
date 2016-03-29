@@ -19,9 +19,7 @@ app.directive('qtypes', function() {
     // Constroller for the directive.
     controller: function ($scope, $http, toaster) {
       $scope.answers = {}
-
-           
-
+      
       // On change.
       $scope.qtype_change = function (QTypesId, QAnswersId)
       {        
@@ -47,7 +45,7 @@ app.directive('qtypes', function() {
           {
             var post = {
               QAnswersQTypesId: QTypesId,
-              QAnswersUserId: $scope.userid,
+              QAnswersUserId: site.user_id,
               account_id: site.account_id,
               QAnswersValues: $scope.answers[QTypesId],
               QAnswersArtifactsId: 0
@@ -101,7 +99,12 @@ app.directive('qtypes', function() {
       } 
 
       // Data to load on start.
-      $scope.load_questions();
+      $scope.$watch('artifactid', function(value) {
+        if(value.length)
+        { 
+          $scope.load_questions();
+        }
+      });
     }
   };  
   

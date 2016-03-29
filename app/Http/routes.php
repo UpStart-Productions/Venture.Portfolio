@@ -14,9 +14,11 @@ Route::group([ 'middleware' => [ 'web' ] ], function ()
 {
   Route::get('login', 'Auth@login');
   Route::get('logout', 'Auth@logout');
+  Route::get('forget_password', 'Auth@forget_password');
   Route::get('set_password/{hash}', 'Auth@set_password');  
   Route::post('login_post', 'Auth@login_post');
   Route::post('set_password_post/{hash}', 'Auth@set_password_post');
+  Route::post('reset_password_post', 'Auth@reset_password_post');
 });
 
 // ------------ API V1 Requests. (Authed) -------------- //
