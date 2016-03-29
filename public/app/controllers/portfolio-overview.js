@@ -8,7 +8,7 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $http, $routeParams)
     messages: true
   }
   $scope.portfolio_user_id = null;
-  $scope.can_submit_for_review = false;
+  $scope.user_can_submit_for_review = false;
 
   // Get portfolio data: standards, competencies, completion, etc.
   $scope.get_portfolio_data = function ()
@@ -24,7 +24,7 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $http, $routeParams)
           ( portfolio_status == 'In Progress' || portfolio_status == 'Completed' )
          )
       {
-        $scope.can_submit_for_review = true;
+        $scope.user_can_submit_for_review = true;
       }
     });
 

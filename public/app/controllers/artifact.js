@@ -11,6 +11,9 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   $scope.selected_standard = $routeParams.section;
   $scope.open_scoring_box = false;
   
+  // Editing
+  $scope.user_can_edit = false;
+
   // Scoring
   $scope.user_can_score = true;
 
@@ -45,7 +48,22 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the portfolio data
     $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
+      console.log($scope.portfolio);
       $scope.get_standards( $scope.portfolio.PortfoliosPTypeId );
+
+      // Can this user edit this artifact or add a new one?
+      var portfolio_status = $scope.portfolio.PortfoliosStatus;
+      if (
+          $scope.me.UsersId == $scope.portfolio.PortfoliosUserId &&
+          (
+            portfolio_status == 'In Progress' ||
+            portfolio_status == 'Completed' ||
+            portfolio_status == 'Not Started'
+          )
+         )
+      {
+        $scope.user_can_edit = true;
+      }
 
       // If this user can score the artifact, get the plugin.
       if ( $scope.user_can_score == true && $scope.portfolio.PTypesScoringId > 0 )
