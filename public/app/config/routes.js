@@ -133,7 +133,7 @@ $routeProvider.
     controller: 'LogoutCtrl'
   }).
 
-  otherwise({ redirectTo: '/' });
+  otherwise({ redirectTo: '/dashboard' });
 
 // HTML 5 Mode
 $locationProvider.html5Mode(true);
