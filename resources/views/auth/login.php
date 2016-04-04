@@ -3,8 +3,21 @@
         <div class="col-md-8 col-md-offset-2">
             <div class="ibox-content">
                 <form class="m-t" ng-submit="login_submit()">
+                    <?php if ( Request::is('login/goodbye') ) : ?>
+                    <h1>Goodbye!</h1>
+                    <p>You have logged out.  See you again soon!</p>
+                    <?php elseif ( Request::is('login/setpassword') ) : ?>
+                    <h1>You have reset your password.</h1>
+                    <p>Go ahead and log in below.</p>
+                    <?php else : ?>
+                    <h1>Hello!</h1>
+                    <p>Log in to get started.</p>
+                    <?php endif; ?>
 
-                    <p ng-show="error_msg" style="color: red;">Wrong email or password. Please try again.</p>
+                    <div ng-show="error_msg" class="alert alert-danger">
+                      <p><strong>Oops!</strong> You entered an incorrect email or password. Please try again.<br />
+                      <a href="/forget_password" class="alert-link">I think I forgot my password!</a></p>
+                    </div>
 
                     <div class="form-group">
                       <input type="text" class="form-control" placeholder="Email" ng-model="fields.UsersEmail" />
@@ -16,9 +29,7 @@
 
                     <button type="submit" class="btn btn-primary block full-width m-b">Login</button>
 
-                    <a href="/forget_password">
-                        <small>Forgot password?</small>
-                    </a>
+                    <a href="/forget_password">I forgot my password. Help!</a>
                 </form>
             </div>
         </div>

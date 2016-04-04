@@ -13,6 +13,7 @@ if(request()->input('access_token'))
 Route::group([ 'middleware' => [ 'web' ] ], function ()
 {
   Route::get('login', 'Auth@login');
+  Route::get('login/{message}', 'Auth@login');
   Route::get('logout', 'Auth@logout');
   Route::get('forget_password', 'Auth@forget_password');
   Route::get('set_password/{hash}', 'Auth@set_password');  

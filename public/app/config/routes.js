@@ -127,7 +127,7 @@ $routeProvider.
     controller: ''
   }).
 
-  // Help and Tutorials
+  // Logout
   when('/logout', {
     templateUrl: '',
     controller: 'LogoutCtrl'
