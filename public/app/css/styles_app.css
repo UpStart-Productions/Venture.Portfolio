@@ -393,6 +393,13 @@ h4 {
 #button-scoring {
   position: fixed;
   bottom: 20px;
+  right: 70px;
+  z-index: 100;
+}
+
+#button-comment {
+  position: fixed;
+  bottom: 20px;
   right: 20px;
   z-index: 100;
 }
@@ -401,7 +408,7 @@ h4 {
   /*display: none;*/
   position: fixed;
   bottom: 60px;
-  right: 40px;
+  right: 70px;
   padding: 15px;
   background: #fff;
   border: 1px solid #e7eaec;
@@ -412,4 +419,28 @@ h4 {
   -webkit-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
   -moz-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
   box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+}
+
+#box-comment {
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e7eaec;
+  width: 300px;
+  height: 400px;
+  border-radius: 4px;
+  overflow-y: scroll;
+  -webkit-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+  -moz-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+  box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
+}
+#box-comment .panel-body, #panel-recipients {
+  padding-top: 0px;
+}
+#box-comment #panel-recipients {
+}
+#box-comment .info-panel {
+  max-height: 283px;
 }

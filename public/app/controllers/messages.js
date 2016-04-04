@@ -1,13 +1,14 @@
 //
 // Messages
 //
-app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope, toaster)
+app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, $rootScope, toaster)
 {
   $scope.select_recipients = false;
   $scope.has_recips = false;
   $scope.has_messages = false;
   $scope.selected_recips = [];
   $scope.replybox = [];
+  $scope.artifactid;
 
   $scope.me = $scope.$parent.me;
 
@@ -33,7 +34,11 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope
 
   $scope.get_messages = function()
   {
-    $http.get('/api/v1/messages/get_messages/0/10?account_id=' + site.account_id).success(function (json) {
+    if ( typeof $scope.artifactid == 'undefined' )
+    {
+      $scope.artifactid = 0;
+    }
+    $http.get('/api/v1/messages/get_messages/0/10?artifactid=' + $scope.artifactid + '&account_id=' + site.account_id).success(function (json) {
       $scope.messages = json.data;
 
       if($scope.messages.length)
@@ -78,14 +83,14 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope
     var fields = {
       MessageRecipients: $scope.selected_recips,
       MessagesPTypeId: '',
-      MessagesArtifactId: '',
+      MessagesArtifactId: $scope.artifactid,
       MessagesTitle: '',
       MessagesBody: $scope.messagebox,
       MessagesReplyToId: '',
       MessagesToString: recipient_string
     };
 
-    // Send delete request to server
+    // Send message to server
     $http.post('/api/v1/messages/send?account_id=' + site.account_id, fields).success(function (json) {
       $scope.get_messages();
       $scope.messagebox = '';
@@ -141,7 +146,11 @@ app.controller('MessagesCtrl', function ($scope, $http, $routeParams, $rootScope
 
 
   $scope.get_recipients();
-  $scope.get_messages();
+
+  $timeout(function() {
+    $scope.get_messages();
+  }, 1000);
+
 });
 
 // configure moment relative time

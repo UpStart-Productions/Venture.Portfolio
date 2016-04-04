@@ -154,6 +154,8 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/portfolios/aboutme/{portfolioid}', 'AppController@template');
 
   // artifacts
+  // id: portfolioid
+  // section: standardsid
   Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');
   Route::get('/portfolios/artifact/{id}/{section}/{artifactid}', 'AppController@template');
   Route::get('/portfolios/artifact-edit/{id}/{section}', 'AppController@template');
