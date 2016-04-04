@@ -287,6 +287,7 @@ class Portfolios extends \App\Library\ApiController
     foreach ( $data as $row )
     {
       $row['PortfolioUser'] = $this->Users_model->get_by_id( $row['PortfoliosUserId'] );
+      $row['PType'] = $this->PTypes_model->get_by_id( $row['PortfoliosPTypeId'] );
       $new_data[] = $row;
     }
 
