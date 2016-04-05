@@ -35,6 +35,7 @@
               <!-- SCORING PLUGIN select -->
               <select class="form-control" ng-model="fields.PTypesScoringId">
                 <option value="0">No Scoring</option>
+                <option ng-repeat="plugin in scoring_plugins" value="{{ plugin.ScoringPluginsId }}">{{ plugin.ScoringPluginsTitle }}</option>
               </select>
               <field-error message="{{ errors.PTypesScoringId }}"></field-error>
             </div>

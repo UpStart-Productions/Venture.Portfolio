@@ -1,7 +1,7 @@
 //
 // Artifacts - View
 //
-app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location, $rootScope)
+app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, $location, $rootScope)
 {
   $scope.artifact = {}  
   $scope.portfolio = {}
@@ -9,7 +9,14 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   $scope.selected_artifact = null;
   $scope.has_artifacts = true;
   $scope.selected_standard = $routeParams.section;
+  $scope.open_scoring_box = false;
   
+  // Editing
+  $scope.user_can_edit = false;
+
+  // Scoring
+  $scope.user_can_score = true;
+
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {
     $http.post('/api/v1/artifacts/delete/' + data.Id + '?account_id=' + site.account_id, {}).success(function(json) {
@@ -30,11 +37,8 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
   {
     // Send request and get the new id.
     $http.post('/api/v1/artifacts/create' + '?account_id=' + site.account_id, { ArtifactsTitle: 'New Artifact', ArtifactsStandardId: $routeParams.section, ArtifactsPortfolioId: $routeParams.portfolio }).success(function (json) {
-      // Let's see if this is users' first artifact.
-      /*
-      $http.get('/api/v1/artifacts/check_for_portfolio_start/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {});
-      */
-      $location.path('/portfolios/artifact-edit/' + $routeParams.portfolio + '/' + json.data.Id);
+      console.log(json);
+      $location.path('/portfolios/artifact-edit/' + $routeParams.portfolio + '/' + json.data.ArtifactsId);
     });
   }
   
@@ -44,7 +48,42 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $location,
     // Load the portfolio data
     $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
+      console.log($scope.portfolio);
       $scope.get_standards( $scope.portfolio.PortfoliosPTypeId );
+
+      // Can this user edit this artifact or add a new one?
+      var portfolio_status = $scope.portfolio.PortfoliosStatus;
+      if (
+          $scope.me.UsersId == $scope.portfolio.PortfoliosUserId &&
+          (
+            portfolio_status == 'In Progress' ||
+            portfolio_status == 'Completed' ||
+            portfolio_status == 'Not Started'
+          )
+         )
+      {
+        $scope.user_can_edit = true;
+      }
+
+      // If this user can score the artifact, get the plugin.
+      if ( $scope.user_can_score == true && $scope.portfolio.PTypesScoringId > 0 )
+      {
+        // Get scoring plugin data
+        $http.get('/api/v1/scoringplugins?col_ScoringPluginsId=' + $scope.portfolio.PTypesScoringId + '&account_id=' + site.account_id ).success(function (json)
+        {
+          $scope.scoring_plugin = json.data[0];
+          $scope.plugin_path = 'app/views/scoring/' + $scope.scoring_plugin.ScoringPluginsFile + '/template.html';
+          console.log($scope.scoring_plugin.ScoringPluginsFile);
+        });
+
+        // Return the scoring template file to our ng-include directive.
+        $scope.get_scoring_template = function()
+        {
+          $timeout(function() {
+            return $scope.plugin_path;
+          }, 3000);
+        }
+      }
     });
     
     // Load the standard data

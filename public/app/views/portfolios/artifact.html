@@ -12,7 +12,7 @@
   </div>
 
   <div class="col-lg-2">
-    <a href ng-show="me.UsersId == portfolio.PortfoliosUserId" class="btn btn-outline btn-primary m-t-md" ng-click="create_new()">Create new Artifact</a>
+    <a href ng-show="user_can_edit" class="btn btn-outline btn-primary m-t-md" ng-click="create_new()">Create new Artifact</a>
   </div>
 </div>
 
@@ -23,72 +23,73 @@
     <div ng-include="'app/views/common/templates/tpl-artifact-column.html'"></div>
   </div>
 
-      <!-- Artifact content shows up here in this column -->
-      <div class="col-sm-10 border-left">
-        <div class="element-detail-box">
+  <!-- Artifact content shows up here in this column -->
+  <div class="col-sm-10 border-left">
+    <div class="element-detail-box">
 
-          <!-- Artifact Title -->
-          <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
+      <!-- Artifact Title -->
+      <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
 
-          <div class="btn-group pull-right">
-            <a href="#" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> PDF Download</a>
-            <a href="/portfolios/artifact-edit/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-white btn-sm" ng-if="me.UsersId == portfolio.PortfoliosUserId" ng-cloak><i class="fa fa-wrench"></i> Edit</a>
-            <a href="#" ng-if="me.UsersId == portfolio.PortfoliosUserId" ng-cloak ng-controller="ModalDeleteCtrl" ng-click="open('artifact', artifact.ArtifactsId)" class="btn btn-danger btn-sm"><i class="fa fa-close"></i> Delete</a>
-          </div>
-          <div class="clearfix"></div>
-          <div class="hr-line-dashed"></div>
-
-          <!-- Artifact Asset (Files, Videos, etc.), Competencies, Info Column -->
-          <div class="col-sm-8">
-
-            <!-- Selected Compentencies Show Up Here -->
-            <h2 class="text-info">Competencies Addressed</h2>
-            <!-- Selected Competencies Repeater -->
-            <div class="m-b" ng-repeat="row in artifact.Competencies" ng-bind="row.CompetenciesTitle"></div>
-            <!-- End Competencies List -->
-
-            <!-- Additional Information -->
-            <h2 class="text-info">Additional Information</h2>
-            <p ng-bind-html="artifact.ArtifactsBody"></p>
-
-            <div class="hr-line-dashed"></div>
-
-            <!-- Asset Documentation Repeater -->
-
-            <h2 class="text-info">Documentation</h2>
-
-            <div ng-repeat="row in artifact_documents">
-              <div class="ibox float-e-margins">
-                <div class="ibox-content artifact-document">
-                  <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- End Asset Documentation Repeater -->
-          </div>
-
-          <!-- Artifact Extras Column -->
-          <div class="col-sm-4">
-            <h2 class="text-info">Artifact Questions</h2>
-
-            <!-- All the form fields here get populated from the ArtifactExtras table for this portfolio -->
-            <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
-
-            <!-- ArtifactExtras Repeater -->
-            <div class="ibox float-e-margins">
-                <div class="ibox-content">
-                  <qtypes type="Artifacts" ptype="{{ portfolio.PortfoliosPTypeId }}" artifactid="{{ selected_artifact }}" disabled="true"></qtypes>
-
-                </div>
-              </div>
-            <!-- End AritfactExtras Repeater -->
-
-          </div>
-
-        </div>
+      <div class="btn-group pull-right">
+        <a href="#" class="btn btn-primary btn-sm"><i class="fa fa-download"></i> PDF Download</a>
+        <a href="/portfolios/artifact-edit/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}" class="btn btn-white btn-sm" ng-show="user_can_edit" ng-cloak><i class="fa fa-wrench"></i> Edit</a>
+        <a href="#" ng-if="me.UsersId == portfolio.PortfoliosUserId" ng-cloak ng-controller="ModalDeleteCtrl" ng-click="open('artifact', artifact.ArtifactsId)" class="btn btn-danger btn-sm"><i class="fa fa-close"></i> Delete</a>
       </div>
+      <div class="clearfix"></div>
+      <div class="hr-line-dashed"></div>
+
+      <!-- Artifact Asset (Files, Videos, etc.), Competencies, Info Column -->
+      <div class="col-sm-8">
+
+        <!-- Selected Compentencies Show Up Here -->
+        <h2 class="text-info">Competencies Addressed</h2>
+        <!-- Selected Competencies Repeater -->
+        <div class="m-b" ng-repeat="row in artifact.Competencies" ng-bind="row.CompetenciesTitle"></div>
+        <!-- End Competencies List -->
+
+        <!-- Additional Information -->
+        <h2 class="text-info">Additional Information</h2>
+        <p ng-bind-html="artifact.ArtifactsBody"></p>
+
+        <div class="hr-line-dashed"></div>
+
+        <!-- Asset Documentation Repeater -->
+
+        <h2 class="text-info">Documentation</h2>
+
+        <div ng-repeat="row in artifact_documents">
+          <div class="ibox float-e-margins">
+            <div class="ibox-content artifact-document">
+              <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- End Asset Documentation Repeater -->
+      </div>
+
+      <!-- Artifact Extras Column -->
+      <div class="col-sm-4">
+        <h2 class="text-info">Artifact Questions</h2>
+
+        <!-- All the form fields here get populated from the ArtifactExtras table for this portfolio -->
+        <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
+
+        <!-- ArtifactExtras Repeater -->
+        <div class="ibox float-e-margins">
+            <div class="ibox-content">
+              <qtypes type="Artifacts" ptype="{{ portfolio.PortfoliosPTypeId }}" artifactid="{{ selected_artifact }}" disabled="true"></qtypes>
+
+            </div>
+          </div>
+        <!-- End AritfactExtras Repeater -->
+
+      </div>
+
+    </div>
   </div>
+
+</div>
 
 <div ng-show="!has_artifacts" class="row wrapper wrapper-content animated fadeInRight white-bg" style="text-align:center; min-height: 500px;">
   <div ng-if="me.UsersId == portfolio.PortfoliosUserId" ng-cloak>
@@ -100,3 +101,12 @@
   </div>
 </div>
 
+<!-- Scoring Stuff -->
+<div ng-if="user_can_score">
+  <ng-include src="plugin_path"></ng-include>
+  <!-- Scoring Button -->
+  <div id="button-scoring">
+    <a href="#" class="btn btn-rounded btn-primary" ng-click="open_scoring_box = !open_scoring_box"><i class="fa fa-check"></i> Score this artifact</a>
+  </div>
+</div>
+<!-- End Scoring Stuff -->

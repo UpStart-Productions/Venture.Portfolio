@@ -121,6 +121,7 @@
       <script src="/app/controllers/custom-questions.js"></script>
       <script src="/app/controllers/artifact.js"></script>
       <script src="/app/controllers/artifact-add-edit.js"></script>
+      <script src="/app/controllers/scoring.js"></script>
 
     <!-- Custom jQuery stuff -->
       <script src="/app/jquery/app-jquery.js"></script>

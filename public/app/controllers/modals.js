@@ -1,4 +1,45 @@
 //
+// ModalSubmitForReviewCtrl - Controller for submit portfolio for review modal window
+//
+app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
+{
+  // Open
+  $scope.open = function ( portfolio_id ) {
+    $scope.item_obj = {
+      portfolio_id: portfolio_id
+    };
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-submit-for-review.html',
+      controller: 'ModalSubmitForReviewInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+});
+
+app.controller('ModalSubmitForReviewInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj)
+{
+  $scope.cancel = function() {
+    $uibModalInstance.dismiss('cancel');
+  };
+
+  $scope.submit = function() {
+    $http.post('/api/v1/portfolios/update_status?account_id=' + site.account_id, {'PortfoliosId': item_obj.portfolio_id, 'PortfoliosStatus': 'Submitted for Review'}).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Your portfolio has been submitted for review.', toasterId: 'toaster-activity' });
+
+      // Refresh our notifications panels.
+      $rootScope.$emit('refresh_notifications');
+    });
+    $scope.cancel();
+  }
+});
+
+//
 // ModalDeleteCtrl - Controller for delete modal window
 //
 app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
@@ -23,7 +64,6 @@ app.controller('ModalDeleteCtrl', function ( $scope, $uibModal, $log )
       }
     });
   };
-
 });
 
 //

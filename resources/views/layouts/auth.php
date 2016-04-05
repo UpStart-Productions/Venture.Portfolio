@@ -13,13 +13,14 @@
   
   <link href="/app/css/animate.css" rel="stylesheet">
   <link href="/app/css/style.css" rel="stylesheet">
+  <link href="/app/css/styles_public.css" rel="stylesheet">
 
   <script src="/app/bower/angular/angular.min.js"></script>
 
   <script src="/app/controllers/auth.js"></script>
 </head>
 
-<body class="gray-bg">
+<body class="gray-bg image-bg">
   
   <?=$body?>
 

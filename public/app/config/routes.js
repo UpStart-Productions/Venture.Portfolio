@@ -34,7 +34,7 @@ $routeProvider.
     controller: 'ArtifactCtrl'
   }).
   
-  when('/portfolios/artifact-edit/:portfolio/:section', {
+  when('/portfolios/artifact-edit/:portfolio/:artifactid', {
     templateUrl: '/app/views/portfolios/artifact-add-edit.html',
     controller: 'ArtifactAddEditCtrl'
   }).

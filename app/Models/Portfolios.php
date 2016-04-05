@@ -27,6 +27,7 @@ class Portfolios extends \App\Library\Model
     // Load shared modals
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
     $this->Media_model = App::make('App\Models\Media');
+    $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
   }
 
   //
@@ -205,6 +206,69 @@ class Portfolios extends \App\Library\Model
     }
 
     return $new_data;
+  }
+
+  //
+  // get_portfolio_people: get everyone associated with a portfolio
+  // Candidate, Mentors, Reviewers, Admins...and format them all
+  // nicely.
+  //
+  public function get_portfolio_people( $portfolio_id )
+  {
+    // Get some portfolio information.
+    $portfolio = $this->get_by_id( $portfolio_id );
+
+    // Get some portfolio assignment information
+    $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuPortfolioId', $portfolio_id );
+    $portfolio_assigned = $this->PortfolioUserLu_model->get();
+
+    // Get some account admin information.
+    $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
+    $this->AcctUsersLu_model->set_col( 'AcctUsersLuAcctId', Me::get_account_id() );
+    $admins = $this->AcctUsersLu_model->get();
+
+    $people = [];
+    $people['Candidate'] = [];
+    $people['Mentors'] = [];
+    $people['Reviewers'] = [];
+    $people['Admins'] = [];
+    //Candidate
+    array_push( $people['Candidate'], array(
+      'Name' => $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'],
+      'UsersId' => $portfolio['UsersId'],
+      'Email' => $portfolio['UsersEmail']
+    ));
+
+    // Mentors, Reviewers
+    foreach ( $portfolio_assigned as $assigned )
+    {
+      if ( $assigned['PortfolioUserLuUserType'] == 'Mentor' )
+      {
+        array_push( $people['Mentors'], array(
+          'Name' => $assigned['UsersFirstName'] . ' ' . $assigned['UsersLastName'],
+          'UsersId' => $assigned['UsersId'],
+          'Email' => $assigned['UsersEmail']
+        ));
+      } else {
+        array_push( $people['Reviewers'], array(
+          'Name' => $assigned['UsersFirstName'] . ' ' . $assigned['UsersLastName'],
+          'UsersId' => $assigned['UsersId'],
+          'Email' => $assigned['UsersEmail']
+        ));
+      }
+    }
+
+    // Admins
+    foreach ( $admins as $admin )
+    {
+      array_push( $people['Admins'], array(
+        'Name' => $admin['UsersFirstName'] . ' ' . $admin['UsersLastName'],
+        'UsersId' => $admin['UsersId'],
+        'Email' => $admin['UsersEmail']
+      ));
+    }
+
+    return $people;
   }
 
   public function _format_get( &$data )

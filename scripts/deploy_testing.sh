@@ -10,5 +10,5 @@ remote_dir='/var/www/portfolio.nationaldb.org'
 for server in "${servers[@]}"
 do
 	echo "## Deploying to $server ##"
-	ssh -p $port $server "cd $remote_dir && git pull origin $branch && php artisan migrate && /usr/local/bin/composer update"
+	ssh -p $port $server "cd $remote_dir && git pull origin $branch && php artisan migrate && /usr/local/bin/composer install"
 done

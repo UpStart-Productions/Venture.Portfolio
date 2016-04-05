@@ -51,6 +51,12 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
   
   $scope.dates = {};
 
+  // Get any scoring plugins we might be able to use.
+  $http.get('/api/v1/scoringplugins?order=ScoringPluginsTitle&account_id=' + site.account_id ).success(function (json)
+  {
+    $scope.scoring_plugins = json.data;
+  });
+
   // Are we in edit mode?
   if($routeParams.id)
   {
@@ -128,7 +134,6 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
     // Add in our datepickers
     $scope.fields.PTypesStartDate = $scope.dates.start_date;
     $scope.fields.PTypesEndDate = $scope.dates.end_date;
-    console.log($scope.fields);
 
     // Send data to server.
     $http.post(url, $scope.fields).success(function (json) {

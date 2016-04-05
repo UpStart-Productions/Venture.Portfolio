@@ -85,7 +85,6 @@ class Messages extends \App\Library\ApiController
         $message->subject('You received a message');
       });
     }
-
   }
 
   //

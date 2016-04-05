@@ -4,6 +4,7 @@ namespace App\Library;
 
 use DB;
 use App;
+use Mail;
 use Hash;
 use Crypt;
 use Illuminate\Contracts\Auth\Guard;
@@ -36,7 +37,7 @@ class Auth
     }
 
     // Validate password.
-    if(Hash::check($user['UsersPassword'], $user['UsersPassword']))
+    if(! Hash::check($password, $user['UsersPassword']))
     {
       return false;
     }
@@ -199,6 +200,41 @@ class Auth
     
     // No luck.
     return false;    
+  }
+  
+  //
+  // Send reset password email. 
+  //
+  public static function reset_password($email)
+  {
+    // Get the user.
+    if(! $user = (array) DB::table('Users')->where('UsersEmail', $email)->first())
+    {
+      return false;
+    }  
+
+    // Reset the password. 
+    DB::table('Users')
+        ->where('UsersId', $user['UsersId'])
+        ->update([ 'UsersPassword' =>  '(Need To Create) :: ' . md5(uniqid()) ]);
+
+    // Get user again after updating the password.
+    $user = (array) DB::table('Users')->where('UsersEmail', $email)->first();
+
+    // Setup object for mailing.
+    $mailing = [
+      'user' => $user
+    ];
+    
+    // Send email
+    Mail::send('emails.forget-password', $mailing, function ($message) use ($email) {
+      $message->from('support@nationaldb.org', 'Portfolio Support');
+      $message->to($email);
+      $message->subject('Reset Password');
+    });
+    
+    // Return happy.
+    return true;    
   }
   
   // --------------- Private helper functions ------------------ //
