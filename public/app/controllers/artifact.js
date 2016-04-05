@@ -126,6 +126,10 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/v1/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;
+      // Emit to let our messages panel know which messages to load.
+      $timeout(function() {
+        $rootScope.$emit('load_messages', { ArtifactsId: $scope.artifact.ArtifactsId });
+      }, 1000);
     });   
     
     // Load the artifact media

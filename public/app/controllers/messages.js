@@ -8,7 +8,7 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
   $scope.has_messages = false;
   $scope.selected_recips = [];
   $scope.replybox = [];
-  $scope.artifactid;
+  $scope.artifactid = 0;
 
   $scope.me = $scope.$parent.me;
 
@@ -34,10 +34,6 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
 
   $scope.get_messages = function()
   {
-    if ( typeof $scope.artifactid == 'undefined' )
-    {
-      $scope.artifactid = 0;
-    }
     $http.get('/api/v1/messages/get_messages/0/10?artifactid=' + $scope.artifactid + '&account_id=' + site.account_id).success(function (json) {
       $scope.messages = json.data;
 
@@ -140,17 +136,18 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
     }
     $http.post('/api/v1/messages/mark_as_read?account_id=' + site.account_id, fields).success(function (json) {
     });
-
-    console.log( 'UsersId: ' + users_id + ' MessageId: ' + message_id);
   }
 
 
   $scope.get_recipients();
 
-  $timeout(function() {
+  $rootScope.$on('load_messages', function(event, data) {
+    if ( typeof data !== 'undefined' )
+    {
+      $scope.artifactid = data.ArtifactsId;
+    }
     $scope.get_messages();
-  }, 1000);
-
+  });
 });
 
 // configure moment relative time

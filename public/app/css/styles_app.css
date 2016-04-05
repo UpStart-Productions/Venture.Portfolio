@@ -224,7 +224,7 @@ div.file-box .file-icon {
 .artifact-document {
   border-bottom: 2px dashed #e7eaec;
   border-top: none !important;
-  overflow: scroll;
+  overflow: auto;
   padding: 0;
 }
 
@@ -429,9 +429,9 @@ h4 {
   background: #fff;
   border: 1px solid #e7eaec;
   width: 300px;
-  height: 400px;
+  height: 500px;
   border-radius: 4px;
-  overflow-y: scroll;
+  /*overflow-y: scroll;*/
   -webkit-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
   -moz-box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
   box-shadow: 0px 0px 9px -1px rgba(0,0,0,0.35);
@@ -440,7 +440,10 @@ h4 {
   padding-top: 0px;
 }
 #box-comment #panel-recipients {
+  max-height: 450px;
+  overflow-y: scroll;
 }
 #box-comment .info-panel {
-  max-height: 283px;
+  max-height: 378px;
+  margin-top: 5px;
 }

@@ -1,7 +1,7 @@
 //
 // Dashboard Landing
 //
-app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
+app.controller('DashboardCtrl', function ($scope, $rootScope, $http, $timeout, toaster)
 {
   $scope.mentor_candidates = [];
   $scope.review_candidates = [];
@@ -10,6 +10,10 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http, toaster)
   $scope.$on('me_loaded', function (event, args) {
     $scope.me = $scope.$parent.me;
   });
+
+  $timeout(function() {
+    $rootScope.$emit('load_messages');
+  }, 1000);
 
   // Get the portfolios for this user.
   $scope.get_portfolios = function ()
