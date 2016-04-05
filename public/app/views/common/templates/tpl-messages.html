@@ -31,6 +31,11 @@
         </a>
         <div class="media-body">
           <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong> <i class="fa fa-angle-right"></i> <span class="text-info">{{ row.MessagesToString }}</span>
+          <p ng-if="row.Artifact">
+            <strong>
+              <a href="/portfolios/artifact/{{ row.Artifact.ArtifactsPortfolioId }}/{{ row.Artifact.ArtifactsStandardId }}/{{ row.Artifact.ArtifactsId }}">{{ row.Artifact.ArtifactsTitle }}</a>
+            </strong>
+          </p>
           <p ng-bind-html="row.MessagesBody | linky"></p>
           <div class="row">
             <div class="col-sm-8">

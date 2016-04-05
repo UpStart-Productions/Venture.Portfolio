@@ -22,6 +22,7 @@ class Messages extends \App\Library\ApiController
     // Load shared modals
     $this->Users_model = App::make('App\Models\Users');
     $this->Messages_model = App::make('App\Models\Messages');
+    $this->Artifacts_model = App::make('App\Models\Artifacts');
     $this->MessageRecipientLu_model = App::make('App\Models\MessageRecipientLu');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
   }
@@ -109,8 +110,21 @@ class Messages extends \App\Library\ApiController
     // Get messages that I sent with replies
     // Get messages sent to me with replies
     // If message references an artifact, get the artifact data too
-    $messages = $this->Messages_model->get_messages( $start, $limit );
-    return $this->api_response( $messages );
+    $artifactid = null;
+    if ( $this->request->input('artifactid') > 0 )
+    {
+      $artifactid = $this->request->input('artifactid');
+    }
+    $messages = $this->Messages_model->get_messages( $start, $limit, $artifactid );
+
+    $new_data = [];
+    foreach ( $messages as $row )
+    {
+      $row['Artifact'] = $this->Artifacts_model->get_by_id( $row['MessagesArtifactId'] );
+      $new_data[] = $row;
+    }
+
+    return $this->api_response( $new_data );
   }
 }
 

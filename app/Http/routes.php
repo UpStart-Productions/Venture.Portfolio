@@ -13,6 +13,7 @@ if(request()->input('access_token'))
 Route::group([ 'middleware' => [ 'web' ] ], function ()
 {
   Route::get('login', 'Auth@login');
+  Route::get('login/{message}', 'Auth@login');
   Route::get('logout', 'Auth@logout');
   Route::get('forget_password', 'Auth@forget_password');
   Route::get('set_password/{hash}', 'Auth@set_password');  
@@ -153,6 +154,8 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/portfolios/aboutme/{portfolioid}', 'AppController@template');
 
   // artifacts
+  // id: portfolioid
+  // section: standardsid
   Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');
   Route::get('/portfolios/artifact/{id}/{section}/{artifactid}', 'AppController@template');
   Route::get('/portfolios/artifact-edit/{id}/{section}', 'AppController@template');

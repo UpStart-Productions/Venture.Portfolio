@@ -110,3 +110,16 @@
   </div>
 </div>
 <!-- End Scoring Stuff -->
+
+<!-- Commenting Stuff -->
+<div ng-if="user_can_comment">
+  <div id="box-comment" class="fadeInRight animated" ng-show="open_comment_box">
+    <div ng-if="artifact.ArtifactsId" ng-include="'app/views/common/templates/tpl-messages.html'" onload="artifactid = artifact.ArtifactsId"></div>
+  </div>
+  <!-- Commenting Button -->
+  <div id="button-comment">
+    <a href="#" class="btn btn-rounded btn-warning" ng-click="open_comment_box = !open_comment_box"><i class="fa fa-comments"></i></a>
+  </div>
+</div>
+<!-- End Commenting Stuff -->
+

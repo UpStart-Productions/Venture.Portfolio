@@ -48,7 +48,7 @@ class Auth extends Controller
   public function logout()
   {
     AuthClass::logout();
-    return redirect('login');
+    return redirect('login/goodbye');
   }
 
   //

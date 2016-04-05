@@ -6,7 +6,7 @@
     <div class="navbar-collapse collapse" id="navbar" ng-controller="TopNavCtrl">
       <ul class="nav navbar-nav">
         <li><a href="/dashboard">Dashboard</a></li>
-        <li ng-if="me.IsCandidate == 'Yes'" class="dropdown" uib-dropdown>
+        <li ng-if="me.IsCandidate == 'Yes' && me.Portfolios.length > 0" class="dropdown" uib-dropdown>
           <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
               <li ng-repeat="p in me.Portfolios"><a href="/portfolios/overview/{{ p.PortfoliosId }}">{{ p.PTypesTitle }}</a></li>

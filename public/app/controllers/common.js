@@ -36,17 +36,6 @@ app.controller('TopNavCtrl', function ($scope) {
     if ( $scope.me.IsReviewer == 'Yes' )
       user_types.push('Reviewer');
 
-    // Let's not worry about these 2...they
-    // clutter up the navbar and the menu will
-    // reflect whether you're an admin or account owner.
-    /*
-    if ( $scope.me.IsAdmin == 'Yes' )
-      user_types.push('Admin');
-
-    if ( $scope.me.IsAccountOwner == 'Yes' )
-      user_types.push('Account Owner');
-    */
-
     $scope.user_type_string = user_types.join(', ');
   });
 });

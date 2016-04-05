@@ -29,21 +29,27 @@ class Messages extends \App\Library\Model
     $this->Media_model = App::make('App\Models\Media');
   }
 
-  public function get_messages( $start = 0, $limit = 10 )
+  public function get_messages( $start = 0, $limit = 10, $artifactid = null )
   {
     // Get messages from me...
     $this->set_col( 'MessagesUserId', Me::get_id() );
     $this->set_col( 'MessagesReplyToId', 0 );
+    if ( $artifactid != null )
+    {
+      $this->set_col( 'MessagesArtifactId', $artifactid );
+    }
     $messages = $this->get();
 
     // Get messages to me...
     $this->MessageRecipientLu_model->set_col( 'MessageRecipientLuUserId', Me::get_id() );
+    if ( $artifactid != null )
+    {
+      $this->MessageRecipientLu_model->set_col( 'MessagesArtifactId', $artifactid );
+    }
     $messages_to_me = $this->MessageRecipientLu_model->get();
-    //print_r($messages_to_me);
     foreach ( $messages_to_me as $m )
     {
       // Have I read this message?
-      //$this->MessageRecipientLu_model->set_col( '', );
       array_push( $messages, $m );
     }
 

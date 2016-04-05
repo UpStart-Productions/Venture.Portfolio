@@ -54,7 +54,8 @@ app.controller('AuthForgotPasswordCtrl', function ($scope, $http)
         $scope.success_msg = true;
       } else
       {
-        $scope.error_msg = json.errors.UsersEmail;
+        //$scope.error_msg = json.errors.UsersEmail;
+        $scope.error_msg = true;
       }
 
     });
@@ -79,7 +80,7 @@ app.controller('AuthSetPasswordCtrl', function ($scope, $http)
       if(json.status)
       {
         $scope.error_msg = '';
-        window.location = 'login';
+        window.location = 'login/setpassword';
       } else
       {
         $scope.error_msg = json.errors.UsersPassword;

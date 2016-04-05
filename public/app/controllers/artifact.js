@@ -10,12 +10,16 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   $scope.has_artifacts = true;
   $scope.selected_standard = $routeParams.section;
   $scope.open_scoring_box = false;
+  $scope.open_comment_box = false;
   
   // Editing
   $scope.user_can_edit = false;
 
   // Scoring
   $scope.user_can_score = true;
+
+  // Commenting
+  $scope.user_can_comment = true;
 
   // Listen for emits
   $rootScope.$on('delete_artifact', function(event, data) {
@@ -48,7 +52,6 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the portfolio data
     $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
       $scope.portfolio = json.data;
-      console.log($scope.portfolio);
       $scope.get_standards( $scope.portfolio.PortfoliosPTypeId );
 
       // Can this user edit this artifact or add a new one?
@@ -73,7 +76,6 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
         {
           $scope.scoring_plugin = json.data[0];
           $scope.plugin_path = 'app/views/scoring/' + $scope.scoring_plugin.ScoringPluginsFile + '/template.html';
-          console.log($scope.scoring_plugin.ScoringPluginsFile);
         });
 
         // Return the scoring template file to our ng-include directive.
@@ -123,7 +125,11 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/v1/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
-      $scope.artifact = json.data;      
+      $scope.artifact = json.data;
+      // Emit to let our messages panel know which messages to load.
+      $timeout(function() {
+        $rootScope.$emit('load_messages', { ArtifactsId: $scope.artifact.ArtifactsId });
+      }, 1000);
     });   
     
     // Load the artifact media
