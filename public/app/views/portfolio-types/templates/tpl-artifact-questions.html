@@ -4,9 +4,8 @@
 
     <div class="ibox float-e-margins">
     <div class="ibox-title">
-      <h5>Additional Artifact Elements
-        <small>By default, all artifacts contain a Title, File(s), and Additional Information. You can add other form elements to each artifact here.</small>
-      </h5>
+      <h2>Artifact Questions &amp; Prompts</h2>
+      <small>By default, all artifacts contain a Title, File(s), and Additional Information. You can add additional questions &amp; prompts to each artifact here.</small>
     </div>
     <div class="ibox-content">
       <div class="form-group">
@@ -15,8 +14,13 @@
           <!-- Add new artifact element -->
           <div class="row m-b">
             <div class="col-sm-3">
-              <input type="text" class="form-control" placeholder="Element label" ng-model="new.QTypesLabel" />
-              <field-error message="{{ errors.QTypesLabel }}"></field-error>
+              <div class="input-group">
+                <span class="input-group-addon" tooltip-placement="top" uib-tooltip="This question is required">
+                  <input type="checkbox" />
+                </span>
+                <input type="text" class="form-control" placeholder="Element label" ng-model="new.QTypesLabel" />
+                <field-error message="{{ errors.QTypesLabel }}"></field-error>
+              </div>
             </div>
             <div class="col-sm-3">
               <select class="form-control" ng-model="new.QTypesType">
@@ -26,7 +30,7 @@
               <field-error message="{{ errors.QTypesType }}"></field-error>
             </div>
             <div class="col-sm-5">
-              <textarea class="form-control" placeholder="Element values: separate with commas" ng-model="new.QTypesValues"></textarea>
+              <textarea class="form-control" rows="3" placeholder="Element values: separate with commas" ng-model="new.QTypesValues"></textarea>
               <field-error message="{{ errors.QTypesValues }}"></field-error>
             </div>
             <div class="col-sm-1">
@@ -50,8 +54,13 @@
 
                 <div class="col-sm-3">
                   <span class="draghandle-field" as-sortable-item-handle title="Drag to Reorder"></span>
-                  <input type="text" class="form-control" value="What format is it in?" ng-model="row.QTypesLabel" />
-                  <field-error message="{{ row.error_QTypesLabel }}"></field-error>
+                  <div class="input-group">
+                    <span class="input-group-addon" tooltip-placement="top" uib-tooltip="This question is required">
+                      <input type="checkbox" />
+                    </span>
+                    <input type="text" class="form-control" ng-model="row.QTypesLabel" />
+                    <field-error message="{{ row.error_QTypesLabel }}"></field-error>
+                  </div>
                 </div>
                 <div class="col-sm-3">
                   <select class="form-control" ng-model="row.QTypesType">
