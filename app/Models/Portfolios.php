@@ -110,7 +110,7 @@ class Portfolios extends \App\Library\Model
             $completion_status = 'incomplete';
             $artifact = $artifacts_model->get_artifact_for_competency( $competency['Id'], $portfolio_id );
 
-            $artifact_completion_status = HelpersPortfolio::is_artifact_complete( $artifact );
+            $artifact_completion_status = HelpersPortfolio::is_artifact_complete( $artifact, $portfolio );
             if ( $artifact_completion_status == 'complete' )
             {
               $completion_status = 'complete';
@@ -148,7 +148,7 @@ class Portfolios extends \App\Library\Model
           {
             foreach ( $artifacts as $key => $artifact )
             {
-              if ( !HelpersPortfolio::is_artifact_complete( $artifact ) )
+              if ( !HelpersPortfolio::is_artifact_complete( $artifact, $portfolio ) )
               {
                 $standard_completion = 'incomplete';
               }

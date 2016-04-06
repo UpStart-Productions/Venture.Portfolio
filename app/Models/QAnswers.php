@@ -4,6 +4,10 @@ namespace App\Models;
 
 class QAnswers extends \App\Library\Model
 {
+  public $joins = [
+    [ 'table' => 'QTypes', 'left' => 'QTypesId', 'right' => 'QAnswersQTypesId' ]
+  ];
+
   //
   // Insert.
   //
