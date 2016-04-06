@@ -16,7 +16,7 @@
             <div class="col-sm-3">
               <div class="input-group">
                 <span class="input-group-addon" tooltip-placement="top" uib-tooltip="This question is required">
-                  <input type="checkbox" />
+                  <input type="checkbox" ng-model="new.QTypesRequired" />
                 </span>
                 <input type="text" class="form-control" placeholder="Element label" ng-model="new.QTypesLabel" />
                 <field-error message="{{ errors.QTypesLabel }}"></field-error>
@@ -56,7 +56,7 @@
                   <span class="draghandle-field" as-sortable-item-handle title="Drag to Reorder"></span>
                   <div class="input-group">
                     <span class="input-group-addon" tooltip-placement="top" uib-tooltip="This question is required">
-                      <input type="checkbox" />
+                      <input type="checkbox" ng-true-value="'Yes'" ng-model="row.QTypesRequired" />
                     </span>
                     <input type="text" class="form-control" ng-model="row.QTypesLabel" />
                     <field-error message="{{ row.error_QTypesLabel }}"></field-error>

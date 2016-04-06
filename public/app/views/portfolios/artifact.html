@@ -71,6 +71,9 @@
       <!-- Artifact Extras Column -->
       <div class="col-sm-4">
         <h2 class="text-info">Artifact Questions</h2>
+        <span ng-show="portfolio.PTypesMinimumPrompts > 0" class="badge badge-success m-b">
+          {{ portfolio.PTypesMinimumPrompts }} items must be answered
+        </span>
 
         <!-- All the form fields here get populated from the ArtifactExtras table for this portfolio -->
         <!-- All artifacts in a portfolio will have the same ArtifactExtras -->

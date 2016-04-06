@@ -1,4 +1,7 @@
-<h4 ng-bind="row.QTypesLabel"></h4>
+<h4>
+  <span ng-show="row.QTypesRequired == 'Yes'" class="fa fa-asterisk text-danger" tooltip-placement="top" uib-tooltip="This question or prompt is required."></span>
+  {{ row.QTypesLabel }}
+</h4>
 
 <div class="checkbox checkbox-info">  
   <ul>

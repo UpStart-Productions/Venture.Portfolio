@@ -41,6 +41,7 @@ app.constant( 'CONSTANTS', {
     { type: 'radio-other', displayName: 'Radio Buttons with Other' },
     { type: 'date', displayName: 'Date Field' },
     { type: 'file-upload', displayName: 'File Upload' },
+    { type: 'video', displayName: 'Video' },
 
     // PType custom question types
     { type: 'who-i-serve', displayName: 'Who I Serve: Intervener Certification' }

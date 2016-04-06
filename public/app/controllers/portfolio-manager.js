@@ -46,7 +46,9 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
     PTypesEndDate: '',
     PTypesMentor: false,
     PTypesViewScores: false,
-    PTypesSharing: false
+    PTypesSharing: false,
+    PTypesMinimumPrompts: '',
+    PTypesAllowVideo: false
   }
   
   $scope.dates = {};
@@ -105,7 +107,15 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
       } else
       {
         $scope.fields.PTypesSharing = false;        
-      }            
+      }
+
+      if($scope.fields.PTypesAllowVideo == 'Yes')
+      {
+        $scope.fields.PTypesAllowVideo = true;
+      } else
+      {
+        $scope.fields.PTypesAllowVideo = false;
+      }
     });
   } else {
     $scope.page_title = 'Create New Portfolio Type';
@@ -327,7 +337,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
 //
 // Qtype Mngr Ctrl
 //
-app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS, $filter)
+app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS, $filter, toaster)
 {
   $scope.errors = {}
   $scope.portfolio = {}
@@ -377,6 +387,7 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
       {
         $scope.new = {
           QTypesPTypesId: $routeParams.id,
+          QTypesRequired: false,
           QTypesLabel: '',
           QTypesType: '',
           QTypesValues: '',
@@ -384,6 +395,7 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
         }
 
         $scope.refresh_elements();
+        toaster.pop({ type: 'success', body: 'Question has been added.', toasterId: 'toaster-activity' });
       }
     });
   }
@@ -401,8 +413,15 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
   // Update the update_element
   $scope.update_element = function (row)
   {    
+    var fields = {
+      QTypesRequired: row.QTypesRequired,
+      QTypesLabel: row.QTypesLabel,
+      QTypesType: row.QTypesType,
+      QTypesValues: row.QTypesValues
+    };
+
     // Send request to server.
-    $http.post('/api/v1/qtypes/update/' + row.QTypesId + '?account_id=' + site.account_id, { QTypesLabel: row.QTypesLabel, QTypesType: row.QTypesType, QTypesValues: row.QTypesValues  }).success(function (json) {
+    $http.post('/api/v1/qtypes/update/' + row.QTypesId + '?account_id=' + site.account_id, fields ).success(function (json) {
 
       // Deal with errors.
       if(! json.status)
@@ -414,6 +433,7 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
       } else
       {
         $scope.refresh_elements();
+        toaster.pop({ type: 'success', body: 'Question has been updated.', toasterId: 'toaster-activity' });
       }
 
     });

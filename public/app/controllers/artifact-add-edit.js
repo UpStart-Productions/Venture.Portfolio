@@ -100,25 +100,14 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   // Add a video embed
   $scope.save_video_url = function()
   {
-    // Which kind of URL do we have? YouTube or Vimeo.
-    var pat_vimeo = /(?:http?s?:\/\/)?(?:www\.)?(?:vimeo\.com)\/?(.+)/g;
-    var pat_yt = /(?:http?s?:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?(.+)/g;
-    var embed_url = '', media_name = '', media_type = '';
+    var media_obj = helpers.format_video_embed( $scope.video_url );
 
-    if( pat_vimeo.test( $scope.video_url ) )
+    var embed_url = '', media_name = '', media_type = '';
+    if ( media_obj !== false )
     {
-      var repl = '//player.vimeo.com/video/$1';
-      embed_url = $scope.video_url.replace(pat_vimeo, repl);
-      media_name = 'Vimeo video';
-      media_type = 'video/vimeo';
-    } else if ( pat_yt.test( $scope.video_url ) ) {
-      var repl = 'http://www.youtube.com/embed/$1';
-      embed_url = $scope.video_url.replace(pat_yt, repl);
-      media_name = 'YouTube video';
-      media_type = 'video/youtube';
-    } else {
-      // Catch error here
-      return;
+      embed_url = media_obj.embed_url;
+      media_name = media_obj.media_name;
+      media_type = media_obj.media_type;
     }
 
     var fields = {
@@ -134,6 +123,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       $scope.video_embed = false;
       $scope.update_portfolio_status();
       $scope.load_documents();
+      $scope.video_url = '';
     });
   }
 
