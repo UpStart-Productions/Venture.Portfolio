@@ -114,8 +114,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       MediaName: media_name,
       MediaType: media_type,
       MediaPath: embed_url,
-      ArtifactsId: $scope.artifact.ArtifactsId,
-
+      ArtifactsId: $scope.artifact.ArtifactsId
     };
 
     $http.post('/api/v1/media/save_video' + '?account_id=' + site.account_id, fields).success(function (json) {

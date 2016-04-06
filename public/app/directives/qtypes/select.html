@@ -4,5 +4,5 @@
 </h4>
 
 <div>
-  <select class="form-control" ng-options="row2 for row2 in row.Values" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-disabled="disabled"></select>
+  <select class="form-control" ng-options="row2 for row2 in row.Values" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-disabled="disabled"></select>
 </div>

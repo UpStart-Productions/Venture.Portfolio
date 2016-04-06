@@ -14,8 +14,13 @@
           <!-- Add new artifact element -->
           <div class="row m-b">
             <div class="col-sm-3">
-              <input type="text" class="form-control" placeholder="Element label" ng-model="new.QTypesLabel" />
-              <field-error message="{{ errors.QTypesLabel }}"></field-error>
+              <div class="input-group">
+                <span class="input-group-addon" tooltip-placement="top" uib-tooltip="This question is required">
+                  <input type="checkbox" ng-model="new.QTypesRequired" />
+                </span>
+                <input type="text" class="form-control" placeholder="Element label" ng-model="new.QTypesLabel" />
+                <field-error message="{{ errors.QTypesLabel }}"></field-error>
+              </div>
             </div>
             <div class="col-sm-3">
               <select class="form-control" ng-model="new.QTypesType">
@@ -47,8 +52,13 @@
             <div class="row" ng-repeat="row in q_resume" as-sortable-item>
               <div class="col-sm-3">
                 <span class="draghandle-field" as-sortable-item-handle title="Drag to Reorder"></span>
-                <input type="text" class="form-control" value="What format is it in?" ng-model="row.QTypesLabel" />
-                <field-error message="{{ row.error_QTypesLabel }}"></field-error>
+                <div class="input-group">
+                  <span class="input-group-addon" tooltip-placement="top" uib-tooltip="This question is required">
+                    <input type="checkbox" ng-true-value="'Yes'" ng-model="row.QTypesRequired" />
+                  </span>
+                  <input type="text" class="form-control" ng-model="row.QTypesLabel" />
+                  <field-error message="{{ row.error_QTypesLabel }}"></field-error>
+                </div>
               </div>
               <div class="col-sm-3">
                 <select class="form-control" ng-model="row.QTypesType">

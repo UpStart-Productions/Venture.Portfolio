@@ -6,14 +6,14 @@
 <div class="checkbox checkbox-info">  
   <ul>
     <li ng-repeat="row2 in row.Values">
-      <input id="chk-{{row.QTypesId}}-{{$index}}" type="checkbox" ng-change="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.values[$index]" ng-true-value="'Yes'" ng-false-value="'No'" ng-disabled="disabled" />
+      <input id="chk-{{row.QTypesId}}-{{$index}}" type="checkbox" ng-change="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-model="answers[row.QTypesId].QAnswersValues.values[$index]" ng-true-value="'Yes'" ng-false-value="'No'" ng-disabled="disabled" />
       <label for="chk-{{row.QTypesId}}-{{$index}}" ng-bind="row2"></label>
     </li>
   </ul>
 </div>
 
 <div ng-show="disabled == false" class="form-group">
-  <input type="text" class="form-control" placeholder="Other" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.other" ng-disabled="disabled" />
+  <input type="text" class="form-control" placeholder="Other" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-model="answers[row.QTypesId].QAnswersValues.other" ng-disabled="disabled" />
 </div>
 
 <div ng-show="disabled == true">

@@ -20,9 +20,21 @@ app.directive('qtypes', function() {
     controller: function ($scope, $http, toaster) {
       $scope.answers = {}
       
-      // On change.
-      $scope.qtype_change = function (QTypesId, QAnswersId)
-      {        
+      // On change. This is where we do all of our
+      // answer saving. Blank answers are created already
+      // by the answers_check method below.
+      $scope.qtype_change = function (QTypesId, QAnswersId, QTypesType)
+      {
+        // Deal with any special cases like...
+        // Videos
+        switch ( QTypesType )
+        {
+          case 'video':
+            var media_obj = helpers.format_video_embed( $scope.answers[QTypesId].QAnswersValues.value );
+            $scope.answers[QTypesId].QAnswersValues.value = media_obj.embed_url;
+            break;
+        }
+
         var post = {
           QAnswersValues: $scope.answers[QTypesId].QAnswersValues,
           account_id: site.account_id
@@ -30,7 +42,6 @@ app.directive('qtypes', function() {
         
         // Send update to server.
         $http.post('/api/v1/qanswers/update/' + QAnswersId, post).success(function (json) {
-          //console.log(json);
           toaster.pop({ type: 'success', body: $scope.type + ' saved.', toasterId: 'toaster-activity' });
         });        
       }

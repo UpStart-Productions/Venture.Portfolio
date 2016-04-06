@@ -4,7 +4,7 @@
 </h4>
 
 <div ng-show="disabled == false" class="form-group">
-  <input type="text" class="form-control" placeholder="Enter the video URL" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-disabled="disabled" />
+  <input type="text" class="form-control" placeholder="Enter the video URL" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-disabled="disabled" />
 </div>
 
 <div ng-show="disabled == true">
