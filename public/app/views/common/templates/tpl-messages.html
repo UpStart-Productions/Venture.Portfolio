@@ -97,7 +97,7 @@
             <div class="checkbox checkbox-info">
               <input type="checkbox" name="selected_recips"
                      id="select-recip{{$index}}"
-                     ng-checked="is_selected(row.UsersId)"
+                     ng-model="row.selected"
                      ng-click="update_recip_selection($event, row.id, row)"
                      class="toggle-row-class" />
               <label for="select-recip{{$index}}">&nbsp;</label>

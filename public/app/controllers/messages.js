@@ -90,7 +90,12 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
     $http.post('/api/v1/messages/send?account_id=' + site.account_id, fields).success(function (json) {
       $scope.get_messages();
       $scope.messagebox = '';
-      $scope.selected_recips = {};
+      $scope.selected_recips = [];
+
+      // Clear checkboxes
+      angular.forEach($scope.recips, function (recip) {
+        recip.selected = false;
+      });
       toaster.pop({ type: 'success', body: 'Your message has been sent.', toasterId: 'toaster-activity' });
     });
   }
