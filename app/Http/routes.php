@@ -132,6 +132,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   // api/v1/notifications
   Route::get('notifications', 'Notifications@get');
   Route::post('notifications/create', 'Notifications@create');
+  Route::post('notifications/mark_as_read', 'Notifications@mark_as_read');
 
   // api/v1/scoringplugins
   Route::get('scoringplugins', 'ScoringPlugins@get');

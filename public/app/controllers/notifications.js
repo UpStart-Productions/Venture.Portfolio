@@ -13,8 +13,6 @@ app.controller('NotificationsCtrl', function ($scope, $http, $routeParams, $root
   $scope.get_notifications = function()
   {
     $http.get('/api/v1/notifications?order=NotificationsCreatedAt&sort=desc&account_id=' + site.account_id).success(function (json) {
-      // Reset to zero
-      // TODO: we may need to refactor this at some point
       $rootScope.new_notifications = 0;
 
       $scope.notifications = json.data;
@@ -30,6 +28,25 @@ app.controller('NotificationsCtrl', function ($scope, $http, $routeParams, $root
         });
       }
 
+    });
+  }
+
+  //
+  // Mark a notification read
+  //
+  $scope.mark_notification_read = function( users_id, notification_id, index )
+  {
+    $rootScope.new_notifications--;
+
+    $scope.notifications[index].NotificationsHasRead = 'Yes';
+
+    // Send update request
+    var fields = {
+      UsersId: users_id,
+      NotificationsId: notification_id
+    }
+
+    $http.post('/api/v1/notifications/mark_as_read?account_id=' + site.account_id, fields).success(function (json) {
     });
   }
 

@@ -56,10 +56,10 @@
       <script src="/app/bower/ng-file-upload/ng-file-upload.min.js"></script>
 
       <!-- Plugin for the side menu : may be optional (http://mm.onokumus.com/) -->
-      <script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>
+      <!--<script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>-->
 
       <!-- Turns a div into a nice, scrollable area (https://github.com/rochal/jQuery-slimScroll) -->
-      <script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+      <!--<script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>-->
 
       <!-- Angular UI Bootstrap :: https://angular-ui.github.io/bootstrap -->
       <script src="/app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>
@@ -77,13 +77,15 @@
 
       <!-- NG-Sortable for drag and drop reordering -->
       <script src="/app/plugins/ng-sortable/ng-sortable.min.js"></script>
-      <!--<script src="/app/plugins/angular-sortable-view/angular-sortable-view.min.js"></script>-->
 
       <!-- We all know who this is -->
       <script src="/app/bower/moment/min/moment.min.js"></script>
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
+
+      <!-- Angular Inifinite Scroll -->
+      <!--<script src="/app/plugins/ngInfiniteScroll/ng-infinite-scroll.min.js"></script>-->
 
     <!-- App config files -->
       <script src="/app/config/app.js"></script>

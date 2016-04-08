@@ -34,7 +34,10 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
 
   $scope.get_messages = function()
   {
-    $http.get('/api/v1/messages/get_messages/0/10?artifactid=' + $scope.artifactid + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/messages/get_messages/0/500?artifactid=' + $scope.artifactid + '&account_id=' + site.account_id).success(function (json) {
+      // Set unread message count to 0.
+      $rootScope.messages_unread = 0;
+
       $scope.messages = json.data;
 
       if($scope.messages.length)
@@ -130,15 +133,18 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
   //
   // Mark a message read
   //
-  $scope.mark_message_read = function( users_id, message_id )
+  $scope.mark_message_read = function( users_id, message_id, index )
   {
     $rootScope.messages_unread--;
+
+    $scope.messages[index].MessageRecipientLuHasRead = 'Yes';
 
     // Send update request
     var fields = {
       UsersId: users_id,
       MessagesId: message_id
     }
+
     $http.post('/api/v1/messages/mark_as_read?account_id=' + site.account_id, fields).success(function (json) {
     });
   }

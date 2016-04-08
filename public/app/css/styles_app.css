@@ -176,12 +176,12 @@ div.file-box .file-icon {
   top: 2px;
 }
 
-.circle-icon.pdf {
-
-}
-
 .highlight-row {
   background-color: #fffbcc !important;
+}
+
+.highlight-row-blue {
+  background-color: #d9edf7 !important;
 }
 
 .clickable {
@@ -289,7 +289,7 @@ div.file-box .file-icon {
 }
 
 .info-panel {
-  max-height: 600px;
+  height: 600px;
   overflow-y: scroll;
 }
 

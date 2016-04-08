@@ -22,10 +22,10 @@
 
     <!-- Messages go here -->
 
-    <div class="info-panel row social-footer">
+    <div class="info-panel row social-footer" style="padding: 0;">
 
       <!-- Message -->
-      <div class="social-comment m-b" ng-repeat="row in messages">
+      <div class="social-comment m-b" ng-class="{'highlight-row-blue': me.UsersId != row.UsersId && row.MessageRecipientLuHasRead == 'No'}" style="padding: 10px;" ng-repeat="row in messages">
         <a class="pull-left">
           <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
         </a>
@@ -39,8 +39,8 @@
           <p ng-bind-html="row.MessagesBody | linky"></p>
           <div class="row">
             <div class="col-sm-8">
-              <span remove-me ng-show="me.UsersId != row.UsersId && row.MessageRecipientLuHasRead == 'No'" >
-                <a href ng-click="mark_message_read( me.UsersId, row.MessagesId )" class="small">Mark as read</a> -
+              <span ng-show="me.UsersId != row.UsersId && row.MessageRecipientLuHasRead == 'No'" >
+                <a href ng-click="mark_message_read( me.UsersId, row.MessagesId, $index )" class="small badge badge-success">Mark as read</a>
               </span>
               <small title="{{ row.MessagesCreatedAt | amDateFormat: 'dddd, MMMM Do YYYY, h:mm a' }}" class="text-muted" am-time-ago="row.MessagesCreatedAt"></small>
             </div>
@@ -77,7 +77,6 @@
           <!-- End reply box -->
 
         </div>
-        <div class="hr-line-dashed"></div>
       </div>
 
       <!-- End Message -->
