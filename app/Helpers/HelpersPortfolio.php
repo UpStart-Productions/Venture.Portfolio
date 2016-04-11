@@ -81,10 +81,21 @@ class HelpersPortfolio
             // Otherwise, let's see if all of our required questions
             // have been answered. A question is answered if [other] is not empty,
             // or if [value] is not empty, or if at least 1 [values] is Yes
-            // TODO: I think our completion algorithm goes wrong here.
-            //       Look at answers with a value AND values.count > 1
             $is_answered = false;
-            if ( !empty( $answer['QAnswersValues']['value'] ) || !empty( $answer['QAnswersValues']['other'] ))
+
+            // So, questions with values[] will ALWAYS have a value. Wee
+            // need to do some acrobatics to accurately check for a completed
+            // question in this case.
+            // If a question has a VALUE and DOES NOT have any VALUES, then
+            // it can be considered complete.
+            // Otherwise, we check for questions with VALUES below.
+            if (
+              (
+                !empty( $answer['QAnswersValues']['value'] ) &&
+                count( $answer['QAnswersValues']['values'] ) == 0
+              ) ||
+              !empty( $answer['QAnswersValues']['other']
+            ))
             {
               $is_answered = true;
             }
@@ -93,6 +104,7 @@ class HelpersPortfolio
             {
               if ( $val == 'Yes' )
               {
+                // This looks ok.
                 $is_answered = true;
                 break;
               }

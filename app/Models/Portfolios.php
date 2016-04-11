@@ -77,8 +77,6 @@ class Portfolios extends \App\Library\Model
     $standards_model = App::make('App\Models\Standards');
     $standards_competencies = $standards_model->get_standards_with_competencies( $ptype_id );
 
-    $competency_count = 0;
-    $competency_complete_count = 0;
     $standard_complete_count = 0;
     if ( count( $standards_competencies ) > 0 )
     {
@@ -91,10 +89,15 @@ class Portfolios extends \App\Library\Model
 
         // A standard is complete if all of its artifacts are complete.
         // It's incomplete if even 1 artifact is incomplete.
-        $standard_completion = 'complete';
+        $standard_completion_status = 'complete';
+        $standard_completion_percentage = 0;
 
         if ( count( $standard['Competencies'] ) > 0 )
         {
+
+          $competency_count = 0;
+          $competency_complete_count = 0;
+
           foreach ( $standard['Competencies'] as $key2 => $competency )
           {
             $competency_count++;
@@ -107,30 +110,33 @@ class Portfolios extends \App\Library\Model
              *   AND has additional information AND has responses to ALL extra artifact
              *   questions = complete
             */
-            $completion_status = 'incomplete';
+            $competency_completion_status = 'incomplete';
             $artifact = $artifacts_model->get_artifact_for_competency( $competency['Id'], $portfolio_id );
 
             $artifact_completion_status = HelpersPortfolio::is_artifact_complete( $artifact, $portfolio );
             if ( $artifact_completion_status == 'complete' )
             {
-              $completion_status = 'complete';
+              $competency_completion_status = 'complete';
               $competency_complete_count++;
             } elseif ( $artifact_completion_status == 'partially-complete' ) {
-              $completion_status = 'partially-complete';
+              $competency_completion_status = 'partially-complete';
+              $competency_complete_count = $competency_complete_count + 0.5;
             }
 
-            // If even one artifact is not complete, then standard is not complete
-            if ( $completion_status != 'complete' || $artifact == false )
-            {
-              $standard_completion = 'incomplete';
-            }
-
-            $competency['Completion'] = $completion_status;
+            $competency['Completion'] = $competency_completion_status;
             $competency['Artifact'] = $artifact;
 
             $competencies[] = $competency;
           }
           $standards_competencies[$key]['Competencies'] = $competencies;
+
+          $standard_completion_percentage = $competency_complete_count / $competency_count;
+          if ( $standard_completion_percentage == 0 )
+          {
+            $standard_completion_status = 'incomplete';
+          } elseif ( $standard_completion_percentage < 100 ) {
+            $standard_completion_status = 'partially-complete';
+          }
         } else {
           /**
            * Get completion data for standard.
@@ -151,24 +157,32 @@ class Portfolios extends \App\Library\Model
               if ( !HelpersPortfolio::is_artifact_complete( $artifact, $portfolio ) )
               {
                 $standard_completion = 'incomplete';
+              } else {
+                $standard_completion = 'partially-complete';
+                $standard_completion_percentage = 0.5;
               }
             }
           } else {
             $standard_completion = 'incomplete';
           }
         }
+        // We're coming to this point having analysed 1 standard.
 
-        if ( $standard_completion == 'complete' )
+        if ( $standard_completion_status == 'complete' )
         {
           $standard_complete_count++;
+        } else {
+          $standard_complete_count = $standard_complete_count + $standard_completion_percentage;
         }
-        $standards_competencies[$key]['Completion'] = $standard_completion;
+        $standards_competencies[$key]['Completion'] = $standard_completion_status;
       }
       $portfolio_progress_array = $standards_competencies;
 
       /**
        * Total portfolio progress percentage.
        * (Complete Standards / Total Standards) * 100
+       * Let's get a little more refined and also count partially complete
+       * competencies
        */
       $portfolio_progress_percentage = number_format( ( $standard_complete_count / count(     $standards_competencies ) ) * 100 );
 
