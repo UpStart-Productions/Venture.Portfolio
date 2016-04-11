@@ -290,7 +290,7 @@ div.file-box .file-icon {
 
 .info-panel {
   height: 600px;
-  overflow-y: scroll;
+  overflow: scroll;
 }
 
 #modal-files {

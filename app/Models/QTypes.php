@@ -10,7 +10,7 @@ class QTypes extends \App\Library\Model
   public function _format_get(&$data)
   {
     // Explode our values.
-    if(isset($data['QTypesValues']))
+    if( isset($data['QTypesValues']) && !empty($data['QTypesValues']) )
     {
       $tmp = explode(',', $data['QTypesValues']);
       foreach($tmp AS $key => $row)
