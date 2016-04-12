@@ -328,6 +328,9 @@ class Portfolios extends \App\Library\ApiController
    * @return array $portfolio_progress_array Array of competency progress,
    *     standards progress, and overall portfolio progress
    */
+
+  // TODO: We have this method in Models/Portfolios
+  // I think we need to get rid of this one.
   public function get_portfolio_progress( $portfolio_id )
   {
     // Get some portfolio information
