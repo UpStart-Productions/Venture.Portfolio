@@ -4,15 +4,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="/">
-    
-    <title>NICE ePortfolio</title>
-    
+
+    <title>Venture ePortfolio</title>
+
+    <!-- ***** FAVICONS *****-->
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-touch-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
     <!-- ***** STYLESHEETS ***** -->
     <link href="/app/bower/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Icon fonts -->
     <link href="/app/font-awesome/css/font-awesome.css" rel="stylesheet">
-    
+
     <link href="/app/css/animate.css" rel="stylesheet">
     <link href="/app/css/style.css" rel="stylesheet">
     <link href="/app/css/plugins/toastr/toastr.min.css" rel="stylesheet">
@@ -22,12 +42,12 @@
     <link href="/app/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
     <link href="/app/css/plugins/textAngular/textAngular.css" rel="stylesheet">
     <link href="/app/css/plugins/ng-sortable/ng-sortable.css" rel="stylesheet">
-    
+
     <!-- App specific styles -->
     <link href="/app/css/styles_app.css" rel="stylesheet">
-    
+
     <!-- ***** JAVASCRIPT FILES ***** -->
-    
+
     <script>
       <?php
       // Any data from server we need prior to making an AJAX call,
@@ -38,7 +58,7 @@
         user_id: <?=App\Library\Me::get_id()?>
       }
     </script>
-    
+
     <!-- jQuery -->
       <script src="/app/bower/jquery/dist/jquery.min.js"></script>
 
@@ -91,7 +111,7 @@
       <script src="/app/config/app.js"></script>
       <script src="/app/config/routes.js"></script>
       <script src="/app/config/text-angular.js"></script>
-    
+
     <!-- Filters -->
       <script src="/app/filters/filters.js"></script>
 
@@ -99,8 +119,8 @@
       <script src="/app/directives/qtypes.js"></script>
       <script src="/app/directives/directives.js"></script>
       <script src="/app/directives/directives-forms.js"></script>
-      <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>      
-    
+      <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>
+
     <!-- Helpers -->
       <script src="/app/helpers/helpers.js"></script>
 
@@ -143,7 +163,7 @@
     <div id="wrapper">
       <!-- Top navigation -->
       <div ng-include="'app/views/common/topnavbar.html'"></div>
-      
+
       <!-- Page wrapper :: Main page content of all sorts goes here -->
       <div id="page-wrapper" class="gray-bg">
         <div class="wrapper wrapper-content">
@@ -151,11 +171,11 @@
           <!-- Where the wild things are -->
           <div ng-view></div>
         </div>
-        
+
         <!-- Footer -->
-        <div ng-include="'app/views/common/footer.html'"></div>  
+        <div ng-include="'app/views/common/footer.html'"></div>
       </div>
-      
+
     </div>
     <!-- End wrapper -->
   </body>
