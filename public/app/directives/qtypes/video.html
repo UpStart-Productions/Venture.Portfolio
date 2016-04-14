@@ -9,6 +9,6 @@
 
 <div ng-show="disabled == true">
   <figure responsive-video>
-    <iframe ng-show="answers[row.QTypesId].QAnswersValues.value.length > 0" width="400" height="315" ng-src="{{ answers[row.QTypesId].QAnswersValues.value | videoEmbedUrl }}" frameborder="0" allowfullscreen></iframe>
+    <iframe ng-show="answers[row.QTypesId].QAnswersValues.value.length > 0" width="400" height="315" ng-src="{{ answers[row.QTypesId].QAnswersValues.value | embedUrl }}" frameborder="0" allowfullscreen></iframe>
   </figure>
 </div>

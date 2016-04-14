@@ -88,7 +88,7 @@
 
           <!-- End Documentation Asset Repeater -->
 
-          <div ng-show="!video_embed">
+          <div ng-show="!video_embed && !google_embed">
             <div class="file-drop-list" ng-repeat="row in uploading_files">
               <div class="col-sm-6 file-name"><strong ng-bind="row.name"></strong></div>
               <div class="col-sm-4">
@@ -110,6 +110,8 @@
             <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
 
           </div>
+
+          <!-- Video Embed Panel -->
           <div ng-show="video_embed" class="gray-bg m-b">
             <h2 class="col-sm-9">YouTube or Vimeo Video</h2>
             <div class="col-sm-3 m-t">
@@ -118,15 +120,28 @@
             </div>
             <input type="text" class="form-control" ng-model="video_url" placeholder="Enter your video URL here." />
           </div>
+          <!-- End Video Embed Panel -->
+
+          <!-- Google Drive Embed Panel -->
+          <div ng-show="google_embed" class="gray-bg m-b">
+            <h2 class="col-sm-9">Google Drive File</h2>
+            <div class="col-sm-3 m-t">
+              <a href class="btn btn-xs btn-white" ng-click="close_google_url()">Cancel</a>
+              <a href class="btn btn-xs btn-primary" ng-click="save_google_url()">Done</a>
+            </div>
+            <input type="text" class="form-control" ng-model="google_url" placeholder="Enter your Google Drive Share URL here." />
+          </div>
+          <!-- End Google Drive Embed Panel -->
+
           <div class="btn-group col-sm-12 m-b">
             <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
 
             <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
 
-            <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> Embed a Video</a>
+            <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-youtube-play"></i> Embed a Video</a>
+            <a href ng-click="google_embed = !google_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-google"></i> Google Drive</a>
             <!-- We'll do these later
             <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
-            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
             -->
           </div>
         </div>

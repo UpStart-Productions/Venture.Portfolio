@@ -13,6 +13,8 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.competencies_list = []
   $scope.selected_competency = {};
   $scope.video_embed = false;
+  $scope.google_embed = false;
+  $scope.dropbox_embed = false;
   $scope.artifact_id = $routeParams.artifactid;
 
   // Watch for file drag and drop
@@ -53,14 +55,6 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
           $scope.uploading_files[evt.config.index].progress = progressPercentage;
-
-          /*
-          if ( evt.loaded == evt.total )
-          {
-            console.log('processing...');
-            $scope.uploading_files[evt.config.index].processing = true;
-          }
-          */
         });
       }
     }
@@ -117,7 +111,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       ArtifactsId: $scope.artifact.ArtifactsId
     };
 
-    $http.post('/api/v1/media/save_video' + '?account_id=' + site.account_id, fields).success(function (json) {
+    $http.post('/api/v1/media/save_embed' + '?account_id=' + site.account_id, fields).success(function (json) {
       toaster.pop({ type: 'success', body: 'Video saved.', toasterId: 'toaster-activity' });
       $scope.video_embed = false;
       $scope.update_portfolio_status();
@@ -129,6 +123,30 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.close_video_url = function()
   {
     $scope.video_embed = false;
+  }
+
+  // Add a Google Drive embed fle
+  $scope.save_google_url = function()
+  {
+    var fields = {
+      MediaName: 'Google Drive File',
+      MediaType: 'embed/googledrive',
+      MediaPath: $scope.google_url,
+      ArtifactsId: $scope.artifact.ArtifactsId
+    };
+
+    $http.post('/api/v1/media/save_embed' + '?account_id=' + site.account_id, fields).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Google Drive file saved.', toasterId: 'toaster-activity' });
+      $scope.google_embed = false;
+      $scope.update_portfolio_status();
+      $scope.load_documents();
+      $scope.google_url = '';
+    });
+  }
+
+  $scope.close_google_url = function()
+  {
+    $scope.google_embed = false;
   }
 
   $scope.update_portfolio_status = function()
@@ -192,7 +210,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
       $http.get('/api/v1/standards/get_standards/' + $scope.portfolio.PortfoliosPTypeId + '?account_id=' + site.account_id).success(function (json) {
         $scope.standards = json.data;
         get_selected_standard();
-      });         
+      });
 
       // Get competencies
       $http.get('/api/v1/competencies/get_competencies_for_artifact_edit/' + $scope.portfolio.PortfoliosPTypeId + '/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {

@@ -6,7 +6,7 @@ if(request()->input('access_token'))
   $api_middleware = [ 'auth' ];
 } else
 {
-  $api_middleware = [ 'web', 'auth' ];  
+  $api_middleware = [ 'web', 'auth' ];
 }
 
 // Auth Requests
@@ -16,7 +16,7 @@ Route::group([ 'middleware' => [ 'web' ] ], function ()
   Route::get('login/{message}', 'Auth@login');
   Route::get('logout', 'Auth@logout');
   Route::get('forget_password', 'Auth@forget_password');
-  Route::get('set_password/{hash}', 'Auth@set_password');  
+  Route::get('set_password/{hash}', 'Auth@set_password');
   Route::post('login_post', 'Auth@login_post');
   Route::post('set_password_post/{hash}', 'Auth@set_password_post');
   Route::post('reset_password_post', 'Auth@reset_password_post');
@@ -35,15 +35,15 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('users/create', 'Users@create');
   Route::post('users/delete/{id}', 'Users@delete');
   Route::post('users/update/{id}', 'Users@update');
-  
+
   // api/v1/ptypes
-  Route::get('ptypes', 'PTypes@get');  
+  Route::get('ptypes', 'PTypes@get');
   Route::get('ptypes/{id}', 'PTypes@id');
-  Route::post('ptypes/delete/{id}', 'PTypes@delete');        
+  Route::post('ptypes/delete/{id}', 'PTypes@delete');
   Route::post('ptypes/create', 'PTypes@create');
   Route::post('ptypes/update/{id}', 'PTypes@update');
   Route::get('ptypes/get_ptype_stats/{ptype_id}', 'PTypes@get_ptype_stats');
-  
+
   Route::get('ptypes/get_candidates_for_ptype/{ptypeid}', 'PTypes@get_candidates_for_ptype');
   Route::get('ptypes/get_mentors_for_ptype/{ptypeid}', 'PTypes@get_mentors_for_ptype');
   Route::get('ptypes/get_reviewers_for_ptype/{ptypeid}', 'PTypes@get_reviewers_for_ptype');
@@ -67,10 +67,10 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');
   Route::get('artifacts/{id}', 'Artifacts@id');
   Route::get('artifacts/get_artifacts_for_standard/{portfolioid}/{standardid}', 'Artifacts@get_artifacts_for_standard');
-  Route::post('artifacts/add_media', 'Artifacts@add_media');  
-  Route::post('artifacts/create', 'Artifacts@create'); 
-  Route::post('artifacts/update/{id}', 'Artifacts@update');  
-  Route::post('artifacts/delete/{id}', 'Artifacts@delete');  
+  Route::post('artifacts/add_media', 'Artifacts@add_media');
+  Route::post('artifacts/create', 'Artifacts@create');
+  Route::post('artifacts/update/{id}', 'Artifacts@update');
+  Route::post('artifacts/delete/{id}', 'Artifacts@delete');
   Route::post('artifacts/check_for_portfolio_start/{ptypeid}', 'Artifacts@check_for_portfolio_start');
 
   // api/v1/qtypes
@@ -85,14 +85,14 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('qanswers/update/{id}', 'QAnswers@update');
   Route::post('qanswers/create', 'QAnswers@create');
   Route::post('qanswers/delete/{id}', 'QAnswers@delete');
-  
+
   // api/v1/standards
   Route::get('standards', 'Standards@get');
   // Get standards for ptype
   Route::get('standards/get_standards/{ptypeid}', 'Standards@get_standards');
   Route::get('standards/{id}', 'Standards@id');
-  Route::post('standards/update/{id}', 'Standards@update');  
-  Route::post('standards/create', 'Standards@create'); 
+  Route::post('standards/update/{id}', 'Standards@update');
+  Route::post('standards/create', 'Standards@create');
   Route::post('standards/delete/{id}', 'Standards@delete');
   Route::get('standards/standards-with-competencies/{id}', 'Standards@get_standards_with_competencies');
   Route::post('standards/update_order', 'Standards@update_order');
@@ -100,28 +100,28 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   // api/v1/competencies
   Route::get('competencies', 'Competencies@get');
   Route::get('competencies/get_competencies_for_artifact_edit/{ptype_id}/{portfolio_id}', 'Competencies@get_competencies_for_artifact_edit');
-  Route::post('competencies/update/{id}', 'Competencies@update');   
+  Route::post('competencies/update/{id}', 'Competencies@update');
   Route::post('competencies/create', 'Competencies@create');
-  Route::post('competencies/delete/{id}', 'Competencies@delete'); 
+  Route::post('competencies/delete/{id}', 'Competencies@delete');
   Route::post('competencies/update_order', 'Competencies@update_order');
 
   // api/v1/artifactscompetlu
   Route::get('artifactscompetlu', 'ArtifactsCompetLu@get');
-  
+
   // api/v1/artifactmedialu
-  Route::get('artifactmedialu', 'ArtifactMediaLu@get');    
+  Route::get('artifactmedialu', 'ArtifactMediaLu@get');
   Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');
 
   // Remove media from an artifact but don't delete the file.
   Route::post('artifactmedialu/remove/{id}', 'ArtifactMediaLu@remove');
   Route::post('artifactmedialu/save_files', 'ArtifactMediaLu@save_files');
-  
+
   // api/v1/media
   Route::get('media', 'Media@get');
-  Route::get('media/file/{id}/{name}', 'Media@file');  
+  Route::get('media/file/{id}/{name}', 'Media@file');
   Route::post('media/upload_file/{type}', 'Media@upload_file');
-  Route::post('media/save_video', 'Media@save_video');
-  
+  Route::post('media/save_embed', 'Media@save_embed');
+
   // api/v1/messages
   Route::get('messages/get_my_recipients', 'Messages@get_my_recipients');
   Route::post('messages/send', 'Messages@send');
@@ -145,10 +145,10 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
 {
   // Default
   Route::get('/', 'AppController@template');
-  
+
   // dashboard
   Route::get('/dashboard', 'AppController@template');
-  
+
   // portfolios
   Route::get('/portfolios', 'AppController@template');
   Route::get('/portfolios/overview/{id}', 'AppController@template');
@@ -161,19 +161,19 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/portfolios/artifact/{id}/{section}/{artifactid}', 'AppController@template');
   Route::get('/portfolios/artifact-edit/{id}/{section}', 'AppController@template');
   Route::get('/portfolios/artifact/add', 'AppController@template');
-  
+
   // portfolio-types
   Route::get('/portfolio-types/portfolio-manager', 'AppController@template');
   Route::get('/portfolio-types/portfolio-add-edit', 'AppController@template');
-  Route::get('/portfolio-types/portfolio-add-edit/{id}', 'AppController@template');  
+  Route::get('/portfolio-types/portfolio-add-edit/{id}', 'AppController@template');
   Route::get('/portfolio-types/standards-competencies-add-edit/{id}', 'AppController@template');
   Route::get('/portfolio-types/artifact-elements-add-edit/{id}', 'AppController@template');
   Route::get('/portfolio-types/portfolio-view/{id}', 'AppController@template');
-  
+
   // admin
   Route::get('/admin/account-manager', 'AppController@template');
   Route::get('/admin/account-add-edit', 'AppController@template');
-  
+
   // users
   Route::get('/users', 'AppController@template');
 
@@ -181,7 +181,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/users/add', 'AppController@template');
   Route::get('/users/edit/{id}', 'AppController@template');
   Route::get('/users/profile/{id}', 'AppController@template');
-  
+
   // file manager
   Route::get('/files', 'AppController@template');
 

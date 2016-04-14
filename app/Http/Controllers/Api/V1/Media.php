@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers\Api\V1;
 
@@ -15,21 +15,21 @@ use App\Library\Me;
 class Media extends \App\Library\ApiController
 {
 	public $validation_create = [];
-	public $validation_update = [];	
-	public $validation_message = []; 
+	public $validation_update = [];
+	public $validation_message = [];
 
   //
   // Upload file. (example: http://portfolio.nationaldb.dev/api/media/upload_file/artifacts)
   //
   public function upload_file(\Illuminate\Http\Request $request, $type)
-  {    
+  {
     // Figure out which directory this is to be stored in.
     switch($type)
     {
       case 'artifacts':
         $dir = 'artifacts';
       break;
-      
+
       case 'users':
         $dir = 'users';
       break;
@@ -38,36 +38,36 @@ class Media extends \App\Library\ApiController
         $dir = 'other';
       break;
     }
-    
+
     // Build file name
-    $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());  
-    
+    $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());
+
     // Insert into media table.
     $media_id = $this->model->insert([
       'MediaName' => $request->file('file')->getClientOriginalName(),
       'MediaType' => $request->file('file')->getMimeType(),
       'MediaSize' => $request->file('file')->getSize(),
-      'MediaPath' => ''  
+      'MediaPath' => ''
     ]);
-    
+
     // Build storage path.
     $storage_path = $dir . '/' . Me::get_account_id() . '/' . $media_id . '_' . $name;
-    
+
     // Update media table.
     $this->model->update([ 'MediaPath' => $storage_path ], $media_id);
-    
+
     // Send file to rackspace.
     $cont = file_get_contents($request->file('file')->getRealPath());
-    Storage::put($storage_path, $cont);  
-    
+    Storage::put($storage_path, $cont);
+
     // Put file in cache
-    Cache::put($storage_path, $cont, 10);   
-    
+    Cache::put($storage_path, $cont, 10);
+
     // Return the json object with all this data.
     return $this->api_response([
       'Id' => $media_id,
       'Url' => url('api/v1/media/file/' . $media_id . '/' . basename($storage_path))
-    ]);    
+    ]);
   }
 
   //
@@ -75,12 +75,12 @@ class Media extends \App\Library\ApiController
   //
   public function file($id, $name)
   {
-    // Get the file 
+    // Get the file
     if(! $media = $this->model->get_by_id($id))
     {
       abort(404);
     }
-    
+
     if ( $media['MediaType'] == 'video/vimeo' || $media['MediaType'] == 'video/youtube' )
     {
       $media['MediaTypeShort'] = 'video';
@@ -116,11 +116,11 @@ class Media extends \App\Library\ApiController
       return response()->file($file);
     }
   }
-  
+
   //
   // Save Video
   //
-  public function save_video()
+  public function save_embed()
   {
     // Save to Media table.
     $media_id = $this->model->insert([
@@ -128,7 +128,7 @@ class Media extends \App\Library\ApiController
       'MediaType' => $this->request->input('MediaType'),
       'MediaPath' => $this->request->input('MediaPath')
     ]);
-    
+
     // Save to ArtifactMediaLu table.
     $artifactmedialu_model = App::make('App\Models\ArtifactMediaLu');
     $artifactmedialu_model->insert([

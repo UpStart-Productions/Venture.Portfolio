@@ -12,16 +12,16 @@ class Media extends \App\Library\Model
   public function add_meta_data(&$data)
   {
     $data['MediaUrl'] = url('/api/v1/media/file/' . $data['MediaId'] . '/' . basename($data['MediaPath']));
-    
+
     // Add a type
     if(isset($data['MediaType']))
     {
       switch($data['MediaType'])
       {
         case 'image/png':
-        case 'image/gif':        
+        case 'image/gif':
         case 'image/jpg':
-        case 'image/jpeg':                
+        case 'image/jpeg':
           $data['MediaTypeShort'] = 'image';
         break;
 
@@ -29,8 +29,16 @@ class Media extends \App\Library\Model
         case 'video/vimeo':
           $data['MediaTypeShort'] = 'video';
         break;
-        
-        case 'application/pdf':                
+
+        case 'embed/googledrive':
+          $data['MediaTypeShort'] = 'google';
+        break;
+
+        case 'embed/dropbox':
+          $data['MediaTypeShort'] = 'dropbox';
+        break;
+
+        case 'application/pdf':
           $data['MediaTypeShort'] = 'pdf';
         break;
 
@@ -52,7 +60,7 @@ class Media extends \App\Library\Model
       }
     }
   }
-  
+
   //
   // Delete by id.
   //
