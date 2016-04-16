@@ -21,7 +21,7 @@ helpers.format_video_embed = function( video_url )
     media_name = 'Vimeo video';
     media_type = 'video/vimeo';
   } else if ( pat_yt.test( video_url ) ) {
-    var repl = 'http://www.youtube.com/embed/$1';
+    var repl = 'https://www.youtube.com/embed/$1';
     embed_url = video_url.replace(pat_yt, repl);
     media_name = 'YouTube video';
     media_type = 'video/youtube';

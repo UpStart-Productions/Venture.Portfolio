@@ -25,8 +25,6 @@ app.filter('getYouTubeVideoId', function() {
 
   var regExp = /.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=)([^#\&\?]*).*/;
   var match = yt_url.match( regExp );
-    console.log(match);
-
   return ( match && match[1].length == 11) ? match[1] : false;
  }
 });
