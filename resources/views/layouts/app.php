@@ -73,7 +73,7 @@
     <!-- Plugins -->
       <!-- ng-file-upload -->
       <script src="/app/bower/ng-file-upload-shim/ng-file-upload-shim.min.js"></script>
-      <script src="/app/bower/ng-file-upload/ng-file-upload.min.js"></script>
+      <script src="/app/bower/ng-file-upload/ng-file-upload.js"></script>
 
       <!-- Plugin for the side menu : may be optional (http://mm.onokumus.com/) -->
       <!--<script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>-->

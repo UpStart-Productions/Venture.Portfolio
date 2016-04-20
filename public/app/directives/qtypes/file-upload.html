@@ -1,5 +1,35 @@
 <h4 ng-bind="row.QTypesLabel"></h4>
 
 <div class="form-group">
-  <input type="text" class="form-control" placeholder="" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-disabled="disabled" />
+
+  
+  
+  
+  <div ngf-drop ngf-select ng-model="files" class="col-sm-12 m-t file-drop-zone"
+      ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
+      accept="image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx"
+      ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx'">
+  
+    <img src="/app/images/drag-n-drop-icon.png" style="margin-bottom: 24px;" alt="Drag and drop files here to add documentation." />
+  </div>
+  
+  <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>  
+  
+  <br style="clear: both;" />  
+  
+  
+          <div class="btn-group col-sm-12 m-b">
+            <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
+
+            <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
+
+            <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-youtube-play"></i> Embed a Video</a>
+            <!-- We'll do these later
+            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
+            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
+            -->
+          </div>
+  
+  
+  
 </div>

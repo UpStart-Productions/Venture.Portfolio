@@ -80,12 +80,13 @@ class Media extends \App\Library\ApiController
     {
       abort(404);
     }
-
-    if ( $media['MediaType'] == 'video/vimeo' || $media['MediaType'] == 'video/youtube' )
+    
+    if($media['MediaType'] == 'video/vimeo' || $media['MediaType'] == 'video/youtube')
     {
       $media['MediaTypeShort'] = 'video';
       return $this->api_response( $media );
-    } else {
+    } else 
+    {
       // Security check.
       if(basename($media['MediaPath']) != $name)
       {

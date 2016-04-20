@@ -17,8 +17,77 @@ app.directive('qtypes', function() {
     templateUrl: '/app/directives/qtypes/index.html',
     
     // Constroller for the directive.
-    controller: function ($scope, $http, toaster) {
+    controller: function ($scope, $http, $interval, toaster, Upload) {
+      $scope.files = []
       $scope.answers = {}
+      $scope.uploading_files = []
+      
+      // Watch for file drag and drop
+      $scope.$watch('files', function () {
+        console.log($scope.files);
+        console.log('asdf');
+        $scope.uploadFiles($scope.files);
+      });
+      
+/*
+      $interval(function () {
+        console.log($scope.files);
+      }, 100);
+*/
+      
+      
+      // For multiple files:
+      $scope.uploadFiles = function (files)
+      {
+        // Loop through the files and upload them.
+        if(files && files.length)
+        {
+          for( var i = 0; i < files.length; i++ )
+          {
+            // Add to the list of files we are uploading in the UI.
+            files[i].progress = 0;
+            $scope.uploading_files.push(files[i]);
+      
+            // Upload file
+            Upload.upload({
+              url: '/api/v1/media/upload_file/other',
+              data: { file: files[i] },
+              index: i
+            }).then(function (qfiles)
+            {
+
+              console.log(qfiles);
+              
+/*
+              // Add send AJAX request to server to store this.
+              $http.post('/api/v1/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.artifactid }).success(function (json) {
+                toaster.pop({ type: 'success', body: 'Document uploaded.', toasterId: 'toaster-activity' });
+                $scope.load_documents();
+                $scope.update_portfolio_status();
+              });
+              $scope.uploading_files.splice(resp.config.index, 1);
+*/
+            }, function (resp)
+            {
+              //console.log(resp);
+            }, function (evt)
+            {
+/*
+              var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
+              $scope.uploading_files[evt.config.index].progress = progressPercentage;
+*/
+      
+              /*
+              if ( evt.loaded == evt.total )
+              {
+                console.log('processing...');
+                $scope.uploading_files[evt.config.index].processing = true;
+              }
+              */
+            });
+          }
+        }
+      }      
       
       // On change. This is where we do all of our
       // answer saving. Blank answers are created already

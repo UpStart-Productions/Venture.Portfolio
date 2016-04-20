@@ -5,7 +5,7 @@
 
 <div class="radio radio-info">
   <ul>
-    <li ng-repeat="row2 in row.Values">
+    <li ng-repeat="row2 in row.Values track by $index">
       <input id="rad-{{row.QTypesId}}-{{$index}}" type="radio" ng-change="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.values[$index]" value="{{ row2 }}" ng-disabled="disabled" />
       <label for="rad-{{row.QTypesId}}-{{$index}}" ng-bind="row2"></label>
     </li>
