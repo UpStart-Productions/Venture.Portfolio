@@ -39,12 +39,15 @@ app.directive('qtypes', function() {
       // For multiple files:
       $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType)
       {
-        $scope.answers[QTypesId].QAnswersValues = { value: 'Uploading' }
+        if(typeof $scope.answers[QTypesId] != "undefined")
+        {
+          $scope.answers[QTypesId].QAnswersValues.image = { value: 'Uploading' }
+        }
         
         // Is this a delete call?
         if(files == 'delete')
         {
-          $scope.answers[QTypesId].QAnswersValues = { value: { url: '', name: '', id: '' } }
+          $scope.answers[QTypesId].QAnswersValues.image = { url: '', name: '', id: '' }
           $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
           return true;
         }
@@ -65,9 +68,7 @@ app.directive('qtypes', function() {
               index: i
             }).then(function (qfiles)
             {
-
-              console.log(qfiles.data.data);
-              $scope.answers[QTypesId].QAnswersValues = { value: { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id } }
+              $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
               
               // Store file.
               $scope.qtype_change(QTypesId, QAnswersId, QTypesType);

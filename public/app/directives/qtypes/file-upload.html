@@ -21,7 +21,7 @@
   
   
           <div class="btn-group col-sm-12 m-b" ng-hide="disabled">
-            <a href ng-hide="answers[row.QTypesId].QAnswersValues.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i>Upload File</a>
+            <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i>Upload File</a>
 
 <!--
             <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
@@ -38,16 +38,16 @@
   
 
         <div ng-hide="disabled">
-            <a ng-bind="answers[row.QTypesId].QAnswersValues.value.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.value.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.value.name.length && (answers[row.QTypesId].QAnswersValues.value != 'Uploading'))"></a>
+            <a ng-bind="answers[row.QTypesId].QAnswersValues.image.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"></a>
             
-            <a href="" style="color: red;" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-show="(answers[row.QTypesId].QAnswersValues.value.name.length && (answers[row.QTypesId].QAnswersValues.value != 'Uploading'))">(X)</a>
+            <a href="" style="color: red;" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">(X)</a>
             
-            <p ng-show="answers[row.QTypesId].QAnswersValues.value == 'Uploading'">Uploading....</p>             
+            <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'">Uploading....</p>             
         </div> 
 
 
         <div ng-show="disabled">
-          <a ng-bind="answers[row.QTypesId].QAnswersValues.value.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.value.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.value.name.length && (answers[row.QTypesId].QAnswersValues.value != 'Uploading'))"></a>
+          <a ng-bind="answers[row.QTypesId].QAnswersValues.image.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"></a>
         </div>           
           
 
