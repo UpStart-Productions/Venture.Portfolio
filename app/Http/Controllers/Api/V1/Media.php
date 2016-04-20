@@ -66,6 +66,7 @@ class Media extends \App\Library\ApiController
     // Return the json object with all this data.
     return $this->api_response([
       'Id' => $media_id,
+      'Name' => basename($storage_path),
       'Url' => url('api/v1/media/file/' . $media_id . '/' . basename($storage_path))
     ]);
   }

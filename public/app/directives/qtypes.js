@@ -37,8 +37,18 @@ app.directive('qtypes', function() {
       
       
       // For multiple files:
-      $scope.uploadFiles = function (files)
+      $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType)
       {
+        $scope.answers[QTypesId].QAnswersValues = { value: 'Uploading' }
+        
+        // Is this a delete call?
+        if(files == 'delete')
+        {
+          $scope.answers[QTypesId].QAnswersValues = { value: { url: '', name: '', id: '' } }
+          $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
+          return true;
+        }
+        
         // Loop through the files and upload them.
         if(files && files.length)
         {
@@ -56,7 +66,11 @@ app.directive('qtypes', function() {
             }).then(function (qfiles)
             {
 
-              console.log(qfiles);
+              console.log(qfiles.data.data);
+              $scope.answers[QTypesId].QAnswersValues = { value: { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id } }
+              
+              // Store file.
+              $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
               
 /*
               // Add send AJAX request to server to store this.
