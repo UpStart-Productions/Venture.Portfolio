@@ -2,40 +2,41 @@
 // Directive for displaying qtypes throughout the app.
 //
 app.directive('qtypes', function() {
-  
+
   return {
     restrict: 'EA',
-    
-    scope: { 
+
+    scope: {
       type: '@',
       ptype: '@',
       disabled: '=',
       artifactid: '@',
       userid: '='
     },
-    
+
     templateUrl: '/app/directives/qtypes/index.html',
-    
+
     // Constroller for the directive.
     controller: function ($scope, $http, $interval, toaster, Upload) {
       $scope.files = []
       $scope.answers = {}
       $scope.uploading_files = []
-      
+
       // Watch for file drag and drop
       $scope.$watch('files', function () {
+        /*
         console.log($scope.files);
         console.log('asdf');
+        */
         $scope.uploadFiles($scope.files);
       });
-      
-/*
+
+      /*
       $interval(function () {
         console.log($scope.files);
       }, 100);
-*/
-      
-      
+      */
+
       // For multiple files:
       $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType)
       {
@@ -43,7 +44,7 @@ app.directive('qtypes', function() {
         {
           $scope.answers[QTypesId].QAnswersValues.image = { value: 'Uploading' }
         }
-        
+
         // Is this a delete call?
         if(files == 'delete')
         {
@@ -51,7 +52,7 @@ app.directive('qtypes', function() {
           $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
           return true;
         }
-        
+
         // Loop through the files and upload them.
         if(files && files.length)
         {
@@ -60,7 +61,7 @@ app.directive('qtypes', function() {
             // Add to the list of files we are uploading in the UI.
             files[i].progress = 0;
             $scope.uploading_files.push(files[i]);
-      
+
             // Upload file
             Upload.upload({
               url: '/api/v1/media/upload_file/other',
@@ -69,10 +70,10 @@ app.directive('qtypes', function() {
             }).then(function (qfiles)
             {
               $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
-              
+
               // Store file.
               $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
-              
+
 /*
               // Add send AJAX request to server to store this.
               $http.post('/api/v1/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.artifactid }).success(function (json) {
@@ -91,7 +92,7 @@ app.directive('qtypes', function() {
               var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
               $scope.uploading_files[evt.config.index].progress = progressPercentage;
 */
-      
+
               /*
               if ( evt.loaded == evt.total )
               {
@@ -102,8 +103,8 @@ app.directive('qtypes', function() {
             });
           }
         }
-      }      
-      
+      }
+
       // On change. This is where we do all of our
       // answer saving. Blank answers are created already
       // by the answers_check method below.
@@ -123,13 +124,13 @@ app.directive('qtypes', function() {
           QAnswersValues: $scope.answers[QTypesId].QAnswersValues,
           account_id: site.account_id
         }
-        
+
         // Send update to server.
         $http.post('/api/v1/qanswers/update/' + QAnswersId, post).success(function (json) {
           toaster.pop({ type: 'success', body: $scope.type + ' saved.', toasterId: 'toaster-activity' });
-        });        
+        });
       }
-      
+
       // Check answers to see if we need to create them
       $scope.answers_check = function (QTypesId)
       {
@@ -144,12 +145,12 @@ app.directive('qtypes', function() {
               QAnswersValues: $scope.answers[QTypesId],
               QAnswersArtifactsId: 0
             }
-            
+
             if($scope.type == 'Artifacts')
-            {              
+            {
               post.QAnswersArtifactsId = $scope.artifactid;
             }
-            
+
             $http.post('/api/v1/qanswers/create', post).success(function (json) {
               $scope.answers_check(QTypesId);
             });
@@ -162,43 +163,43 @@ app.directive('qtypes', function() {
 
       // Load the questions
       $scope.load_questions = function ()
-      {        
-        $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json) 
+      {
+        $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json)
         {
-          $scope.questions = json.data; 
-          
+          $scope.questions = json.data;
+
           for(var i = 0; i < json.data.length; i++)
           {
             var value = '';
-            var values = [];            
-            
+            var values = [];
+
             if(typeof json.data[i].Values == 'object')
-            {          
+            {
               for(var k = 0; k < json.data[i].Values.length; k++)
               {
                 values[k] = 'No';
               }
-            
+
               if(values.length)
               {
                 value = json.data[i].Values[0];
               }
-            } 
-           
+            }
+
             $scope.answers_check(json.data[i].QTypesId);
             $scope.answers[json.data[i].QTypesId] = { other: '',  value: value, values: values }
-          }                 
+          }
         });
-      } 
+      }
 
       // Data to load on start.
       $scope.$watch('artifactid', function(value) {
         if(value.length)
-        { 
+        {
           $scope.load_questions();
         }
       });
     }
-  };  
-  
+  };
+
 });
