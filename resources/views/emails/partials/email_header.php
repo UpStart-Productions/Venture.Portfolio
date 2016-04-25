@@ -3,7 +3,7 @@
     <title>New message</title>
   </head>
   <body style="background-color: #f3f3f4;">
-    <div style="text-align: center; padding: 12px 0 12px 0;"><a href=""><img src="portfolio.nationaldb.org/app/images/logo.png" alt="Logo" /></a></div>
+    <div style="text-align: center; padding: 12px 0 12px 0;"><a href=""><img src="portfolio.nationaldb.org/app/images/logo_horiz.png" alt="Logo" /></a></div>
     <div style="
                 background-color: #fff;
                 width: 600px;
