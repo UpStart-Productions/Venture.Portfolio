@@ -36,7 +36,11 @@ class HelpersPortfolio
       return $artifact_complete;
     } else {
       $media_complete = false;
-      $additional_information_complete = false;
+
+      // We decided to remove Additional Information from the
+      // completion algorithm. So, we're setting this variable to true.
+      $additional_information_complete = true;
+      
       $questions_complete = false;
 
       // Do we have at least 1 document?
