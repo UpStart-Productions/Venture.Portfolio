@@ -2,13 +2,17 @@
 // Portfolio Overview
 // Handles: views/portfolios/overview.html
 //
-app.controller('PortfolioOverviewCtrl', function ($scope, $http, $routeParams)
+app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $routeParams, $timeout)
 {
   $scope.active_tab = {
     messages: true
   }
   $scope.portfolio_user_id = null;
   $scope.user_can_submit_for_review = false;
+
+  $timeout(function() {
+    $rootScope.$emit('load_messages');
+  }, 1000);
 
   // Get portfolio data: standards, competencies, completion, etc.
   $scope.get_portfolio_data = function ()

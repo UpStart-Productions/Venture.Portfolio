@@ -15,9 +15,15 @@
   </div>
   <div id="panel-messages" ng-show="select_recipients == false">
     <div class="row">
-      <textarea name="messagebox" ng-model="messagebox" class="form-control col-sm-12" placeholder="Write your message"></textarea>
-      <button ng-click="send_message()" class="btn btn-primary pull-right btn-xs m-t-xs">
-        <i class="fa fa-send"></i> Send</button>
+      <textarea name="messagebox" ng-model="messagebox" rows="5" class="form-control col-sm-12" placeholder="Write your message"></textarea>
+      <div class="col-sm-10 m-t-xs">
+        <span ng-if="has_recipients == false" class="text-danger"><i class="fa fa-warning"></i> Please select a recipient.</span>
+        <span ng-if="has_message == false" class="text-danger"><i class="fa fa-warning"></i> Please enter a message.</span>
+      </div>
+      <div class="col-sm-2">
+        <button ng-click="send_message()" class="btn btn-primary pull-right btn-xs m-t-xs">
+          <i class="fa fa-send"></i> Send</button>
+      </div>
     </div>
 
     <!-- Messages go here -->

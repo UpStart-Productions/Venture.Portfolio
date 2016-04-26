@@ -73,6 +73,9 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
   //
   $scope.send_message = function()
   {
+    $scope.has_recipients = true;
+    $scope.has_message = true;
+
     var recipient_array = [];
     angular.forEach($scope.selected_recips, function(r) {
       recipient_array.push(r.UsersName);
@@ -89,18 +92,25 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
       MessagesToString: recipient_string
     };
 
-    // Send message to server
-    $http.post('/api/v1/messages/send?account_id=' + site.account_id, fields).success(function (json) {
-      $scope.get_messages();
-      $scope.messagebox = '';
-      $scope.selected_recips = [];
+    if ( recipient_array.length == 0 )
+    {
+      $scope.has_recipients = false;
+    } else if ( typeof $scope.messagebox == 'undefined' ) {
+      $scope.has_message = false;
+    } else {
+      // Send message to server
+      $http.post('/api/v1/messages/send?account_id=' + site.account_id, fields).success(function (json) {
+        $scope.get_messages();
+        $scope.messagebox = '';
+        $scope.selected_recips = [];
 
-      // Clear checkboxes
-      angular.forEach($scope.recips, function (recip) {
-        recip.selected = false;
+        // Clear checkboxes
+        angular.forEach($scope.recips, function (recip) {
+          recip.selected = false;
+        });
+        toaster.pop({ type: 'success', body: 'Your message has been sent.', toasterId: 'toaster-activity' });
       });
-      toaster.pop({ type: 'success', body: 'Your message has been sent.', toasterId: 'toaster-activity' });
-    });
+    }
   }
 
   //

@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers\Api\V1;
 
@@ -9,9 +9,9 @@ use Hash;
 use Validator;
 use App\Library\Me;
 use App\Helpers\Helpers;
-	
+
 class Portfolios extends \App\Library\ApiController
-{	
+{
   public $validation_create = [];
   public $validation_update = [];
   public $validation_message = [];
@@ -232,7 +232,7 @@ class Portfolios extends \App\Library\ApiController
         // Send notification to candidate
       } elseif ( $this->request->input('PortfolioUserLuUserType') == 'reviewer' ) {
         $notification_type = 'assign-reviewer';
-        $message = 'You have been assigned as a <b>Reviewer to ' . $portfolio['UsersFirstName'] . '</b> ' . $portfolio['UsersLastName'] . ' and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+        $message = 'You have been assigned as a <b>Reviewer to ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '</b> and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
       }
 
       // Notification to mentor/reviewer

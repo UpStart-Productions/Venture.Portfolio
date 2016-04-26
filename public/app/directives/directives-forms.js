@@ -25,17 +25,17 @@ angular
     };
   })
 
-// Remove DOM element on click
-.directive("removeMe", function($rootScope) {
-  return {
-    link:function(scope, element, attrs)
-    {
-      element.bind("click",function() {
-        element.remove();
-      });
+  // Remove DOM element on click
+  .directive("removeMe", function($rootScope) {
+    return {
+      link:function(scope, element, attrs)
+      {
+        element.bind("click",function() {
+          element.remove();
+        });
+      }
     }
-  }
-})
+  })
 
   //
   // Bind keys to form elements.
