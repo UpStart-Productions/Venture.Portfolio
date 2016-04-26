@@ -10,7 +10,6 @@
       ng-repeat="row2 in row.Values track by $index"
       ng-show="disabled == false || (disabled == true && answers[row.QTypesId].QAnswersValues.values[$index] == 'Yes')"
     >
-    <p>{{ disabled }} - {{ answers[row.QTypesId].QAnswersValues.values[$index] }}</p>
       <input id="chk-{{row.QTypesId}}-{{$index}}" type="checkbox" ng-change="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.values[$index]" ng-true-value="'Yes'" ng-false-value="'No'" ng-disabled="disabled" />
       <label for="chk-{{row.QTypesId}}-{{$index}}" ng-bind="row2"></label>
     </li>
