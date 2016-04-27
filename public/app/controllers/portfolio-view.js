@@ -17,6 +17,16 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   $scope.has_reviewers = false;
   $scope.has_mentors = false;
 
+  // Set up search filters
+  $scope.searchcandidates = function( item )
+  {
+    console.log($scope.query_candidates);
+    if (!$scope.querycandidates || (item.UsersFirstName.toLowerCase().indexOf($scope.querycandidates) != -1) || (item.UsersLastName.toLowerCase().indexOf($scope.querycandidates.toLowerCase()) != -1) ){
+      return true;
+    }
+    return false;
+  }
+
   $scope.get_candidates = function()
   {
     $http.get( '/api/v1/ptypes/get_candidates_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
