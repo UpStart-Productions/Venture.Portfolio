@@ -20,8 +20,21 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   // Set up search filters
   $scope.searchcandidates = function( item )
   {
-    console.log($scope.query_candidates);
     if (!$scope.querycandidates || (item.UsersFirstName.toLowerCase().indexOf($scope.querycandidates) != -1) || (item.UsersLastName.toLowerCase().indexOf($scope.querycandidates.toLowerCase()) != -1) ){
+      return true;
+    }
+    return false;
+  }
+  $scope.searchreviewers = function( item )
+  {
+    if (!$scope.queryreviewers || (item.UsersFirstName.toLowerCase().indexOf($scope.queryreviewers) != -1) || (item.UsersLastName.toLowerCase().indexOf($scope.queryreviewers.toLowerCase()) != -1) ){
+      return true;
+    }
+    return false;
+  }
+  $scope.searchmentors = function( item )
+  {
+    if (!$scope.querymentors || (item.UsersFirstName.toLowerCase().indexOf($scope.querymentors) != -1) || (item.UsersLastName.toLowerCase().indexOf($scope.querymentors.toLowerCase()) != -1) ){
       return true;
     }
     return false;

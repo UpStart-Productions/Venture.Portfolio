@@ -2,10 +2,14 @@
 <div class="col-sm-12 row" ng-controller="PortfolioTypeViewUsersCtrl">
   <div class="ibox">
     <div class="ibox-title">
-      <h5 class="col-sm-9">Mentors</h5>
-      <div class="col-sm-3">
+      <div class="col-sm-6">
+        <input type="text" ng-model="querymentors" class="form-control" placeholder="Search mentors" />
+      </div>
+      <div class="col-sm-4"></div>
+      <div class="col-sm-2">
         <button ng-controller="ModalUserSelectCtrl" ng-click="open('mentors', ptype_id, 'Select mentors for this portfolio', 1)" class="btn btn-xs btn-primary">Select Mentors</button>
       </div>
+      <div class="clearfix"></div>
     </div>
     <div class="ibox-content">
       <div class="table-responsive m-t">
@@ -16,7 +20,7 @@
 
         <table class="table table-striped table-hover">
           <tbody>
-            <tr ng-repeat="row in mentors">
+            <tr ng-repeat="row in mentors | filter: searchmentors">
               <td class="col-sm-1 feed-element">
                 <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
               </td>

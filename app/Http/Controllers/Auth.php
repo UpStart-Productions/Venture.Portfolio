@@ -80,7 +80,7 @@ class Auth extends Controller
       return [ 'status' => 0 ];
     }
   }
-  
+
   //
   // Create a password.
   //
@@ -89,15 +89,15 @@ class Auth extends Controller
     // Get the user from the hash.
     if(! $users = DB::select('SELECT * FROM Users WHERE md5(UsersPassword) = :hash', [ 'hash' => $hash ]))
     {
-      abort(404);
+      return redirect('forget_password/expired');
     }
-    
+
     // Set user.
     $user = $users[0];
-    
+
     return view('layouts.auth', [])->nest('body', 'auth.set-password', [ 'user' => $user, 'hash' => $hash ]);
   }
-  
+
   //
   // Post back to reset password.
   //
@@ -108,21 +108,21 @@ class Auth extends Controller
     {
       abort(404);
     }
-    
+
     // Set user.
     $user = $users[0];
-    
+
     // Validate
     $validation = Validator::make($request->all(), [
       'UsersPassword' => 'required|min:6'
     ]);
-    
+
     // Did we fail?
     if($validation->fails())
     {
       $errors = [];
       $messages = $validation->messages();
-      
+
       foreach($request->all() AS $key => $row)
       {
       	if($messages->has($key))
@@ -130,18 +130,18 @@ class Auth extends Controller
       		$errors[$key] = $messages->first($key);
       	}
       }
-      
+
       return [ 'status' => 0, 'errors' => $errors ];
-    } 
-    
+    }
+
     // Set the new password.
     DB::table('Users')->where('UsersId', $user->UsersId)->update([
       'UsersPassword' => Hash::make($request->input('UsersPassword'))
-    ]);  
-    
+    ]);
+
     // Logout for good measure.
-    AuthClass::logout(); 
-    
+    AuthClass::logout();
+
     // Return happy.
     return [ 'status' => 1 ];
   }

@@ -149,7 +149,48 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
 });
 
 //
-// ModalUserSelectCtrl - Controller for displaying user search/select modal.
+// ModalCandidateAssignCtrl - Controller for displaying combined mentor/reviewer select for assignment modal.
+//
+app.controller('ModalCandidateAssignCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( user_id, ptype_id ) {
+    // Get mentors and reviewers for this portfolio type.
+    $http.get( '/api/v1/ptypes/get_candidates_for_ptype/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
+      $scope.users = json.data;
+
+      // Exclude candidates who are already assigned to this user_type and user_id
+      for ( var i = $scope.users.length - 1; i >= 0; i-- )
+      {
+        var assigned = $scope.users[i].Assigned_users;
+        var user = $scope.users[i];
+
+        angular.forEach(assigned, function(a) {
+        });
+      };
+
+      $scope.item_obj = {
+        user_id: user_id,
+        users: $scope.users
+      }
+
+      var modalInstance = $uibModal.open({
+        animation: true,
+        templateUrl: '/app/views/common/modals/modal-candidate-assign.html',
+        controller: 'ModalInstanceCtrl',
+        size: 'lg',
+        resolve: {
+          item_obj: function () {
+            return $scope.item_obj;
+          }
+        }
+      });
+    });
+  };
+});
+
+
+//
+// ModalUserAssignCtrl - Controller for displaying mentor/reviewer select for assignment modal.
 //
 app.controller('ModalUserAssignCtrl', function ( $scope, $uibModal, $http )
 {

@@ -7,6 +7,14 @@
             </div>
               <form class="m-t" ng-submit="reset_submit()">
                   <h1>Forgot your password?</h1>
+
+                  <?php if ( Request::is('forget_password/expired') ) : ?>
+                    <div class="alert alert-danger">
+                      <p><strong>Oops!</strong> It looks like the reset password link you
+                      followed is expired.</p>
+                    </div>
+                  <?php endif; ?>
+
                   <p>Enter your email address below and we'll send you a link to reset your password.</p>
 
                   <div ng-show="error_msg" class="alert alert-danger">

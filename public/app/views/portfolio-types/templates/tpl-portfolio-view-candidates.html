@@ -72,8 +72,9 @@
                   </div>
                 </div>
               </td>
-              <td class="col-sm-1">
+              <td class="col-sm-1" style="padding: 8px 0 0 0;">
                 <div class="btn-group">
+                  <a href ng-controller="ModalCandidateAssignCtrl" ng-click="open(row.UsersId, ptype_id)" class="btn btn-default btn-xs" title="Assign mentors and reviewers"><i class="fa fa-user-plus"></i></a>
                   <a href="#" ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'candidate', row.PortfoliosId, $index)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
                 </div>
               </td>
