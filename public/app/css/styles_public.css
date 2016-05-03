@@ -3,3 +3,9 @@ body.image-bg {
   background-repeat: no-repeat;
   background-size: cover;
 }
+body.image-bg-404 {
+  background-image: url(../images/bg-404-sign.png) !important;
+  background-repeat: no-repeat;
+  background-position: -500px 0px;
+  background-size: cover;
+}

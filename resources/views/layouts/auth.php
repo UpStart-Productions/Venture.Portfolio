@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="/">
-  
-  <title>porfolio.nationaldb.org | Login</title>
-  
+
+  <title>Venture : Welcome</title>
+
   <link href="/app/css/bootstrap.min.css" rel="stylesheet">
   <link href="/app/font-awesome/css/font-awesome.css" rel="stylesheet">
-  
+
   <link href="/app/css/animate.css" rel="stylesheet">
   <link href="/app/css/style.css" rel="stylesheet">
   <link href="/app/css/styles_public.css" rel="stylesheet">
@@ -21,7 +21,7 @@
 </head>
 
 <body class="gray-bg image-bg">
-  
+
   <?=$body?>
 
 </body>
