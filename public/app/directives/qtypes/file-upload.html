@@ -1,25 +1,21 @@
 <h4 ng-bind="row.QTypesLabel"></h4>
-
 <div class="form-group">
 
-  
-  
-  
 <!--
   <div ngf-drop ngf-select ng-model="files" class="col-sm-12 m-t file-drop-zone"
       ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
       accept="image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx"
       ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx'">
-  
+
     <img src="/app/images/drag-n-drop-icon.png" style="margin-bottom: 24px;" alt="Drag and drop files here to add documentation." />
   </div>
-  
-  <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>  
-  
-  <br style="clear: both;" />  
+
+  <div ngf-no-file-drop>File Drag/Drop is not supported for this browser</div>
+
+  <br style="clear: both;" />
 -->
-  
-  
+
+
           <div class="btn-group col-sm-12 m-b" ng-hide="disabled">
             <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i>Upload File</a>
 
@@ -32,27 +28,22 @@
             <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
             <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-google"></i> Google</a>
             -->
-            
-            
+
+
           </div>
-  
+
 
         <div ng-hide="disabled">
             <a ng-bind="answers[row.QTypesId].QAnswersValues.image.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"></a>
-            
+
             <a href="" style="color: red;" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">(X)</a>
-            
-            <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'">Uploading....</p>             
-        </div> 
+
+            <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'">Uploading....</p>
+        </div>
 
 
         <div ng-show="disabled">
           <a ng-bind="answers[row.QTypesId].QAnswersValues.image.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"></a>
-        </div>           
-          
-
-    
         </div>
-
-
- 
+</div>
+<div class="clearfix"></div> 
