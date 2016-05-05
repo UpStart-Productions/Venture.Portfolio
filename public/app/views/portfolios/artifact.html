@@ -104,20 +104,24 @@
   </div>
 </div>
 
+
+
 <!-- Scoring Stuff -->
 <div ng-if="user_can_score">
   <ng-include src="plugin_path"></ng-include>
   <!-- Scoring Button -->
   <div id="button-scoring">
-    <a href="#" class="btn btn-rounded btn-primary" ng-click="open_scoring_box = !open_scoring_box"><i class="fa fa-check"></i> Score this artifact</a>
+    <a href="#" class="btn btn-rounded btn-primary" ng-click="scoring_toggle()"><i class="fa fa-check"></i> Score this artifact</a>
   </div>
 </div>
+
+<div ng-include="'/app/views/scoring/' + scoring_plugin + '/template.html'"></div>
 <!-- End Scoring Stuff -->
 
 <!-- Commenting Stuff -->
 <div ng-if="user_can_comment">
   <div id="box-comment" class="fadeInRight animated" ng-show="open_comment_box">
-    <div ng-if="artifact.ArtifactsId" ng-include="'app/views/common/templates/tpl-messages.html'" onload="artifactid = artifact.ArtifactsId"></div>
+    <div ng-if="artifact.ArtifactsId" ng-include="'/app/views/common/templates/tpl-messages.html'" onload="artifactid = artifact.ArtifactsId"></div>
   </div>
   <!-- Commenting Button -->
   <div id="button-comment">
