@@ -28,6 +28,18 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     });
   });  
   
+  // Toggle scoring
+  $scope.scoring_toggle = function ()
+  {
+    if($scope.open_scoring_box == false)
+    {
+      $scope.open_scoring_box = true;
+    } else
+    {
+      $scope.open_scoring_box = false;      
+    }
+  }
+  
   // Get standards
   $scope.get_standards = function( ptypeid )
   {

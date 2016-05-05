@@ -55,7 +55,8 @@
       ?>
       var site = {
         account_id: <?=App\Library\Me::get_account_id()?>,
-        user_id: <?=App\Library\Me::get_id()?>
+        user_id: <?=App\Library\Me::get_id()?>,
+        scoring_plugin: '<?=App\Library\Me::get_account('AccountsScoringPlugins')?>'        
       }
     </script>
 
