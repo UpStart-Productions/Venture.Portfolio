@@ -41,7 +41,10 @@
       <!-- Standard Repeater -->
       <div class="ibox float-e-margins" ng-show="portfolio_data.data.length > 0" ng-repeat="row in portfolio_data.data">
         <div class="ibox-title">
-          <h3 class="col-sm-10"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
+          <div class="col-sm-10">
+            <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
+            <p class="m-t-xs">({{ row.Competencies.length }} competencies)</p>
+          </div>
           <div ibox-tools></div>
         </div>
         <div class="ibox-content" style="display: none;">

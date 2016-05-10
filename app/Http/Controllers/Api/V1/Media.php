@@ -18,6 +18,28 @@ class Media extends \App\Library\ApiController
 	public $validation_update = [];
 	public $validation_message = [];
 
+	//
+  // Construct.
+  //
+  public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->Media_model = App::make('App\Models\Media');
+  }
+
+	//
+	// get
+	//
+	public function get()
+	{
+		$this->Media_model->set_col('MediaAccountId', Me::get_account_id());
+		$this->Media_model->set_col('MediaUserId', Me::get('UsersId'));
+		$media = $this->Media_model->get();
+		return $this->api_response( $media );
+	}
+
   //
   // Upload file. (example: http://portfolio.nationaldb.dev/api/media/upload_file/artifacts)
   //
@@ -44,6 +66,7 @@ class Media extends \App\Library\ApiController
 
     // Insert into media table.
     $media_id = $this->model->insert([
+			'MediaUserId' => Me::get('UsersId'),
       'MediaName' => $request->file('file')->getClientOriginalName(),
       'MediaType' => $request->file('file')->getMimeType(),
       'MediaSize' => $request->file('file')->getSize(),
@@ -81,12 +104,12 @@ class Media extends \App\Library\ApiController
     {
       abort(404);
     }
-    
+
     if($media['MediaType'] == 'video/vimeo' || $media['MediaType'] == 'video/youtube')
     {
       $media['MediaTypeShort'] = 'video';
       return $this->api_response( $media );
-    } else 
+    } else
     {
       // Security check.
       if(basename($media['MediaPath']) != $name)

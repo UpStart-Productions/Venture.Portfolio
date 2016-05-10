@@ -168,6 +168,28 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     });
   }
 
+  // Move document (change the order)
+  $scope.move_document = function (direction, index, row)
+  {
+    // Moving DOWN adds 1 to the index
+    // Moving UP subtracts 1 from the index
+    var new_index;
+    if ( direction == 'up' )
+    {
+      new_index = parseInt( index - 1 );
+    } else {
+      new_index = parseInt( index + 1 );
+    }
+    var el = $scope.artifact_documents[ index ];
+
+    $scope.artifact_documents.splice( index, 1 );
+    $scope.artifact_documents.splice( new_index, 0, row );
+
+    $http.post('/api/v1/artifactmedialu/update_order?account_id=' + site.account_id, { Documents: $scope.artifact_documents }).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Document moved.', toasterId: 'toaster-activity' });
+    });
+  }
+
   // Delete competency
   $scope.delete_competency = function (row, index)
   {
@@ -252,8 +274,9 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.load_documents = function ()
   {
     // Load the artifact media
-    $http.get('/api/v1/artifacts/get_media/' + $routeParams.artifactid + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
+    $http.get('/api/v1/artifacts/get_media/' + $routeParams.artifactid + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;
+      console.log($scope.artifact_documents);
     });
   }
 

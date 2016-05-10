@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers\Api\V1;
 
@@ -9,12 +9,12 @@ use App;
 use Mail;
 use Hash;
 use Validator;
-	
+
 class ArtifactMediaLu extends \App\Library\ApiController
-{	
+{
 	public $validation_create = [];
 	public $validation_update = [];
-	public $validation_message = []; 
+	public $validation_message = [];
 
   //
   // Construct.
@@ -54,6 +54,19 @@ class ArtifactMediaLu extends \App\Library\ApiController
   public function remove( $media_lu_id )
   {
     DB::table('ArtifactMediaLu')->where('ArtifactMediaLuId', $media_lu_id)->delete();
+  }
+
+	//
+  // move - change the order of the media file.
+  //
+  public function update_order()
+  {
+		$documents = $this->request->input('Documents');
+		print_r($documents);
+    foreach ( $documents as $key => $doc )
+    {
+      DB::table('ArtifactMediaLu')->where('ArtifactMediaLuId', $doc['ArtifactMediaLuId'])->update(['ArtifactMediaLuOrder' => $key+1]);
+    }
   }
 }
 

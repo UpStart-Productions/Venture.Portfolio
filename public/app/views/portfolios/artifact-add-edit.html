@@ -78,6 +78,10 @@
           <div ng-repeat="row in artifact_documents">
             <div class="ibox float-e-margins m-t-lg m-b-lg">
               <div class="ibox-content artifact-document">
+                <div class="btn-group pull-left m-t">
+                  <button ng-disabled="$index == 0" ng-click="move_document('up', $index, row)" class="btn btn-success btn-xs" title="Move Up"><i class="fa fa-arrow-up"></i></button>
+                  <button ng-disabled="$index == artifact_documents.length - 1" ng-click="move_document('down', $index, row)" class="btn btn btn-success btn-xs" title="Move Down"><i class="fa fa-arrow-down"></i></button>
+                </div>
                 <button class="btn btn-xs btn-danger pull-right m-t" ng-click="delete_document($index, row)"><i class="fa fa-minus-circle"></i> Remove Documentation</button>
                 <div class="clearfix"></div>
                 <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>

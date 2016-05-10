@@ -58,6 +58,17 @@
               </div>
             </div>
 
+            <div class="form-group" ng-class="{ error: errors.UsersState }">
+              <label class="col-sm-4 control-label">Home State</label>
+              <div class="col-sm-8">
+                <select class="form-control" ng-model="fields.UsersState">
+                  <option>-- Select State --</option>
+                   ng-include="'app/views/common/templates/tpl-portfolio-menu-artifacts.html'"></div>
+
+                </select>
+              </div>
+            </div>
+
             <div class="form-group" ng-class="{ error: errors.UsersEmail }">
               <label class="col-sm-4 control-label">Email Address</label>
               <div class="col-sm-8">

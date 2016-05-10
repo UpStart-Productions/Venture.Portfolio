@@ -111,6 +111,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   // api/v1/artifactmedialu
   Route::get('artifactmedialu', 'ArtifactMediaLu@get');
   Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');
+  Route::post('artifactmedialu/update_order/', 'ArtifactMediaLu@update_order');
 
   // Remove media from an artifact but don't delete the file.
   Route::post('artifactmedialu/remove/{id}', 'ArtifactMediaLu@remove');

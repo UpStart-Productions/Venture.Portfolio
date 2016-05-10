@@ -14,7 +14,7 @@ class Media03 extends Migration
     {
       Schema::table('Media', function($table)
       {
-        $table->mediumText('MediaBody')->after('MediaName');
+        $table->integer('MediaUserId')->index('MediaAccountId');
       });
     }
 
@@ -27,7 +27,7 @@ class Media03 extends Migration
     {
       Schema::table('Media', function($table)
       {
-        $table->dropColumn('MediaBody');
+        $table->dropColumn('MediaUserId');
       });
     }
 }

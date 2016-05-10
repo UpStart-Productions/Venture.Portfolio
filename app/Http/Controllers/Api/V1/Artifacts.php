@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers\Api\V1;
 
@@ -9,12 +9,12 @@ use Mail;
 use Hash;
 use Validator;
 use App\Library\Me;
-	
+
 class Artifacts extends \App\Library\ApiController
-{	
+{
 	public $validation_create = [];
 	public $validation_update = [];
-	public $validation_message = []; 
+	public $validation_message = [];
 
   //
   // Construct.
@@ -95,11 +95,11 @@ class Artifacts extends \App\Library\ApiController
   {
 
     $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $id);
-    $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $id);
+		$this->ArtifactMediaLu_model->set_order('ArtifactMediaLuOrder', 'ASC');
     $media = $this->ArtifactMediaLu_model->get();
     return $this->api_response($media);
   }
-	
+
   //
   // Add media
   //
@@ -112,7 +112,7 @@ class Artifacts extends \App\Library\ApiController
       'ArtifactMediaLuArtifactId' => $request->input('ArtifactsId'),
       'ArtifactMediaLuMediaId' => $request->input('MediaId')
     ]);
-    
+
     // Return happy.
     return $this->api_response([ 'Id' => $id ]);
   }
