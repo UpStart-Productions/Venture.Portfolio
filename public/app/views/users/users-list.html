@@ -43,7 +43,8 @@
                     </td>
                     <td>
                       <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
-                      </a> <small class="muted">{{ row.UsersInstitution }}</small><br />
+                      </a>
+                      <small class="muted">{{ row.UsersInstitution }}</small>                     <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td>
@@ -101,7 +102,10 @@
             <div class="hr-line-dashed"></div>
 
             <div class="col-lg-12 m-t">
-              <p>{{ show_user.UsersInstitution}}</p>
+              <p>
+                {{ show_user.UsersInstitution}}<br />
+                <span ng-if="show_user.UsersState">Home State: {{ show_user.UsersState }}</span>
+              </p>
               <p>
                 <i class="fa fa-envelope"> </i>
                 <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a>
