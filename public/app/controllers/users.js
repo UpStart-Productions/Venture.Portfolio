@@ -10,11 +10,11 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 
   $scope.users = [];
   $scope.show_user = {};
-  
+
   // Show client on click.
   $scope.client_show = function (row)
   {
-    $scope.show_user = row;   
+    $scope.show_user = row;
   }
 
   // Delete a user.
@@ -27,20 +27,20 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 
     $scope.users.splice( index, 1 );
   }
-  
+
   // Get the users to display on page.
   $scope.get_users = function ()
   {
     $http.get('/api/v1/users?account_id=' + site.account_id).success(function (json) {
       $scope.users = json.data;
-      
+
       if($scope.users.length)
       {
         $scope.show_user = $scope.users[0];
       }
     });
   }
-  
+
   // Load data for page.
   $scope.get_users();
 });
@@ -48,7 +48,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
 //
 // Show one user
 //
-app.controller('UserViewCtrl', function ($scope, $http, $routeParams) 
+app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
 {
   $scope.user = { };
 
@@ -59,7 +59,7 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
       $scope.user = json.data;
     });
   }
-  
+
   // Load data for page.
   $scope.get_user();
 });
@@ -67,21 +67,23 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
 //
 // Add/Edit a user.
 //
-app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $location, toaster)
+app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $location, toaster, States)
 {
   $scope.errors = {}
   $scope.ptypes = [];
   $scope.ptypes_selected = {};
   $scope.edit = false;
+  $scope.states = States;
   $scope.page_title = 'Create New User';
   $scope.button_title = 'Create User';
   var toast_message = 'New user added.';
   var api_endpoint = '/api/v1/users/create?account_id=' + site.account_id;
-  
+
   $scope.fields = {
     UsersFirstName: '',
     UsersLastName: '',
     UsersEmail: '',
+    UsersState: '',
     UsersTitle: '',
     UsersInstitution: '',
     UsersAvatarId: '',
@@ -109,13 +111,13 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
       $scope.button_title = 'Edit User';
     });
   }
-  
+
   // Add/update user data on server.
   $scope.submit = function ()
   {
     // Saving.
     $scope.saving = true;
-    
+
     // Clear past error.
     $scope.errors = {}
 
@@ -135,7 +137,7 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
         toaster.pop({ type: 'success', body: toast_message, toasterId: 'toaster-activity' });
         $location.path('/users');
       }
-      
+
     });
   }
 });

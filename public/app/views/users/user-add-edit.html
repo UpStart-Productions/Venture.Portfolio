@@ -62,9 +62,7 @@
               <label class="col-sm-4 control-label">Home State</label>
               <div class="col-sm-8">
                 <select class="form-control" ng-model="fields.UsersState">
-                  <option>-- Select State --</option>
-                   ng-include="'app/views/common/templates/tpl-portfolio-menu-artifacts.html'"></div>
-
+                  <option ng-repeat="(key, state) in states" value="{{ key }}">{{ state }}</option>
                 </select>
               </div>
             </div>

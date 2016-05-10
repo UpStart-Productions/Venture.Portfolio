@@ -56,7 +56,7 @@
       var site = {
         account_id: <?=App\Library\Me::get_account_id()?>,
         user_id: <?=App\Library\Me::get_id()?>,
-        scoring_plugin: '<?=App\Library\Me::get_account('AccountsScoringPlugins')?>'        
+        scoring_plugin: '<?=App\Library\Me::get_account('AccountsScoringPlugins')?>'
       }
     </script>
 
@@ -115,6 +115,9 @@
 
     <!-- Filters -->
       <script src="/app/filters/filters.js"></script>
+
+    <!-- Directives -->
+      <script src="/app/services/services.js"></script>
 
     <!-- Directives -->
       <script src="/app/directives/qtypes.js"></script>
