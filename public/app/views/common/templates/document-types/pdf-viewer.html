@@ -14,6 +14,8 @@
           <button class="btn btn-sm btn-primary fa fa-rotate-right" title="Rotate right" ng-click="pdfviewer.rotateRight()"></button>
           <button class="btn btn-sm btn-primary fa fa-arrow-left" title="Previous page" ng-click="pdfviewer.previousPage()"></button>
           <button class="btn btn-sm btn-primary fa fa-arrow-right" title="Next page" ng-click="pdfviewer.nextPage()"></button>
+          <button class="btn btn-sm btn-primary fa fa-plus" title="Zoom In" ng-click="pdfviewer.zoomIn()"></button>
+          <button class="btn btn-sm btn-primary fa fa-minus" title="Zoom Out" ng-click="pdfviewer.zoomOut()"></button>
           <a ng-href="{{pdfUrl}}" title="Download PDF" target="_blank" class="btn btn-sm btn-info fa fa-cloud-download" ng-click="pdfviewer.nextPage()"></a>
           <input type="number" ng-model="pdfviewer.page" min="1" max="{{pdfviewer.total}}" /> / {{pdfviewer.total}}
         </div>

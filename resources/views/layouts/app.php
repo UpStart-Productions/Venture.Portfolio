@@ -76,12 +76,6 @@
       <script src="/app/bower/ng-file-upload-shim/ng-file-upload-shim.min.js"></script>
       <script src="/app/bower/ng-file-upload/ng-file-upload.js"></script>
 
-      <!-- Plugin for the side menu : may be optional (http://mm.onokumus.com/) -->
-      <!--<script src="/app/plugins/metisMenu/jquery.metisMenu.js"></script>-->
-
-      <!-- Turns a div into a nice, scrollable area (https://github.com/rochal/jQuery-slimScroll) -->
-      <!--<script src="/app/plugins/slimscroll/jquery.slimscroll.min.js"></script>-->
-
       <!-- Angular UI Bootstrap :: https://angular-ui.github.io/bootstrap -->
       <script src="/app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js"></script>
 
@@ -104,9 +98,6 @@
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
-
-      <!-- Angular Inifinite Scroll -->
-      <!--<script src="/app/plugins/ngInfiniteScroll/ng-infinite-scroll.min.js"></script>-->
 
     <!-- App config files -->
       <script src="/app/config/app.js"></script>
