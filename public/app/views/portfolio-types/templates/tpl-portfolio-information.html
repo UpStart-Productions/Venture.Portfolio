@@ -33,11 +33,10 @@
             <div class="col-sm-10">
 
               <!-- SCORING PLUGIN select -->
-              <select class="form-control" ng-model="fields.PTypesScoringId">
-                <option value="0">No Scoring</option>
-                <option ng-repeat="plugin in scoring_plugins" value="{{ plugin.ScoringPluginsId }}">{{ plugin.ScoringPluginsTitle }}</option>
+              <select class="form-control" ng-options="row as row for row in scoring_plugins" ng-model="fields.PTypesScoringPlugin">
+                <option value="">No Scoring</option>
               </select>
-              <field-error message="{{ errors.PTypesScoringId }}"></field-error>
+              <field-error message="{{ errors.PTypesScoringPlugin }}"></field-error>
             </div>
           </div>
 

@@ -105,17 +105,19 @@
 </div>
 
 
-
 <!-- Scoring Stuff -->
-<div ng-if="user_can_score">
-  <ng-include src="plugin_path"></ng-include>
-  <!-- Scoring Button -->
-  <div id="button-scoring">
-    <a href="#" class="btn btn-rounded btn-primary" ng-click="scoring_toggle()"><i class="fa fa-check"></i> Score this artifact</a>
-  </div>
-</div>
+<div ng-if="portfolio.PTypesScoringPlugin">
 
-<div ng-include="'/app/views/scoring/' + scoring_plugin + '/template.html'"></div>
+  <div ng-if="user_can_score">
+    <ng-include src="plugin_path"></ng-include>
+    <!-- Scoring Button -->
+    <div id="button-scoring">
+      <a href="#" class="btn btn-rounded btn-primary" ng-click="scoring_toggle()"><i class="fa fa-check"></i> Score this artifact</a>
+    </div>
+  </div>
+  
+  <div ng-include="'/app/views/scoring/' + portfolio.PTypesScoringPlugin + '/template.html'"></div>
+</div>
 <!-- End Scoring Stuff -->
 
 <!-- Commenting Stuff -->

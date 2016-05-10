@@ -56,7 +56,7 @@
       var site = {
         account_id: <?=App\Library\Me::get_account_id()?>,
         user_id: <?=App\Library\Me::get_id()?>,
-        scoring_plugin: '<?=App\Library\Me::get_account('AccountsScoringPlugins')?>'        
+        scoring_plugins: <?=json_encode(Config::get('site.scoring_plugins'))?>      
       }
     </script>
 
