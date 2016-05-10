@@ -32,7 +32,7 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
 //
 // Add View.
 //
-app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, toaster, $routeParams)
+app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, $location, toaster, $routeParams)
 {
   $scope.errors = {}
   $scope.edit = false;
@@ -41,7 +41,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
   $scope.fields = {
     PTypesTitle: '',
     PTypesBody: '',
-    PTypesScoringId: '0',
+    PTypesScoringPlugin: '',
     PTypesStartDate: '',
     PTypesEndDate: '',
     PTypesMentor: false,
@@ -52,12 +52,6 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
   }
   
   $scope.dates = {};
-
-  // Get any scoring plugins we might be able to use.
-  $http.get('/api/v1/scoringplugins?order=ScoringPluginsTitle&account_id=' + site.account_id ).success(function (json)
-  {
-    $scope.scoring_plugins = json.data;
-  });
 
   // Are we in edit mode?
   if($routeParams.id)
@@ -117,7 +111,8 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
         $scope.fields.PTypesAllowVideo = false;
       }
     });
-  } else {
+  } else
+  {
     $scope.page_title = 'Create New Portfolio Type';
   }
   
@@ -144,6 +139,12 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $http, $location, t
     // Add in our datepickers
     $scope.fields.PTypesStartDate = $scope.dates.start_date;
     $scope.fields.PTypesEndDate = $scope.dates.end_date;
+
+    // Add extra stuff.
+    if(! $scope.fields.PTypesScoringPlugin)
+    {
+      $scope.fields.PTypesScoringPlugin = '';
+    }
 
     // Send data to server.
     $http.post(url, $scope.fields).success(function (json) {

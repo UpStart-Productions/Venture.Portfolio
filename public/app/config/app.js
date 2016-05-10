@@ -58,7 +58,7 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
   $rootScope.competencies = {};
   $rootScope.messages_unread = 0;
   $rootScope.new_notifications = 0;
-  $rootScope.scoring_plugin = site.scoring_plugin;
+  $rootScope.scoring_plugins = site.scoring_plugins;
 
   $scope.refresh_loggedin_user = function()
   {
