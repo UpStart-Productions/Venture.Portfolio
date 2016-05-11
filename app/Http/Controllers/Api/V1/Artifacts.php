@@ -93,9 +93,8 @@ class Artifacts extends \App\Library\ApiController
   //
   public function get_media($id)
   {
-
     $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $id);
-		$this->ArtifactMediaLu_model->set_order('ArtifactMediaLuOrder', 'ASC');
+		$this->ArtifactMediaLu_model->set_order('ArtifactMediaLuOrder', 'asc');
     $media = $this->ArtifactMediaLu_model->get();
     return $this->api_response($media);
   }

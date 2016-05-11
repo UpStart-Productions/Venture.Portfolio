@@ -91,25 +91,6 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
       {
         $scope.user_can_edit = true;
       }
-
-      // If this user can score the artifact, get the plugin.
-      if ( $scope.user_can_score == true && $scope.portfolio.PTypesScoringId > 0 )
-      {
-        // Get scoring plugin data
-        $http.get('/api/v1/scoringplugins?col_ScoringPluginsId=' + $scope.portfolio.PTypesScoringId + '&account_id=' + site.account_id ).success(function (json)
-        {
-          $scope.scoring_plugin = json.data[0];
-          $scope.plugin_path = 'app/views/scoring/' + $scope.scoring_plugin.ScoringPluginsFile + '/template.html';
-        });
-
-        // Return the scoring template file to our ng-include directive.
-        $scope.get_scoring_template = function()
-        {
-          $timeout(function() {
-            return $scope.plugin_path;
-          }, 3000);
-        }
-      }
     });
 
     // Load the standard data
