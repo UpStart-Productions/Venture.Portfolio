@@ -1,4 +1,9 @@
 <div>
+  <div ng-if="me.IsReviewer == 'Yes' || me.IsMentor == 'Yes'" class="col-sm-2 text-center">
+    <h3>{{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}</h3>
+    <img alt="image" class="img-circle" alt="{{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}" ng-src="{{ portfolio.MediaUrl }}" style="width: 80px;">
+
+  </div>
   <div style="margin-top: -20px;" class="m-b">
     <a href="portfolios/aboutme/{{ portfolio.PortfoliosId }}" ng-if="portfolio.PortfolioHasAboutMePage == 'Yes'"
         ng-class="{'btn-info': is_about_me == 'Yes', 'btn-white btn-sm': is_about_me != 'Yes'}"
@@ -7,4 +12,5 @@
       <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ row.StandardsId }}" ng-class="{'btn-info': row.StandardsId == selected_standard, 'btn-white btn-sm': row.StandardsId != selected_standard}" class="btn m-b-sm m-r-sm">{{ row.StandardsTitle }}</a>
     </span>
   </div>
+  <div class="clearfix"></div>
 </div>

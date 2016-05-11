@@ -128,7 +128,7 @@
   <!-- Commenting Button -->
   <div id="button-comment">
     <a href="#" class="btn btn-rounded btn-warning" ng-click="open_comment_box = !open_comment_box"><i class="fa fa-comments"></i>
-      <span class="badge badge-danger">{{ messages_unread }}</span>
+      <span ng-if="messages_unread > 0" class="badge badge-danger">{{ messages_unread }}</span>
     </a>
   </div>
 </div>
