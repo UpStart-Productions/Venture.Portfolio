@@ -1,5 +1,5 @@
 app.config(['$routeProvider', '$locationProvider', function($routeProvider, $locationProvider) {
-  
+
 $routeProvider.
   // /dashboard
   when('/dashboard', {
@@ -33,7 +33,7 @@ $routeProvider.
     templateUrl: '/app/views/portfolios/artifact.html',
     controller: 'ArtifactCtrl'
   }).
-  
+
   when('/portfolios/artifact-edit/:portfolio/:artifactid', {
     templateUrl: '/app/views/portfolios/artifact-add-edit.html',
     controller: 'ArtifactAddEditCtrl'
@@ -53,7 +53,7 @@ $routeProvider.
     templateUrl: '/app/views/portfolio-types/portfolio-manager.html',
     controller: 'PortfolioTypeMngrCtrl'
   }).
-  
+
   when('/portfolio-types/portfolio-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
     controller: 'PortfolioTypeAddEditCtrl'
@@ -63,12 +63,12 @@ $routeProvider.
     templateUrl: '/app/views/portfolio-types/portfolio-add-edit.html',
     controller: 'PortfolioTypeAddEditCtrl'
   }).
-  
+
   when('/portfolio-types/standards-competencies-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/standards-competencies-add-edit.html',
     controller: 'PortfolioStandardsCompetenciesCtrl'
   }).
-  
+
   when('/portfolio-types/artifact-elements-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/artifact-elements-add-edit.html',
     controller: 'PortfolioArtifactElementMngrCtrl'
@@ -76,6 +76,11 @@ $routeProvider.
 
   when('/portfolio-types/portfolio-view/:ptype_id', {
     templateUrl: '/app/views/portfolio-types/portfolio-view.html',
+    controller: 'PortfolioTypeViewCtrl'
+  }).
+
+  when('/portfolio-types/portfolio-people/:ptype_id', {
+    templateUrl: '/app/views/portfolio-types/portfolio-people.html',
     controller: 'PortfolioTypeViewCtrl'
   }).
 
@@ -104,12 +109,12 @@ $routeProvider.
 
   // Admin Specific Routes
 
-  // /accounts 
+  // /accounts
   when('/admin/account-manager', {
     templateUrl: '/app/views/admin/account-manager.html',
     controller: 'AccountsCtrl'
   }).
-  
+
   when('/admin/account-add-edit', {
     templateUrl: '/app/views/admin/account-add-edit.html',
     controller: 'AccountsCtrl'
@@ -137,5 +142,5 @@ $routeProvider.
 
 // HTML 5 Mode
 $locationProvider.html5Mode(true);
-  
+
 }]);

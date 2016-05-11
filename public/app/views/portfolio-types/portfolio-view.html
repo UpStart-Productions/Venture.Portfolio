@@ -14,38 +14,20 @@
 <div class="row wrapper wrapper-content animated fadeInRight" style="padding: 6px;">
   <div class="col-sm-8">
 
-    <!-- Candidate, Mentor, Reviewer panel -->
-    <div class="tabs-container">
-      <uib-tabset>
-        <uib-tab>
-          <uib-tab-heading>
-            <i class="fa fa-mortar-board"></i> Candidates</span>
-          </uib-tab-heading>
-          <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-candidates.html'" ng-init=""></div>
-        </uib-tab>
-
-        <uib-tab ng-show="ptype.PTypesMentor == 'Yes'">
-          <uib-tab-heading>
-            <i class="fa fa-users"></i> Mentors</span>
-          </uib-tab-heading>
-          <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-mentors.html'" ng-init=""></div>
-        </uib-tab>
-
-        <uib-tab>
-          <uib-tab-heading>
-            <i class="fa fa-check"></i> Reviewers</span>
-          </uib-tab-heading>
-          <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-reviewers.html'"></div>
-        </uib-tab>
-      </uib-tabset>
+    <!-- Portfolio Info Panel -->
+    <div class="ibox">
+      <div class="ibox-content">
+          <h1>Portfolio information should go here.</h1>
+      </div>
     </div>
+    <!-- End Portfolio Info Panel -->
 
   </div>
   <!-- End Candidate, Mentor, Reviewer panels -->
 
   <!-- Portfolio stats panel -->
 
-  <div class="col-sm-4" style="margin-top: 52px;">
+  <div class="col-sm-4">
     <div class="ibox">
       <div class="ibox-content">
         <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-stats.html'" ng-controller="PortfolioTypeViewStatsCtrl" ng-init="get_ptype_stats( ptype_id )">    </div>

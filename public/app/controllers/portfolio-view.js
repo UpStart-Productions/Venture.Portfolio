@@ -122,6 +122,7 @@ app.controller('PortfolioTypeViewStatsCtrl', function ($scope, $http, $rootScope
   {
     $http.get( '/api/v1/ptypes/get_ptype_stats/' + ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.data = json.data;
+      $scope.data.PTypesId = ptype_id;
     });
   }
 

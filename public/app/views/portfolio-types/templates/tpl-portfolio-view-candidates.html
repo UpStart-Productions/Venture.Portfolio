@@ -60,7 +60,7 @@
                   </div>
                 </div>
               </td>
-              <td class="col-sm-3">
+              <td class="col-sm-2">
                 <div ng-if="row.Assigned_users.length > 0">
                   <div>
                     <p class="badge badge-warning">Reviewers</p>
@@ -72,9 +72,10 @@
                   </div>
                 </div>
               </td>
-              <td class="col-sm-1" style="padding: 8px 0 0 0;">
+              <td class="col-sm-2" style="padding: 8px 0 0 0;">
                 <div class="btn-group">
-                  <a href ng-controller="ModalCandidateAssignCtrl" ng-click="open(row.UsersId, ptype_id)" class="btn btn-default btn-xs" title="Assign mentors and reviewers"><i class="fa fa-user-plus"></i></a>
+                  <a href="/portfolios/aboutme/{{ row.PortfoliosId }}" class="btn btn-default btn-xs" title="View candidate portfolio"><i class="fa fa-folder-open"></i> Portfolio</a>
+                  <a href ng-controller="ModalCandidateAssignCtrl" ng-click="open(row.UsersId, ptype_id)" class="btn btn-default btn-xs" title="Assign mentors and reviewers"><i class="fa fa-user-plus"></i> Assign</a>
                   <a href="#" ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'candidate', row.PortfoliosId, $index)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
                 </div>
               </td>
