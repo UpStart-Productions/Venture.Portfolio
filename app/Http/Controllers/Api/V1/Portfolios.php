@@ -322,6 +322,23 @@ class Portfolios extends \App\Library\ApiController
     return $this->api_response( $portfolio_menu );
   }
 
+  //
+  // is_user_assigned: Is the logged in user assigned to this
+  // candidate? Can they view their portfolio?
+  //
+  public function is_user_assigned( $portfolio_id )
+  {
+    $this->PortfolioUserLu_model->set_col('PortfolioUserLuPortfolioId', $portfolio_id);
+    $this->PortfolioUserLu_model->set_col('PortfolioUserLuUserId', Me::get('UsersId'));
+    $assigned = $this->PortfolioUserLu_model->get();
+    $is_assigned = false;
+    if ( count($assigned) > 0 )
+    {
+      $is_assigned = true;
+    }
+    return $this->api_response( array('IsAssigned' => $is_assigned) );
+  }
+
   /**
    * get_portfolio_progress: Get the progress of a portfolio by PortfolioId.
    * @param int $portfolio_id PortfolioId
