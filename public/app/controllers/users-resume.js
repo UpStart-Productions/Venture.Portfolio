@@ -12,6 +12,18 @@ app.controller('UsersResumeCtrl', function ($scope, $http, $routeParams)
   // Load the portfolio data
   $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
+
+    // Can this user even view this portfolio?
+    if ( $scope.me.UsersId !== $scope.portfolio.PortfoliosUserId && $scope.me.IsAdmin !== 'Yes' )
+    {
+      $http.get('/api/v1/portfolios/is_user_assigned/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
+        if ( json.data.IsAssigned == false )
+        {
+          window.location = 'dashboard';
+        }
+      });
+    }
+
     $scope.get_standards( $scope.portfolio.PortfoliosPTypeId );
   });
 
