@@ -136,8 +136,12 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('notifications/create', 'Notifications@create');
   Route::post('notifications/mark_as_read', 'Notifications@mark_as_read');
 
-  // api/v1/artifactsores
-  Route::post('artifactsores/score/{ArtifactsId}', 'ArtifactScores@score');
+  // api/v1/artifactscores
+  Route::post('artifactscores/score/{ArtifactsId}', 'ArtifactScores@score');
+
+  // api/v1/contact
+  Route::post('contact/create', 'Contact@create');
+  Route::get('contact/get', 'Contact@get');
 });
 
 // ------- App Routes -------------------- //

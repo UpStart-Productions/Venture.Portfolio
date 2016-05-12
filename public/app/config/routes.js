@@ -129,7 +129,7 @@ $routeProvider.
   // Help and Tutorials
   when('/help', {
     templateUrl: '/app/views/help/index.html',
-    controller: ''
+    controller: 'HelpCtrl'
   }).
 
   // Logout
