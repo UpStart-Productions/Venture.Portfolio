@@ -3,13 +3,12 @@
     <div style="width: {{ portfolio_progress_percentage }}%;" class="progress-bar progress-bar-warning">{{ portfolio_progress_percentage }}% Complete</div>
   </div>
 
-  <!-- Portfolio standards - show which ones are complete (we'll have to figure out what that means) link standards to appropriate portfolio section -->
   <div>
-    <span ng-repeat="row in portfolio_standards">
-      <a href="/portfolios/artifact/{{ portfolioid }}/{{ row.StandardsId }}" ng-class="{'btn-primary': row.Completion == 'complete' , 'btn-gray': row.Completion == 'incomplete' , 'btn-success': row.Completion == 'partially-complete'}" class="btn {{ row.ButtonClass }}  m-b-md m-r-md">
-        <i class="fa fa-check-square" ng-if="row.Completion == 'complete'"></i>
-        {{ row.StandardsTitle }}
-      </a>
-    </span>
+    <a href="portfolios/aboutme/{{ portfolioid }}" ng-if="portfolio_has_about_me == 'Yes'"
+        class="btn btn-primary m-b-md m-r-md">About Me</a>
+    <a ng-repeat="row in portfolio_standards" href="/portfolios/artifact/{{ portfolioid }}/{{ row.StandardsId }}" ng-class="{'btn-primary': row.Completion == 'complete' , 'btn-gray': row.Completion == 'incomplete' , 'btn-success': row.Completion == 'partially-complete'}" class="btn {{ row.ButtonClass }}  m-b-md m-r-md">
+      <i class="fa fa-check-square" ng-if="row.Completion == 'complete'"></i>
+      {{ row.StandardsTitle }}
+    </a>
   </div>
 </div>
