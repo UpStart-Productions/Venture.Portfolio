@@ -8,13 +8,18 @@
 <div class="row wrapper wrapper-content animated fadeInRight">
   <div class="ibox">
     <div class="ibox-title">
-      <h2>Contact the Venture Team</h2>
+      <h2 class="col-sm-9">Contact the Venture Team</h2>
+      <div class="col-lg-3" ng-if="me.IsAdmin == 'Yes'">
+        <a href="/help/contact-list" class="btn btn-xs btn-primary">View Contact Messages</a>
+      </div>
+      <div class="clearfix"></div>
     </div>
     <div class="ibox-content">
       <div class="col-sm-6">
         <form ng-submit="submit()">
-          <p>Send us a message and we'll do our best to reply in 24 hours.</p>
+          <p>Submit help requests, report bugs, ask questions, or give feedback. Our team will get back to you within 24 hours.</p>
 
+          <div ng-if="message_success == true" class="alert alert-success">Thank you for contacting the Venture team.  We'll be in touch!</div>
 
           <textarea class="form-control" rows="8" ng-model="contact_body"></textarea>
           <div class="m-t">
@@ -23,7 +28,6 @@
         </form>
       </div>
       <div class="col-sm-6">
-        Some links can go here.
       </div>
       <div class="clearfix"></div>
     </div>

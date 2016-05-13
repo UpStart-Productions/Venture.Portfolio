@@ -20,8 +20,47 @@
     <!-- Portfolio Info Panel -->
     <div class="ibox">
       <div class="ibox-content">
-          <h1>Portfolio information should go here.</h1>
-          {{ptype}}
+        <h1>{{ ptype.PTypesTitle }}</h1>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Description</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesBody }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div ng-if="ptype.PTypesStartDate" class="m-t">
+          <div class="col-sm-4"><strong>Open &amp; Close Dates</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesStartDate }} to {{ ptype.PTypesEndDate  }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Scoring Plugin</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesScoringPlugin }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Allow Mentors?</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesMentor }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Allow Sharing?</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesSharing }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Candidates View Scores?</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesViewScores }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Minimum Required Prompts</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesMinimumPrompts }}</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="m-t">
+          <div class="col-sm-4"><strong>Allow Video Response?</strong></div>
+          <div class="col-sm-8">{{ ptype.PTypesAllowVideo }}</div>
+        </div>
+        <div class="clearfix"></div>
       </div>
     </div>
     <!-- End Portfolio Info Panel -->
