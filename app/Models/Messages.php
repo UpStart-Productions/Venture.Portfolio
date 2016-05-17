@@ -141,8 +141,8 @@ class Messages extends \App\Library\Model
             'IsMentor' => $mentor['AcctUsersLuMentor'],
             'IsCandidate' => $mentor['AcctUsersLuCandidate'],
             'IsAdmin' => $mentor['AcctUsersLuAdmin'],
-            'MediaId' => $candidate['MediaId'],
-            'MediaUrl' => url('/api/v1/media/file/' . $candidate['MediaId'] . '/' . basename($candidate['MediaPath'])),
+            'MediaId' => $mentor['MediaId'],
+            'MediaUrl' => url('/api/v1/media/file/' . $mentor['MediaId'] . '/' . basename($mentor['MediaPath'])),
             'RecipientType' => 'Mentor'
           ];
           array_push( $recipients, $recip );
