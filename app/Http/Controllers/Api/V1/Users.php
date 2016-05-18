@@ -40,7 +40,7 @@ class Users extends \App\Library\ApiController
   //
   // Get all users for an account
   //
-  public function get( $user_type = 'all' )
+  public function get($user_type = 'all')
   {
     // Get users for this account.
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
@@ -157,6 +157,29 @@ class Users extends \App\Library\ApiController
 
     // Return happy!
     return $this->api_response( $user );
+  }
+
+  //
+  // Update password
+  //
+  public function update_password($id)
+  {    
+    // Make sure I am an admin or the user changing password.
+    if((Me::get('AcctUsersLuAdmin') != 'Yes') || (Me::get_id() != $id))
+    {
+      return $this->api_response(); 
+    }
+    
+    // Update record in Users table
+    DB::table('Users')
+      ->where('UsersId', $id)
+      ->update([
+        'UsersPassword' => Hash::make($this->request->input('Password')),
+        'UsersUpdatedAt' => date('Y-m-d G:i:s')
+      ]);    
+    
+    // Return happy!
+    return $this->api_response();
   }
 
   //

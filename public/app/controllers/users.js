@@ -93,6 +93,11 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     AcctUsersLuAdmin: 'No'
   }
 
+  $scope.password_success = false;
+  $scope.password_text = '';
+  $scope.password_error = '';
+  $scope.password_confirm_text = '';
+
   // Are we in edit mode?
   if( $routeParams.id )
   {
@@ -110,6 +115,34 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
       $scope.page_title = 'Edit User: ' + $scope.fields.UsersFirstName + ' ' + $scope.fields.UsersLastName;
       $scope.button_title = 'Edit User';
     });
+  }
+
+  // Update password
+  $scope.submit_password = function ()
+  {
+    $scope.password_error = '';
+    
+    // Make sure the passwords match.
+    if($scope.password_text != $scope.password_confirm_text)
+    {
+      $scope.password_error = 'Password did not match.';
+      return false;      
+    } 
+    
+    // Make sure the passwords is not empty.
+    if(! $scope.password_text.length)
+    {
+      $scope.password_error = 'Password can not be empty.';
+      return false;      
+    }    
+    
+    // Send the password update.
+    $http.post('/api/v1/users/update_password/' + $routeParams.id + '&account_id=' + site.account_id, { Password: $scope.password_text }).success(function (json) {
+      $scope.password_success = true;
+      $scope.password_text = '';
+      $scope.password_error = '';
+      $scope.password_confirm_text = '';
+    });        
   }
 
   // Add/update user data on server.

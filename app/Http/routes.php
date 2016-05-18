@@ -35,6 +35,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('users/create', 'Users@create');
   Route::post('users/delete/{id}', 'Users@delete');
   Route::post('users/update/{id}', 'Users@update');
+  Route::post('users/update_password/{id}', 'Users@update_password');
 
   // api/v1/ptypes
   Route::get('ptypes', 'PTypes@get');

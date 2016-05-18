@@ -63,7 +63,6 @@ app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload,
 
 app.controller('UserProfileEditCtrl', function ($scope, $http, $routeParams, Upload, toaster, $timeout)
 {
-
   $scope.fields = {
     UsersFirstName: '',
     UsersLastName: '',
