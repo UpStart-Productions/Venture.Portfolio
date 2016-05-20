@@ -143,6 +143,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   // api/v1/contact
   Route::post('contact/create', 'Contact@create');
   Route::get('contact/get', 'Contact@get');
+
+  // api/v1/accounts
+  Route::get('accounts/get_account_data', 'Accounts@get_account_data');
 });
 
 // ------- App Routes -------------------- //

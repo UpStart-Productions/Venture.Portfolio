@@ -41,7 +41,7 @@ app.constant( 'CONSTANTS', {
     { type: 'radio-other', displayName: 'Radio Buttons with Other' },
     { type: 'date', displayName: 'Date Field' },
     { type: 'file-upload', displayName: 'File Upload' },
-    { type: 'files-upload', displayName: 'File Upload (multi)' },    
+    { type: 'files-upload', displayName: 'File Upload (multi)' },
     { type: 'video', displayName: 'Video' },
 
     // PType custom question types
@@ -78,6 +78,20 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
     $http.get('/api/v1/users/me/' + '?account_id=' + site.account_id).success(function (json) {
       $rootScope.me = json.data;
       $scope.$broadcast( 'me_loaded' );
+
+      // Should we load some account data?
+      if ( $rootScope.me.IsAdmin == 'Yes' )
+      {
+        $scope.get_account_data();
+      }
+    });
+  }
+
+  $scope.get_account_data = function()
+  {
+    $http.get('/api/v1/accounts/get_account_data/' + '?account_id=' + site.account_id).success(function (json) {
+      $rootScope.account = json.data;
+      console.log(json.data);
     });
   }
 

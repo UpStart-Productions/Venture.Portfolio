@@ -1,19 +1,20 @@
 //
 // Portfolio Manager
 //
-app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
+app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope, $window)
 {
   $scope.ptypes = [];
 
   // Listen for delete
-  $rootScope.$on('delete_portfolio', function(event, data) 
-  {    
+  $rootScope.$on('delete_portfolio_type', function(event, data)
+  {
     // Send delete request to server
     $http.post('/api/v1/ptypes/delete/' + data.Id + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh();
     });
-
-    $scope.ptypes.splice( data.ItemIndex, 1 );
+    
+    // Redirect to portfolio type manager page.
+    $window.location.href = '/portfolio-types/portfolio-manager';
   });
 
   // Get ptypes
@@ -22,9 +23,9 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope)
     // Get pytypes
     $http.get('/api/v1/ptypes?order=PTypesTitle&sort=asc&account_id=' + site.account_id).success(function (json) {
       $scope.ptypes = json.data;
-    });    
+    });
   }
-  
+
   $scope.refresh();
 
 });
@@ -50,7 +51,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
     PTypesMinimumPrompts: '',
     PTypesAllowVideo: false
   }
-  
+
   $scope.dates = {};
 
   // Are we in edit mode?
@@ -62,7 +63,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
     // Get data on server.
     $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.fields = json.data;
-      
+
       // Update page title
       $scope.page_title = 'Update Portfolio Type: ' + $scope.fields.PTypesTitle;
 
@@ -84,23 +85,23 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
         $scope.fields.PTypesMentor = true;
       } else
       {
-        $scope.fields.PTypesMentor = false;        
+        $scope.fields.PTypesMentor = false;
       }
-      
+
       if($scope.fields.PTypesViewScores == 'Yes')
       {
         $scope.fields.PTypesViewScores = true;
       } else
       {
-        $scope.fields.PTypesViewScores = false;        
+        $scope.fields.PTypesViewScores = false;
       }
-      
+
       if($scope.fields.PTypesSharing == 'Yes')
       {
         $scope.fields.PTypesSharing = true;
       } else
       {
-        $scope.fields.PTypesSharing = false;        
+        $scope.fields.PTypesSharing = false;
       }
 
       if($scope.fields.PTypesAllowVideo == 'Yes')
@@ -115,7 +116,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
   {
     $scope.page_title = 'Create New Portfolio Type';
   }
-  
+
   // Submit.
   $scope.submit = function ()
   {
@@ -135,7 +136,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
       var return_path = '/portfolio-types/portfolio-manager';
       var return_path = '/portfolio-types/portfolio-view/' + $routeParams.id;
     }
-    
+
     // Add in our datepickers
     $scope.fields.PTypesStartDate = $scope.dates.start_date;
     $scope.fields.PTypesEndDate = $scope.dates.end_date;
@@ -149,7 +150,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
     // Send data to server.
     $http.post(url, $scope.fields).success(function (json) {
 
-      // Deal with errors. 
+      // Deal with errors.
       if(! json.status)
       {
         for(var i = 0; i < json.errors.length; i++)
@@ -202,10 +203,10 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   $scope.new_standard_submit = function ()
   {
     $scope.errors = {}
-    
+
     $http.post('/api/v1/standards/create?account_id=' + site.account_id, { StandardsPTypesId: $routeParams.id, StandardsTitle: $scope.new_standard }).success(function (json) {
-      
-      // Deal with errors. 
+
+      // Deal with errors.
       if(! json.status)
       {
         for(var i = 0; i < json.errors.length; i++)
@@ -213,33 +214,33 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
           $scope.errors[json.errors[i].field] = json.errors[i].error;
         }
       } else
-      {   
-        $scope.new_standard = '';  
+      {
+        $scope.new_standard = '';
         $scope.refresh_standards();
         toaster.pop({ type: 'success', body: 'New standard created.', toasterId: 'toaster-activity' });
-      }      
+      }
     });
   }
-  
+
   // Update standards
   $scope.update_standards = function (row)
   {
-    // Send request to server.    
+    // Send request to server.
     $http.post('/api/v1/standards/update/' + row.StandardsId + '?account_id=' + site.account_id, { StandardsTitle: row.StandardsTitle }).success(function (json) {
-      
-      // Deal with errors. 
+
+      // Deal with errors.
       if(! json.status)
       {
         row.StandardsTitle_error = json.errors[0].error;
       } else
-      {     
+      {
         $scope.refresh_standards();
         toaster.pop({ type: 'success', body: 'Standard has been updated.', toasterId: 'toaster-activity' });
       }
-      
+
     });
   }
-  
+
   // Delete a standard.
   $scope.standard_delete = function (row)
   {
@@ -250,47 +251,47 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
       toaster.pop({ type: 'info', body: 'Standard has been deleted.', toasterId: 'toaster-activity' });
     });
   }
-  
+
   // Add new competency
   $scope.add_competency = function ()
   {
     $scope.new_competencies_error = '';
-    
-    // Send request to server.    
+
+    // Send request to server.
     $http.post('/api/v1/competencies/create?account_id=' + site.account_id, { CompetenciesStandardsId: $scope.active_competency.StandardsId, CompetenciesTitle: $scope.new_competency }).success(function (json) {
-      
-      // Deal with errors. 
+
+      // Deal with errors.
       if(! json.status)
       {
         $scope.new_competencies_error = json.errors[0].error;
       } else
-      {   
-        $scope.new_competency = '';  
+      {
+        $scope.new_competency = '';
         $scope.refresh_competencies();
         toaster.pop({ type: 'success', body: 'New competency created.', toasterId: 'toaster-activity' });
-      }      
-    });    
+      }
+    });
   }
-  
+
   // Update update_competency
   $scope.update_competency = function (row)
   {
-    // Send request to server.    
+    // Send request to server.
     $http.post('/api/v1/competencies/update/' + row.CompetenciesId + '?account_id=' + site.account_id, { CompetenciesTitle: row.CompetenciesTitle }).success(function (json) {
-      
-      // Deal with errors. 
+
+      // Deal with errors.
       if(! json.status)
       {
         row.CompetenciesTitle_error = json.errors[0].error;
       } else
-      {     
+      {
         $scope.refresh_competencies();
         toaster.pop({ type: 'success', body: 'Competency has been updated.', toasterId: 'toaster-activity' });
       }
-      
+
     });
   }
-  
+
   // Delete a competency.
   $scope.competency_delete = function (row)
   {
@@ -299,8 +300,8 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
       $scope.refresh_competencies();
       toaster.pop({ type: 'info', body: 'Competency has been deleted.', toasterId: 'toaster-activity' });
     });
-  }  
-  
+  }
+
   // Set active active competency
   $scope.set_active_competency = function (row)
   {
@@ -308,7 +309,7 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
     $scope.active_competency = row;
     $scope.refresh_competencies();
   }
-  
+
   // Refresh Competencies
   $scope.refresh_competencies = function ()
   {
@@ -316,23 +317,23 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
     $http.get('/api/v1/competencies?order=CompetenciesOrder&sort=asc&&col_CompetenciesStandardsId=' + $scope.active_competency.StandardsId + '&account_id=' + site.account_id).success(function (json) {
       $scope.competencies = json.data;
     });
-  }  
-  
+  }
+
   // Refresh standards
   $scope.refresh_standards = function ()
   {
     $http.get('/api/v1/standards?order=StandardsOrder&sort=asc&col_StandardsPTypesId=' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
-      $scope.standards = json.data;           
-    });    
+      $scope.standards = json.data;
+    });
   }
-  
+
   // Get portfolio data on server.
   $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
-    $scope.portfolio = json.data;           
+    $scope.portfolio = json.data;
   });
-  
+
   // Refresh data.
-  $scope.refresh_standards();  
+  $scope.refresh_standards();
 });
 
 //
@@ -372,7 +373,7 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
   $scope.add_new_question= function (which)
   {
     $scope.errors = {}
-    
+
     $scope.new.QTypesWhich = which;
 
     $http.post('/api/v1/qtypes/create?account_id=' + site.account_id, $scope.new).success(function (json) {
@@ -413,7 +414,7 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
 
   // Update the update_element
   $scope.update_element = function (row)
-  {    
+  {
     var fields = {
       QTypesRequired: row.QTypesRequired,
       QTypesLabel: row.QTypesLabel,

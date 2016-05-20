@@ -354,6 +354,10 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
         $rootScope.$emit('delete_user', { UsersId: item_obj.item_id, ItemIndex: item_obj.item_index });
       break;
 
+      case 'portfolio type':
+        $rootScope.$emit('delete_portfolio_type', { Id: item_obj.item_id, ItemIndex: item_obj.item_index });
+      break;
+
       default:
         $rootScope.$emit('delete_' + item_obj.item_type, { Id: item_obj.item_id, ItemIndex: item_obj.item_index });
       break;

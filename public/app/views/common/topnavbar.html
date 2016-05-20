@@ -9,11 +9,21 @@
         <li ng-if="me.IsCandidate == 'Yes' && me.Portfolios.length > 0" class="dropdown" uib-dropdown>
           <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
-              <li ng-repeat="p in me.Portfolios"><a href="/portfolios/overview/{{ p.PortfoliosId }}">{{ p.PTypesTitle }}</a></li>
+            <li ng-repeat="p in me.Portfolios"><a href="/portfolios/overview/{{ p.PortfoliosId }}">{{ p.PTypesTitle }}</a></li>
           </ul>
         </li>
         <!--<li ng-if="me.IsCandidate == 'Yes'"><a href="/files">My Files</a></li>-->
-        <li ng-if="me.IsAdmin == 'Yes'"><a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a></li>
+        <li ng-if="me.IsAdmin == 'Yes'" class="dropdown" uib-dropdown>
+          <a class="dropdown-toggle" href uib-dropdown-toggle>Portfolio Type Manager <span class="caret"></span></a>
+          <ul role="menu" class="dropdown-menu">
+            <li><a href="/portfolio-types/portfolio-manager">Dashboard</a></li>
+            <li><a href="/portfolio-types/portfolio-add-edit">Create Portfolio Type</a></li>
+            <li class="divider"></li>
+            <li ng-repeat="p in account.PTypes">
+              <a href="/portfolio-types/portfolio-view/{{ p.PTypesId }}">{{ p.PTypesTitle }}</a>
+            </li>
+          </ul>
+        </li>
         <li ng-if="me.IsAdmin == 'Yes'"><a href="/users">Users</a></li>
         <li><a href="/help">Help &amp; Tutorials</a></li>
       </ul>
