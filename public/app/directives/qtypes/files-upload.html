@@ -1,0 +1,29 @@
+<h4 ng-bind="row.QTypesLabel"></h4>
+<div class="form-group">
+
+  <div class="btn-group col-sm-12 m-b" ng-hide="disabled">
+    <a href ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'Yes', 0)" multiple="multiple" class="btn btn-primary btn-xs"><i class=" fa fa-laptop"></i> Upload(s) file from your computer</a>
+    <br /> <br />
+    <p ng-show="multi_uploading == 'Uploading'">Uploading....</p>
+  </div>
+
+  <div ng-hide="disabled">
+    <div ng-repeat="row2 in answers[row.QTypesId].QAnswersValues.images">
+      <strong>
+        <a ng-bind="row2.name" ng-href="{{ row2.url }}" target="_blank"></a>
+      </strong>
+  
+      <a href class="btn btn-xs btn-danger m-l" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row2.QTypesType, 'Yes', $index)">
+        <i class="fa fa-remove"></i> Remove
+      </a>
+      
+    </div>
+  </div>
+
+  <div ng-show="disabled">
+    <div ng-repeat="row2 in answers[row.QTypesId].QAnswersValues.images">
+      <a ng-bind="row2.name" ng-href="{{ row2.url }}" target="_blank"></a>
+    </div>
+  </div>
+</div>
+<div class="clearfix"></div>

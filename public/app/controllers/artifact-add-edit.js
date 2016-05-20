@@ -28,7 +28,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     // Loop through the files and upload them.
     if(files && files.length)
     {
-      for( var i = 0; i < files.length; i++ )
+      for(var i = 0; i < files.length; i++)
       {
         // Add to the list of files we are uploading in the UI.
         files[i].progress = 0;
@@ -276,7 +276,6 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     // Load the artifact media
     $http.get('/api/v1/artifacts/get_media/' + $routeParams.artifactid + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;
-      console.log($scope.artifact_documents);
     });
   }
 

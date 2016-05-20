@@ -41,6 +41,7 @@ app.constant( 'CONSTANTS', {
     { type: 'radio-other', displayName: 'Radio Buttons with Other' },
     { type: 'date', displayName: 'Date Field' },
     { type: 'file-upload', displayName: 'File Upload' },
+    { type: 'files-upload', displayName: 'File Upload (multi)' },    
     { type: 'video', displayName: 'Video' },
 
     // PType custom question types

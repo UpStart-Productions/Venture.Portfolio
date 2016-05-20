@@ -20,6 +20,7 @@ app.directive('qtypes', function() {
     controller: function ($scope, $http, $interval, toaster, Upload) {
       $scope.files = []
       $scope.answers = {}
+      $scope.multi_uploading = '';
       $scope.uploading_files = []
 
       // Watch for file drag and drop
@@ -37,18 +38,30 @@ app.directive('qtypes', function() {
       }, 100);
       */
 
-      // For multiple files:
-      $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType)
+      // For file upload.
+      $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType, Multi, index)
       {
         if(typeof $scope.answers[QTypesId] != "undefined")
         {
           $scope.answers[QTypesId].QAnswersValues.image = { value: 'Uploading' }
+          
+          if((index == 0) && (Multi == 'Yes'))
+          {
+            $scope.multi_uploading = 'Uploading';
+          }
         }
 
         // Is this a delete call?
         if(files == 'delete')
         {
-          $scope.answers[QTypesId].QAnswersValues.image = { url: '', name: '', id: '' }
+          if(Multi == 'No')
+          {
+            $scope.answers[QTypesId].QAnswersValues.image = { url: '', name: '', id: '' }
+          } else
+          {
+            $scope.answers[QTypesId].QAnswersValues.images.splice(index, 1); 
+          }
+          
           $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
           return true;
         }
@@ -69,20 +82,18 @@ app.directive('qtypes', function() {
               index: i
             }).then(function (qfiles)
             {
-              $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
+              if(Multi == 'No')
+              {
+                $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
+              } else
+              {
+                $scope.answers[QTypesId].QAnswersValues.images.push({ url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id });                
+              }
 
               // Store file.
               $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
-
-/*
-              // Add send AJAX request to server to store this.
-              $http.post('/api/v1/artifacts/add_media', { MediaId: resp.data.data.Id, ArtifactsId: $routeParams.artifactid }).success(function (json) {
-                toaster.pop({ type: 'success', body: 'Document uploaded.', toasterId: 'toaster-activity' });
-                $scope.load_documents();
-                $scope.update_portfolio_status();
-              });
-              $scope.uploading_files.splice(resp.config.index, 1);
-*/
+              
+              $scope.multi_uploading = '';
             }, function (resp)
             {
               //console.log(resp);
@@ -112,12 +123,12 @@ app.directive('qtypes', function() {
       {
         // Deal with any special cases like...
         // Videos
-        switch ( QTypesType )
+        switch(QTypesType)
         {
           case 'video':
             var media_obj = helpers.format_video_embed( $scope.answers[QTypesId].QAnswersValues.value );
             $scope.answers[QTypesId].QAnswersValues.value = media_obj.embed_url;
-            break;
+          break;
         }
 
         var post = {

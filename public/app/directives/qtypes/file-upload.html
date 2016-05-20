@@ -2,7 +2,7 @@
 <div class="form-group">
 
   <div class="btn-group col-sm-12 m-b" ng-hide="disabled">
-    <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" multiple="multiple" class="btn btn-primary btn-xs"><i class=" fa fa-laptop"></i> Upload file from your computer</a>
+    <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" multiple="multiple" class="btn btn-primary btn-xs"><i class=" fa fa-laptop"></i> Upload file from your computer</a>
   </div>
 
   <div ng-hide="disabled">
@@ -10,7 +10,7 @@
       <a ng-bind="answers[row.QTypesId].QAnswersValues.image.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"></a>
     </strong>
 
-    <a href class="btn btn-xs btn-danger m-l" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">
+    <a href class="btn btn-xs btn-danger m-l" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">
       <i class="fa fa-remove"></i> Remove
     </a>
 
