@@ -37,7 +37,6 @@
     <link href="/app/css/style.css" rel="stylesheet">
     <link href="/app/css/plugins/toastr/toastr.min.css" rel="stylesheet">
     <link href="/app/css/plugins/chosen/chosen.css" rel="stylesheet">
-    <link href="/app/css/plugins/dropzone/dropzone.css" rel="stylesheet">
     <link href="/app/css/plugins/datepicker/angular-datepicker.min.css" rel="stylesheet">
     <link href="/app/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
     <link href="/app/css/plugins/textAngular/textAngular.css" rel="stylesheet">

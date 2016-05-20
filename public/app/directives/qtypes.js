@@ -44,8 +44,8 @@ app.directive('qtypes', function() {
         if(typeof $scope.answers[QTypesId] != "undefined")
         {
           $scope.answers[QTypesId].QAnswersValues.image = { value: 'Uploading' }
-          
-          if((index == 0) && (Multi == 'Yes'))
+
+          if( index == 0 && Multi == 'Yes' && files != 'delete' )
           {
             $scope.multi_uploading = 'Uploading';
           }
@@ -59,14 +59,15 @@ app.directive('qtypes', function() {
             $scope.answers[QTypesId].QAnswersValues.image = { url: '', name: '', id: '' }
           } else
           {
-            $scope.answers[QTypesId].QAnswersValues.images.splice(index, 1); 
+            $scope.answers[QTypesId].QAnswersValues.images.splice(index, 1);
           }
-          
+
           $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
           return true;
         }
 
         // Loop through the files and upload them.
+        //$scope.answers[QTypesId].QAnswersValues.images = [];
         if(files && files.length)
         {
           for( var i = 0; i < files.length; i++ )
@@ -76,7 +77,7 @@ app.directive('qtypes', function() {
             $scope.uploading_files.push(files[i]);
 
             // Upload file
-            Upload.upload({
+            var upload = Upload.upload({
               url: '/api/v1/media/upload_file/other',
               data: { file: files[i] },
               index: i
@@ -87,30 +88,19 @@ app.directive('qtypes', function() {
                 $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
               } else
               {
-                $scope.answers[QTypesId].QAnswersValues.images.push({ url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id });                
+                $scope.answers[QTypesId].QAnswersValues.images.push({ url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id });
               }
 
               // Store file.
               $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
-              
               $scope.multi_uploading = '';
+
             }, function (resp)
             {
               //console.log(resp);
             }, function (evt)
             {
-/*
-              var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
-              $scope.uploading_files[evt.config.index].progress = progressPercentage;
-*/
 
-              /*
-              if ( evt.loaded == evt.total )
-              {
-                console.log('processing...');
-                $scope.uploading_files[evt.config.index].processing = true;
-              }
-              */
             });
           }
         }

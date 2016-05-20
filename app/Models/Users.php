@@ -4,7 +4,7 @@ namespace App\Models;
 
 class Users extends \App\Library\Model
 {
-  public $no_account = true;	
+  public $no_account = true;
 
   //
   // Construct.
@@ -25,9 +25,11 @@ class Users extends \App\Library\Model
   public function _format_get(&$data)
   {
     // Add media
-    if(isset($data['MediaId']))
+    if(isset($data['MediaId']) && $data['MediaId'] > 0)
     {
       $this->media_model->add_meta_data($data);
+    } else {
+      $data['MediaUrl'] = '/app/images/avatar-default.png';
     }
   }
 }
