@@ -1,7 +1,7 @@
 //
 // Users Profile
 //
-app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload, toaster, $timeout)
+app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routeParams, Upload, toaster, $timeout)
 {
   $scope.edit = false;
 
@@ -11,11 +11,23 @@ app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload,
     $http.get('/api/v1/users/' + $routeParams.id).success(function (json) {
       $scope.user = json.data;
     });
+
+    // Emit to let our messages panel know which messages to load.
+    $timeout(function() {
+      $rootScope.$emit('load_messages');
+    }, 1000);
   }
 
   $scope.edit_user = function()
   {
     $scope.edit = true;
+    if($scope.user.UsersGetEmails == 'Yes' || $scope.user.UsersGetEmails == true)
+    {
+      $scope.user.UsersGetEmails = true;
+    } else
+    {
+      $scope.user.UsersGetEmails = false;
+    }
   }
 
   $scope.cancel_edit = function()
@@ -53,6 +65,13 @@ app.controller('UserProfileCtrl', function ($scope, $http, $routeParams, Upload,
 
   $scope.update_user = function()
   {
+    if($scope.user.UsersGetEmails == false)
+    {
+      $scope.user.UsersGetEmails = 'No';
+    } else
+    {
+      $scope.user.UsersGetEmails = 'Yes';
+    }
     $http.post( '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id, $scope.user ).success(function (json)
     {
       toaster.pop({ type: 'success', body: 'Profile has been updated.', toasterId: 'toaster-activity' });
@@ -68,7 +87,8 @@ app.controller('UserProfileEditCtrl', function ($scope, $http, $routeParams, Upl
     UsersLastName: '',
     UsersEmail: '',
     UsersTitle: '',
-    UsersInstitution: ''
+    UsersInstitution: '',
+    UsersGetEmails: false
   }
 
   $scope.uploadAvatar = function ( file )

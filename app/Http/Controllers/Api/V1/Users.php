@@ -163,21 +163,21 @@ class Users extends \App\Library\ApiController
   // Update password
   //
   public function update_password($id)
-  {    
+  {
     // Make sure I am an admin or the user changing password.
     if((Me::get('AcctUsersLuAdmin') != 'Yes') || (Me::get_id() != $id))
     {
-      return $this->api_response(); 
+      return $this->api_response();
     }
-    
+
     // Update record in Users table
     DB::table('Users')
       ->where('UsersId', $id)
       ->update([
         'UsersPassword' => Hash::make($this->request->input('Password')),
         'UsersUpdatedAt' => date('Y-m-d G:i:s')
-      ]);    
-    
+      ]);
+
     // Return happy!
     return $this->api_response();
   }
@@ -197,6 +197,7 @@ class Users extends \App\Library\ApiController
 				'UsersState' => $this->request->input('UsersState'),
         'UsersTitle' => $this->request->input('UsersTitle'),
         'UsersInstitution' => $this->request->input('UsersInstitution'),
+				'UsersGetEmails' => $this->request->input('UsersGetEmails'),
         'UsersAvatarId' => $this->request->input('UsersAvatarId'),
         'UsersUpdatedAt' => date('Y-m-d G:i:s')
       ]);
@@ -294,11 +295,14 @@ class Users extends \App\Library\ApiController
     if(! $new_user)
     {
       // Send email
-      Mail::send('emails.welcome-new-account', $mailing, function ($message) use ($user) {
-        $message->from('support@nationaldb.org', 'Portfolio Support');
-        $message->to($user['UsersEmail']);
-        $message->subject('Welcome To Your Portfolio Account');
-      });
+			if ( $user['UsersGetEmails'] == 'Yes' )
+			{
+	      Mail::send('emails.welcome-new-account', $mailing, function ($message) use ($user) {
+	        $message->from('support@nationaldb.org', 'Portfolio Support');
+	        $message->to($user['UsersEmail']);
+	        $message->subject('Welcome To Your Portfolio Account');
+	      });
+			}	
     }
 
     // Return the new user id.

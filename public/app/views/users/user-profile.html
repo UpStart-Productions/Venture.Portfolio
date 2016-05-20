@@ -28,7 +28,7 @@
                   <div class="file-drop-zone-user"
                       tooltip-placement="top"
                       uib-tooltip="Drag your photo here to upload. Click to select a photo from your computer."
-                      background-img="{{ user.UsersAvatarImageUrl }}"
+                      background-img="{{ user.MediaUrl }}"
                       style="background-image"
                       ngf-drop="uploadAvatar($file)"
                       ngf-select="uploadAvatar($file)"
@@ -58,6 +58,16 @@
                 <div class="form-group">
                   <label>Email address</label>
                   <input type="text" class="form-control" ng-model="user.UsersEmail">
+                </div>
+                <div class="form-group">
+                  <label>Receive email notifications?</label>
+                  <div class="onoffswitch">
+                    <input type="checkbox" class="onoffswitch-checkbox" id="allow-video" ng-model="user.UsersGetEmails" />
+                    <label class="onoffswitch-label" for="allow-video">
+                      <span class="onoffswitch-inner"></span>
+                      <span class="onoffswitch-switch"></span>
+                    </label>
+                  </div>
                 </div>
                 <div class="hr-line-dashed m-t"></div>
                 <div class="form-group">

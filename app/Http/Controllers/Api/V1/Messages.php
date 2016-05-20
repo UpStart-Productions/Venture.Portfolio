@@ -80,11 +80,14 @@ class Messages extends \App\Library\ApiController
       ];
 
       // Send email to recipient
-      Mail::send('emails.send-message', $mailing, function ($message) use ($user) {
-        $message->from('support@nationaldb.org', 'Portfolio Support');
-        $message->to($user['UsersEmail']);
-        $message->subject('You received a message');
-      });
+      if ( $user['UsersGetEmails'] == 'Yes' )
+      {
+        Mail::send('emails.send-message', $mailing, function ($message) use ($user) {
+          $message->from('support@nationaldb.org', 'Portfolio Support');
+          $message->to($user['UsersEmail']);
+          $message->subject('You received a message');
+        });
+      }  
     }
   }
 

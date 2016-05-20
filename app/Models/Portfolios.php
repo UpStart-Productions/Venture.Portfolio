@@ -16,7 +16,7 @@ class Portfolios extends \App\Library\Model
     [ 'table' => 'Users', 'left' => 'UsersId', 'right' => 'PortfoliosUserId' ],
     [ 'table' => 'Media', 'left' => 'UsersAvatarId', 'right' => 'MediaId', 'type' => 'left' ]
   ];
-  
+
   //
   // Construct.
   //
@@ -45,7 +45,7 @@ class Portfolios extends \App\Library\Model
     {
       $this->set_col('PortfoliosUserId', Me::get_id());
     }
-    
+
     // Only return Portfolios that ARE NOT marked Inactive
     $this->set_col( 'PortfoliosStatus', 'Inactive', '<>' );
     return parent::get();
@@ -250,7 +250,8 @@ class Portfolios extends \App\Library\Model
     array_push( $people['Candidate'], array(
       'Name' => $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'],
       'UsersId' => $portfolio['UsersId'],
-      'Email' => $portfolio['UsersEmail']
+      'Email' => $portfolio['UsersEmail'],
+      'UsersGetEmails' => $portfolio['UsersGetEmails']
     ));
 
     // Mentors, Reviewers
@@ -261,13 +262,15 @@ class Portfolios extends \App\Library\Model
         array_push( $people['Mentors'], array(
           'Name' => $assigned['UsersFirstName'] . ' ' . $assigned['UsersLastName'],
           'UsersId' => $assigned['UsersId'],
-          'Email' => $assigned['UsersEmail']
+          'Email' => $assigned['UsersEmail'],
+          'UsersGetEmails' => $assigned['UsersGetEmails']
         ));
       } else {
         array_push( $people['Reviewers'], array(
           'Name' => $assigned['UsersFirstName'] . ' ' . $assigned['UsersLastName'],
           'UsersId' => $assigned['UsersId'],
-          'Email' => $assigned['UsersEmail']
+          'Email' => $assigned['UsersEmail'],
+          'UsersGetEmails' => $assigned['UsersGetEmails']
         ));
       }
     }

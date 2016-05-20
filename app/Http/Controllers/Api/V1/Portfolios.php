@@ -168,11 +168,14 @@ class Portfolios extends \App\Library\ApiController
               'message_text' => $message_email
             ];
             // Send email
-            Mail::send('emails.submit-portfolio', $mailing, function ($message) use ($person) {
-              $message->from('support@nationaldb.org', 'Portfolio Support');
-              $message->to( $person['Email'] );
-              $message->subject('Portfolio Submitted for Review');
-            });
+            if ( $person['UsersGetEmails'] == 'Yes' )
+            {
+              Mail::send('emails.submit-portfolio', $mailing, function ($message) use ($person) {
+                $message->from('support@nationaldb.org', 'Portfolio Support');
+                $message->to( $person['Email'] );
+                $message->subject('Portfolio Submitted for Review');
+              });
+            }
           }
         }
         break;
