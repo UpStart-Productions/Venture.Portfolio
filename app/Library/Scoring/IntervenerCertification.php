@@ -1,11 +1,49 @@
 <?php
-  
-namespace App\Library\Scoring; 
+
+namespace App\Library\Scoring;
+
+use DB;
+use Auth;
+use App;
+use App\Library\Me;
 
 class IntervenerCertification implements PluginInterface
 {
+  // Scoring criteria
+  private $scoring_obj = [
+    'ranks' => [
+      'None' => 0,
+      'Emerging Mastery' => 1,
+      'Proficient' => 2,
+      'Advanced' => 3
+    ],
+    'rank_range' => [
+      'None_low' => 0,
+      'None_high' => 49,
+      'Emerging_low' => 50,
+      'Emerging_high' => 74,
+      'Proficient_low' => 75,
+      'Proficient_high' => 89,
+      'Advanced_low' => 90,
+      'Advanced_high' => 100
+    ],
+    'demonstration_competencies_rate' => 0.6,
+    'explanation_rate' => 0.4
+  ];
+
   //
-  // We pass in an artifact id and then we score it. 
+  // Construct.
+  //
+  public function __construct()
+  {
+    // Load shared modals
+    $this->ArtifactScores_model = App::make('App\Models\ArtifactScores');
+    $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->Users_model = App::make('App\Models\Users');
+  }
+
+  //
+  // We pass in an artifact id and then we score it.
   // The goal of this function is to place an entry in the ArtifactScores table.
   // $post is the data sent to the server from the scoring pop up.
   //
@@ -13,13 +51,205 @@ class IntervenerCertification implements PluginInterface
   {
     // If something goes wrong just return false.
     // return false;
-    
-    // Do the scoring. Magic here. Then insert into ArtifactScores
-    
+
+    // Do the scoring. Magic here.
+    $score = $this->_score_artifact( $post );
+    // Determine Inter-Observer Agreement
+    $ioa = $this->_determine_ioa_artifact( $post, $ArtifactsId );
+
+    // Does this reviewer already have a score for this artifact?
+    // If so, DELETE existing score entry.
+    // -------
+    DB::table('ArtifactScores')
+      ->where('ArtifactScoresReviewerId', Me::get('UsersId'))
+      ->where('ArtifactScoresArtifactId', $ArtifactsId)
+      ->delete();
+
+    // Then insert into ArtifactScores
+    $score_id = DB::table('ArtifactScores')->insertGetId([
+      'ArtifactScoresAccountId' => Me::get_account_id(),
+      'ArtifactScoresPortfolioId' => $post['portfolio_id'],
+      'ArtifactScoresReviewerId' => Me::get('UsersId'),
+      'ArtifactScoresArtifactId' => $ArtifactsId,
+      'ArtifactScoresBody' => json_encode( $post ),
+      'ArtifactScoresScore' => $score,
+      'ArtifactScoresIOA' => $ioa,
+      'ArtifactScoresUpdatedAt' => date('Y-m-d G:i:s'),
+      'ArtifactScoresCreatedAt' => date('Y-m-d G:i:s')
+    ]);
+
     // Success! (any data returned here is returned to the browser).
-    return [ 'success' => 1 ];
+    return [ 'score' => $score ];
   }
-  
+
+  //
+  // Get artifact score for me, the reviewer
+  //
+  public function get_score_for_artifact($ArtifactsId)
+  {
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresArtifactId', $ArtifactsId );
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresReviewerId', Me::get('UsersId') );
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresStatus', 'Active' );
+    $this->ArtifactScores_model->set_limit(1);
+    $data = $this->ArtifactScores_model->get();
+
+    // Something might happen here to munge the data before sending to client.
+
+    return $data;
+  }
+
+  //
+  // Get all scoring data for an artifact (scores from all reviewers)
+  //
+  public function get_scores_for_artifact($ArtifactsId)
+  {
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresArtifactId', $ArtifactsId );
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresStatus', 'Active' );
+    $data = $this->ArtifactScores_model->get();
+
+    // Something might happen here to munge the data before sending to client.
+
+    return $data;
+  }
+
+  //
+  // Calculate the final score for a portfolio
+  //
+  public function calculate_portfolio_score( $PortfolioId )
+  {
+    // Get distinct reviewer id's from table for this portfolioId
+    $reviewer_ids = DB::table('ArtifactScores')
+      ->distinct()
+      ->select('ArtifactScoresReviewerId')
+      ->where('ArtifactScoresPortfolioId', '=', $PortfolioId)
+      ->get();
+
+    $data = [];
+    $a = 0;
+    foreach ( $reviewer_ids as $reviewer_id )
+    {
+      // Get all artifact scores for this ReviewerId and PortfolioId
+      $this->ArtifactScores_model->set_col( 'ArtifactScoresPortfolioId', $PortfolioId );
+      $this->ArtifactScores_model->set_col( 'ArtifactScoresReviewerId', $reviewer_id );
+      $scores = $this->ArtifactScores_model->get();
+
+      $reviewer_data = $this->Users_model->get_by_id( $reviewer_id );
+
+      // Average scores
+      $sum_score = 0;
+      foreach ( $scores as $score )
+      {
+        $sum_score = $sum_score + $score['ArtifactScoresScore'];
+      }
+      $average_score = number_format( ($sum_score / count($scores)), 2 );
+
+      $data[$a] = [
+        'Reviewer' => $reviewer_data,
+        'Scores' => $scores,
+        'AverageScore' => $average_score,
+        'Rank' => $this->_determine_score_rank( $average_score )
+      ];
+
+      // Determine portfolio Pass/Fail. If Fail, determine which Standards failed.
+      $data[$a]['PassFail'] = $this->_determine_pass_fail( $scores );
+
+      $a++;
+    }
+  }
+
+  //
+  // Determine artifact IOA
+  //
+  public function _determine_ioa_artifact( $post, $ArtifactsId )
+  {
+    $ioa = 'No';
+
+    // See if we have another score for this artifact THAT ISN'T MY SCORE.
+    $data = DB::table('ArtifactScores')
+      ->where( 'ArtifactScoresReviewerId', '<>', Me::get('UsersId') )
+      ->where( 'ArtifactScoresArtifactId', $ArtifactsId )
+      ->where( 'ArtifactScoresStatus', 'Active' )
+      ->get();
+
+    if ( count( $data ) > 0 )
+    {
+      // If so, we need to determine IOA.  If not, then fuggetaboutit.
+      $my_demonstration_competencies = $post['demonstration_competencies'];
+      $my_explanation = $post['explanation'];
+
+      foreach ( $data as $d )
+      {
+        $score_array = json_decode( $d->ArtifactScoresBody );
+        $their_demonstration_competencies = $score_array->demonstration_competencies;
+        $their_explanation = $score_array->explanation;
+
+        if (
+          $my_demonstration_competencies == $their_demonstration_competencies &&
+          $my_explanation == $their_explanation
+        ) {
+          $ioa = 'Yes';
+
+          // Update their IOA data.
+          DB::table('ArtifactScores')
+          ->where('ArtifactScoresId', $d->ArtifactScoresId )
+          ->update([
+            'ArtifactScoresIOA' => 'Yes',
+            'ArtifactScoresUpdatedAt' => date('Y-m-d G:i:s')
+          ]);
+
+          // We got what we're looking for. Let's go home.
+          break;
+        }
+      }
+    }
+    return $ioa;
+  }
+
+  // ***** HELPER METHODS *****/
+
+  //
+  // Score artifact
+  //
+  public function _score_artifact( $post )
+  {
+    $scoring_obj = $this->scoring_obj;
+
+    $demonstration_competencies_score = $scoring_obj['ranks'][$post['demonstration_competencies']] * $scoring_obj['demonstration_competencies_rate'];
+    $explanation_score = $scoring_obj['ranks'][$post['explanation']] * $scoring_obj['explanation_rate'];
+
+    $total = $demonstration_competencies_score + $explanation_score;
+    $score = ( $total / 3 ) * 100;
+
+    return number_format( $score, 2 );
+  }
+
+  //
+  // Determine score rank
+  //
+  public function _determine_score_rank( $score )
+  {
+    if ( $score >= $this->scoring_obj['rank_range']['None_low'] && $score <= $this->scoring_obj['rank_range']['None_high'] )
+    { return 'None'; }
+
+    if ( $score >= $this->scoring_obj['rank_range']['Emerging_low'] && $score <= $this->scoring_obj['rank_range']['Emerging_high'] )
+    { return 'Emerging'; }
+
+    if ( $score >= $this->scoring_obj['rank_range']['Proficient_low'] && $score <= $this->scoring_obj['rank_range']['Proficient_high'] )
+    { return 'Proficient'; }
+
+    if ( $score >= $this->scoring_obj['rank_range']['Advanced_low'] && $score <= $this->scoring_obj['rank_range']['Advanced_high'] )
+    { return 'Advanced'; }
+  }
+
+  //
+  // Determine portfolio Pass/Fail.  If all Standards pass, then portfolio
+  // passes.  If 1 standard does not pass with Proficient or Advanced, then
+  // the portfolio fails and the candidate needs to improve the failed standards.
+  //
+  public function _determine_pass_fail( $scores )
+  {
+
+  }
 }
 
 /* End File */

@@ -14,7 +14,7 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
 
     // Emit to let our messages panel know which messages to load.
     $timeout(function() {
-      $rootScope.$emit('load_messages');
+      $rootScope.$broadcast('load_messages');
     }, 1000);
   }
 

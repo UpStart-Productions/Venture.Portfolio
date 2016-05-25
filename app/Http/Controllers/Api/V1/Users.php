@@ -35,6 +35,7 @@ class Users extends \App\Library\ApiController
     $this->Accounts_model = App::make('App\Models\Accounts');
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PTypeUserLu_model = App::make('App\Models\PTypeUserLu');
+		$this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
   }
 
   //
@@ -154,6 +155,10 @@ class Users extends \App\Library\ApiController
     $this->Portfolios_model->set_col( 'PortfoliosUserId', Me::get_id() );
     $this->Portfolios_model->set_select([ 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
     $user['Portfolios'] = $this->Portfolios_model->get();
+
+		// Add candidates to which I'm assigned.
+		$this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', Me::get('UsersId') );
+		$user['Candidates'] = $this->PortfolioUserLu_model->get();
 
     // Return happy!
     return $this->api_response( $user );
@@ -302,7 +307,7 @@ class Users extends \App\Library\ApiController
 	        $message->to($user['UsersEmail']);
 	        $message->subject('Welcome To Your Portfolio Account');
 	      });
-			}	
+			}
     }
 
     // Return the new user id.

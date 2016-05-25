@@ -162,7 +162,7 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
 
   $scope.get_recipients();
 
-  $rootScope.$on('load_messages', function(event, data) {
+  $scope.$on('load_messages', function(event, data) {
     if ( typeof data !== 'undefined' )
     {
       $scope.artifactid = data.ArtifactsId;

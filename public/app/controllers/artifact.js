@@ -9,36 +9,27 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   $scope.selected_artifact = null;
   $scope.has_artifacts = true;
   $scope.selected_standard = $routeParams.section;
-  $scope.open_scoring_box = false;
   $scope.open_comment_box = false;
 
   // Editing
   $scope.user_can_edit = false;
 
   // Scoring
-  $scope.user_can_score = true;
+  $scope.user_can_score = false;
+  if ( $scope.me.IsReviewer == 'Yes' )
+  {
+    $scope.can_i_score();
+  }
 
   // Commenting
   $scope.user_can_comment = true;
 
-  // Listen for emits
+  // Listen for broadcasts
   $rootScope.$on('delete_artifact', function(event, data) {
     $http.post('/api/v1/artifacts/delete/' + data.Id + '?account_id=' + site.account_id, {}).success(function(json) {
       $scope.get_artifacts();
     });
   });
-
-  // Toggle scoring
-  $scope.scoring_toggle = function ()
-  {
-    if($scope.open_scoring_box == false)
-    {
-      $scope.open_scoring_box = true;
-    } else
-    {
-      $scope.open_scoring_box = false;
-    }
-  }
 
   // Get standards
   $scope.get_standards = function( ptypeid )
@@ -130,15 +121,29 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/v1/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;
-      // Emit to let our messages panel know which messages to load.
+      // Emit to let our scoring and messages panel know which data to load.
       $timeout(function() {
-        $rootScope.$emit('load_messages', { ArtifactsId: $scope.artifact.ArtifactsId });
+        $rootScope.$broadcast('load_messages', { ArtifactsId: $scope.artifact.ArtifactsId });
+        if ( $scope.portfolio.PTypesScoringPlugin )
+        {
+          $rootScope.$broadcast('load_scores', { ArtifactsId: $scope.artifact.ArtifactsId, PTypesScoringPlugin: $scope.portfolio.PTypesScoringPlugin });
+        }
       }, 1000);
     });
 
     // Load the artifact media
     $http.get('/api/v1/artifacts/get_media/' + artifact_id + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;
+    });
+  }
+
+  $scope.can_i_score = function()
+  {
+    angular.forEach($scope.me.Candidates, function(c) {
+      if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $scope.portfolio.PortfoliosId )
+      {
+        $scope.user_can_score = true;
+      }
     });
   }
 

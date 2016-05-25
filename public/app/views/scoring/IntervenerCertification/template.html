@@ -1,74 +1,65 @@
 <!-- Scoring Box -->
-<div id="box-scoring" class="fadeInRight animated" ng-show="open_scoring_box">
-  <div ng-controller="ScoringCtrl">
-    <form>
-      <h4>Demonstration of Competencies (60% of total score)</h4>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-advanced1" ng-model="post.demonstration_competencies" value="Advanced" />
-        <label for="rdo-advanced1">Advanced</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-proficient1" ng-model="post.demonstration_competencies" value="Proficient" />
-        <label for="rdo-proficient1">Proficient</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-emergent1" ng-model="post.demonstration_competencies" value="Emerging Mastery" />
-        <label for="rdo-emergent1">Emerging Mastery</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-none1" ng-model="post.demonstration_competencies" value="None" />
-        <label for="rdo-none1">None</label>
-      </div>
-      <h4>Explanation (40% of total score)</h4>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-advanced2" ng-model="post.explanation" value="Advanced" />
-        <label for="rdo-advanced2">Advanced</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-proficient2" ng-model="post.explanation" value="Proficient" />
-        <label for="rdo-proficient2">Proficient</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-emergent2" ng-model="post.explanation" value="Emerging Mastery" />
-        <label for="rdo-emergent2">Emerging Mastery</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-none2" ng-model="post.explanation" value="None" />
-        <label for="rdo-none2">None</label>
-      </div>
+<div>
+    <h4>Demonstration of Competencies (60% of total score)</h4>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-advanced1" ng-model="scoring.demonstration_competencies" value="Advanced" />
+      <label for="rdo-advanced1">Advanced</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-proficient1" ng-model="scoring.demonstration_competencies" value="Proficient" />
+      <label for="rdo-proficient1">Proficient</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-emergent1" ng-model="scoring.demonstration_competencies" value="Emerging Mastery" />
+      <label for="rdo-emergent1">Emerging Mastery</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-none1" ng-model="scoring.demonstration_competencies" value="None" />
+      <label for="rdo-none1">None</label>
+    </div>
+    <h4>Explanation (40% of total score)</h4>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-advanced2" ng-model="scoring.explanation" value="Advanced" />
+      <label for="rdo-advanced2">Advanced</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-proficient2" ng-model="scoring.explanation" value="Proficient" />
+      <label for="rdo-proficient2">Proficient</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-emergent2" ng-model="scoring.explanation" value="Emerging Mastery" />
+      <label for="rdo-emergent2">Emerging Mastery</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-none2" ng-model="scoring.explanation" value="None" />
+      <label for="rdo-none2">None</label>
+    </div>
 
-      <div>
-        <textarea class="form-control m-t" rows="3" placeholder="Reviewer Comments"></textarea>
-      </div>
+    <div>
+      <textarea class="form-control m-t" rows="3" ng-model="scoring.reviewer_comments_1" placeholder="Reviewer Comments"></textarea>
+    </div>
 
-      <h4 class=m-t>Artifacts and Explanation</h4>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-advanced3" />
-        <label for="rdo-advanced3">Advanced</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-proficient3" />
-        <label for="rdo-proficient3">Proficient</label>
-      </div>
-      <div class="radio radio-info radio-inline">
-        <input type="radio" id="rdo-emergent3" />
-        <label for="rdo-emergent3">Emerging Mastery</label>
-      </div>
+    <h4 class=m-t>Artifacts and Explanation</h4>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-advanced3" ng-model="scoring.artifacts" value="Advanced" />
+      <label for="rdo-advanced3">Advanced</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-proficient3" ng-model="scoring.artifacts" value="Proficient" />
+      <label for="rdo-proficient3">Proficient</label>
+    </div>
+    <div class="radio radio-info radio-inline">
+      <input type="radio" id="rdo-emergent3" ng-model="scoring.artifacts" value="Emerging Mastery" />
+      <label for="rdo-emergent3">Emerging Mastery</label>
+    </div>
 
-      <div>
-        <textarea class="form-control m-t" rows="3" placeholder="Reviewer Comments"></textarea>
-      </div>
-      <div>
-        <textarea class="form-control m-t" rows="3" placeholder="Strengths"></textarea>
-      </div>
-      <div>
-        <textarea class="form-control m-t" rows="3" placeholder="Areas for Growth"></textarea>
-      </div>
-
-      <div class="col-sm-6 m-t pull-right">
-        <a href class="btn btn-white" ng-click="close()">Cancel</a>
-        <a href class="btn btn-primary" ng-click="submit()">Save Score</a>
-      </div>
-    </form>
-  </div>
+    <div>
+      <textarea class="form-control m-t" rows="3" ng-model="scoring.reviewer_comments_2" placeholder="Reviewer Comments"></textarea>
+    </div>
+    <div>
+      <textarea class="form-control m-t" rows="3" ng-model="scoring.strengths" placeholder="Strengths"></textarea>
+    </div>
+    <div>
+      <textarea class="form-control m-t" rows="3" ng-model="scoring.areas_for_growth" placeholder="Areas for Growth"></textarea>
+    </div>
 </div>

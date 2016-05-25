@@ -4,7 +4,8 @@ return [
 
   // Scoring Plugins
   'scoring_plugins' => [
-    'IntervenerCertification' => 'Intervener Certification'
+    'IntervenerCertification' => 'Intervener Certification',
+    'TestPlugin' => 'Test Plugin'
   ]
 
 ];
