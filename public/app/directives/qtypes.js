@@ -88,6 +88,11 @@ app.directive('qtypes', function() {
                 $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
               } else
               {
+                if(! $scope.answers[QTypesId].QAnswersValues.images)
+                {
+                  $scope.answers[QTypesId].QAnswersValues.images = []
+                }
+                
                 $scope.answers[QTypesId].QAnswersValues.images.push({ url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id });
               }
 
@@ -188,7 +193,7 @@ app.directive('qtypes', function() {
             }
 
             $scope.answers_check(json.data[i].QTypesId);
-            $scope.answers[json.data[i].QTypesId] = { other: '',  value: value, values: values }
+            $scope.answers[json.data[i].QTypesId] = { other: '',  value: value, values: values, QAnswersValues: { images: [] } }
           }
         });
       }
