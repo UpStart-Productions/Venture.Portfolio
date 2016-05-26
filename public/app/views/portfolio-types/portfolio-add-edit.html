@@ -1,23 +1,8 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-  <div class="col-lg-10">
-    <h2>{{ page_title }}</h2>
-    <ol class="breadcrumb">
-      <li>
-          <a href="/portfolio-types/portfolio-manager">Portfolio Type Manager</a>
-      </li>
-      <li>
-          <a href="/portfolio-types/portfolio-view/{{ fields.PTypesId }}">{{ fields.PTypesTitle }}</a>
-      </li>
-      <li class="active">
-          <strong>{{ page_title }}</strong>
-      </li>
-    </ol>
-  </div>
-  <div class="col-lg-2"> </div>
-</div>
+<div ng-include="'app/views/portfolio-types/templates/tpl-header.html'"></div>
 
 <div class="row wrapper wrapper-content animated fadeInRight" style="padding: 6px;">
-
+  <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-information.html'"></div>
+  <!--
   <div class="tabs-container">
     <uib-tabset>
       <uib-tab>
@@ -49,5 +34,5 @@
       </uib-tab>
     </uib-tabset>
   </div>
-
+-->
 </div>

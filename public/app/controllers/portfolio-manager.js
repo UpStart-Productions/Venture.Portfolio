@@ -12,7 +12,7 @@ app.controller('PortfolioTypeMngrCtrl', function ($scope, $http, $rootScope, $wi
     $http.post('/api/v1/ptypes/delete/' + data.Id + '?account_id=' + site.account_id).success(function (json) {
       $scope.refresh();
     });
-    
+
     // Redirect to portfolio type manager page.
     $window.location.href = '/portfolio-types/portfolio-manager';
   });
@@ -52,6 +52,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
     PTypesAllowVideo: false
   }
 
+  $scope.header = {};
   $scope.dates = {};
 
   // Are we in edit mode?
@@ -64,8 +65,10 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
     $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.fields = json.data;
 
-      // Update page title
-      $scope.page_title = 'Update Portfolio Type: ' + $scope.fields.PTypesTitle;
+      // Update header variables
+      $scope.header.page_title = 'Update Portfolio Type: ' + $scope.fields.PTypesTitle;
+      $scope.header.ptype_id = $routeParams.id;
+      $scope.header.ptype_title = $scope.fields.PTypesTitle;
 
       // Because the stupid date picker requires a JS Date object
       var start_date = $scope.fields.PTypesStartDate;
@@ -114,7 +117,7 @@ app.controller('PortfolioTypeAddEditCtrl', function ($scope, $rootScope, $http, 
     });
   } else
   {
-    $scope.page_title = 'Create New Portfolio Type';
+    $scope.header.page_title = 'Create New Portfolio Type';
   }
 
   // Submit.
@@ -328,8 +331,14 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
   }
 
   // Get portfolio data on server.
+  $scope.header = {};
   $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
+
+    // Update header variables
+    $scope.header.page_title = 'Update Standards & Competencies: ' + $scope.portfolio.PTypesTitle;
+    $scope.header.ptype_id = $routeParams.id;
+    $scope.header.ptype_title = $scope.portfolio.PTypesTitle;
   });
 
   // Refresh data.
@@ -341,9 +350,10 @@ app.controller('PortfolioStandardsCompetenciesCtrl', function ($scope, $http, $r
 //
 app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS, $filter, toaster)
 {
-  $scope.errors = {}
-  $scope.portfolio = {}
-  $scope.elements = []
+  $scope.errors = {};
+  $scope.portfolio = {};
+  $scope.elements = [];
+  $scope.header = {};
 
   $scope.questionTypes = CONSTANTS.questionTypes;
 
@@ -453,6 +463,11 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
   // Get portfolio data on server.
   $http.get('/api/v1/ptypes/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
+
+    // Update header variables
+    $scope.header.page_title = 'Update Questions & Prompts: ' + $scope.portfolio.PTypesTitle;
+    $scope.header.ptype_id = $routeParams.id;
+    $scope.header.ptype_title = $scope.portfolio.PTypesTitle;
   });
 
   // Load data on page load.

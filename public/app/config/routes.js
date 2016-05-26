@@ -71,7 +71,12 @@ $routeProvider.
 
   when('/portfolio-types/artifact-elements-add-edit/:id', {
     templateUrl: '/app/views/portfolio-types/artifact-elements-add-edit.html',
-    controller: 'PortfolioArtifactElementMngrCtrl'
+    controller: 'QTypeMngrCtrl'
+  }).
+
+  when('/portfolio-types/candidate-resume-add-edit/:id', {
+    templateUrl: '/app/views/portfolio-types/candidate-resume-add-edit.html',
+    controller: 'QTypeMngrCtrl'
   }).
 
   when('/portfolio-types/portfolio-view/:ptype_id', {

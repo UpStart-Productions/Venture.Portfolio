@@ -7,10 +7,7 @@
     </ol>
   </div>
   <div class="col-lg-4">
-    <div class="pull-right">
-      <a href="/portfolio-types/portfolio-add-edit/{{ ptype.PTypesId }}" class="btn btn-outline btn-primary m-t-md">Edit Portfolio Type</a>
-      <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" class="btn btn-outline btn-primary m-t-md">View Members</a>
-    </div>
+    <div class="pull-right"></div>
   </div>
 </div>
 
@@ -20,20 +17,20 @@
     <!-- Portfolio Info Panel -->
     <div class="ibox">
       <div class="ibox-content">
-        <div class="col-sm-6">
+        <div class="col-sm-5">
           <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="btn btn-primary btn-block btn-outline">
             <i class="fa fa-user"></i> &nbsp;Assign and Update Members
           </a>
-          <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <a href="/portfolio-types/portfolio-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
             <i class="fa fa-info-circle"></i> &nbsp;Portfolio Information
           </a>
-          <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <a href="/portfolio-types/standards-competencies-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
             <i class="fa fa-list-ul"></i> &nbsp;Standards &amp; Competencies
           </a>
-          <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <a href="/portfolio-types/artifact-elements-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
             <i class="fa fa-question-circle"></i> &nbsp;Artifact Questions &amp; Prompts
           </a>
-          <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <a href="/portfolio-types/candidate-resume-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
             <i class="fa fa-file-text"></i> &nbsp;Candidate Resume
           </a>
 
@@ -43,7 +40,7 @@
             </a>
           </div>
         </div>
-        <div class="col-sm-6">
+        <div class="col-sm-7">
           <div class="m-t">
             <div class="col-sm-6"><strong>Description</strong></div>
             <div class="col-sm-6">{{ ptype.PTypesBody }}</div>

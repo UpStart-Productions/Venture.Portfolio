@@ -14,11 +14,16 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   // Editing
   $scope.user_can_edit = false;
 
-  // Scoring
+  // Scoring: Can this user score this artifact?
   $scope.user_can_score = false;
   if ( $scope.me.IsReviewer == 'Yes' )
   {
-    $scope.can_i_score();
+    angular.forEach($scope.me.Candidates, function(c) {
+      if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $scope.portfolio.PortfoliosId )
+      {
+        $scope.user_can_score = true;
+      }
+    });
   }
 
   // Commenting
@@ -134,16 +139,6 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the artifact media
     $http.get('/api/v1/artifacts/get_media/' + artifact_id + '?order=ArtifactMediaLuCreatedAt&sort=asc' + '&account_id=' + site.account_id).success(function (json) {
       $scope.artifact_documents = json.data;
-    });
-  }
-
-  $scope.can_i_score = function()
-  {
-    angular.forEach($scope.me.Candidates, function(c) {
-      if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $scope.portfolio.PortfoliosId )
-      {
-        $scope.user_can_score = true;
-      }
     });
   }
 
