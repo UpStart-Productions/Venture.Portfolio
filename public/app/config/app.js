@@ -1,7 +1,7 @@
  var app = angular.module('app', [
   'ngRoute',
   'ui.bootstrap',
-  'angular-momentjs',
+  'angularMoment',
   'ngAnimate',
   'textAngular',
   'ngFileUpload',
@@ -9,7 +9,8 @@
   'as.sortable'
 ]);
 
-app.run(function($rootScope, $templateCache) {
+app.constant('angularMomentConfig', {
+  timezone: 'America/Los_Angeles'
 });
 
 //

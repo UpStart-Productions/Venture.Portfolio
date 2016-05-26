@@ -94,6 +94,7 @@
 
       <!-- We all know who this is -->
       <script src="/app/bower/moment/min/moment.min.js"></script>
+      <script src="/app/bower/moment-timezone/builds/moment-timezone.min.js"></script>
 
       <!-- Angular Toastr -->
       <script src="/app/plugins/toastr/toastr.min.js"></script>
@@ -113,7 +114,7 @@
       <script src="/app/directives/qtypes.js"></script>
       <script src="/app/directives/directives.js"></script>
       <script src="/app/directives/directives-forms.js"></script>
-      <script src="/app/bower/angular-momentjs/angular-momentjs.min.js"></script>
+      <script src="/app/bower/angular-moment/angular-moment.min.js"></script>
 
     <!-- Helpers -->
       <script src="/app/helpers/helpers.js"></script>
