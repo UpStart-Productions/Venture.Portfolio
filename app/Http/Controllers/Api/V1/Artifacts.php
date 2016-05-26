@@ -44,6 +44,9 @@ class Artifacts extends \App\Library\ApiController
     $portfolioid = $this->request->input('ArtifactsPortfolioId');
     $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
     $artifacts = $this->Artifacts_model->get();
+
+		// If this is our first artifct, alert mentors and admins that
+		// candidate has started their portfolio.
     if ( count($artifacts) == 0 )
     {
       // Get mentors
@@ -56,11 +59,13 @@ class Artifacts extends \App\Library\ApiController
       $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
       $admins = $this->AcctUsersLu_model->get();
 
+			// Get portfolio information
       $this->Portfolios_model->set_col( 'PortfoliosId', $portfolioid );
       $portfolio = $this->Portfolios_model->get();
 
       $message = '<b>' . Me::get('UsersFirstName') . ' ' . Me::get('UsersLastName') . '</b> has started their portfolio for <b>' . $portfolio[0]['PTypesTitle'] . '</b>.';
 
+			// Enter notification entries for everyone
       $recipients = array_merge( $mentors, $admins );
       foreach ( $recipients as $recip )
       {
@@ -74,8 +79,12 @@ class Artifacts extends \App\Library\ApiController
           'NotificationsCreatedAt' => date('Y-m-d G:i:s')
         ]);
       }
+
+			// Update our portfolio status
+	    $this->Portfolios_model->update_portfolio_status( $portfolioid, 'In Progress' );
     }
 
+		// Save the artifact entry
     $artifact_id = DB::table('Artifacts')->insertGetId([
       'ArtifactsAccountId' => Me::get_account_id(),
       'ArtifactsPortfolioId' => $this->request->input('ArtifactsPortfolioId'),
@@ -85,6 +94,7 @@ class Artifacts extends \App\Library\ApiController
       'ArtifactsCreatedAt' => date('Y-m-d G:i:s')
     ]);
 
+		// Return happiness
     return $this->api_response([ 'ArtifactsId' => $artifact_id ]);
   }
 

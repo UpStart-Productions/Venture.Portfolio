@@ -54,8 +54,8 @@ class IntervenerCertification implements PluginInterface
 
     // Do the scoring. Magic here.
     $score = $this->_score_artifact( $post );
-    // Determine Inter-Observer Agreement
-    $ioa = $this->_determine_ioa_artifact( $post, $ArtifactsId );
+    // Determine Inter-Observer Agreement based on score
+    $ioa = $this->_determine_ioa_artifact( $score, $ArtifactsId );
 
     // Does this reviewer already have a score for this artifact?
     // If so, DELETE existing score entry.
@@ -174,18 +174,23 @@ class IntervenerCertification implements PluginInterface
     if ( count( $data ) > 0 )
     {
       // If so, we need to determine IOA.  If not, then fuggetaboutit.
-      $my_demonstration_competencies = $post['demonstration_competencies'];
-      $my_explanation = $post['explanation'];
+      // We have IOA if both reviewers give the artifact a passing (Proficient or Advanced)
+      // or failing (None or Emerging) score.
+      // So the Proficient low score is the cutoff point.
+      $my_score = $score;
 
       foreach ( $data as $d )
       {
-        $score_array = json_decode( $d->ArtifactScoresBody );
-        $their_demonstration_competencies = $score_array->demonstration_competencies;
-        $their_explanation = $score_array->explanation;
+        $their_score = $d->ArtifactScoresScore;
 
         if (
-          $my_demonstration_competencies == $their_demonstration_competencies &&
-          $my_explanation == $their_explanation
+          (
+            $my_score >= $this->scoring_obj['rank_range']['Proficient_low'] &&
+            $their_score >= $this->scoring_obj['rank_range']['Proficient_low']
+          ) || (
+            $my_score < $this->scoring_obj['rank_range']['Proficient_low'] &&
+            $their_score < $this->scoring_obj['rank_range']['Proficient_low']
+          )
         ) {
           $ioa = 'Yes';
 

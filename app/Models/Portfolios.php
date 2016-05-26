@@ -288,6 +288,16 @@ class Portfolios extends \App\Library\Model
     return $people;
   }
 
+  public function update_portfolio_status( $portfolio_id, $status )
+  {
+    DB::table('Portfolios')
+    ->where('PortfoliosId', $portfolio_id)
+    ->update([
+      'PortfoliosStatus' => $status,
+      'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+    ]);
+  }
+
   public function _format_get( &$data )
   {
     // Add media

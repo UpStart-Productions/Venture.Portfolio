@@ -80,9 +80,6 @@ class Portfolios extends \App\Library\ApiController
       ]);
       $new_portfolio = true;
 
-      // TODO: Send email to candidate notifying them that a
-      // portfolio has been created for them.
-
       // Add notification to candidate account.
       // Get portfolioType info
       $ptype = $this->PTypes_model->get_by_id( $this->request->input('PortfoliosPTypeId') );
@@ -109,13 +106,8 @@ class Portfolios extends \App\Library\ApiController
         $status = 'In Progress';
       }
 
-      // TODO: Refactor this so it uses the dedicated update_status method below.
-      DB::table('Portfolios')
-      ->where('PortfoliosId', $portfolio['PortfoliosId'])
-      ->update([
-        'PortfoliosStatus' => $status,
-        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
-      ]);
+      // Update our portfolio status
+      $this->Portfolios_model->update_portfolio_status( $portfolio['PortfoliosId'], $status );
     }
 
     return $this->api_response([ 'new_portfolio' => $new_portfolio ]);
@@ -123,17 +115,20 @@ class Portfolios extends \App\Library\ApiController
 
   public function update_status()
   {
+    // Our portfolio id
     $portfolio_id = $this->request->input('PortfoliosId');
-    DB::table('Portfolios')
-      ->where( 'PortfoliosId', $portfolio_id )
-      ->update([
-        'PortfoliosStatus' => $this->request->input('PortfoliosStatus'),
-        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
-      ]);
 
+    // Our new portfolio status
+    $portfolio_status = $this->request->input('PortfoliosStatus');
+
+    // Update our portfolio status
+    $this->Portfolios_model->update_portfolio_status( $portfolio['PortfoliosId'], $portfolio_status );
+
+    // Get people (mentors and reviewers) for this portfolio
     $portfolio_people = $this->Portfolios_model->get_portfolio_people( $portfolio_id );
 
-    switch ( $this->request->input('PortfoliosStatus') )
+
+    switch ( $portfolio_status )
     {
       case 'Submitted for Review':
         // Enter notifications for candidate, reviewers, and admins.

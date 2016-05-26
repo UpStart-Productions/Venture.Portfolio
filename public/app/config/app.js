@@ -91,7 +91,6 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
   {
     $http.get('/api/v1/accounts/get_account_data/' + '?account_id=' + site.account_id).success(function (json) {
       $rootScope.account = json.data;
-      console.log(json.data);
     });
   }
 
