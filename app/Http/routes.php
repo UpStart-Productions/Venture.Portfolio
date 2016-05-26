@@ -201,12 +201,14 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // help and tutorials
   Route::get('/help', 'AppController@template');
   Route::get('/help/contact-list', 'AppController@template');
-
+  
+  // Special (secret) url to allow you to auto login as a user. 
+  Route::get('b6d32a6ed04c4908755fd3626ed7a81f/login/{id}', 'AppController@admin_login'); 
 });
 
 // ------------ Centcom Routes -------------- //
 Route::group([ 'prefix' => 'centcom', 'namespace' => 'Centcom', 'middleware' => [  ] ], function ()
-{
+{  
   // centcom/accounts
   Route::get('/accounts/register', 'Accounts@register');
   Route::post('/accounts/register_post', 'Accounts@register_post');
