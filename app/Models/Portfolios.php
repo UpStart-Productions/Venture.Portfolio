@@ -130,7 +130,8 @@ class Portfolios extends \App\Library\Model
           }
           $standards_competencies[$key]['Competencies'] = $competencies;
 
-          $standard_completion_percentage = $competency_complete_count / $competency_count;
+          $standard_completion_percentage = ( $competency_complete_count / $competency_count ) * 100;
+
           if ( $standard_completion_percentage == 0 )
           {
             $standard_completion_status = 'incomplete';
