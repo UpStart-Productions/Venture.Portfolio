@@ -10,5 +10,7 @@
       <i class="fa fa-check-square" ng-if="row.Completion == 'complete'"></i>
       {{ row.StandardsTitle }}
     </a>
+    <a href="portfolios/scores/{{ portfolioid }}" ng-if="portfolio_view_scores == 'Yes'"
+        class="btn btn-primary m-b-md m-r-md">Portfolio Scores</a>
   </div>
 </div>

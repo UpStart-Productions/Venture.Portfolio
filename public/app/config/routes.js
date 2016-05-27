@@ -44,6 +44,11 @@ $routeProvider.
     controller: 'UsersResumeCtrl'
   }).
 
+  when('/portfolios/scores/:portfolio', {
+    templateUrl: '/app/views/portfolios/scores.html',
+    controller: 'PortfolioScoresCtrl'
+  }).
+
   //
   // PORTFOLIO TYPES: these are routes that account owners will use
   //                  to create portfolio types.

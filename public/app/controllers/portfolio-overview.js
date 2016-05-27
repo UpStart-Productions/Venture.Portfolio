@@ -11,8 +11,12 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
   $scope.user_can_submit_for_review = false;
 
   $timeout(function() {
-    $rootScope.$emit('load_messages');
+    $rootScope.$broadcast('load_messages');
   }, 1000);
+
+  $scope.$on('user_submitted_portfolio', function(event, data) {
+    $scope.user_can_submit_for_review = false;
+  });
 
   // Get portfolio data: standards, competencies, completion, etc.
   $scope.get_portfolio_data = function ()

@@ -16,15 +16,20 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
 
   // Scoring: Can this user score this artifact?
   $scope.user_can_score = false;
-  if ( $scope.me.IsReviewer == 'Yes' )
-  {
-    angular.forEach($scope.me.Candidates, function(c) {
-      if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $scope.portfolio.PortfoliosId )
-      {
-        $scope.user_can_score = true;
-      }
-    });
-  }
+
+  $scope.$on('me_loaded', function (event, args) {
+    $scope.me = $scope.$parent.me;
+
+    if ( $scope.me.IsReviewer == 'Yes' )
+    {
+      angular.forEach($scope.me.Candidates, function(c) {
+        if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
+        {
+          $scope.user_can_score = true;
+        }
+      });
+    }
+  });
 
   // Commenting
   $scope.user_can_comment = true;

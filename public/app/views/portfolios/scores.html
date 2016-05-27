@@ -1,0 +1,27 @@
+<div class="row wrapper border-bottom white-bg page-heading">
+  <div class="col-lg-10">
+    <h2>Portfolio Scores</h2>
+    <ol class="breadcrumb">
+      <li>
+        <a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a>
+      </li>
+      <li class="active">
+        <strong>Portfolio Scores</strong>
+      </li>
+    </ol>
+  </div>
+  <div class="col-lg-2"></div>
+</div>
+
+<div ng-if="scores.length > 0" class="row wrapper wrapper-content animated fadeInRight white-bg">
+  <div class="ibox">
+    <div class="ibox-content">
+    </div>
+  </div>
+</div>
+
+<div ng-show="!has_scores" class="row wrapper wrapper-content animated fadeInRight white-bg" style="text-align:center; min-height: 500px;">
+  <div ng-cloak>
+    <h1>This portfolio has not been scored yet.</h1>
+  </div>
+</div>

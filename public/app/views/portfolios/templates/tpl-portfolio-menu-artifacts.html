@@ -11,6 +11,9 @@
     <span ng-repeat="row in standards">
       <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ row.StandardsId }}" ng-class="{'btn-info': row.StandardsId == selected_standard, 'btn-white btn-sm': row.StandardsId != selected_standard}" class="btn m-b-sm m-r-sm">{{ row.StandardsTitle }}</a>
     </span>
+    <a href="portfolios/scores/{{ portfolio.PortfoliosId }}" ng-if="portfolio.PTypesViewScores == 'Yes'"
+        ng-class="{'btn-info': is_score_page == 'Yes', 'btn-white btn-sm': is_score_page != 'Yes'}"
+        class="btn m-b-sm m-r-sm btn-sm">Portfolio Scores</a>
   </div>
   <div class="clearfix"></div>
 </div>

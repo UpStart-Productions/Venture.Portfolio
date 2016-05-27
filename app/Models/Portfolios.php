@@ -282,7 +282,8 @@ class Portfolios extends \App\Library\Model
       array_push( $people['Admins'], array(
         'Name' => $admin['UsersFirstName'] . ' ' . $admin['UsersLastName'],
         'UsersId' => $admin['UsersId'],
-        'Email' => $admin['UsersEmail']
+        'Email' => $admin['UsersEmail'],
+        'UsersGetEmails' => $admin['UsersGetEmails']
       ));
     }
 

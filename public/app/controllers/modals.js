@@ -33,7 +33,8 @@ app.controller('ModalSubmitForReviewInstanceCtrl', function ($scope, $rootScope,
       toaster.pop({ type: 'success', body: 'Your portfolio has been submitted for review.', toasterId: 'toaster-activity' });
 
       // Refresh our notifications panels.
-      $rootScope.$emit('refresh_notifications');
+      $rootScope.$broadcast('refresh_notifications');
+      $rootScope.$broadcast('user_submitted_portfolio');
     });
     $scope.cancel();
   }

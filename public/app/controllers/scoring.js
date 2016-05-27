@@ -38,7 +38,7 @@ app.controller('ScoringCtrl', function ($scope, $rootScope, $http, toaster)
   {
     // Get scoring data for $scope.artifactid
     $http.get('/api/v1/artifactscores/get_score_for_artifact/' + $scope.artifactid + '/' + $scope.plugin_name).success(function (json) {
-      if(json.status)
+      if(json.status && json.count > 0)
       {
         // Set the scoring variables.
         $scope.scoring = angular.fromJson( json.data[0].ArtifactScoresBody );

@@ -122,7 +122,7 @@ class Portfolios extends \App\Library\ApiController
     $portfolio_status = $this->request->input('PortfoliosStatus');
 
     // Update our portfolio status
-    $this->Portfolios_model->update_portfolio_status( $portfolio['PortfoliosId'], $portfolio_status );
+    $this->Portfolios_model->update_portfolio_status( $portfolio_id, $portfolio_status );
 
     // Get people (mentors and reviewers) for this portfolio
     $portfolio_people = $this->Portfolios_model->get_portfolio_people( $portfolio_id );

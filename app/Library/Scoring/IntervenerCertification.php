@@ -161,7 +161,7 @@ class IntervenerCertification implements PluginInterface
   //
   // Determine artifact IOA
   //
-  public function _determine_ioa_artifact( $post, $ArtifactsId )
+  public function _determine_ioa_artifact( $score, $ArtifactsId )
   {
     $ioa = 'No';
 
