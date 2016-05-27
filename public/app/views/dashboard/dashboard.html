@@ -61,9 +61,11 @@
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-5">
-                      <div class="m-t-sm" tooltip-placement="top" uib-tooltip="{{ row.PortfoliosStatus }}, {{ row.PortfoliosCompletionPercentage }}% Complete">
+                      <div class="m-t-sm">
                         {{ row.PType.PTypesTitle }}<br />
-                        <span><small class="text-muted">{{ row.PortfoliosStatus }}</small></span>
+                        <span>
+                          <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
+                        </span>
                         <div class="progress progress-mini">
                           <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
                         </div>
@@ -104,9 +106,11 @@
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-5">
-                      <div class="m-t-sm" tooltip-placement="top" uib-tooltip="{{ row.PortfoliosStatus }}, {{ row.PortfoliosCompletionPercentage }}% Complete">
+                      <div class="m-t-sm">
                         {{ row.PType.PTypesTitle }}<br />
-                        <span><small class="text-muted">{{ row.PortfoliosStatus }}</small></span>
+                        <span>
+                          <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
+                        </span>
                         <div class="progress progress-mini">
                           <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
                         </div>

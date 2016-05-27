@@ -40,7 +40,7 @@ class HelpersPortfolio
       // We decided to remove Additional Information from the
       // completion algorithm. So, we're setting this variable to true.
       $additional_information_complete = true;
-      
+
       $questions_complete = false;
 
       // Do we have at least 1 document?
@@ -131,12 +131,18 @@ class HelpersPortfolio
             } else {
               $minimum_required_met = true;
             }
-
+            /*
             if ( $minimum_required_met == true && $required_questions_answered == true )
             {
               $questions_complete = true;
               break;
             }
+            */
+          } // end foreach
+
+          if ( $minimum_required_met == true && $required_questions_answered == true )
+          {
+            $questions_complete = true;
           }
         } else {
           $questions_complete = false;
@@ -144,7 +150,7 @@ class HelpersPortfolio
       } else {
         $questions_complete = true;
       }
-
+      
       // Now, what's our status?
       if ( $media_complete == true && $additional_information_complete == true && $questions_complete == true )
       {

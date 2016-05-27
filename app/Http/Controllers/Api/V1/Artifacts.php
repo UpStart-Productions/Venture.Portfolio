@@ -141,6 +141,10 @@ class Artifacts extends \App\Library\ApiController
       $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
       $media = $this->ArtifactMediaLu_model->get();
       $artifact['Media'] = $media;
+
+			// Determine artifact completion
+			$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );
+
       $new_data[] = $artifact;
     }
 
