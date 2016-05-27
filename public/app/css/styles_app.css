@@ -72,6 +72,12 @@ fieldset[disabled] .btn-gray.active {
   background: url(../images/checkmark-full.png) top left no-repeat;
 }
 
+.list-group-item .checkmark {
+  position: absolute;
+  top: 5px;
+  right: -7px;
+}
+
 /***** FILE ICONS *****/
 .file-icon {
   width: 36px;
