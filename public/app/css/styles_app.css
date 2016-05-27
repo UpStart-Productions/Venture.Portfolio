@@ -451,3 +451,16 @@ h4 {
   max-height: 378px;
   margin-top: 5px;
 }
+
+.footer-danger {
+  background-color: #ed5565 !important;
+}
+
+.footer-danger span {
+  color: #fff;
+  font-weight: bold;
+}
+
+.progress {
+  background-color: #ddd9d9;
+}

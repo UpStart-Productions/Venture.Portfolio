@@ -53,7 +53,7 @@ app.constant( 'CONSTANTS', {
 //
 // Site wide controller.
 //
-app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
+app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster, $window) {
   // This is where the user object will be
   $rootScope.me = {};
   $scope.standards = {};
@@ -61,6 +61,7 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
   $rootScope.messages_unread = 0;
   $rootScope.new_notifications = 0;
   $rootScope.scoring_plugins = site.scoring_plugins;
+  $rootScope.masquerade_secret_url = site.masquerade_secret_url;
 
   $scope.refresh_loggedin_user = function()
   {
@@ -93,6 +94,11 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster) {
     $http.get('/api/v1/accounts/get_account_data/' + '?account_id=' + site.account_id).success(function (json) {
       $rootScope.account = json.data;
     });
+  }
+
+  $rootScope.go_to_user_account = function( usersid )
+  {
+    $window.location.href = '/' + site.masquerade_secret_url + '/login/' + usersid;
   }
 
   $scope.refresh_loggedin_user();

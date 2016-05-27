@@ -8,10 +8,11 @@ app.controller('ScoringCtrl', function ($scope, $rootScope, $http, toaster)
   $scope.open_scoring_box = false;
 
   // Submit a new score.
-  $scope.submit = function ( plugin_name, portfolio_id)
+  $scope.submit = function ( plugin_name, portfolio_id, standard_id )
   {
     $scope.scoring.plugin_name = plugin_name;
     $scope.scoring.portfolio_id = portfolio_id;
+    $scope.scoring.standard_id = standard_id;
 
     // Send post data.
     $http.post('/api/v1/artifactscores/score/' + $scope.artifact.ArtifactsId + '?account_id=' + site.account_id, $scope.scoring ).success(function (json) {

@@ -125,11 +125,14 @@
                 <i class="fa fa-envelope"> </i>
                 <a href="mailto:{{ user.UsersEmail }}">{{ user.UsersEmail }}</a>
               </p>
-
+              <div class="hr-line-dashed m-t"></div>
               <div ng-repeat="row in me.Portfolios" class="m-b">
-                <p>{{ row.PTypesTitle }}</p>
-                <div class="progress progress-mini" tooltip-placement="top" uib-tooltip="Status: {{ row.PortfoliosStatus }}">
-                  <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-warning"></div>
+                <h3>{{ row.PTypesTitle }}</h3>
+                <small class="muted">
+                  {{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete
+                </small>
+                <div class="progress progress-mini">
+                  <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar"></div>
                 </div>
               </div>
             </div>

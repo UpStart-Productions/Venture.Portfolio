@@ -160,6 +160,10 @@ class Users extends \App\Library\ApiController
 		$this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', Me::get('UsersId') );
 		$user['Candidates'] = $this->PortfolioUserLu_model->get();
 
+		// Get the BaseAdmin session variable to see if this user is
+		// masquerading as another user.
+		$user['BaseAdmin'] = $this->request->session()->get('BaseAdmin');
+
     // Return happy!
     return $this->api_response( $user );
   }

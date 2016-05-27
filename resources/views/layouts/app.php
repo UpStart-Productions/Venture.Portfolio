@@ -53,6 +53,7 @@
       // should go here
       ?>
       var site = {
+        masquerade_secret_url: '<?=Config::get('site.masquerade_secret_url')?>',
         account_id: <?=App\Library\Me::get_account_id()?>,
         user_id: <?=App\Library\Me::get_id()?>,
         scoring_plugins: <?=json_encode(Config::get('site.scoring_plugins'))?>

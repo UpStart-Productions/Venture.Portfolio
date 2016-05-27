@@ -109,7 +109,7 @@
 <div ng-controller="ScoringCtrl" ng-if="portfolio.PTypesScoringPlugin && user_can_score">
   <div id="box-scoring" class="fadeInRight animated" ng-show="open_scoring_box">
 
-    <form ng-submit="submit(portfolio.PTypesScoringPlugin, portfolio.PortfoliosId)">
+    <form ng-submit="submit(portfolio.PTypesScoringPlugin, portfolio.PortfoliosId, standard.StandardsId)">
       <div class="ibox-title" style="border-bottom: 1px solid #ccc;">
         <div class="col-sm-7"><h3><i class="fa fa-check"></i> Score {{ scoring.score }}%</h3></div>
         <div class="col-sm-5" style="text-align: right;">

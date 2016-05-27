@@ -71,6 +71,7 @@ class IntervenerCertification implements PluginInterface
       'ArtifactScoresPortfolioId' => $post['portfolio_id'],
       'ArtifactScoresReviewerId' => Me::get('UsersId'),
       'ArtifactScoresArtifactId' => $ArtifactsId,
+      'ArtifactScoresStandardId' => $post['standard_id'],
       'ArtifactScoresBody' => json_encode( $post ),
       'ArtifactScoresScore' => $score,
       'ArtifactScoresIOA' => $ioa,

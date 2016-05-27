@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>Portfolio Type Manager</h2>
+    <h2>Portfolio Type Manager: Dashboard</h2>
   </div>
   <div class="col-lg-2">
     <a href="/portfolio-types/portfolio-add-edit" class="btn btn-block btn-outline btn-primary m-t-md">Create Portfolio Type</a>
@@ -15,10 +15,11 @@
       <div class="ibox">
         <div class="ibox-title">
           <!-- Button group -->
-          <h5>
+          <h3>
             <a href="/portfolio-types/portfolio-view/{{ row.PTypesId }}" title="{{ row.PTypesTitle }}">
-              {{ row.PTypesTitle | limitTo: 30 }}{{row.PTypesTitle.length > 30 ? '&hellip;' : ''}}
-            </a></h5>
+              {{ row.PTypesTitle | limitTo: 30 }}{{row.PTypesTitle.length > 40 ? '&hellip;' : ''}}
+            </a></h3>
+          <!--
           <div class="pull-right btn-group">
 
             <a href="/portfolio-types/portfolio-add-edit/{{ row.PTypesId }}" class="btn btn-default btn-xs" title="Edit this portfolio">
@@ -27,8 +28,9 @@
 
             <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('portfolio', row.PTypesId, $index)" class="btn btn-danger btn-xs" title="Delete this portfolio"><i class="fa fa-close"></i></a>
           </div>
+          -->
         </div>
-        
+
         <div class="ibox-content">
           <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-stats.html'" ng-controller="PortfolioTypeViewStatsCtrl" ng-init="get_ptype_stats( row.PTypesId )">
         </div>
