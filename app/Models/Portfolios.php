@@ -130,7 +130,8 @@ class Portfolios extends \App\Library\Model
           }
           $standards_competencies[$key]['Competencies'] = $competencies;
 
-          $standard_completion_percentage = ( $competency_complete_count / $competency_count ) * 100;
+          $standard_completion_decimal = $competency_complete_count / $competency_count;
+          $standard_completion_percentage = $standard_completion_decimal * 100;
 
           if ( $standard_completion_percentage == 0 )
           {
@@ -173,7 +174,7 @@ class Portfolios extends \App\Library\Model
         {
           $standard_complete_count++;
         } else {
-          $standard_complete_count = $standard_complete_count + $standard_completion_percentage;
+          $standard_complete_count += 1 * $standard_completion_decimal;
         }
         $standards_competencies[$key]['Completion'] = $standard_completion_status;
       }
@@ -185,7 +186,8 @@ class Portfolios extends \App\Library\Model
        * Let's get a little more refined and also count partially complete
        * competencies
        */
-      $portfolio_progress_percentage = number_format( ( $standard_complete_count / count(     $standards_competencies ) ) * 100 );
+      $portfolio_progress_percentage = ( $standard_complete_count / count( $standards_competencies ) ) * 100;
+      $portfolio_progress_percentage = number_format( $portfolio_progress_percentage, 0 );
 
       // Update the database
       $data = array('PortfoliosCompletionPercentage' => $portfolio_progress_percentage);

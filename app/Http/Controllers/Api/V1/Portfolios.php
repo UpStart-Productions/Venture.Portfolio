@@ -127,7 +127,6 @@ class Portfolios extends \App\Library\ApiController
     // Get people (mentors and reviewers) for this portfolio
     $portfolio_people = $this->Portfolios_model->get_portfolio_people( $portfolio_id );
 
-
     switch ( $portfolio_status )
     {
       case 'Submitted for Review':
@@ -174,6 +173,8 @@ class Portfolios extends \App\Library\ApiController
           }
         }
         break;
+      case 'Reopened for Editing':
+        break;  
     }
   }
 

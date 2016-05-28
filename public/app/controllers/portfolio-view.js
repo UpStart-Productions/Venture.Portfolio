@@ -68,6 +68,14 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
     });
   }
 
+  $scope.reopen_portfolio = function(portfolio_id)
+  {
+    $http.post( '/api/v1/portfolios/update_status' + '?account_id=' + site.account_id, {PortfoliosId: portfolio_id, PortfoliosStatus: 'Reopened for Editing'} ).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Portfolio reopened for editing.', toasterId: 'toaster-activity' });
+      $scope.get_candidates();
+    });
+  }
+
   $scope.get_candidates();
   $scope.get_mentors();
   $scope.get_reviewers();

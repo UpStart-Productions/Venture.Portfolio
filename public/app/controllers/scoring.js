@@ -31,18 +31,39 @@ app.controller('ScoringCtrl', function ($scope, $rootScope, $http, toaster)
       $scope.artifactid = data.ArtifactsId;
       $scope.plugin_name = data.PTypesScoringPlugin;
     }
-    $scope.get_scoring_for_actifact();
+    $scope.get_score_for_actifact();
   });
 
-  $scope.get_scoring_for_actifact = function()
+  //
+  // Get score for artifact
+  // This is for the reviewer - data here populates their
+  // scoring panel form when they land on an artifact.
+  //
+  $scope.get_score_for_actifact = function()
   {
-    // Get scoring data for $scope.artifactid
     $http.get('/api/v1/artifactscores/get_score_for_artifact/' + $scope.artifactid + '/' + $scope.plugin_name).success(function (json) {
       if(json.status && json.count > 0)
       {
         // Set the scoring variables.
         $scope.scoring = angular.fromJson( json.data[0].ArtifactScoresBody );
         $scope.scoring.score = json.data[0].ArtifactScoresScore;
+      }
+    });
+  }
+
+  //
+  // Get all scores for artifact.
+  // This method retreives all scoring data for an artifact
+  // (all reviewers) and displays data at the top of the artifact
+  //
+  $scope.get_all_scores_for_actifact = function()
+  {
+    $http.get('/api/v1/artifactscores/get_scores_for_artifact/' + $scope.artifactid + '/' + $scope.plugin_name).success(function (json) {
+      if(json.status && json.count > 0)
+      {
+        // Set the scoring variables.
+        //$scope.scoring = angular.fromJson( json.data[0].ArtifactScoresBody );
+        //$scope.scoring.score = json.data[0].ArtifactScoresScore;
       }
     });
   }
