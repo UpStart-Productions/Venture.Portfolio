@@ -131,13 +131,13 @@ class HelpersPortfolio
             } else {
               $minimum_required_met = true;
             }
-            /*
+
             if ( $minimum_required_met == true && $required_questions_answered == true )
             {
               $questions_complete = true;
               break;
             }
-            */
+            
           } // end foreach
 
           if ( $minimum_required_met == true && $required_questions_answered == true )
@@ -150,7 +150,7 @@ class HelpersPortfolio
       } else {
         $questions_complete = true;
       }
-      
+
       // Now, what's our status?
       if ( $media_complete == true && $additional_information_complete == true && $questions_complete == true )
       {
