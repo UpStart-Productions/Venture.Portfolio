@@ -12,7 +12,6 @@
       <div class="clearfix"></div>
     </div>
     <div class="ibox-content">
-      <div class="table-responsive m-t">
 
         <div class="alert alert-info" ng-show="!has_mentors">
           There are not any Mentors selected for this portfolio type.
@@ -38,16 +37,45 @@
 
               </td>
               <td class="col-sm-2">
-                <div class="btn-group">
-                  <a href class="btn btn-default btn-xs" ng-click="go_to_user_account(row.UsersId)"><i class="fa fa-user-secret"></i> Masquerade</a>
-                  <a href ng-controller="ModalUserAssignCtrl" ng-click="open(row.UsersId, 'mentor', ptype_id)" class="btn btn-default btn-xs" title="Assign to candidates"><i class="fa fa-user-plus"></i> Assign</a>
-                  <a href="#" ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'mentor', ptype_id, $index)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
+
+                <div class="btn-group pull-right" uib-dropdown>
+                    <button type="button" class="btn btn-white btn-sm dropdown-toggle" uib-dropdown-toggle>
+                        Menu <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li>
+                          <a href ng-controller="ModalUserAssignCtrl" ng-click="open(row.UsersId, 'mentor', ptype_id)">
+                            <i class="fa fa-user-plus"></i> Assign to candidate
+                          </a>
+                        </li>
+                        <li>
+                          <a href ng-click="go_to_user_account(row.UsersId)">
+                            <i class="fa fa-user-secret"></i> Masquerade as this user
+                          </a>
+                        </li>
+                        <li>
+                          <a href="/users/edit/{{row.UsersId}}">
+                            <i class="fa fa-pencil"></i> Edit this user
+                          </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                          <a href ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'mentor', ptype_id, $index)">
+                            <span class="text-danger">
+                              <i class="fa fa-minus-circle"></i> Remove this mentor
+                            </span>
+                          </a>
+                        </li>
+                    </ul>
                 </div>
+
               </td>
             </tr>
           </tbody>
         </table>
-      </div>
+
+        <!-- Bottom spacer to accommodate menu in last table row -->
+        <div style="height: 300px;"></div>
 
     </div>
   </div>

@@ -24,7 +24,6 @@
       <div class="clearfix"></div>
     </div>
     <div class="ibox-content">
-      <div class="table-responsive m-t">
 
         <div class="alert alert-info" ng-show="!has_candidates">
           There are not any Candidates selected for this portfolio type.
@@ -75,6 +74,7 @@
                 </div>
               </td>
               <td class="col-sm-1">
+
                 <div class="btn-group pull-right" uib-dropdown>
                     <button type="button" class="btn btn-white btn-sm dropdown-toggle" uib-dropdown-toggle>
                         Menu <span class="caret"></span>
@@ -96,7 +96,7 @@
                           </a>
                         </li>
                         <li>
-                          <a href>
+                          <a href="/users/edit/{{row.UsersId}}">
                             <i class="fa fa-pencil"></i> Edit this user
                           </a>
                         </li>
@@ -110,20 +110,14 @@
                         </li>
                     </ul>
                 </div>
-                <!--
-                <div class="btn-group">
-                  <a href="/portfolios/aboutme/{{ row.PortfoliosId }}" class="btn btn-default btn-xs" title="View candidate portfolio"><i class="fa fa-folder-open"></i> Portfolio</a>
 
-                  <a href ng-controller="ModalCandidateAssignCtrl" ng-click="open(row.UsersId, ptype_id)" class="btn btn-default btn-xs" title="Assign mentors and reviewers"><i class="fa fa-user-plus"></i> Assign</a>
-
-                  <a href="#" ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'candidate', row.PortfoliosId, $index)" class="btn btn-danger btn-xs" title="Remove this user"><i class="fa fa-minus-circle"></i></a>
-                </div>
-              -->
               </td>
             </tr>
           </tbody>
         </table>
-      </div>
+        <!-- Bottom spacer to accommodate menu in last table row -->
+        <div style="height: 300px;"></div>
+
     </div>
   </div>
 </div>
