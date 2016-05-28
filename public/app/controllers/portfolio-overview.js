@@ -29,7 +29,7 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
       var portfolio_status = $scope.portfolio_data.PortfolioType.PortfoliosStatus;
       if (
           $scope.me.UsersId == $scope.portfolio_user_id &&
-          ( portfolio_status == 'In Progress' || portfolio_status == 'Completed' )
+          ( portfolio_status == 'In Progress' || portfolio_status == 'Completed' || portfolio_status == 'Reopened for Editing' )
          )
       {
         $scope.user_can_submit_for_review = true;

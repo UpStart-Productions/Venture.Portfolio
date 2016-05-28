@@ -473,3 +473,10 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
   // Load data on page load.
   $scope.refresh_elements();
 });
+
+//
+// Assign support staff
+//
+app.controller('PortfolioTypeAssignSupportCtrl', function ($scope, $http, $routeParams, toaster)
+{
+});
