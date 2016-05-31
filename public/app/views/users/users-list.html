@@ -15,9 +15,9 @@
   </div>
 </div>
 
-<div class="wrapper wrapper-content animated fadeInRight">
+<div class="row wrapper wrapper-content animated fadeInRight" style="padding: 6px;">
 
-  <div class="row">
+  <!--<div class="row">-->
 
     <!-- User list panel -->
 
@@ -44,7 +44,8 @@
                     <td>
                       <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
                       </a>
-                      <small class="muted">{{ row.UsersInstitution }}</small>                     <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
+                      <small class="muted">{{ row.UsersInstitution }}</small>
+                      <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td>
@@ -54,7 +55,7 @@
                       <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
                       <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
                     </td>
-                    <td>
+                    <td class="col-sm-2">
                       <div class="btn-group">
                         <a href="/users/edit/{{ row.UsersId }}" class="btn btn-default btn-xs" title="Edit this user"><i class="fa fa-wrench"></i> Edit</a>
                         <a href="#" ng-controller="ModalDeleteCtrl" ng-click="open('user', row.UsersId, $index)" class="btn btn-danger btn-xs" title="Delete this user"><i class="fa fa-close"></i></a>
@@ -112,9 +113,12 @@
               </p>
 
               <div ng-repeat="row in show_user.PTypes" class="m-b">
-                <p>{{ row.PTypesTitle }}</p>
-                <div class="progress progress-mini" tooltip-placement="top" uib-tooltip="Status: {{ row.PortfoliosStatus }}">
-                  <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-warning"></div>
+                <p>
+                  {{ row.PTypesTitle }}
+                  <small class="muted">Status: {{ row.PortfoliosStatus }}</small>
+                </p>
+                <div class="progress progress-mini">
+                  <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar"></div>
                 </div>
               </div>
             </div>
@@ -125,5 +129,5 @@
 
     <!-- End User View Panel -->
 
-  </div>
+  <!--</div>--> <!-- End row -->
 </div>
