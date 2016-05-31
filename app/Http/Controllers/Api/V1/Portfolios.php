@@ -174,7 +174,43 @@ class Portfolios extends \App\Library\ApiController
         }
         break;
       case 'Reopened for Editing':
-        break;  
+        // Enter notification for candidate and send them an email message
+        foreach ( $portfolio_people as $key => $people_type )
+        {
+          if ( $key == 'Candidate' )
+          {
+            $person = $people_type[0];
+
+            $message_email = 'Your portfolio has been reopened for editing by your portfolio administrator.';
+            $message_notification = 'Your portfolio has been reopened for editing.';
+
+            $this->Notifications_model->insert([
+              'NotificationsAccountId' => Me::get_account_id(),
+              'NotificationsUserId' => $person['UsersId'],
+              'NotificationsTitle' => 'Portfolio Reopened for Editing',
+              'NotificationsBody' => $message_notification,
+              'NotificationsType' => 'portfolio-reopen',
+              'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+              'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+            ]);
+
+            // Setup object for mailing.
+            $mailing = [
+              'recipient' => $person['Name'],
+              'message_text' => $message_email
+            ];
+            // Send email
+            if ( $person['UsersGetEmails'] == 'Yes' )
+            {
+              Mail::send('emails.reopen-portfolio', $mailing, function ($message) use ($person) {
+                $message->from('support@nationaldb.org', 'Portfolio Support');
+                $message->to( $person['Email'] );
+                $message->subject('Portfolio Reopened for Editing');
+              });
+            }
+          }
+        }
+        break;
     }
   }
 

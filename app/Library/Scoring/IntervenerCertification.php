@@ -114,9 +114,9 @@ class IntervenerCertification implements PluginInterface
   }
 
   //
-  // Calculate the final score for a portfolio
+  // Calculate the final score and IOA for a portfolio
   //
-  public function calculate_portfolio_score( $PortfolioId )
+  public function _calculate_for_portfolio( $PortfolioId )
   {
     // Get distinct reviewer id's from table for this portfolioId
     $reviewer_ids = DB::table('ArtifactScores')

@@ -10,16 +10,25 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   $scope.has_artifacts = true;
   $scope.selected_standard = $routeParams.section;
   $scope.open_comment_box = false;
+  $scope.me = $scope.$parent.me;
 
   // Editing
   $scope.user_can_edit = false;
 
   // Scoring: Can this user score this artifact?
   $scope.user_can_score = false;
+  if ( angular.equals({}, $scope.me) )
+  {
+    $scope.$on('me_loaded', function (event, args) {
+      $scope.me = $scope.$parent.me;
+      user_can_score();
+    });
+  } else {
+    user_can_score();
+  }
 
-  $scope.$on('me_loaded', function (event, args) {
-    $scope.me = $scope.$parent.me;
-
+  function user_can_score()
+  {
     if ( $scope.me.IsReviewer == 'Yes' )
     {
       angular.forEach($scope.me.Candidates, function(c) {
@@ -29,7 +38,9 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
         }
       });
     }
-  });
+  }
+
+  // End Scoring Determination
 
   // Commenting
   $scope.user_can_comment = true;
@@ -133,10 +144,10 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
       $scope.artifact = json.data;
       // Emit to let our scoring and messages panel know which data to load.
       $timeout(function() {
-        $rootScope.$broadcast('load_messages', { ArtifactsId: $scope.artifact.ArtifactsId });
+        $rootScope.$broadcast('load_messages', { ArtifactsId: artifact_id });
         if ( $scope.portfolio.PTypesScoringPlugin )
         {
-          $rootScope.$broadcast('load_scores', { ArtifactsId: $scope.artifact.ArtifactsId, PTypesScoringPlugin: $scope.portfolio.PTypesScoringPlugin });
+          $rootScope.$broadcast('load_scores', { ArtifactsId: artifact_id, PTypesScoringPlugin: $scope.portfolio.PTypesScoringPlugin });
         }
       }, 1000);
     });
