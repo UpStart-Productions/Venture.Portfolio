@@ -26,7 +26,10 @@ class Portfolios07 extends Migration
      */
     public function down()
     {
-        $table->dropColumn('PortfoliosScoreText');
-        $table->dropColumn('PortfoliosIOAPercentage');
+        Schema::table('Portfolios', function($table)
+        {
+          $table->dropColumn('PortfoliosScoreText');
+          $table->dropColumn('PortfoliosIOAPercentage');
+        });
     }
 }

@@ -79,6 +79,9 @@ class IntervenerCertification implements PluginInterface
       'ArtifactScoresCreatedAt' => date('Y-m-d G:i:s')
     ]);
 
+    // Calculate overall portfolio scores.
+    $this->_calculate_for_portfolio( $post['portfolio_id'] );
+
     // Success! (any data returned here is returned to the browser).
     return [ 'score' => $score ];
   }
@@ -118,44 +121,70 @@ class IntervenerCertification implements PluginInterface
   //
   public function _calculate_for_portfolio( $PortfolioId )
   {
-    // Get distinct reviewer id's from table for this portfolioId
-    $reviewer_ids = DB::table('ArtifactScores')
-      ->distinct()
-      ->select('ArtifactScoresReviewerId')
-      ->where('ArtifactScoresPortfolioId', '=', $PortfolioId)
-      ->get();
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresPortfolioId', $PortfolioId );
+    $this->ArtifactScores_model->set_order( 'ArtifactScoresStandardId', 'ASC' );
+    $scores = $this->ArtifactScores_model->get();
 
-    $data = [];
-    $a = 0;
-    foreach ( $reviewer_ids as $reviewer_id )
+    $standard_id = 0;
+    $standard_sum_score = 0;
+    $standard_artifact_count = 0;
+    $standard_fail_array = [];
+    $portfolio_sum_score = 0;
+    $ioa_sum_total = 0;
+    $failed_standard = false;
+
+    foreach ( $scores as $score )
     {
-      // Get all artifact scores for this ReviewerId and PortfolioId
-      $this->ArtifactScores_model->set_col( 'ArtifactScoresPortfolioId', $PortfolioId );
-      $this->ArtifactScores_model->set_col( 'ArtifactScoresReviewerId', $reviewer_id );
-      $scores = $this->ArtifactScores_model->get();
-
-      $reviewer_data = $this->Users_model->get_by_id( $reviewer_id );
-
-      // Average scores
-      $sum_score = 0;
-      foreach ( $scores as $score )
+      if ( $score['ArtifactScoresStandardId'] != $standard_id )
       {
-        $sum_score = $sum_score + $score['ArtifactScoresScore'];
+        // Did we pass the last standard?
+        if ( $standard_id > 0 )
+        {
+          $standard_score = $standard_sum_score / $standard_artifact_count;
+          if ( $standard_score < $this->scoring_obj['rank_range']['Proficient_low'] )
+          {
+            $standard_fail_array[] = $standard_id;
+            $failed_standard = true;
+          }
+          $standard_sum_score = 0;
+          $standard_artifact_count = 0;
+        }
+        $standard_id = $score['ArtifactScoresStandardId'];
       }
-      $average_score = number_format( ($sum_score / count($scores)), 2 );
 
-      $data[$a] = [
-        'Reviewer' => $reviewer_data,
-        'Scores' => $scores,
-        'AverageScore' => $average_score,
-        'Rank' => $this->_determine_score_rank( $average_score )
-      ];
-
-      // Determine portfolio Pass/Fail. If Fail, determine which Standards failed.
-      $data[$a]['PassFail'] = $this->_determine_pass_fail( $scores );
-
-      $a++;
+      // Portfolio sum score.
+      $portfolio_sum_score += $score['ArtifactScoresScore'];
+      // IOA sum total count.
+      if ( $score['ArtifactScoresIOA'] == 'Yes' )
+      {
+        $ioa_sum_total++;
+      }
+      // Standard sum score.
+      $standard_sum_score += $score['ArtifactScoresScore'];
+      $standard_artifact_count++;
     }
+
+    $portfolio_ave_score = number_format(( $portfolio_sum_score / count($scores) ), 0);
+    $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );
+    $ioa_percentage = ( $ioa_sum_total / count($scores) ) * 100;
+
+    $pass_fail = 'Pass';
+    if ( $portfolio_ave_score < $this->scoring_obj['rank_range']['Proficient_low'] || $failed_standard == true )
+    {
+      $pass_fail = 'Fail';
+    }
+
+    // Update the Portfolios table
+    DB::table('Portfolios')
+    ->where('PortfoliosId', $PortfolioId )
+    ->update([
+      'PortfoliosScore' => $portfolio_ave_score,
+      'PortfoliosScoreText' => $portfolio_ave_score_text,
+      'PortfoliosPassFail' => $pass_fail,
+      'PortfoliosFailedStandards' => json_encode( $standard_fail_array ),
+      'PortfoliosIOAPercentage' => $ioa_percentage,
+      'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+    ]);
   }
 
   //
@@ -204,6 +233,16 @@ class IntervenerCertification implements PluginInterface
           ]);
 
           // We got what we're looking for. Let's go home.
+          // But first, let's set any non-IOA scores to DISABLED because we only
+          // care about scores that have IOA.
+          DB::table('ArtifactScores')
+          ->where( 'ArtifactScoresArtifactId', $ArtifactsId )
+          ->where( 'ArtifactScoresIOA', 'No' )
+          ->update([
+            'ArtifactScoresStatus' => 'Inactive',
+            'ArtifactScoresUpdatedAt' => date('Y-m-d G:i:s')
+          ]);
+
           break;
         }
       }
