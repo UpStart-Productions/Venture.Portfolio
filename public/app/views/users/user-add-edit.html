@@ -94,11 +94,11 @@
             </div>
             <div class="clearfix"><hr /></div>
 
-            <div class="form-group">
-              <label class="col-sm-4 control-label">Assign user to Portfolio Types</label>
+            <div class="form-group" ng-if="fields.AcctUsersLuCandidate == 'Yes'">
+              <label class="col-sm-4 control-label">Assign candidate to Portfolio Types</label>
               <div class="col-sm-8">
                 <div class="checkbox checkbox-info" ng-repeat="p in account.PTypes">
-                  <input type="checkbox" ng-model="fields.PType[p.PTypesId]" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-ptype-{{$index}}" />
+                  <input type="checkbox" ng-model="fields.PTypesAssigned[p.PTypesId]" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-ptype-{{$index}}" />
                   <label for="chk-ptype-{{$index}}">{{ p.PTypesTitle }}</label><br />
                 </div>
               </div>

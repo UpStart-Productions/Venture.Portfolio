@@ -91,7 +91,7 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     AcctUsersLuMentor: 'No',
     AcctUsersLuReviewer: 'No',
     AcctUsersLuAdmin: 'No',
-    PType: {}
+    PTypesAssigned: {}
   }
 
   $scope.password_success = false;
@@ -112,6 +112,14 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     // Get user data
     $http.get('/api/v1/users/' + $routeParams.id + '&account_id=' + site.account_id).success(function (json) {
       $scope.fields = json.data;
+      $scope.fields.PTypesAssigned = {};
+
+      // Is this user assigned to any PTypes?
+      angular.forEach( json.data.PTypes, function(obj, key) {
+        var ptype_id = obj.PortfoliosPTypeId;
+        $scope.fields.PTypesAssigned[ptype_id] = 'Yes';
+      });
+
       // Update page title
       $scope.page_title = 'Edit User: ' + $scope.fields.UsersFirstName + ' ' + $scope.fields.UsersLastName;
       $scope.button_title = 'Edit User';
@@ -149,7 +157,6 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
   // Add/update user data on server.
   $scope.submit = function ()
   {
-    console.log($scope.fields);
     // Saving.
     $scope.saving = true;
 
@@ -158,7 +165,6 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
 
     // Send request to server
     $http.post( api_endpoint, $scope.fields ).success(function (json) {
-
       // Error?
       if(! json.status)
       {
@@ -168,6 +174,41 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
         }
       } else
       {
+        var users_id = json.data.Id;
+
+        // Update user ptype Assignment
+        angular.forEach( $scope.fields.PTypesAssigned, function(state, ptype_id) {
+          if ( state == 'No' )
+          {
+            // We only get here if a user has a portfolio but is being removed.
+            // Get their existing portfolio information from fields.PTypes
+            angular.forEach( $scope.fields.PTypes, function(ptype, key) {
+              if ( ptype.PortfoliosPTypeId == ptype_id )
+              {
+                var portfolios_id = ptype.PortfoliosId;
+                $http.post( '/api/v1/portfolios/update_status?account_id=' + site.account_id,
+                  { PortfoliosId: portfolios_id, PortfoliosStatus: 'Inactive' }
+                ).success(function (json) {
+                  // Something might happen here.
+                });
+              }
+            });
+
+            toaster.pop({ type: 'success', body: 'Removed portfolio for user.', toasterId: 'toaster-activity' });
+          } else if ( state == 'Yes' )
+          {
+            // Create portfolio for candidate.
+            $http.post( '/api/v1/portfolios/create?account_id=' + site.account_id,
+              { PortfoliosUserId: users_id, PortfoliosPTypeId: ptype_id }
+            ).success(function (json) {
+              if ( json.data.new_portfolio !== false )
+              {
+                toaster.pop({ type: 'success', body: 'Added portfolio for user.', toasterId: 'toaster-activity' });
+              }
+            });
+          }
+        });
+
         $scope.saving = false;
         toaster.pop({ type: 'success', body: toast_message, toasterId: 'toaster-activity' });
         $location.path('/users');

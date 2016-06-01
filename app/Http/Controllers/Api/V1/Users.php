@@ -119,6 +119,16 @@ class Users extends \App\Library\ApiController
     $this->Accounts_model->set_col('AccountsOwnerId', $id);
     $account_owner = $this->Accounts_model->get();
 
+		// Is this user a Candidate and assigned to any PTypes?
+		$user['PTypes'] = [];
+		if ( $user['IsCandidate'] == 'Yes' )
+		{
+			$this->Portfolios_model->set_col( 'PortfoliosUserId', $user['UsersId'] );
+			$this->Portfolios_model->set_col( 'PortfoliosAccountId', Me::get_account_id() );
+			$this->Portfolios_model->set_select([ 'PortfoliosPTypeId', 'PortfoliosId', 'PTypesTitle', 'PortfoliosCompletionPercentage', 'PortfoliosStatus' ]);
+			$user['PTypes'] = $this->Portfolios_model->get();
+		}
+
     if ( count($account_owner) > 0 )
     {
       $is_account_owner = 'Yes';
@@ -364,6 +374,7 @@ class Users extends \App\Library\ApiController
     // Return happy
     return $this->api_response();
   }
+
 }
 
 // Custom validation to see if an email address is already part of an account.
