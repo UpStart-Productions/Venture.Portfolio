@@ -60,9 +60,23 @@
           <div class="clearfix"></div>
 
           <!-- Candidate Resume stuff goes here. -->
-          <qtypes type="Resume" ng-if="edit_mode == true" userid="portfolio.UsersId" ptype="{{ portfolio.PTypesId }}" disabled="false" artifactid="0"></qtypes>
+          <qtypes
+            type="Resume"
+            ng-if="edit_mode == true"
+            userid="{{ portfolio.UsersId }}" 
+            ptype="{{ portfolio.PTypesId }}"
+            disabled="false"
+            artifactid="0">
+          </qtypes>
 
-          <qtypes type="Resume" ng-if="edit_mode == false" userid="portfolio.UsersId" ptype="{{ portfolio.PTypesId }}" disabled="true" artifactid="0"></qtypes>
+          <qtypes
+            type="Resume"
+            ng-if="edit_mode == false"
+            userid="{{ portfolio.UsersId }}"
+            ptype="{{ portfolio.PTypesId }}"
+            disabled="true"
+            artifactid="0">
+          </qtypes>
 
         </div>
       </div>

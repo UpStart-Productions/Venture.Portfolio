@@ -81,8 +81,13 @@
         <!-- ArtifactExtras Repeater -->
         <div class="ibox float-e-margins">
             <div class="ibox-content">
-              <qtypes type="Artifacts" ptype="{{ portfolio.PortfoliosPTypeId }}" artifactid="{{ selected_artifact }}" disabled="true"></qtypes>
-
+              <qtypes
+                type="Artifacts"
+                ptype="{{ portfolio.PortfoliosPTypeId }}"
+                artifactid="{{ selected_artifact }}"
+                userid="{{ portfolio.UsersId }}"
+                disabled="true">
+              </qtypes>
             </div>
           </div>
         <!-- End AritfactExtras Repeater -->

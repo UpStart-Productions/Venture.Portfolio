@@ -11,7 +11,7 @@ app.directive('qtypes', function() {
       ptype: '@',
       disabled: '=',
       artifactid: '@',
-      userid: '='
+      userid: '@'
     },
 
     templateUrl: '/app/directives/qtypes/index.html',
@@ -31,12 +31,6 @@ app.directive('qtypes', function() {
         */
         $scope.uploadFiles($scope.files);
       });
-
-      /*
-      $interval(function () {
-        console.log($scope.files);
-      }, 100);
-      */
 
       // For file upload.
       $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType, Multi, index)
@@ -92,7 +86,7 @@ app.directive('qtypes', function() {
                 {
                   $scope.answers[QTypesId].QAnswersValues.images = []
                 }
-                
+
                 $scope.answers[QTypesId].QAnswersValues.images.push({ url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id });
               }
 
@@ -140,7 +134,7 @@ app.directive('qtypes', function() {
       // Check answers to see if we need to create them
       $scope.answers_check = function (QTypesId)
       {
-        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + site.user_id + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
+        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + $scope.userid + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
         {
           if(! json.data.length)
           {

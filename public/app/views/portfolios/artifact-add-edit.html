@@ -162,7 +162,13 @@
 
           <div class="ibox float-e-margins">
             <div class="ibox-content">
-              <qtypes type="Artifacts" ptype="{{ portfolio.PortfoliosPTypeId }}" disabled="false" artifactid="{{ artifact_id }}"></qtypes>
+              <qtypes
+                type="Artifacts"
+                ptype="{{ portfolio.PortfoliosPTypeId }}"
+                userid="{{ portfolio.UsersId }}"
+                disabled="false"
+                artifactid="{{ artifact_id }}">
+              </qtypes>
             </div>
           </div>
 
