@@ -34,7 +34,7 @@
             <div class="ibox">
               <div class="ibox-content">
                 <!-- Avatar, info row -->
-                <div class="row border-bottom" style="min-height: 97px;">
+                <div class="row border-bottom" style="height: 97px;">
                   <div class="col-sm-2">
                     <img alt="image" class="img-circle avatar-48" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                   </div>
@@ -79,7 +79,7 @@
                 <!-- End Mentor, Reviewer assignment row -->
 
                 <!-- Portfolio Completion, Score row -->
-                <div class="row m-t border-bottom">
+                <div class="row m-t">
                   <div class="col-sm-6 m-b">
                     <span>
                       <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
@@ -93,7 +93,7 @@
                     <small><strong>EMERGING</strong></small>
                   </div>
                   <div class="col-sm-3 m-b">
-                    <h1 class="no-margins text-navy">85%</h1>
+                    <h1 class="no-margins text-info">85%</h1>
                     <small><strong>IOA, YES</strong></small>
                   </div>
                 </div>
@@ -101,8 +101,8 @@
 
                 <!-- Menu button row -->
                 <div class="row m-t-sm">
-                  <div class="btn-group pull-right" uib-dropdown>
-                    <button type="button" class="btn btn-white btn-xs dropdown-toggle" uib-dropdown-toggle>
+                  <div class="btn-group pull-right m-r" uib-dropdown>
+                    <button type="button" class="btn btn-primary btn-xs dropdown-toggle" uib-dropdown-toggle>
                         Menu <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu" role="menu">
