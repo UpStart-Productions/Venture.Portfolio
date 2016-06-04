@@ -9,9 +9,12 @@
   'as.sortable'
 ]);
 
+/*
+// Not sure why this is here.
 app.constant('angularMomentConfig', {
-  timezone: 'America/Los_Angeles'
+  timezone: 'America/Los_Angeles|PST PDT|80 70|0101|1Lzm0 1zb0 Op0'
 });
+*/
 
 //
 // CONSTANTS

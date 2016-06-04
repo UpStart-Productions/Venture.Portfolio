@@ -12,94 +12,82 @@
 </div>
 
 <div class="row wrapper wrapper-content animated fadeInRight" style="padding: 6px;">
-  <div class="col-sm-8">
 
-    <!-- Portfolio Info Panel -->
-    <div class="ibox">
-      <div class="ibox-content">
-        <div class="col-sm-5">
-          <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="btn btn-primary btn-block btn-outline">
-            <i class="fa fa-user"></i> &nbsp;Assign and Update Members
-          </a>
-          <a href="/portfolio-types/portfolio-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
-            <i class="fa fa-info-circle"></i> &nbsp;Portfolio Information
-          </a>
-          <a href="/portfolio-types/standards-competencies-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
-            <i class="fa fa-list-ul"></i> &nbsp;Standards &amp; Competencies
-          </a>
-          <a href="/portfolio-types/artifact-elements-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
-            <i class="fa fa-question-circle"></i> &nbsp;Artifact Questions &amp; Prompts
-          </a>
-          <a href="/portfolio-types/candidate-resume-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
-            <i class="fa fa-file-text"></i> &nbsp;Candidate Resume
-          </a>
-          <a href="/portfolio-types/assign-support/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
-            <i class="fa fa-question-circle"></i> &nbsp;Assign Support Users
-          </a>
-          <hr />
-          <div class="m-t-lg">
-            <a href ng-controller="ModalDeleteCtrl" ng-click="open('portfolio type', ptype.PTypesId)" type="button" class="btn btn-danger btn-block">
-              <i class="fa fa-close"></i> &nbsp;Delete Portfolio Type
-            </a>
-          </div>
-        </div>
-        <div class="col-sm-7">
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Description</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesBody }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div ng-if="ptype.PTypesStartDate" class="m-t">
-            <div class="col-sm-6"><strong>Open &amp; Close Dates</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesStartDate }} to {{ ptype.PTypesEndDate  }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Scoring Plugin</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesScoringPlugin }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Allow Mentors?</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesMentor }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Allow Sharing?</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesSharing }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Candidates View Scores?</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesViewScores }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Minimum Required Prompts</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesMinimumPrompts }}</div>
-          </div>
-          <div class="clearfix"></div>
-          <div class="m-t">
-            <div class="col-sm-6"><strong>Allow Video Response?</strong></div>
-            <div class="col-sm-6">{{ ptype.PTypesAllowVideo }}</div>
-          </div>
-          <div class="clearfix"></div>
-        </div>
-        <div class="clearfix"></div>
-      </div>
-    </div>
-    <!-- End Portfolio Info Panel -->
-
-  </div>
-  <!-- End Candidate, Mentor, Reviewer panels -->
-
-  <!-- Portfolio stats panel -->
-
+  <!-- Portfolio Menu Panel -->
   <div class="col-sm-4">
     <div class="ibox">
+      <div class="ibox-title"><h5><i class="fa fa-bars"></i> &nbsp;Menu</h5></div>
+      <div class="ibox-content">
+        <a href="/portfolio-types/portfolio-people/{{ ptype.PTypesId }}" type="button" class="btn btn-primary btn-block btn-outline">
+          <i class="fa fa-user"></i> &nbsp;Assign and Update Members
+        </a>
+        <a href="/portfolio-types/portfolio-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <i class="fa fa-info-circle"></i> &nbsp;Portfolio Information
+        </a>
+        <a href="/portfolio-types/standards-competencies-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <i class="fa fa-list-ul"></i> &nbsp;Standards &amp; Competencies
+        </a>
+        <a href="/portfolio-types/artifact-elements-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <i class="fa fa-question-circle"></i> &nbsp;Artifact Questions &amp; Prompts
+        </a>
+        <a href="/portfolio-types/candidate-resume-add-edit/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <i class="fa fa-file-text"></i> &nbsp;Candidate Resume
+        </a>
+        <a href="/portfolio-types/assign-support/{{ ptype.PTypesId }}" type="button" class="m-t btn btn-primary btn-block btn-outline">
+          <i class="fa fa-question-circle"></i> &nbsp;Assign Support Users
+        </a>
+        <hr />
+        <div class="m-t-lg">
+          <a href ng-controller="ModalDeleteCtrl" ng-click="open('portfolio type', ptype.PTypesId)" type="button" class="btn btn-danger btn-block">
+            <i class="fa fa-close"></i> &nbsp;Delete Portfolio Type
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Alerts Panel -->
+  <div class="col-sm-4">
+    <div class="ibox">
+      <div class="ibox-title"><h5><i class="fa fa-warning"></i> &nbsp;Alerts (incomplete)</h5></div>
+      <div class="ibox-content">
+        <div>
+          <div class="feed-activity-list">
+
+            <div class="feed-element">
+              <small class="pull-right">5 minutes ago</small>
+              <img src="https://ourventure.org/app/images/a4.jpg" class="img-circle pull-left">
+              <div class="media-body">
+                Jeff's portfolio has not been scored.
+              </div>
+            </div>
+            <div class="feed-element">
+              <small class="pull-right">Yesterday</small>
+              <img src="https://ourventure.org/app/images/a4.jpg" class="img-circle pull-left">
+              <div class="media-body">
+                Jeff has not started his portfolio.
+              </div>
+            </div>
+            <div class="feed-element">
+              <small class="pull-right">2 weeks ago</small>
+              <img src="https://ourventure.org/app/images/a4.jpg" class="img-circle pull-left">
+              <div class="media-body">
+                Jeff has not been assigned a mentor.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio stats panel -->
+  <div class="col-sm-4">
+    <div class="ibox">
+      <div class="ibox-title"><h5><i class="fa fa-bar-chart"></i> &nbsp;Statistics</h5></div>
       <div class="ibox-content">
         <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-stats.html'" ng-controller="PortfolioTypeViewStatsCtrl" ng-init="get_ptype_stats( ptype_id )">    </div>
       </div>
-    </div>
   </div>
 </div>

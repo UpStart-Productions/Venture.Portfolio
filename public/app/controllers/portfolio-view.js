@@ -16,6 +16,14 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   $scope.has_candidates = false;
   $scope.has_reviewers = false;
   $scope.has_mentors = false;
+  $scope.show_user = {};
+
+  // Show user information on click.
+  $scope.client_show = function (row)
+  {
+    console.log(row);
+    $scope.show_user = row;
+  }
 
   // Set up search filters
   $scope.searchcandidates = function( item )

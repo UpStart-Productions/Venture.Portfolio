@@ -86,6 +86,7 @@ class Messages extends \App\Library\Model
     {
       // Everyone in the account is a potential recipient.
       $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+      $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
       $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
       $recipients = $this->AcctUsersLu_model->get();
       return $recipients;
@@ -96,6 +97,7 @@ class Messages extends \App\Library\Model
     // First of all, everyone can chat with admins.
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
+    $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
     $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
     $recipients = $this->AcctUsersLu_model->get();
 

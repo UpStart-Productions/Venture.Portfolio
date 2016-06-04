@@ -11,7 +11,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
   $scope.users = [];
   $scope.show_user = {};
 
-  // Show client on click.
+  // Show user information on click.
   $scope.client_show = function (row)
   {
     $scope.show_user = row;

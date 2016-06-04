@@ -13,6 +13,10 @@
   display: none !important;
 }
 
+.no-border {
+  border: none;
+}
+
 .btn-gray {
   color: inherit;
   background-color: #d5d5d9;
@@ -456,6 +460,11 @@ h4 {
 #box-comment .info-panel {
   max-height: 378px;
   margin-top: 5px;
+}
+
+#panel-recipients-people {
+  height: 450px;
+  overflow: scroll;
 }
 
 .footer-danger {

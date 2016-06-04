@@ -27,6 +27,10 @@ app.controller('TopNavCtrl', function ($scope) {
     $scope.me = $scope.$parent.me;
 
     var user_types = [];
+
+    if ( $scope.me.IsAdmin == 'Yes' )
+      user_types.push('Admin');  
+
     if ( $scope.me.IsCandidate == 'Yes' )
       user_types.push('Candidate');
 

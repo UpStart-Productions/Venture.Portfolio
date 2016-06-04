@@ -12,7 +12,7 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http, $timeout, t
   });
 
   $timeout(function() {
-    $rootScope.$emit('load_messages');
+    $rootScope.$broadcast('load_messages');
   }, 1000);
 
   // Get the portfolios for this user.
