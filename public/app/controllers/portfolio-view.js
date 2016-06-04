@@ -21,7 +21,6 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   // Show user information on click.
   $scope.client_show = function (row)
   {
-    console.log(row);
     $scope.show_user = row;
   }
 

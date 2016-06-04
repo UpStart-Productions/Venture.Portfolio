@@ -23,13 +23,132 @@
       </div>
       <div class="clearfix"></div>
     </div>
-    <div class="ibox-content">
+    <!--<div class="ibox-content">-->
 
         <div class="alert alert-info" ng-show="!has_candidates">
           There are not any Candidates selected for this portfolio type.
         </div>
 
-        <div class="col-sm-8">
+        <div class="m-t row">
+          <div class="col-lg-4" ng-repeat="row in candidates | filter: querycandidates | filter: filterportfolios">
+            <div class="ibox">
+              <div class="ibox-content">
+                <!-- Avatar, info row -->
+                <div class="row border-bottom">
+                  <div class="col-sm-2">
+                    <img alt="image" class="img-circle avatar-48" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                  </div>
+                  <div class="col-sm-10">
+                    <h3 class="m-b-xs">
+                      <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
+                    </h3>
+                    <div class="m-b">
+                      <strong>{{ row.UsersTitle }}</strong> {{ row.UsersInstitution }}<br />
+                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                    </div>
+                  </div>
+                </div>
+                <!-- End avatar, info row -->
+                <!-- Mentor, Reviewer assignment row -->
+                <div class="row border-bottom m-t" style="min-height: 80px;">
+                  <div class="col-sm-6 m-b">
+                    <div ng-if="row.Assigned_users.length > 0 && ptype.PTypesMentor == 'Yes'">
+                      <div>
+                        <p class="badge badge-info">Mentors</p>
+                        <div ng-repeat="u in row.Assigned_users">
+                          <span ng-if="u.PortfolioUserLuUserType == 'Mentor'">
+                            <a href ng-click="remove_assigned(u.PortfolioUserLuId)" title="Remove this mentor"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6 m-b">
+                    <div ng-if="row.Assigned_users.length > 0">
+                      <div>
+                        <p class="badge badge-warning">Reviewers</p>
+                        <div ng-repeat="u in row.Assigned_users">
+                          <span ng-if="u.PortfolioUserLuUserType == 'Reviewer'">
+                            <a href ng-click="remove_assigned(u.PortfolioUserLuId)" title="Remove this reviewer"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- End Mentor, Reviewer assignment row -->
+
+                <!-- Portfolio Completion, Score row -->
+                <div class="row m-t border-bottom">
+                  <div class="col-sm-6 m-b">
+                    <span>
+                      <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
+                    </span>
+                    <div class="progress progress-mini">
+                      <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
+                    </div>
+                  </div>
+                  <div class="col-sm-3 m-b">
+                    <h1 class="no-margins text-danger">34%</h1>
+                    <small><strong>EMERGING</strong></small>
+                  </div>
+                  <div class="col-sm-3 m-b">
+                    <h1 class="no-margins text-navy">85%</h1>
+                    <small><strong>IOA, YES</strong></small>
+                  </div>
+                </div>
+                <!-- End Portfolio Completion, Score row -->
+
+                <!-- Menu button row -->
+                <div class="row m-t-sm">
+                  <div class="btn-group pull-right" uib-dropdown>
+                    <button type="button" class="btn btn-white btn-xs dropdown-toggle" uib-dropdown-toggle>
+                        Menu <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li>
+                          <a href="/portfolios/aboutme/{{ row.PortfoliosId }}">
+                            <i class="fa fa-folder-open"></i> View candidate portfolio
+                          </a>
+                        </li>
+                        <li>
+                          <a href ng-controller="ModalCandidateAssignCtrl" ng-click="open(row.UsersId, ptype_id)">
+                            <i class="fa fa-user-plus"></i> Assign mentors &amp; reviewers
+                          </a>
+                        </li>
+                        <li>
+                          <a href ng-click="go_to_user_account(row.UsersId)">
+                            <i class="fa fa-user-secret"></i> Masquerade as this user
+                          </a>
+                        </li>
+                        <li>
+                          <a href="/users/edit/{{row.UsersId}}">
+                            <i class="fa fa-pencil"></i> Edit this user
+                          </a>
+                        </li>
+                        <li ng-if="row.PortfoliosStatus == 'Submitted for Review'">
+                          <a href ng-click="reopen_portfolio(row.PortfoliosId)">
+                            <i class="fa fa-folder-open"></i> Reopen portfolio for editing
+                          </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                          <a href ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'candidate', row.PortfoliosId, $index)">
+                            <span class="text-danger">
+                              <i class="fa fa-minus-circle"></i> Remove this candidate
+                            </span>
+                          </a>
+                        </li>
+                    </ul>
+                  </div>
+                </div>
+                <!-- End menu button row -->
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-12">
           <table class="table table-striped table-hover" style="table-layout: fixed;">
             <tbody>
               <tr ng-repeat="row in candidates | filter: searchcandidates | filter: filterportfolios">
@@ -123,17 +242,10 @@
             </tbody>
           </table>
         </div>
-        <!-- User View Panel -->
-
-        <div class="col-sm-4">
-          <div ng-include="'app/views/common/templates/tpl-user-details.html'"></div>
-        </div>
-
-        <!-- End User View Panel -->
 
         <!-- Bottom spacer to accommodate menu in last table row -->
         <div style="height: 300px;"></div>
 
-    </div>
+    <!--</div>-->
   </div>
 </div>

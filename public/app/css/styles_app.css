@@ -186,6 +186,11 @@ div.file-box .file-icon {
   top: 2px;
 }
 
+.avatar-48 {
+  width: 48px;
+  height: 48px;
+}
+
 .highlight-row {
   background-color: #fffbcc !important;
 }
