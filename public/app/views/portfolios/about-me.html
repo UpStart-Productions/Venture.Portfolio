@@ -1,6 +1,3 @@
-<!-- Portfolio progress template -->
-<div ng-include="'app/views/portfolios/templates/tpl-portfolio-menu-artifacts.html'"></div>
-
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
     <h2>About Me</h2>
@@ -15,6 +12,9 @@
   </div>
   <div class="col-lg-2"></div>
 </div>
+
+<!-- Portfolio progress template -->
+<div ng-include="'app/views/portfolios/templates/tpl-portfolio-menu-artifacts.html'" style="margin-top: 30px;"></div>
 
 <div class="wrapper wrapper-content animated fadeInRight">
   <div class="row">
@@ -63,7 +63,7 @@
           <qtypes
             type="Resume"
             ng-if="edit_mode == true"
-            userid="{{ portfolio.UsersId }}" 
+            userid="{{ portfolio.UsersId }}"
             ptype="{{ portfolio.PTypesId }}"
             disabled="false"
             artifactid="0">
