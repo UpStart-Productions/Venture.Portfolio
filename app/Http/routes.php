@@ -48,6 +48,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('ptypes/get_candidates_for_ptype/{ptypeid}', 'PTypes@get_candidates_for_ptype');
   Route::get('ptypes/get_mentors_for_ptype/{ptypeid}', 'PTypes@get_mentors_for_ptype');
   Route::get('ptypes/get_reviewers_for_ptype/{ptypeid}', 'PTypes@get_reviewers_for_ptype');
+  Route::get('ptypes/get_mentors_reviewers_to_assign/{ptypeid}/{portfolioid}', 'PTypes@get_mentors_reviewers_to_assign');
   Route::post('ptypes/attach_user_to_ptype', 'PTypes@attach_user_to_ptype');
   Route::post('ptypes/remove_user_from_ptype', 'PTypes@remove_user_from_ptype');
 

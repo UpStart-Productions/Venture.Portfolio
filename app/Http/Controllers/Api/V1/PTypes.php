@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers\Api\V1;
 
@@ -8,9 +8,9 @@ use Mail;
 use Hash;
 use Validator;
 use App\Library\Me;
-	
+
 class PTypes extends \App\Library\ApiController
-{	
+{
   public $validation_create = [
   'PTypesTitle' => 'required'
   ];
@@ -132,6 +132,23 @@ class PTypes extends \App\Library\ApiController
     $mentors = $this->PTypeUserLu_model->get_ptype_users( 'Mentor', $ptype_id );
     return $this->api_response( $mentors );
   }
+
+	//
+	// assign_people_to_candidate: Assign mentors and reviewers to a candidate.
+	// We made this a separate method for two reasons:
+	// 1. We changed the UI so that both mentors and reviewers can be assigned
+	//    in the same modal.
+	// 2. There is a matching algorithm we're gonna have to build so that mentors
+	//    and reviewers can be filtered depending on the candidate (e.g. home state,
+	//    and other criteria)
+	//
+	public function get_mentors_reviewers_to_assign( $ptype_id, $user_id )
+	{
+		$mentors_reviewers = [];
+		$mentors_reviewers['Mentors'] = $this->PTypeUserLu_model->get_ptype_users( 'Mentor', $ptype_id );
+		$mentors_reviewers['Reviewers'] = $this->PTypeUserLu_model->get_ptype_users( 'Reviewer', $ptype_id );
+		return $this->api_response( $mentors_reviewers );
+	}
 
   //
   // Get PType stats

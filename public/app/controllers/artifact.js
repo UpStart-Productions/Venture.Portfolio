@@ -39,11 +39,13 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
       });
     }
   }
+  console.log('User Can Score: ' + $scope.user_can_score);
 
   // End Scoring Determination
 
   // Commenting
   $scope.user_can_comment = true;
+  console.log('User Can Comment: ' + $scope.user_can_comment);
 
   // Listen for broadcasts
   $rootScope.$on('delete_artifact', function(event, data) {
