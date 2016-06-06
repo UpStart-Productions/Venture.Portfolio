@@ -36,11 +36,11 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
         if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
         {
           $scope.user_can_score = true;
+          console.log('User Can Score: ' + $scope.user_can_score);
         }
       });
     }
   }
-  console.log('User Can Score: ' + $scope.user_can_score);
 
   // End Scoring Determination
 
