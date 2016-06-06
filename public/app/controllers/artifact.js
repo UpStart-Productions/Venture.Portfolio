@@ -31,6 +31,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   {
     if ( $scope.me.IsReviewer == 'Yes' )
     {
+      console.log('I am a Reviewer');
       angular.forEach($scope.me.Candidates, function(c) {
         if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
         {
@@ -45,7 +46,6 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
 
   // Commenting
   $scope.user_can_comment = true;
-  console.log('User Can Comment: ' + $scope.user_can_comment);
 
   // Listen for broadcasts
   $rootScope.$on('delete_artifact', function(event, data) {
