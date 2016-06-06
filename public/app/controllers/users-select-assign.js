@@ -61,34 +61,55 @@ app.controller('UsersSelectCtrl', function( $scope, $rootScope, $http, toaster )
 // UsersAssignCtrl: Assign mentors and reviewers to candidates.
 //
 app.controller('UsersAssignCtrl', function( $scope, $rootScope, $http, toaster ) {
-  $scope.selected = {};
-  $scope.save_assigned_users = function( user_type, user_id )
+  $scope.selected_mentors = {};
+  $scope.selected_reviewers = {};
+  $scope.save_assigned_users = function( portfolio_id )
   {
-    angular.forEach( $scope.selected, function(value, key)
+    angular.forEach( $scope.selected_mentors, function(value, key)
     {
       if ( value === true )
       {
         $scope.fields = {
-          PortfolioUserLuUserId: user_id,
-          PortfolioUserLuPortfolioId: key,
-          PortfolioUserLuUserType: user_type
+          PortfolioUserLuUserId: key,
+          PortfolioUserLuPortfolioId: portfolio_id,
+          PortfolioUserLuUserType: 'mentor'
         };
+        console.log($scope.fields);
+        save_to_server( $scope.fields );
+      }
+    });
 
-        // Save selected assignments (mentors and reviewers)
-        $http.post( '/api/v1/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, $scope.fields ).success(function (json) {
-          if ( json.data.new_assignment === true )
-          {
-            $rootScope.$emit( 'close_modal' );
-            $rootScope.$emit( 'refresh_candidates' );
-            $rootScope.$emit( 'refresh_' + user_type + 's' );
-
-            toaster.pop({ type: 'success', body: user_type + ' assigned to candidate.', toasterId: 'toaster-activity' });
-          } else {
-            // TODO: display error message.
-            console.log('this user is already assigned to this candidate.');
-          }
-        });
+    angular.forEach( $scope.selected_reviewers, function(value, key)
+    {
+      if ( value === true )
+      {
+        $scope.fields = {
+          PortfolioUserLuUserId: key,
+          PortfolioUserLuPortfolioId: portfolio_id,
+          PortfolioUserLuUserType: 'reviewer'
+        };
+        console.log($scope.fields);
+        save_to_server( $scope.fields );
       }
     });
   };
+
+  function save_to_server( fields )
+  {
+    // Save selected assignments (mentors and reviewers)
+    $http.post( '/api/v1/portfolios/assign_user_to_portfolio?account_id=' + site.account_id, fields ).success(function (json) {
+      if ( json.data.new_assignment === true )
+      {
+        $rootScope.$broadcast( 'close_modal' );
+        $rootScope.$broadcast( 'refresh_candidates' );
+        $rootScope.$broadcast( 'refresh_mentors' );
+        $rootScope.$broadcast( 'refresh_reviewers' );
+
+        toaster.pop({ type: 'success', body: 'Mentor/Reviewer assigned to candidate.', toasterId: 'toaster-activity' });
+      } else {
+        // TODO: display error message.
+        console.log('this user is already assigned to this candidate.');
+      }
+    });
+  }
 });

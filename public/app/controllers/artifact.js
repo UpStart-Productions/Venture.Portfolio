@@ -31,12 +31,10 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
   {
     if ( $scope.me.IsReviewer == 'Yes' )
     {
-      console.log('I am a Reviewer');
       angular.forEach($scope.me.Candidates, function(c) {
         if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
         {
           $scope.user_can_score = true;
-          console.log('User Can Score: ' + $scope.user_can_score);
         }
       });
     }

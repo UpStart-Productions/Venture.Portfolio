@@ -147,6 +147,32 @@ class PTypes extends \App\Library\ApiController
 		$mentors_reviewers = [];
 		$mentors_reviewers['Mentors'] = $this->PTypeUserLu_model->get_ptype_users( 'Mentor', $ptype_id );
 		$mentors_reviewers['Reviewers'] = $this->PTypeUserLu_model->get_ptype_users( 'Reviewer', $ptype_id );
+
+		// Remove mentors already assigned to this user.
+		foreach ( $mentors_reviewers['Mentors'] AS $key => $mentor )
+		{
+			foreach ( $mentor['Assigned_candidates'] AS $candidate )
+			{
+				if ( $user_id == $candidate->UsersId )
+				{
+					unset( $mentors_reviewers['Mentors'][$key] );
+					$mentors_reviewers['Mentors'] = array_values( $mentors_reviewers['Mentors'] );
+				}
+			}
+		}
+
+		// Remove reviewers already assigned to this user.
+		foreach ( $mentors_reviewers['Reviewers'] AS $key => $reviewer )
+		{
+			foreach ( $reviewer['Assigned_candidates'] AS $candidate )
+			{
+				if ( $user_id == $candidate->UsersId )
+				{
+					unset( $mentors_reviewers['Reviewers'][$key] );
+					$mentors_reviewers['Reviewers'] = array_values( $mentors_reviewers['Reviewers'] );
+				}
+			}
+		}
 		return $this->api_response( $mentors_reviewers );
 	}
 

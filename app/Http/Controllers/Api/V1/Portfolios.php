@@ -251,8 +251,9 @@ class Portfolios extends \App\Library\ApiController
       {
         $notification_type = 'assign-mentor';
 
-        // Send notification to candidate
+        // Send notification to candidate.
         $message = 'You have been assigned <b>' . $assigned_user['UsersFirstName'] . ' ' . $assigned_user['UsersLastName'] . '</b> as a mentor for your <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
+        // Enter notification for candidate.
         $this->Notifications_model->insert([
           'NotificationsAccountId' => Me::get_account_id(),
           'NotificationsUserId' => $portfolio['UsersId'],
@@ -264,7 +265,6 @@ class Portfolios extends \App\Library\ApiController
         ]);
 
         $message = 'You have been assigned as a <b>Mentor to ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '</b> and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
-        // Send notification to candidate
       } elseif ( $this->request->input('PortfolioUserLuUserType') == 'reviewer' ) {
         $notification_type = 'assign-reviewer';
         $message = 'You have been assigned as a <b>Reviewer to ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '</b> and their <b>' . $portfolio['PTypesTitle'] . '</b> portfolio.';
@@ -280,7 +280,6 @@ class Portfolios extends \App\Library\ApiController
         'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
         'NotificationsCreatedAt' => date('Y-m-d G:i:s')
       ]);
-
     }
 
     return $this->api_response([ 'new_assignment' => $new_assignment ]);

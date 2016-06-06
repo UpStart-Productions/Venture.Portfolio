@@ -154,21 +154,24 @@ app.controller('ModalUserSelectCtrl', function ( $scope, $uibModal, $http )
 //
 app.controller('ModalAssignPeopleToCandidateCtrl', function ( $scope, $uibModal, $http )
 {
-  $scope.open = function ( ptype_id, user_id ) {
+  $scope.open = function ( ptype_id, user_id, portfolio_id ) {
     // Get mentors and reviewers for this portfolio type.
     $http.get( '/api/v1/ptypes/get_mentors_reviewers_to_assign/' + ptype_id + '/' + user_id + '?account_id=' + site.account_id ).success(function (json) {
-      $scope.users = json.data;
-
+      $scope.mentors = json.data.Mentors;
+      $scope.reviewers = json.data.Reviewers;
 
       $scope.item_obj = {
+        ptype_id: ptype_id,
         user_id: user_id,
-        users: $scope.users
+        portfolio_id: portfolio_id,
+        mentors: $scope.mentors,
+        reviewers: $scope.reviewers
       }
 
       var modalInstance = $uibModal.open({
         animation: true,
         templateUrl: '/app/views/common/modals/modal-candidate-assign.html',
-        controller: 'ModalInstanceCtrl',
+        controller: 'ModalAssignPeopleToCandidateInstanceCtrl',
         size: 'lg',
         resolve: {
           item_obj: function () {
@@ -178,6 +181,29 @@ app.controller('ModalAssignPeopleToCandidateCtrl', function ( $scope, $uibModal,
       });
     });
   };
+});
+
+//
+// ModalAssignPeopleToCandidateInstanceCtrl
+//
+app.controller('ModalAssignPeopleToCandidateInstanceCtrl', function ( $scope, $rootScope, $http, $uibModalInstance, item_obj )
+{
+  $scope.ptype_id = item_obj.ptype_id;
+  $scope.user_id = item_obj.user_id;
+  $scope.mentors = item_obj.mentors;
+  $scope.reviewers = item_obj.reviewers;
+  $scope.portfolio_id = item_obj.portfolio_id;
+  console.log($scope.reviewers);
+
+  // Close modal from another controller.
+  $rootScope.$on('close_modal', function (event, args) {
+    $uibModalInstance.close();
+  });
+
+  $scope.cancel = function () {
+    $uibModalInstance.dismiss('cancel');
+  };
+
 });
 
 

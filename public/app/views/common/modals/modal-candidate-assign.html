@@ -27,11 +27,11 @@
           <div class="table-responsive">
             <table class="table table-striped table-hover">
                 <tbody>
-                <tr ng-repeat="row in users | filter:search">
+                <tr ng-repeat="row in mentors | filter:search">
                   <td>
                     <div class="checkbox checkbox-info">
-                      <input type="checkbox" ng-model="selected[row.PortfoliosId]" id="select-user{{$index}}" class="toggle-row-class" />
-                      <label for="select-user{{$index}}">&nbsp;</label>
+                      <input type="checkbox" ng-model="selected_mentors[row.UsersId]" id="select-mentor{{$index}}" class="toggle-row-class" />
+                      <label for="select-mentor{{$index}}">&nbsp;</label>
                     </div>
                   </td>
                   <td class="feed-element">
@@ -43,11 +43,10 @@
                     <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                   </td>
                   <td class="client-status">
-                    <!-- TODO: make this a directive, we don't wanna have to write this 100 places -->
-                    <span ng-if="row.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-                    <span ng-if="row.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-                    <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-                    <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
+                    <span ng-if="row.PTypeUserLuUserType == 'Candidate'" class="label label-primary">Candidate</span>
+                    <span ng-if="row.PTypeUserLuUserType == 'Mentor'" class="label label-info">Mentor</span>
+                    <span ng-if="row.PTypeUserLuUserType == 'Reviewer'" class="label label-warning">Reviewer</span>
+                    <span ng-if="row.PTypeUserLuUserType == 'Admin'" class="label label-success">Admin</span>
                   </td>
                 </tr>
               </tbody>
@@ -59,7 +58,32 @@
           <uib-tab-heading>
             <i class="fa fa-check"></i> Reviewers</span>
           </uib-tab-heading>
-          <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-reviewers.html'"></div>
+          <table class="table table-striped table-hover">
+              <tbody>
+              <tr ng-repeat="row in reviewers | filter:search">
+                <td>
+                  <div class="checkbox checkbox-info">
+                    <input type="checkbox" ng-model="selected_reviewers[row.UsersId]" id="select-reviewer{{$index}}" class="toggle-row-class" />
+                    <label for="select-reviewer{{$index}}">&nbsp;</label>
+                  </div>
+                </td>
+                <td class="feed-element">
+                  <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                </td>
+                <td>
+                  {{ row.UsersFirstName }} {{ row.UsersLastName }}
+                  <small class="muted">{{ row.UsersInstitution }}</small><br />
+                  <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                </td>
+                <td class="client-status">
+                  <span ng-if="row.PTypeUserLuUserType == 'Candidate'" class="label label-primary">Candidate</span>
+                  <span ng-if="row.PTypeUserLuUserType == 'Mentor'" class="label label-info">Mentor</span>
+                  <span ng-if="row.PTypeUserLuUserType == 'Reviewer'" class="label label-warning">Reviewer</span>
+                  <span ng-if="row.PTypeUserLuUserType == 'Admin'" class="label label-success">Admin</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </uib-tab>
       </uib-tabset>
     </div>
@@ -68,6 +92,6 @@
 
   <div class="modal-footer">
     <button type="button" class="btn btn-white" ng-click="cancel()">Cancel</button>
-    <button type="button" class="btn btn-primary" ng-click="save_assigned_users( user_type, user_id )">Save Selections</button>
+    <button type="button" class="btn btn-primary" ng-click="save_assigned_users( portfolio_id )">Save Selections</button>
   </div>
 </div>
