@@ -17,7 +17,6 @@
                 <!-- TITLE Input -->
                 <input type="text" class="form-control" ng-model="fields.PTypesTitle" />
                 <field-error message="{{ errors.PTypesTitle }}"></field-error>
-                <span class="help-block m-b-none">Ex. Intervener Certification, Teacher of the Deafblind Certification</span>
               </div>
             </div>
 
@@ -41,6 +40,17 @@
                   <option ng-repeat="(key, plugin) in scoring_plugins" value="{{ key }}">{{ plugin }}</option>
                 </select>
                 <field-error message="{{ errors.PTypesScoringPlugin }}"></field-error>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">Inter-Observer Agreement Threshold</label>
+              <div class="col-sm-2">
+                <div class="input-group">
+                  <input type="text" class="form-control" ng-model="fields.PTYpesIOAThreshold" />
+                  <span class="input-group-addon">%</span>
+                  <field-error message="{{ errors.PTYpesIOAThreshold }}"></field-error>
+                </div>
               </div>
             </div>
 
