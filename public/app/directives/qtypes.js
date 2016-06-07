@@ -25,12 +25,18 @@ app.directive('qtypes', function() {
 
       // Watch for file drag and drop
       $scope.$watch('files', function () {
-        /*
-        console.log($scope.files);
-        console.log('asdf');
-        */
         $scope.uploadFiles($scope.files);
       });
+
+/*
+      // Remove image.
+      $scope.image_remove = function (answer)
+      {
+        answer.QAnswersValues.image = { url: '', name: '', id: '' }
+        $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
+        return true;        
+      }
+*/
 
       // For file upload.
       $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType, Multi, index)
@@ -79,7 +85,7 @@ app.directive('qtypes', function() {
             {
               if(Multi == 'No')
               {
-                $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id }
+                $scope.answers[QTypesId].QAnswersValues.image = { url: qfiles.data.data.Url, name: qfiles.data.data.Name, id: qfiles.data.data.Id  }
               } else
               {
                 if(! $scope.answers[QTypesId].QAnswersValues.images)
