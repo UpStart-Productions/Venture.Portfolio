@@ -22,7 +22,9 @@
 
   <div ng-show="disabled">
     <div ng-repeat="row2 in answers[row.QTypesId].QAnswersValues.images">
-      <a ng-bind="row2.name" ng-href="{{ row2.url }}" target="_blank"></a>
+      <a class="badge badge-success pull-left m-r-sm m-b-sm" ng-href="{{ row2.url }}" target="_blank">
+        <i class="fa fa-file"></i> &nbsp;{{ row2.name }}
+      </a>
     </div>
   </div>
 </div>

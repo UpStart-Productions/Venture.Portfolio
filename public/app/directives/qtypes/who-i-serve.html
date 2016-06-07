@@ -1,106 +1,100 @@
-<h4 ng-if="row.QTypesLabel"><i class="fa fa-user"></i> <span ng-bind="row.QTypesLabel"></span></h4>
-<div class="hr-line-dashed"></div>
+<div ng-if="answers[row.QTypesId].QAnswersValues.values[0] || disabled == false">
+  <h4 ng-if="row.QTypesLabel"><i class="fa fa-user"></i> <span ng-bind="row.QTypesLabel"></span></h4>
+  <div class="hr-line-dashed"></div>
 
-<div class="row">
-  <div class="col-sm-6 form-group">
-    <label ng-hide="disabled">Upload Photo of Client</label>
+  <div class="row">
+    <div class="col-sm-6 form-group">
+      <label ng-hide="disabled">Upload Photo of Client</label>
 
-     <div ng-hide="disabled">
-        <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" class="btn btn-primary btn-xs m-b">
-          <i class=" fa fa-laptop"></i> Upload file from your computer
-        </a>
+       <div ng-hide="disabled">
+          <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" class="btn btn-primary btn-xs m-b">
+            <i class=" fa fa-laptop"></i> Upload file from your computer
+          </a>
 
-        <div>
+          <div>
+            <img
+              ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"
+              ng-src="{{ answers[row.QTypesId].QAnswersValues.image.url }}" class="col-sm-6" />
+
+            <a href class="btn btn-xs btn-danger" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">
+              <i class="fa fa-remove"></i> Remove
+            </a>
+          </div>
+
+          <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'"><i class="fa fa-refresh fa-spin"></i>  Uploading...</p>
+       </div>
+
+       <div ng-show="disabled">
+
           <img
-            ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"
+            ng-show="answers[row.QTypesId].QAnswersValues.image.url.length"
             ng-src="{{ answers[row.QTypesId].QAnswersValues.image.url }}" class="col-sm-6" />
 
-          <a href class="btn btn-xs btn-danger" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">
-            <i class="fa fa-remove"></i> Remove
-          </a>
-        </div>
+       </div>
 
-        <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'"><i class="fa fa-refresh fa-spin"></i>  Uploading...</p>
-     </div>
+    </div>
+    <div class="col-sm-6 form-group">
+      <label>Pseudonym</label>
 
-     <div ng-show="disabled">
-       
-        <img
-          ng-show="answers[row.QTypesId].QAnswersValues.image.url.length"
-          ng-src="{{ answers[row.QTypesId].QAnswersValues.image.url }}" class="col-sm-6" />
+      <input ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[0]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
 
-     </div>
-
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[0]"></p>
+    </div>
   </div>
-  <div class="col-sm-6 form-group">
-    <label>Pseudonym</label>
 
-    <input ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[0]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
+  <div class="row">
+    <div class="col-sm-6 form-group">
+      <label>Etiology, if known (please include age)</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[1]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[0]"></p>
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[1]"></p>
+    </div>
+    <div class="col-sm-6 form-group">
+      <label>What usable vision does your client have?</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[2]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[2]"></p>
+    </div>
   </div>
-</div>
 
-<div class="row">
-  <div class="col-sm-6 form-group">
-    <label>Etiology, if known (please include age)</label>
-    <input ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[1]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
+  <div class="row">
+    <div class="col-sm-6 form-group">
+      <label>What usable hearing does your client have?</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[3]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[1]"></p>
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[3]"></p>
+    </div>
+    <div class="col-sm-6 form-group">
+      <label>What methods do you use to communicate?</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[4]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[4]"></p>
+    </div>
   </div>
-  <div class="col-sm-6 form-group">
-    <label>What usable vision does your client have?</label>
-    <input ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[2]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
 
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[2]"></p>
+  <div class="row">
+    <div class="col-sm-6 form-group">
+      <label>What is the level of your client’s social interaction?</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[5]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[5]"></p>
+    </div>
+    <div class="col-sm-6 form-group">
+      <label>Who are the members on your client's team?</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[6]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[6]"></p>
+    </div>
   </div>
-</div>
 
-<div class="row">
-  <div class="col-sm-6 form-group">
-    <label>What usable hearing does your client have?</label>
-    <input ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[3]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
+  <div class="row">
+    <div class="col-sm-6 form-group">
+      <label>Are there any environmental requirements?</label>
+      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[7]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[3]"></p>
-  </div>
-  <div class="col-sm-6 form-group">
-    <label>What methods do you use to communicate?</label>
-    <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[4]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
-
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[4]"></p>
-  </div>
-</div>
-
-<div class="row">
-  <div class="col-sm-6 form-group">
-    <label>What is the level of your client’s social interaction?</label>
-    <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[5]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
-
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[5]"></p>
-  </div>
-  <div class="col-sm-6 form-group">
-    <label>Who are the members on your client's team?</label>
-    <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[6]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
-
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[6]"></p>
+      <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[7]"></p>
+    </div>
+    <div class="col-sm-6 form-group">
+    </div>
   </div>
 </div>
-
-<div class="row">
-  <div class="col-sm-6 form-group">
-    <label>Are there any environmental requirements?</label>
-    <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[7]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
-
-    <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[7]"></p>
-  </div>
-  <div class="col-sm-6 form-group">
-  </div>
-</div>
-
-<!--
-<h3 ng-bind="row.QTypesLabel"></h3>
-
-<div class="form-group">
-  <input type="text" class="form-control" placeholder="" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-disabled="disabled" />
-</div>
--->

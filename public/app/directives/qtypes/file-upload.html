@@ -18,7 +18,9 @@
   </div>
 
   <div ng-show="disabled">
-    <a ng-bind="answers[row.QTypesId].QAnswersValues.image.name" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"></a>
+    <a class="badge badge-success" ng-href="{{ answers[row.QTypesId].QAnswersValues.image.url }}" target="_blank" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">
+      <i class="fa fa-file"></i> &nbsp;{{ answers[row.QTypesId].QAnswersValues.image.name }}
+    </a>
   </div>
 </div>
 <div class="clearfix"></div>
