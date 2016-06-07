@@ -488,3 +488,20 @@ h4 {
 .uppercase {
   text-transform: uppercase;
 }
+
+.member-box {
+
+}
+
+.member-box .member-info {
+  height: 97px;
+}
+
+.member-box .member-assignments {
+  height: 80px;
+  overflow-y: scroll;
+}
+
+.member-box .member-scoring {
+  height: 66px;
+}

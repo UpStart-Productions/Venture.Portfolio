@@ -32,9 +32,9 @@
         <div class="m-t row">
           <div class="col-lg-4" ng-repeat="row in candidates | filter: querycandidates | filter: filterportfolios">
             <div class="ibox">
-              <div class="ibox-content">
+              <div class="ibox-content member-box">
                 <!-- Avatar, info row -->
-                <div class="row border-bottom" style="height: 97px;">
+                <div class="row border-bottom member-info">
                   <div class="col-sm-2">
                     <img alt="image" class="img-circle avatar-48" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                   </div>
@@ -50,7 +50,7 @@
                 </div>
                 <!-- End avatar, info row -->
                 <!-- Mentor, Reviewer assignment row -->
-                <div class="row border-bottom m-t" style="min-height: 80px;">
+                <div class="row border-bottom m-t member-assignments">
                   <div class="col-sm-6 m-b">
                     <div ng-if="row.Assigned_users.length > 0 && ptype.PTypesMentor == 'Yes'">
                       <div>
@@ -79,7 +79,7 @@
                 <!-- End Mentor, Reviewer assignment row -->
 
                 <!-- Portfolio Completion, Score row -->
-                <div class="row m-t">
+                <div class="row m-t member-scoring">
                   <div class="col-sm-6 m-b">
                     <span>
                       <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
@@ -90,14 +90,15 @@
                   </div>
                   <div class="col-sm-3 m-b">
                     <div ng-if="row.PortfoliosScore > 0">
-                      <h1 class="no-margins text-danger">{{ row.PortfoliosScore }}%</h1>
+                      <h1 class="no-margins" ng-class="{'text-danger': row.PortfoliosPassFail == 'Fail' , 'text-info': row.PortfoliosPassFail == 'Pass'}">{{ row.PortfoliosScore }}%</h1>
                       <small><strong class="uppercase">{{ row.PortfoliosScoreText }}</strong></small>
                     </div>
                   </div>
                   <div class="col-sm-3 m-b">
                     <div ng-if="row.PortfoliosIOAPercentage > 0">
-                      <h1 class="no-margins text-info">85%</h1>
-                      <small><strong class="uppercase">IOA, YES</strong></small>
+                      <h1 class="no-margins text-info" ng-class="{'text-danger': row.PortfoliosIOAPercentage < row.PTYpesIOAThreshold , 'text-info': row.PortfoliosIOAPercentage >= row.PTYpesIOAThreshold}">{{ row.PortfoliosIOAPercentage }}%</h1>
+                      <small ng-if="row.PortfoliosIOAPercentage >= row.PTYpesIOAThreshold"><strong class="uppercase">IOA, YES</strong></small>
+                      <small ng-if="row.PortfoliosIOAPercentage < row.PTYpesIOAThreshold"><strong class="uppercase">IOA, NO</strong></small>
                     </div>
                   </div>
                 </div>
