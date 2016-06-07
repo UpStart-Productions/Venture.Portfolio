@@ -4,7 +4,7 @@
 servers=('deploy@tr4.nationaldb.org')
 branch='master'
 port='9022'
-remote_dir='/var/www/portfolio.nationaldb.org'
+remote_dir='/var/www/testing.ourventure.org'
 
 # Loop through the different servers and deploy
 for server in "${servers[@]}"
