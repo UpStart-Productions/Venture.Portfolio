@@ -89,12 +89,16 @@
                     </div>
                   </div>
                   <div class="col-sm-3 m-b">
-                    <h1 class="no-margins text-danger">34%</h1>
-                    <small><strong>EMERGING</strong></small>
+                    <div ng-if="row.PortfoliosScore > 0">
+                      <h1 class="no-margins text-danger">{{ row.PortfoliosScore }}%</h1>
+                      <small><strong class="uppercase">{{ row.PortfoliosScoreText }}</strong></small>
+                    </div>
                   </div>
                   <div class="col-sm-3 m-b">
-                    <h1 class="no-margins text-info">85%</h1>
-                    <small><strong>IOA, YES</strong></small>
+                    <div ng-if="row.PortfoliosIOAPercentage > 0">
+                      <h1 class="no-margins text-info">85%</h1>
+                      <small><strong class="uppercase">IOA, YES</strong></small>
+                    </div>
                   </div>
                 </div>
                 <!-- End Portfolio Completion, Score row -->

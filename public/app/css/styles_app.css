@@ -484,3 +484,7 @@ h4 {
 .progress {
   background-color: #ddd9d9;
 }
+
+.uppercase {
+  text-transform: uppercase;
+}

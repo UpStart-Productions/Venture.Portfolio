@@ -193,7 +193,6 @@ app.controller('ModalAssignPeopleToCandidateInstanceCtrl', function ( $scope, $r
   $scope.mentors = item_obj.mentors;
   $scope.reviewers = item_obj.reviewers;
   $scope.portfolio_id = item_obj.portfolio_id;
-  console.log($scope.reviewers);
 
   // Close modal from another controller.
   $rootScope.$on('close_modal', function (event, args) {
