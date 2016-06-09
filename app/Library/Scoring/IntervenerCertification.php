@@ -90,7 +90,10 @@ class IntervenerCertification implements PluginInterface
     $data = $this->ArtifactScores_model->get();
 
     // Something might happen here to munge the data before sending to client.
-    $data[0]['ArtifactScoresDisplayScore'] = $this->_format_display_score( $data[0]['ArtifactScoresScore'] );
+    if ( isset($data[0]) )
+    {
+      $data[0]['ArtifactScoresDisplayScore'] = $this->_format_display_score( $data[0]['ArtifactScoresScore'] );
+    }  
 
     return $data;
   }

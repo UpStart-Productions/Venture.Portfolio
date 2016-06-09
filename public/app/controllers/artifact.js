@@ -91,12 +91,14 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
 
       // Can this user edit this artifact or add a new one?
       var portfolio_status = $scope.portfolio.PortfoliosStatus;
+      
       if (
           $scope.me.UsersId == $scope.portfolio.PortfoliosUserId &&
           (
             portfolio_status == 'In Progress' ||
             portfolio_status == 'Completed' ||
-            portfolio_status == 'Not Started'
+            portfolio_status == 'Not Started' ||
+            portfolio_status == 'Reopened for Editing'
           )
          )
       {
@@ -142,7 +144,8 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/v1/artifacts/' + artifact_id + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;
-      // Emit to let our scoring and messages panel know which data to load.
+
+      // Broadcast to let our scoring and messages panel know which data to load.
       $timeout(function() {
         $rootScope.$broadcast('load_messages', { ArtifactsId: artifact_id });
         if ( $scope.portfolio.PTypesScoringPlugin )

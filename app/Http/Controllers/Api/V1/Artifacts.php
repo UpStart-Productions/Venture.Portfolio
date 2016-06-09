@@ -33,6 +33,48 @@ class Artifacts extends \App\Library\ApiController
     $this->PTypes_model = App::make('App\Models\PTypes');
   }
 
+	//
+	// get artifact by id
+	//
+	public function id( $artifact_id )
+	{
+		$artifact = $this->Artifacts_model->get_by_id( $artifact_id );
+		
+		// Get media
+		$this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
+		$media = $this->ArtifactMediaLu_model->get();
+		$artifact['Media'] = $media;
+
+		// Determine artifact completion
+		$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );
+		return $this->api_response( $artifact );
+	}
+
+	//
+  // Get artifacts for standard
+  //
+  public function get_artifacts_for_standard( $portfolioid, $standardid )
+  {
+    $this->Artifacts_model->set_col( 'ArtifactsStandardId', $standardid );
+    $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
+    $artifacts = $this->Artifacts_model->get();
+
+    $new_data = [];
+    foreach ( $artifacts as $artifact )
+    {
+      $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
+      $media = $this->ArtifactMediaLu_model->get();
+      $artifact['Media'] = $media;
+
+			// Determine artifact completion
+			$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );
+
+      $new_data[] = $artifact;
+    }
+
+    return $this->api_response( $new_data );
+  }
+
   //
   // override create method so we can get a count
   // of existing artifacts on create. This is so we
@@ -126,30 +168,6 @@ class Artifacts extends \App\Library\ApiController
     return $this->api_response([ 'Id' => $id ]);
   }
 
-  //
-  // Get artifacts for standard
-  //
-  public function get_artifacts_for_standard( $portfolioid, $standardid )
-  {
-    $this->Artifacts_model->set_col( 'ArtifactsStandardId', $standardid );
-    $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
-    $artifacts = $this->Artifacts_model->get();
-
-    $new_data = [];
-    foreach ( $artifacts as $artifact )
-    {
-      $this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
-      $media = $this->ArtifactMediaLu_model->get();
-      $artifact['Media'] = $media;
-
-			// Determine artifact completion
-			$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );
-
-      $new_data[] = $artifact;
-    }
-
-    return $this->api_response( $new_data );
-  }
 }
 
 /* End File */

@@ -251,27 +251,26 @@ class Users extends \App\Library\ApiController
     }
 
     // Success. Now lets deal with the user. First we see if the user is already in the system.
-    if(! $user = (array) DB::table('Users')->where('UsersEmail', $this->request->input('UsersEmail'))->first())
-    {
-      // Insert the user.
-      $user_id = DB::table('Users')->insertGetId([
-        'UsersFirstName' => $this->request->input('UsersFirstName'),
-        'UsersLastName' => $this->request->input('UsersLastName'),
-        'UsersEmail' => $this->request->input('UsersEmail'),
-				'UsersState' => $this->request->input('UsersState'),
-        'UsersTitle' => $this->request->input('UsersTitle'),
-        'UsersInstitution' => $this->request->input('UsersInstitution'),
-        'UsersPassword' => '(Need To Create) :: ' . md5(uniqid()),
-        'UsersUpdatedAt' => date('Y-m-d G:i:s'),
-        'UsersCreatedAt' => date('Y-m-d G:i:s')
-      ]);
+		// Jeff - removed this existing users check because we do it in the validator method below.
 
-      // Get the user.
-      $user = (array) DB::table('Users')->where('UsersId', $user_id)->first();
+    // Insert the user.
+    $user_id = DB::table('Users')->insertGetId([
+      'UsersFirstName' => $this->request->input('UsersFirstName'),
+      'UsersLastName' => $this->request->input('UsersLastName'),
+      'UsersEmail' => $this->request->input('UsersEmail'),
+			'UsersState' => $this->request->input('UsersState'),
+      'UsersTitle' => $this->request->input('UsersTitle'),
+      'UsersInstitution' => $this->request->input('UsersInstitution'),
+      'UsersPassword' => '(Need To Create) :: ' . md5(uniqid()),
+      'UsersUpdatedAt' => date('Y-m-d G:i:s'),
+      'UsersCreatedAt' => date('Y-m-d G:i:s')
+    ]);
 
-      // Set flag that this is a new user. We send them a welcome email.
-      $new_user = true;
-    }
+    // Get the user.
+    $user = (array) DB::table('Users')->where('UsersId', $user_id)->first();
+
+    // Set flag that this is a new user. We send them a welcome email.
+    $new_user = true;
 
     // Now that we have the user lets add them to the account.
     DB::table('AcctUsersLu')->insert([
@@ -381,7 +380,11 @@ class Users extends \App\Library\ApiController
 Validator::extend('part_of_account', function($attribute, $value, $parameters, $validator)
 {
   // Check to see if this user is already part of the account.
-  if(! $user = (array) DB::table('Users')->where('UsersEmail', $value)->first())
+  if(! $user = (array) DB::table('Users')
+		->where('UsersEmail', $value)
+		->where('UsersStatus', 'Active')
+		->first()
+	)
   {
     return true;
   }
