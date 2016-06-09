@@ -4,6 +4,12 @@
 <div class="modal-body">
   <h3 class="text-danger">Are you sure you want to submit your portfolio for review?</h3>
   <p>Once you submit your portfolio for review, the reviewer assigned to your portfolio will be notified and you will no longer be able to edit your portfolio.</p>
+
+  <!-- Governance content -->
+  <div ng-if="portfolio_data.PortfolioType.PTypesGovernanceCandidate.length > 0">
+    <h3 class="text-danger">Please read before submitting your portfolio.</h3>
+    <p>{{ portfolio_data.PortfolioType.PTypesGovernanceCandidate }}</p>
+  </div>
 </div>
 
 <div class="modal-footer">

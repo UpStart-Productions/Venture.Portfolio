@@ -31,7 +31,7 @@ class PTypeUserLu extends \App\Library\Model
   {
     $this->set_col( 'PTypeUserLuPTypeId', $ptypeid );
     $this->set_col( 'PTypeUserLuUserType', $user_type );
-    $this->set_order( 'UsersLastName', 'ASC' );
+    $this->set_order( 'UsersFirstName', 'ASC' );
     $data = $this->get();
 
     $new_data = [];

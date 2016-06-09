@@ -46,7 +46,7 @@ app.controller('ScoringCtrl', function ($scope, $rootScope, $http, toaster)
       {
         // Set the scoring variables.
         $scope.scoring = angular.fromJson( json.data[0].ArtifactScoresBody );
-        $scope.scoring.score = json.data[0].ArtifactScoresScore;
+        $scope.scoring.score = json.data[0].ArtifactScoresDisplayScore;
       } else {
         // Clear the scoring form
         $scope.clear_scoring_form();

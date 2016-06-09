@@ -209,7 +209,7 @@ class Portfolios extends \App\Library\Model
   public function get_candidates_for_ptype( $ptype_id )
   {
     $this->set_col( 'PortfoliosPTypeId', $ptype_id);
-    $this->set_order( 'UsersLastName', 'ASC' );
+    $this->set_order( 'UsersFirstName', 'ASC' );
     $data = $this->get();
 
     $new_data = [];
@@ -298,6 +298,16 @@ class Portfolios extends \App\Library\Model
     ->where('PortfoliosId', $portfolio_id)
     ->update([
       'PortfoliosStatus' => $status,
+      'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+    ]);
+  }
+
+  public function update_portfolio_governance_status( $portfolio_id, $status, $user_type )
+  {
+    DB::table('Portfolios')
+    ->where('PortfoliosId', $portfolio_id)
+    ->update([
+      'PortfoliosGovernanceConfirmed' . $user_type => $status,
       'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
     ]);
   }

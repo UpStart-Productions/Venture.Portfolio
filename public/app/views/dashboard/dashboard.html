@@ -56,6 +56,7 @@
                       <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
                     <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
+                      <!--{{ row }}-->
                       {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
                       <small class="muted">{{ row.PortfolioUser.UsersInstitution }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>

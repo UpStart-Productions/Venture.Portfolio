@@ -127,9 +127,19 @@ class Portfolios extends \App\Library\ApiController
     // Get people (mentors and reviewers) for this portfolio
     $portfolio_people = $this->Portfolios_model->get_portfolio_people( $portfolio_id );
 
+    // Get portfolio information
+    $portfolio = $this->Portfolios_model->get_by_id( $portfolio_id );
+
     switch ( $portfolio_status )
     {
       case 'Submitted for Review':
+        // Do we need to update our governanace status for this portfolio?
+        $ptype = $this->PTypes_model->get_by_id( $portfolio['PortfoliosPTypeId'] );
+        if ( !empty( $ptype['PTypesGovernanceCandidate'] ))
+        {
+          $this->Portfolios_model->update_portfolio_governance_status( $portfolio_id, 'Yes', 'Candidate' );
+        }
+
         // Enter notifications for candidate, reviewers, and admins.
         // Send emails to candiate, reviewers, and admins.
         foreach ( $portfolio_people as $key => $people_type )

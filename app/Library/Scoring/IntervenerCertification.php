@@ -10,22 +10,14 @@ use App\Library\Me;
 class IntervenerCertification implements PluginInterface
 {
   // Scoring criteria
+  // Passing is >= 3 (Proficient)
+  // Failing is < 3 (None or Emerging)
   private $scoring_obj = [
     'ranks' => [
-      'None' => 0,
-      'Emerging Mastery' => 1,
-      'Proficient' => 2,
-      'Advanced' => 3
-    ],
-    'rank_range' => [
-      'None_low' => 0,
-      'None_high' => 49,
-      'Emerging_low' => 50,
-      'Emerging_high' => 74,
-      'Proficient_low' => 75,
-      'Proficient_high' => 89,
-      'Advanced_low' => 90,
-      'Advanced_high' => 100
+      'None' => 1,
+      'Emerging Mastery' => 2,
+      'Proficient' => 3,
+      'Advanced' => 4
     ],
     'demonstration_competencies_rate' => 0.6,
     'explanation_rate' => 0.4
@@ -83,7 +75,7 @@ class IntervenerCertification implements PluginInterface
     $this->_calculate_for_portfolio( $post['portfolio_id'] );
 
     // Success! (any data returned here is returned to the browser).
-    return [ 'score' => $score ];
+    return [ 'score' => $this->_format_display_score( $score ) ];
   }
 
   //
@@ -98,6 +90,7 @@ class IntervenerCertification implements PluginInterface
     $data = $this->ArtifactScores_model->get();
 
     // Something might happen here to munge the data before sending to client.
+    $data[0]['ArtifactScoresDisplayScore'] = $this->_format_display_score( $data[0]['ArtifactScoresScore'] );
 
     return $data;
   }
@@ -141,7 +134,9 @@ class IntervenerCertification implements PluginInterface
         if ( $standard_id > 0 )
         {
           $standard_score = $standard_sum_score / $standard_artifact_count;
-          if ( $standard_score < $this->scoring_obj['rank_range']['Proficient_low'] )
+
+          // If our Standard score is < Proficient, we have failed the Standard
+          if ( $standard_score < $this->scoring_obj['ranks']['Proficient'] )
           {
             $standard_fail_array[] = $standard_id;
             $failed_standard = true;
@@ -169,7 +164,9 @@ class IntervenerCertification implements PluginInterface
     $ioa_percentage = ( $ioa_sum_total / count($scores) ) * 100;
 
     $pass_fail = 'Pass';
-    if ( $portfolio_ave_score < $this->scoring_obj['rank_range']['Proficient_low'] || $failed_standard == true )
+
+    // If our total portfolio score is < Proficient, we have failed.
+    if ( $portfolio_ave_score < $this->scoring_obj['ranks']['Proficient'] || $failed_standard == true )
     {
       $pass_fail = 'Fail';
     }
@@ -213,13 +210,15 @@ class IntervenerCertification implements PluginInterface
       {
         $their_score = $d->ArtifactScoresScore;
 
+        // If their score AND my score are BOTH either Passing or Failing,
+        // we have IOA.
         if (
           (
-            $my_score >= $this->scoring_obj['rank_range']['Proficient_low'] &&
-            $their_score >= $this->scoring_obj['rank_range']['Proficient_low']
+            $my_score >= $this->scoring_obj['ranks']['Proficient'] &&
+            $their_score >= $this->scoring_obj['ranks']['Proficient']
           ) || (
-            $my_score < $this->scoring_obj['rank_range']['Proficient_low'] &&
-            $their_score < $this->scoring_obj['rank_range']['Proficient_low']
+            $my_score < $this->scoring_obj['ranks']['Proficient'] &&
+            $their_score < $this->scoring_obj['ranks']['Proficient']
           )
         ) {
           $ioa = 'Yes';
@@ -262,10 +261,9 @@ class IntervenerCertification implements PluginInterface
     $demonstration_competencies_score = $scoring_obj['ranks'][$post['demonstration_competencies']] * $scoring_obj['demonstration_competencies_rate'];
     $explanation_score = $scoring_obj['ranks'][$post['explanation']] * $scoring_obj['explanation_rate'];
 
-    $total = $demonstration_competencies_score + $explanation_score;
-    $score = ( $total / 3 ) * 100;
+    $score = number_format( $demonstration_competencies_score + $explanation_score, 1 );
 
-    return number_format( $score, 2 );
+    return $score;
   }
 
   //
@@ -273,17 +271,26 @@ class IntervenerCertification implements PluginInterface
   //
   public function _determine_score_rank( $score )
   {
-    if ( $score >= $this->scoring_obj['rank_range']['None_low'] && $score <= $this->scoring_obj['rank_range']['None_high'] )
+    if ( $score >= $this->scoring_obj['ranks']['None'] && $score < $this->scoring_obj['ranks']['Emerging Mastery'] )
     { return 'None'; }
 
-    if ( $score >= $this->scoring_obj['rank_range']['Emerging_low'] && $score <= $this->scoring_obj['rank_range']['Emerging_high'] )
-    { return 'Emerging'; }
+    if ( $score >= $this->scoring_obj['ranks']['Emerging Mastery'] && $score < $this->scoring_obj['ranks']['Proficient'] )
+    { return 'Emerging Mastery'; }
 
-    if ( $score >= $this->scoring_obj['rank_range']['Proficient_low'] && $score <= $this->scoring_obj['rank_range']['Proficient_high'] )
+    if ( $score >= $this->scoring_obj['ranks']['Proficient'] && $score < $this->scoring_obj['ranks']['Advanced'] )
     { return 'Proficient'; }
 
-    if ( $score >= $this->scoring_obj['rank_range']['Advanced_low'] && $score <= $this->scoring_obj['rank_range']['Advanced_high'] )
+    if ( $score >= $this->scoring_obj['ranks']['Advanced'] )
     { return 'Advanced'; }
+  }
+
+  //
+  // Format display score
+  //
+  public function _format_display_score( $score )
+  {
+    $display_score = $score . ' ' . $this->_determine_score_rank( $score );
+    return $display_score;
   }
 
   //

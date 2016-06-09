@@ -143,7 +143,7 @@
               </div>
             </div>
             <hr />
-            <h4>Artifact Questions &amp; Prompts</h4>
+            <h3>Artifact Questions &amp; Prompts</h3>
             <div class="form-group">
               <label class="col-sm-2 control-label">Minimum Required</label>
               <div class="col-sm-10">
@@ -171,6 +171,41 @@
                 <span class="help-block m-b-none col-sm-10">Allow candidates to upload a video response to questions &amp; prompts.<br />
                 <i class="fa fa-warning text-danger"></i> <strong>Warning!</strong> This will override any required prompts and the minimum number of answers setting above.</span>
                 <field-error message="{{ errors.PTypesSharing }}"></field-error>
+              </div>
+            </div>
+
+            <hr />
+            <h3>Portfolio Governance Statements</h3>
+            <div class="form-group">
+              <label class="col-sm-2 control-label">For Candidates</label>
+              <div class="col-sm-10">
+                <textarea rows="5" class="form-control" ng-model="fields.PTypesGovernanceCandidate"></textarea>
+                <field-error message="{{ errors.PTypesGovernanceCandidate }}"></field-error>
+                <span class="help-block m-b-none col-sm-10">
+                  Candidates must positively affirm this content prior to submitting their portfolio for review.
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">For Reviewers</label>
+              <div class="col-sm-10">
+                <textarea rows="5" class="form-control" ng-model="fields.PTypesGovernanceReviewer"></textarea>
+                <field-error message="{{ errors.PTypesGovernanceReviewer }}"></field-error>
+                <span class="help-block m-b-none col-sm-10">
+                  Reviewers must positively affirm this content prior to beginning a portfolio review.
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="col-sm-2 control-label">For Mentors</label>
+              <div class="col-sm-10">
+                <textarea rows="5" class="form-control" ng-model="fields.PTypesGovernanceMentor"></textarea>
+                <field-error message="{{ errors.PTypesGovernanceMentor }}"></field-error>
+                <span class="help-block m-b-none col-sm-10">
+                  Mentors must positively affirm this content prior to beginning a mentoring relationship with the candidate.
+                </span>
               </div>
             </div>
 

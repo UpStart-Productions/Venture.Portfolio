@@ -4,9 +4,10 @@
 app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
-  $scope.open = function ( portfolio_id ) {
+  $scope.open = function ( portfolio_data ) {
     $scope.item_obj = {
-      portfolio_id: portfolio_id
+      portfolio_id: portfolio_data.PortfolioType.PortfoliosId,
+      portfolio_data: portfolio_data
     };
     var modalInstance = $uibModal.open({
       animation: true,
@@ -24,6 +25,7 @@ app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
 
 app.controller('ModalSubmitForReviewInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj)
 {
+  $scope.portfolio_data = item_obj.portfolio_data;
   $scope.cancel = function() {
     $uibModalInstance.dismiss('cancel');
   };

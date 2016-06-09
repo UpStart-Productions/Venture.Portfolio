@@ -5,7 +5,7 @@
                 font-size: 12px;
                 padding: 20px;
                 ">
-    And here's some stuff in the footer.
+    
     </div>
   </body>
 </html>
