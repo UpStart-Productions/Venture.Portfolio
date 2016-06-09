@@ -1,7 +1,7 @@
 //
 // Users Landing
 //
-app.controller('UsersCtrl', function ($scope, $rootScope, $http)
+app.controller('UsersCtrl', function ($scope, $rootScope, $http, toaster)
 {
   // Listen for emits
   $rootScope.$on('delete_user', function( event, data ) {
@@ -38,6 +38,15 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http)
       {
         $scope.show_user = $scope.users[0];
       }
+    });
+  }
+
+  // Resend user welcome email.
+  $scope.send_welcome_email = function( users_id )
+  {
+    // Send delete request to server
+    $http.post('/api/v1/users/send_welcome_email/' + users_id + '?account_id=' + site.account_id).success(function (json) {
+      toaster.pop({ type: 'success', body: 'User has been send welcome email.', toasterId: 'toaster-activity' });
     });
   }
 

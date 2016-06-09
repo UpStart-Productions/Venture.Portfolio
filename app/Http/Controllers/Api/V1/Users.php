@@ -36,6 +36,7 @@ class Users extends \App\Library\ApiController
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PTypeUserLu_model = App::make('App\Models\PTypeUserLu');
 		$this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
+		$this->Users_model = App::make('App\Models\Users');
   }
 
   //
@@ -327,21 +328,42 @@ class Users extends \App\Library\ApiController
     return $this->api_response([ 'Id' => $user['UsersId'] ]);
   }
 
+	//
+	// Send welcome email
+	//
+	public function send_welcome_email( $users_id = null )
+	{
+		// Get user
+		$user = $this->Users_model->get_by_id( $users_id );
+
+		// Setup sender.
+    $sender = [
+      'UsersFirstName' => Me::get('UsersFirstName'),
+      'UsersLastName' => Me::get('UsersLastName'),
+      'UsersEmail' => Me::get('UsersEmail')
+    ];
+
+    // Setup object for mailing.
+    $mailing = [
+      'user' => $user,
+      'sender' => $sender,
+      'account' => (array) DB::table('Accounts')->where('AccountsId', Me::get_account_id())->first()
+    ];
+
+		// Send email
+		Mail::send('emails.welcome-set-password', $mailing, function ($message) use ($user) {
+			$message->from('support@nationaldb.org', 'Portfolio Support');
+			$message->to($user['UsersEmail']);
+			$message->subject('Welcome To Your Portfolio Account');
+		});
+
+	}
+
   //
   // Delete a record by id.
   //
   public function delete($_id = null)
   {
-    // Delete any AcctUsersLu for this account.
-    // Let's keep the user in the account - we'll set their
-    // status = Disabled
-    /*
-    DB::table('AcctUsersLu')
-       ->where('AcctUsersLuUserId', $_id)
-       ->where('AcctUsersLuAcctId', Me::get_account_id())
-       ->delete();
-    */
-
     // Delete any PTypeUserLu for this account.
     DB::table('PTypeUserLu')
        ->where('PTypeUserLuUserId', $_id)
