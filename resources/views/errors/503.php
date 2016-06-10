@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="/">
 
-  <title>404 Error : Not found, oops!</title>
+  <title>Venture System Maintenance</title>
 
   <link href="/app/css/bootstrap.min.css" rel="stylesheet">
   <link href="/app/font-awesome/css/font-awesome.css" rel="stylesheet">
@@ -17,7 +17,7 @@
   <link href="/app/css/styles_public.css" rel="stylesheet">
 </head>
 
-<body class="gray-bg image-bg-404">
+<body class="gray-bg image-bg">
 
   <div class="loginColumns animated fadeInDown" ng-controller="AuthLoginCtrl">
     <div class="row">
