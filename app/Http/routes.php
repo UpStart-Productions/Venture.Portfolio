@@ -205,6 +205,9 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   Route::get('/help', 'AppController@template');
   Route::get('/help/contact-list', 'AppController@template');
 
+  // Contact
+  Route::get('/contact', 'AppController@template');
+
   // Special (secret) url to allow you to auto login as a user.
   Route::get('b6d32a6ed04c4908755fd3626ed7a81f/login/{id}', 'AppController@admin_login');
 });

@@ -56,7 +56,7 @@ app.constant( 'CONSTANTS', {
 //
 // Site wide controller.
 //
-app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster, $window) {
+app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster, $window, $location) {
   // This is where the user object will be
   $rootScope.me = {};
   $scope.standards = {};

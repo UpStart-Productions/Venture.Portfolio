@@ -17,7 +17,7 @@ class AppController extends Controller
   {
     return view('layouts.app');
   }
-  
+
   //
   // Special admin request to login as a different user.
   //
@@ -25,15 +25,15 @@ class AppController extends Controller
   {
     if($id == session('BaseAdmin'))
     {
-      session([ 'BaseAdmin' => '' ]);      
+      session([ 'BaseAdmin' => '' ]);
     } else
     {
       session([ 'BaseAdmin' => session('LoggedIn') ]);
     }
-    
+
     \App\Library\Auth::login($id);
-    
-    return Redirect::to('');    
+
+    return Redirect::to('');
   }
 }
 
