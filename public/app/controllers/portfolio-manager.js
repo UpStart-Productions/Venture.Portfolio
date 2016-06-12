@@ -362,7 +362,8 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
     QTypesPTypesId: $routeParams.id,
     QTypesLabel: '',
     QTypesType: '',
-    QTypesValues: ''
+    QTypesValues: '',
+    QTypesRequired: 'No'
   }
 
   // Handle sort order changes for Questions
@@ -400,7 +401,7 @@ app.controller('QTypeMngrCtrl', function ($scope, $http, $routeParams, CONSTANTS
       {
         $scope.new = {
           QTypesPTypesId: $routeParams.id,
-          QTypesRequired: false,
+          QTypesRequired: 'No',
           QTypesLabel: '',
           QTypesType: '',
           QTypesValues: '',
