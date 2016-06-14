@@ -45,7 +45,7 @@ class QTypes extends \App\Library\ApiController
 			'QTypesLabel' => $this->request->input('QTypesLabel'),
 			'QTypesType' => $this->request->input('QTypesType'),
 			'QTypesValues' => $this->request->input('QTypesValues'),
-			'QTypesRequired' => $this->request->input('QTypesRequired'), //($this->request->input('QTypesRequired')) ? $this->request->input('QTypesRequired') : 'No',
+			'QTypesRequired' => $this->request->input('QTypesRequired'),
 			'QTypesOrder' => $order,
 			'QTypesUpdatedAt' => date('Y-m-d G:i:s'),
 			'QTypesCreatedAt' => date('Y-m-d G:i:s')
