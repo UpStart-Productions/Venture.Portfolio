@@ -155,7 +155,7 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     }
 
     // Send the password update.
-    $http.post('/api/v1/users/update_password/' + $routeParams.id + '&account_id=' + site.account_id, { Password: $scope.password_text }).success(function (json) {
+    $http.post('/api/v1/users/update_password/' + $routeParams.id, { Password: $scope.password_text }).success(function (json) {
       $scope.password_success = true;
       $scope.password_text = '';
       $scope.password_error = '';
