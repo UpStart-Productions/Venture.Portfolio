@@ -9,7 +9,7 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
   $scope.get_user = function ()
   {
     $http.get('/api/v1/users/' + $routeParams.id).success(function (json) {
-      $scope.user = json.data;
+      $scope.user = json.data;      
     });
 
     // Emit to let our messages panel know which messages to load.
@@ -53,6 +53,13 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
 
         $http.post( '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id, $scope.user ).success(function (json)
         {
+          $scope.refresh_loggedin_user();
+          
+          // Update image.
+          $http.get('/api/v1/users/' + $routeParams.id).success(function (json) {
+            $scope.user.MediaUrl = json.data.MediaUrl;      
+          });          
+          
           toaster.pop({ type: 'success', body: 'Your photo was updated.', toasterId: 'toaster-activity' });
         });
       }, function (resp) {
@@ -64,7 +71,7 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
   }
 
   $scope.update_user = function()
-  {
+  {    
     if($scope.user.UsersGetEmails == false)
     {
       $scope.user.UsersGetEmails = 'No';
@@ -74,6 +81,7 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
     }
     $http.post( '/api/v1/users/update/' + $routeParams.id + '?account_id=' + site.account_id, $scope.user ).success(function (json)
     {
+      $scope.refresh_loggedin_user();
       toaster.pop({ type: 'success', body: 'Profile has been updated.', toasterId: 'toaster-activity' });
       $scope.edit = false;
     });

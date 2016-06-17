@@ -5,7 +5,8 @@
         "php": ">=5.5.9",
         "doctrine/dbal": "~2.3",
         "laravel/framework": "5.2.*",
-        "league/glide": "^1.0"
+        "league/glide": "^1.0",
+        "google/apiclient": "~2.0@RC"
     },
     
     "require-dev": {
