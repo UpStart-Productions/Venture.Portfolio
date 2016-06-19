@@ -187,9 +187,11 @@ class Users extends \App\Library\ApiController
     // Make sure I am an admin or the user changing password.
     if((Me::get('AcctUsersLuAdmin') != 'Yes') || (Me::get_id() != $id))
     {
+			echo 'NO bueno!';
+			print_r(Me::get());
       return $this->api_response();
     }
-
+		echo 'We are all good!!!!';
     // Update record in Users table
     DB::table('Users')
       ->where('UsersId', $id)
