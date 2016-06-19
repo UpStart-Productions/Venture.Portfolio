@@ -185,22 +185,19 @@ class Users extends \App\Library\ApiController
   public function update_password($id)
   {
     // Make sure I am an admin or the user changing password.
-    if((Me::get('AcctUsersLuAdmin') != 'Yes') || (Me::get_id() != $id))
+    if((Me::get('AcctUsersLuAdmin') == 'Yes') || (Me::get_id() == $id))
     {
-			echo 'NO bueno!';
-			print_r(Me::get());
+			// Update record in Users table
+	    DB::table('Users')
+	      ->where('UsersId', $id)
+	      ->update([
+	        'UsersPassword' => Hash::make($this->request->input('Password')),
+	        'UsersUpdatedAt' => date('Y-m-d G:i:s')
+	      ]);
       return $this->api_response();
     }
-		echo 'We are all good!!!!';
-    // Update record in Users table
-    DB::table('Users')
-      ->where('UsersId', $id)
-      ->update([
-        'UsersPassword' => Hash::make($this->request->input('Password')),
-        'UsersUpdatedAt' => date('Y-m-d G:i:s')
-      ]);
 
-    // Return happy!
+    // Return no bueno!
     return $this->api_response();
   }
 
