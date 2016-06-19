@@ -70,19 +70,32 @@
                   </div>
                 </div>
                 <div class="hr-line-dashed m-t"></div>
-                <div class="form-group">
-                  <label>New password</label>
-                  <input type="password" class="form-control">
-                </div>
-                <div class="form-group">
-                  <label>Repeat new password</label>
-                  <input type="text" class="form-control">
-                </div>
-                <div class="hr-line-dashed m-t"></div>
 
                 <a href="#" ng-click="cancel_edit()" class="btn btn-white">Cancel</a>
                 <button class="btn btn-primary">Save</button>
               </form>
+              
+              <div class="hr-line-dashed m-t"></div>
+              
+              <form ng-submit="submit_password()" name="update_password">
+               
+                <div ng-show="password_success" class="alert alert-success">
+                  <p><strong>Success!</strong> User password has been updated.
+                </div>                
+                
+                <div class="form-group">
+                  <label>New password</label>
+                  <input type="password" class="form-control" ng-model="password_text" />
+                </div>
+                <div class="form-group" ng-class="{ error: password_error }">
+                  <label>Repeat new password</label>
+                  <input type="password" class="form-control" ng-model="password_confirm_text" />
+                  <field-error message="{{ password_error }}"></field-error>
+                </div>
+                <div class="hr-line-dashed m-t"></div>
+
+                <button class="btn btn-primary">Update Password</button>
+              </form>              
 
             </div>
 

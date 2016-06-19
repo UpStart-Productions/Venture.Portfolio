@@ -77,7 +77,7 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
 // Add/Edit a user.
 //
 app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $location, toaster, States)
-{
+{  
   $scope.errors = {}
   $scope.ptypes = [];
   $scope.ptypes_selected = {};

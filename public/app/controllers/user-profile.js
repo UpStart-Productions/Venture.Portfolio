@@ -2,7 +2,7 @@
 // Users Profile
 //
 app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routeParams, Upload, toaster, $timeout)
-{
+{  
   $scope.edit = false;
 
   // Get the user to display
@@ -69,6 +69,34 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
       });
     }
   }
+  
+  // Update password
+  $scope.submit_password = function ()
+  {
+    $scope.password_error = '';
+
+    // Make sure the passwords match.
+    if($scope.password_text != $scope.password_confirm_text)
+    {
+      $scope.password_error = 'Password did not match.';
+      return false;
+    }
+
+    // Make sure the passwords is not empty.
+    if(! $scope.password_text.length)
+    {
+      $scope.password_error = 'Password can not be empty.';
+      return false;
+    }
+
+    // Send the password update.
+    $http.post('/api/v1/users/update_password/' + $routeParams.id, { Password: $scope.password_text }).success(function (json) {
+      $scope.password_success = true;
+      $scope.password_text = '';
+      $scope.password_error = '';
+      $scope.password_confirm_text = '';
+    });
+  }  
 
   $scope.update_user = function()
   {    
@@ -89,7 +117,7 @@ app.controller('UserProfileCtrl', function ($scope, $rootScope, $http, $routePar
 });
 
 app.controller('UserProfileEditCtrl', function ($scope, $http, $routeParams, Upload, toaster, $timeout)
-{
+{  
   $scope.fields = {
     UsersFirstName: '',
     UsersLastName: '',
