@@ -7,13 +7,13 @@
       <label ng-hide="disabled">Upload Photo of Client</label>
 
        <div ng-hide="disabled">
-          <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" class="btn btn-primary btn-xs m-b">
-            <i class=" fa fa-laptop"></i> Upload file from your computer
+          <a href ng-hide="file_is_uploading == true || answers[row.QTypesId].QAnswersValues.image.name.length" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" class="btn btn-primary m-b">
+            <i class=" fa fa-laptop"></i> Upload 1 photo from your computer
           </a>
 
           <div>
             <img
-              ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))"
+              ng-show="answers[row.QTypesId].QAnswersValues.image.name.length"
               ng-src="{{ answers[row.QTypesId].QAnswersValues.image.url }}" class="col-sm-6" />
 
             <a href class="btn btn-xs btn-danger" ng-click="uploadFiles('delete', row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" ng-show="(answers[row.QTypesId].QAnswersValues.image.name.length && (answers[row.QTypesId].QAnswersValues.image.value != 'Uploading'))">
@@ -21,7 +21,7 @@
             </a>
           </div>
 
-          <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'"><i class="fa fa-refresh fa-spin"></i>  Uploading...</p>
+          <p ng-show="file_is_uploading == answers[row.QTypesId].QAnswersId"><i class="fa fa-refresh fa-spin"></i> Uploading...</p>
        </div>
 
        <div ng-show="disabled">

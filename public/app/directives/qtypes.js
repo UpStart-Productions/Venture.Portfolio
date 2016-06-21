@@ -20,23 +20,13 @@ app.directive('qtypes', function() {
     controller: function ($scope, $http, $interval, toaster, Upload) {
       $scope.files = []
       $scope.answers = {}
-      $scope.multi_uploading = '';
-      $scope.uploading_files = []
+      $scope.file_is_uploading = false;
+      $scope.uploading_files = [];
 
       // Watch for file drag and drop
       $scope.$watch('files', function () {
         $scope.uploadFiles($scope.files);
       });
-
-/*
-      // Remove image.
-      $scope.image_remove = function (answer)
-      {
-        answer.QAnswersValues.image = { url: '', name: '', id: '' }
-        $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
-        return true;        
-      }
-*/
 
       // For file upload.
       $scope.uploadFiles = function (files, QTypesId, QAnswersId, QTypesType, Multi, index)
@@ -47,7 +37,7 @@ app.directive('qtypes', function() {
 
           if( index == 0 && Multi == 'Yes' && files != 'delete' )
           {
-            $scope.multi_uploading = 'Uploading';
+            //$scope.file_is_uploading = true;
           }
         }
 
@@ -76,6 +66,8 @@ app.directive('qtypes', function() {
             files[i].progress = 0;
             $scope.uploading_files.push(files[i]);
 
+            $scope.file_is_uploading = QAnswersId;
+
             // Upload file
             var upload = Upload.upload({
               url: '/api/v1/media/upload_file/other',
@@ -98,14 +90,14 @@ app.directive('qtypes', function() {
 
               // Store file.
               $scope.qtype_change(QTypesId, QAnswersId, QTypesType);
-              $scope.multi_uploading = '';
+              $scope.file_is_uploading = false;
 
             }, function (resp)
             {
               //console.log(resp);
             }, function (evt)
             {
-
+              //console.log(evt);
             });
           }
         }

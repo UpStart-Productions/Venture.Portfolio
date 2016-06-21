@@ -1,8 +1,8 @@
 <h4 ng-bind="row.QTypesLabel"></h4>
 <div class="form-group">
 
-  <div class="btn-group col-sm-12 m-b" ng-hide="disabled">
-    <a href ng-hide="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" multiple="multiple" class="btn btn-primary btn-xs"><i class=" fa fa-laptop"></i> Upload file from your computer</a>
+  <div class="m-b" ng-hide="disabled">
+    <a href ng-hide="file_is_uploading == true || answers[row.QTypesId].QAnswersValues.image.name.length" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" multiple="multiple" class="btn btn-primary"><i class=" fa fa-laptop"></i> Upload 1 file from your computer</a>
   </div>
 
   <div ng-hide="disabled">
@@ -14,7 +14,7 @@
       <i class="fa fa-remove"></i> Remove
     </a>
 
-    <p ng-show="answers[row.QTypesId].QAnswersValues.image.value == 'Uploading'"><i class="fa fa-refresh fa-spin"></i>  Uploading...</p>
+    <p ng-show="file_is_uploading == answers[row.QTypesId].QAnswersId"><i class="fa fa-refresh fa-spin"></i> Uploading...</p>
   </div>
 
   <div ng-show="disabled">

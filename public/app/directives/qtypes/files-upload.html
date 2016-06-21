@@ -1,10 +1,10 @@
 <h4 ng-bind="row.QTypesLabel"></h4>
 <div class="form-group">
 
-  <div class="btn-group col-sm-12 m-b" ng-hide="disabled">
-    <a href ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'Yes', 0)" multiple="multiple" class="btn btn-primary btn-xs"><i class=" fa fa-laptop"></i> Upload files from your computer</a>
+  <div class="m-b" ng-hide="disabled">
+    <a href ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'Yes', 0)" multiple="multiple" class="btn btn-primary"><i class=" fa fa-laptop"></i> Upload files from your computer</a>
     <br /> <br />
-    <p ng-show="multi_uploading == 'Uploading'"><i class="fa fa-refresh fa-spin"></i> Uploading...</p>
+    <p ng-show="file_is_uploading == answers[row.QTypesId].QAnswersId"><i class="fa fa-refresh fa-spin"></i> Uploading...</p>
   </div>
 
   <div ng-hide="disabled">
