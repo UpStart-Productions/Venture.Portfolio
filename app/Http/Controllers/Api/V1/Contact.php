@@ -32,10 +32,14 @@ class Contact extends \App\Library\ApiController
   //
   public function create()
   {
+    $email_body = $this->request->input('ContactBody');
+    $email_body .= '<hr />' . $this->request->input('ContactUA');
+
     DB::table('Contact')->insert([
       'ContactAccountId' => Me::get_account_id(),
       'ContactUsersId' => Me::get('UsersId'),
       'ContactBody' => $this->request->input('ContactBody'),
+      'ContactUserAgent' => $this->request->input('ContactUA'),
       'ContactUpdatedAt' => date('Y-m-d G:i:s'),
       'ContactCreatedAt' => date('Y-m-d G:i:s')
     ]);
@@ -51,7 +55,7 @@ class Contact extends \App\Library\ApiController
       $mailing = [
         'user' => $admin,
         'sender' => Me::get(),
-        'message_text' => $this->request->input('ContactBody')
+        'message_text' => $email_body
       ];
       // Send email
       Mail::send('emails.send-contact-message', $mailing, function ($message) use ($admin) {
