@@ -130,6 +130,8 @@ app.directive('qtypes', function() {
       }
 
       // Check answers to see if we need to create them
+      // This is where dragons live!!!!
+      // Somewhere in here is where we're getting the billions of records created.
       $scope.answers_check = function (QTypesId)
       {
         $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + $scope.userid + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
@@ -138,7 +140,7 @@ app.directive('qtypes', function() {
           {
             var post = {
               QAnswersQTypesId: QTypesId,
-              QAnswersUserId: site.user_id,
+              QAnswersUserId: $scope.userid,
               account_id: site.account_id,
               QAnswersValues: $scope.answers[QTypesId],
               QAnswersArtifactsId: 0
