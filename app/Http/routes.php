@@ -144,6 +144,8 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('artifactscores/score/{ArtifactsId}', 'ArtifactScores@score');
   Route::get('artifactscores/get_score_for_artifact/{ArtifactsId}/{plugin_name}', 'ArtifactScores@get_score_for_artifact');
   Route::get('artifactscores/get_scores_for_artifact/{ArtifactsId}/{plugin_name}', 'ArtifactScores@get_scores_for_artifact');
+  Route::get('artifactscores/get_scores_for_portfolio/{PortfolioId}/{PTypesId}', 'ArtifactScores@get_scores_for_portfolio');
+  Route::get('artifactscores/check_for_scores/{PortfolioId}', 'ArtifactScores@check_for_scores');
 
   // api/v1/contact
   Route::post('contact/create', 'Contact@create');

@@ -19,7 +19,10 @@ class ArtifactScores extends \App\Library\ApiController
 
     // Load shared modals
     $this->ArtifactScores_model = App::make('App\Models\ArtifactScores');
+    $this->Artifacts_model = App::make('App\Models\Artifacts');
     $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->Standards_model = App::make('App\Models\Standards');
+    $this->PTypes_model = App::make('App\Models\PTypes');
   }
 
   //
@@ -64,16 +67,69 @@ class ArtifactScores extends \App\Library\ApiController
   }
 
   //
-  // Get scoring data for Portfolio.
+  // See if portfolio has any scores.
   //
-  public function get_scores_for_portfolio( $PortfolioId, $plugin_name )
+  public function check_for_scores( $PortfolioId )
   {
-    $class = 'App\Library\Scoring\\' . $plugin_name;
-    $scoring = App::make($class);
-    $data = [];
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresPortfolioId', $PortfolioId );
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresStatus', 'Active' );
+    $data = $this->ArtifactScores_model->get();
     return $this->api_response( $data );
   }
 
+  //
+  // get_scores_for_portfolio
+  //
+  public function get_scores_for_portfolio( $portfolio_id, $ptypes_id )
+  {
+    // Get PType information
+    $ptype = $this->PTypes_model->get_by_id( $ptypes_id );
+    $plugin_name = $ptype['PTypesScoringPlugin'];
+
+    $class = 'App\Library\Scoring\\' . $plugin_name;
+    $scoring = App::make($class);
+
+    $this->Standards_model->set_col( 'StandardsPTypesId', $ptypes_id );
+    $this->Standards_model->set_order( 'StandardsOrder', 'ASC' );
+    $standards = $this->Standards_model->get();
+
+    $new_data = [];
+    foreach ( $standards as $key => $standard )
+    {
+      // Get artifacts for this standard
+      $this->Artifacts_model->set_col( 'ArtifactsStandardId', $standard['StandardsId'] );
+      $artifacts = $this->Artifacts_model->get();
+
+      $new_artifacts = [];
+      foreach ( $artifacts as $key => $artifact )
+      {
+        // Get formatted scores.
+        $data = $scoring->get_scores_for_artifact($artifact['ArtifactsId']);
+        $artifact['Scores'] = $data;
+
+        $artifact['ScoringError'] = 'No';
+        $standard['ScoringError'] = 'No';
+        foreach ( $data as $d )
+        {
+          if ( $d['ArtifactScoresError'] == 'Yes' )
+          {
+            $artifact['ScoringError'] = 'Yes';
+            $standard['ScoringError'] = 'Yes';
+            break;
+          }
+        }
+
+        $new_artifacts[] = $artifact;
+      }
+      $standard['Artifacts'] = $new_artifacts;
+      $new_data[] = $standard;
+    }
+    return $this->api_response( $new_data );
+  }
+
+  //
+  // calculate_portfolio_score
+  //
   public function calculate_portfolio_score( $PortfolioId, $plugin_name )
   {
     // Calculate portfolio score and update Portfolios table.

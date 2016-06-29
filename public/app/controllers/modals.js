@@ -5,6 +5,7 @@ app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
 {
   // Open
   $scope.open = function ( portfolio_data ) {
+    $scope.submitting_portfolio = true;
     $scope.item_obj = {
       portfolio_id: portfolio_data.PortfolioType.PortfoliosId,
       portfolio_data: portfolio_data
@@ -31,6 +32,7 @@ app.controller('ModalSubmitForReviewInstanceCtrl', function ($scope, $rootScope,
   };
 
   $scope.submit = function() {
+    $scope.submitting_portfolio = true;
     $http.post('/api/v1/portfolios/update_status?account_id=' + site.account_id, {'PortfoliosId': item_obj.portfolio_id, 'PortfoliosStatus': 'Submitted for Review'}).success(function (json) {
       toaster.pop({ type: 'success', body: 'Your portfolio has been submitted for review.', toasterId: 'toaster-activity' });
 

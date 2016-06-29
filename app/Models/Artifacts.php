@@ -26,6 +26,7 @@ class Artifacts extends \App\Library\Model
     $this->ArtifactsCompetLu_model = App::make('App\Models\ArtifactsCompetLu');
     $this->PTypes_model = App::make('App\Models\PTypes');
     $this->Portfolios_model = App::make('App\Models\Portfolios');
+    $this->ArtifactScores_model = App::make('App\Models\ArtifactScores');
   }
 
   //
@@ -123,7 +124,7 @@ class Artifacts extends \App\Library\Model
   //
   public function _format_get(&$data)
   {
-    // Add in
+    // Add in related data
     if(isset($data['ArtifactsId']))
     {
       $this->ArtifactsCompetLu_model->set_col('ArtifactsCompetLuArtifactId', $data['ArtifactsId']);

@@ -114,6 +114,9 @@ fieldset[disabled] .btn-gray.active {
 .file-icon-gif {
   background: url(../images/file-icons/gif.png) left no-repeat;
 }
+.file-icon-power-point {
+  background: url(../images/file-icons/ppt.png) left no-repeat;
+}
 
 div.file-box .file-icon {
   margin: none;
@@ -479,6 +482,14 @@ h4 {
 .footer-danger span {
   color: #fff;
   font-weight: bold;
+}
+
+.bg-danger {
+  background-color: #ed5565 !important;
+}
+
+.bg-danger span, .bg-danger a, .bg-danger a:hover {
+  color: #fff;
 }
 
 .progress {

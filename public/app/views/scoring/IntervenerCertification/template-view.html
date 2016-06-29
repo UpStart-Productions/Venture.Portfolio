@@ -1,0 +1,13 @@
+<div class="wrapper m-b m-t">
+  <h1 class="text-success" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">{{ score.ArtifactScoresScore }}%</h1>
+  <p>
+    <strong>Demonstration of Competencies:</strong> {{ score.ArtifactScoresData.demonstration_competencies }}
+  </p>
+  <p>
+    <strong>Explanation:</strong> {{ score.ArtifactScoresData.explanation }}
+  </p>
+  <p>
+    <strong>Reviewer Comments</strong><br />
+    {{ score.ArtifactScoresData.reviewer_comments_1 }}
+  </p>
+</div>

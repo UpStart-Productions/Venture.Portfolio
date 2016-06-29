@@ -1,7 +1,10 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <h2 class="col-sm-9">{{ portfolio_data.PortfolioType.PTypesTitle }}</h2>
   <div class="col-sm-3 ng-hide" ng-show="user_can_submit_for_review">
-    <a href class="btn btn-lg btn-info m-t" ng-controller="ModalSubmitForReviewCtrl" ng-click="open(portfolio_data)">Submit Portfolio for Review</a>
+    <a href class="btn btn-lg btn-danger m-t" ng-controller="ModalSubmitForReviewCtrl" ng-click="open(portfolio_data)">
+      <i ng-if="submitting_portfolio" class="fa fa-refresh fa-spin"></i>
+      Submit Portfolio for Review
+    </a>
   </div>
 </div>
 

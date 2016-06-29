@@ -20,7 +20,8 @@ class IntervenerCertification implements PluginInterface
       'Advanced' => 4
     ],
     'demonstration_competencies_rate' => 0.6,
-    'explanation_rate' => 0.4
+    'explanation_rate' => 0.4,
+    'passing_percentage' => 75
   ];
 
   //
@@ -93,7 +94,7 @@ class IntervenerCertification implements PluginInterface
     if ( isset($data[0]) )
     {
       $data[0]['ArtifactScoresDisplayScore'] = $this->_format_display_score( $data[0]['ArtifactScoresScore'] );
-    }  
+    }
 
     return $data;
   }
@@ -108,9 +109,49 @@ class IntervenerCertification implements PluginInterface
     $data = $this->ArtifactScores_model->get();
 
     // Something might happen here to munge the data before sending to client.
+    $new_data = [];
+    foreach ( $data as $item )
+    {
+      $item['ArtifactScoresData'] = json_decode( $item['ArtifactScoresBody'] );
+
+      // Do we have IOA?
+      $error = 'No';
+      $error_type = '';
+      if ( $item['ArtifactScoresIOA'] == 'No' )
+      {
+        $error = 'Yes';
+        $error_type = 'no_ioa';
+      }
+      // Did we pass?
+      if ( $item['ArtifactScoresScore'] < 75 )
+      {
+        $error = 'Yes';
+        $error_type = 'failing_score';
+      }
+
+      $item['ArtifactScoresError'] = $error;
+      $item['ArtifactScoresErrorType'] = $error_type;
+
+      $new_data[] = $item;
+    }
+
+    return $new_data;
+  }
+
+  //
+  // Get all scoring data for an artifact (scores from all reviewers)
+  //
+  public function get_scores_for_portfolio($portfolio_id)
+  {
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresPortfolioId', $portfolio_id );
+    $this->ArtifactScores_model->set_col( 'ArtifactScoresStatus', 'Active' );
+    $data = $this->ArtifactScores_model->get();
+
+    // Something might happen here to munge the data before sending to client.
 
     return $data;
   }
+
 
   //
   // Calculate the final score and IOA for a portfolio
@@ -292,7 +333,11 @@ class IntervenerCertification implements PluginInterface
   //
   public function _format_display_score( $score )
   {
-    $display_score = $score . ' ' . $this->_determine_score_rank( $score );
+    // Convert score to percentage
+    $score_percentage = number_format(($score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
+    //$display_score = $score . ' ' . $this->_determine_score_rank( $score );
+
+    $display_score = $score_percentage . '% ' . $this->_determine_score_rank( $score );
     return $display_score;
   }
 
