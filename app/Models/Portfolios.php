@@ -321,6 +321,12 @@ class Portfolios extends \App\Library\Model
     } else {
       $data['MediaUrl'] = '/app/images/avatar-default.png';
     }
+
+    // Decode PortfoliosReviewerComments
+    if( isset($data['PortfoliosReviewerComments']) )
+    {
+      $data['PortfoliosReviewerComments'] = json_decode($data['PortfoliosReviewerComments']);
+    }
   }
 }
 

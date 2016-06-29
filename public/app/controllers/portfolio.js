@@ -20,6 +20,36 @@ app.controller('PortfolioProgressCtrl', function ($scope, $http)
 
 app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
 {
+  $scope.is_score_page = 'Yes';
+  $scope.fields = {};
+
+  // Scoring: Can this user score this artifact?
+  // TODO: We have this code in 2 places now: here and in artifacts.js
+  // Do we want to abstract this into a helper?
+  $scope.user_can_score = false;
+  if ( angular.equals({}, $scope.me) )
+  {
+    $scope.$on('me_loaded', function (event, args) {
+      $scope.me = $scope.$parent.me;
+      user_can_score();
+    });
+  } else {
+    user_can_score();
+  }
+
+  function user_can_score()
+  {
+    if ( $scope.me.IsReviewer == 'Yes' )
+    {
+      angular.forEach($scope.me.Candidates, function(c) {
+        if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
+        {
+          $scope.user_can_score = true;
+        }
+      });
+    }
+  }
+
   // Load the portfolio data
   $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
@@ -28,7 +58,24 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
     $scope.ptypes_id = $scope.portfolio.PTypesId;
     $scope.portfolio_id = $routeParams.portfolio;
     $scope.check_for_scores();
+    $scope.get_standards($scope.ptypes_id);
+
+    // Set comment fields
+    var comments = $scope.portfolio.PortfoliosReviewerComments;
+    $scope.fields = {
+      CommentsStrengths: comments.CommentsStrengths,
+      CommentsAreasImprovement: comments.CommentsAreasImprovement,
+      CommentsOverall: comments.CommentsOverall
+    };
   });
+
+  // Get standards
+  $scope.get_standards = function( ptypeid )
+  {
+    $http.get('/api/v1/standards/get_standards/' + ptypeid + '?account_id=' + site.account_id).success(function (json) {
+      $scope.standards = json.data;
+    });
+  }
 
   $scope.check_for_scores = function()
   {
@@ -48,6 +95,14 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
   $scope.get_score_data_for_portfolio = function()
   {
     $http.get('/api/v1/artifactscores/get_scores_for_portfolio/' + $scope.portfolio_id + '/' + $scope.ptypes_id + '?account_id=' + site.account_id).success(function (json) {
+      $scope.data = json.data;
+    });
+  }
+
+  $scope.save_comments = function()
+  {
+    console.log($scope.fields);
+    $http.post('/api/v1/portfolios/save_reviewer_comments/' + $scope.portfolio_id + '?account_id=' + site.account_id, $scope.fields).success(function (json) {
       $scope.data = json.data;
     });
   }

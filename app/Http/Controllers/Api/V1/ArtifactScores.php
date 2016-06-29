@@ -33,6 +33,10 @@ class ArtifactScores extends \App\Library\ApiController
     $class = 'App\Library\Scoring\\' . $this->request->input('plugin_name');
     $scoring = App::make($class);
 
+    // Update portfolio status to In Review
+    $portfolio_id = $this->request->input('portfolio_id');
+    $this->Portfolios_model->update_portfolio_status( $portfolio_id, 'In Review' );
+
     // Score artifact
     if(! $score = $scoring->score_artifact($ArtifactsId, request()->all()))
     {
@@ -98,6 +102,7 @@ class ArtifactScores extends \App\Library\ApiController
     {
       // Get artifacts for this standard
       $this->Artifacts_model->set_col( 'ArtifactsStandardId', $standard['StandardsId'] );
+      $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolio_id );
       $artifacts = $this->Artifacts_model->get();
 
       $new_artifacts = [];

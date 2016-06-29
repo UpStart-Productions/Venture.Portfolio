@@ -13,15 +13,83 @@
   <div class="col-lg-2"></div>
 </div>
 
+<!-- Portfolio progress template -->
+<div ng-include="'app/views/portfolios/templates/tpl-portfolio-menu-artifacts.html'" style="margin-top: 30px;"></div>
+
 <div ng-if="has_scores" class="row wrapper wrapper-content animated fadeInRight">
   <div class="row">
     <div class="col-sm-12">
+
+      <!-- Reviewer comments section -->
+      <div ng-if="user_can_score && (portfolio.PortfoliosStatus == 'In Review' || portfolio.PortfoliosStatus == 'Submitted for Review')">
+        <form ng-submit="save_comments()">
+          <div class="ibox float-e-margins">
+            <div class="ibox-title">
+              <div class="row">
+                <h2 class="col-sm-10">Reviewer Comments</h2>
+                <button class="btn btn-sm btn-primary">Save Comments</button>
+              </div>
+            </div>
+            <div class="ibox-content">
+              <div class="row">
+                <div class="col-sm-4 form-group">
+                  <label>Strengths</label>
+                  <textarea ng-model="fields.CommentsStrengths" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label>Areas for improvement</label>
+                  <textarea ng-model="fields.CommentsAreasImprovement" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label>Overall comments</label>
+                  <textarea ng-model="fields.CommentsOverall" class="form-control" rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div> <!-- End ng-if -->
+
+      <div ng-if="!user_can_score || (portfolio.PortfoliosStatus != 'In Review' && portfolio.PortfoliosStatus != 'Submitted for Review')">
+        <div class="ibox float-e-margins">
+          <div class="ibox-title">
+            <div class="row">
+              <h2 class="col-sm-10">Reviewer Comments</h2>
+            </div>
+          </div>
+          <div class="ibox-content">
+            <div class="row">
+              <div class="col-sm-4">
+                <strong>Strengths</strong>
+                <p>
+                  {{ portfolio.PortfoliosReviewerComments.CommentsStrengths }}
+                </p>
+              </div>
+              <div class="col-sm-4">
+                <strong>Areas for improvement</strong>
+                <p>
+                  {{ portfolio.PortfoliosReviewerComments.CommentsAreasImprovement }}
+                </p>
+              </div>
+              <div class="col-sm-4">
+                <strong>Overall comments</strong>
+                <p>
+                  {{ portfolio.PortfoliosReviewerComments.CommentsOverall }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- End Reviewer comments section -->
+
       <div class="ibox float-e-margins" ng-repeat="row in data">
         <div class="ibox-title">
           <div class="col-sm-10">
             <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
             <div ng-if="row.ScoringError == 'Yes'">
-              Problem!!!
+              <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
             </div>
           </div>
           <div class="col-sm-2">

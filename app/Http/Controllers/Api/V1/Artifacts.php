@@ -36,14 +36,24 @@ class Artifacts extends \App\Library\ApiController
 	//
 	// get artifact by id
 	//
-	public function id( $artifact_id )
+	public function id( $artifact_id, $plugin_name = null )
 	{
 		$artifact = $this->Artifacts_model->get_by_id( $artifact_id );
-		
+
 		// Get media
 		$this->ArtifactMediaLu_model->set_col('ArtifactMediaLuArtifactId', $artifact['ArtifactsId']);
 		$media = $this->ArtifactMediaLu_model->get();
 		$artifact['Media'] = $media;
+
+		// Get artifact scoring data
+		$artifact['Scores'] = [];
+		if ( $plugin_name != null )
+		{
+			$class = 'App\Library\Scoring\\' . $plugin_name;
+	    $scoring = App::make($class);
+			$data = $scoring->get_scores_for_artifact($artifact_id);
+			$artifact['Scores'] = $data;
+		}
 
 		// Determine artifact completion
 		$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );

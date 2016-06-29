@@ -516,3 +516,30 @@ h4 {
 .member-box .member-scoring {
   height: 66px;
 }
+
+.border-bottom {
+  border-bottom: 1px solid #e7eaec;
+}
+.border-top {
+  border-top: 1px solid #e7eaec;
+}
+.border-right {
+  border-right: 1px solid #e7eaec;
+}
+.border-lg {
+  border-width: 5px !important;
+}
+.ioa-icon {
+  width: 66px;
+  height: 66px;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin: -33px -33px 0 33px;
+}
+.ioa-icon-yes {
+  background: url(../images/ioa-yes-large.png) no-repeat !important;
+}
+.ioa-icon-no {
+  background: url(../images/ioa-no-large.png) no-repeat !important;
+}

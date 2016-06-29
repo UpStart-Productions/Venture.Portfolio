@@ -382,6 +382,20 @@ class Portfolios extends \App\Library\ApiController
     }
     return $this->api_response( array('IsAssigned' => $is_assigned) );
   }
+
+  //
+  // save_reviewer_comments
+  //
+  public function save_reviewer_comments( $portfolio_id )
+  {
+    DB::table('Portfolios')
+      ->where('PortfoliosId', $portfolio_id)
+      ->update([
+        'PortfoliosReviewerComments' => json_encode( $this->request->input() ),
+        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
+    return $this->api_response();
+  }
 }
 
 /* End File */

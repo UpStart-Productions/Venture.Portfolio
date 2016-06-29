@@ -1,5 +1,22 @@
-<div class="wrapper m-b m-t">
-  <h1 class="text-success" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">{{ score.ArtifactScoresScore }}%</h1>
+<!-- Only show this template if I'm an admin OR I'm the candidate OR I'm the reviewer that scored this artifact -->
+<!-- ng-show="me.IsAdmin == 'Yes' || portfolio.PortfoliosUserId == me.UsersId || me.UsersId == score.ArtifactScoresReviewerId" -->
+
+<div
+  class="wrapper m-b m-t col-sm-12"
+  ng-class="{'border-right': $index == 0}"
+  ng-show="me.IsAdmin == 'Yes' || portfolio.PortfoliosUserId == me.UsersId || me.UsersId == score.ArtifactScoresReviewerId">
+  <div
+    class="ioa-icon"
+    ng-if="$index == 0"
+    ng-class="{'ioa-icon-yes': score.ArtifactScoresIOA == 'Yes', 'ioa-icon-no': score.ArtifactScoresIOA == 'No'}">
+  </div>
+  <div class="row m-b">
+    <h1 class="text-success col-sm-6" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">Score: {{ score.ArtifactScoresScore }}%</h1>
+    <div class="col-sm-6 m-t-lg" ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId">
+      Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
+    </div>
+
+  </div>
   <p>
     <strong>Demonstration of Competencies:</strong> {{ score.ArtifactScoresData.demonstration_competencies }}
   </p>

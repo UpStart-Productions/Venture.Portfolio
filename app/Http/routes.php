@@ -66,11 +66,13 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('portfolios/remove_user_from_portfolio/{user_id}', 'Portfolios@remove_user_from_portfolio');
   Route::post('portfolios/update_status', 'Portfolios@update_status');
   Route::get('portfolios/is_user_assigned/{id}', 'Portfolios@is_user_assigned');
+  Route::post('portfolios/save_reviewer_comments/{PortfolioId}', 'Portfolios@save_reviewer_comments');
 
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');
   Route::get('artifacts/get_media/{id}', 'Artifacts@get_media');
   Route::get('artifacts/{id}', 'Artifacts@id');
+  Route::get('artifacts/{id}/{plugin_name}', 'Artifacts@id');
   Route::get('artifacts/get_artifacts_for_standard/{portfolioid}/{standardid}', 'Artifacts@get_artifacts_for_standard');
   Route::post('artifacts/add_media', 'Artifacts@add_media');
   Route::post('artifacts/create', 'Artifacts@create');
