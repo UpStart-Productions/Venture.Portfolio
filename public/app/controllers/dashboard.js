@@ -45,6 +45,18 @@ app.controller('DashboardCtrl', function ($scope, $rootScope, $http, $timeout, t
     });
   }
 
+  $rootScope.$on('reviewer_mark_scoring_complete', function (event, args) {
+    var portfolio_id = args.PortfoliosId;
+
+    // Loop over reviewer_candidates collection and mark scoring complete = 'Yes'
+    angular.forEach($scope.reviewer_candidates, function(value, key) {
+      if ( value.PortfoliosId == portfolio_id )
+      {
+        value.PortfolioUserLuScoringComplete = 'Yes';
+      }
+    });
+  });
+
   // Load data for page.
   $scope.get_my_candidates( 'Mentor' );
   $scope.get_my_candidates( 'Reviewer' );

@@ -101,24 +101,37 @@
                     <td class="col-sm-1 feed-element">
                       <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
-                    <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
+                    <td class="col-sm-3" style="overflow: hidden; white-space: nowrap;">
                       {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
                       <small class="muted">{{ row.UsersInstitution }}</small><br />
                       <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
-                    <td class="col-sm-5">
-                      <div class="m-t-sm">
+                    <td class="col-sm-3">
+                      <div>
                         {{ row.PType.PTypesTitle }}<br />
                         <span>
-                          <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
+                          <small class="text-muted">Scoring: {{ row.ScoringPercentage }}% Complete</small>
                         </span>
                         <div class="progress progress-mini">
-                          <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
+                          <div style="width: {{ row.ScoringPercentage }}%;" class="progress-bar progress-bar-success"></div>
                         </div>
                       </div>
                     </td>
-                    <td class="col-sm-1">
-                      <a href="/portfolios/aboutme/{{ row.PortfoliosId }}" ng-show="row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'" class="btn btn-sm btn-white">View Portfolio</a>
+                    <td class="col-sm-5">
+                      <div class="pull-right">
+                        <a href="/portfolios/aboutme/{{ row.PortfoliosId }}" ng-show="row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'" class="btn btn-sm btn-white">View Portfolio</a>
+                        <a href
+                          ng-controller="ModalMarkScoringCompleteCtrl"
+                          ng-click="open(row.PortfoliosId)"
+                          ng-show="
+                            (row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review') &&
+                                row.PortfolioUserLuScoringComplete == 'No'
+                          "
+                          ng-class="{
+                            'btn-primary': row.ScoringPercentage == '100',
+                            'btn-white disabled': row.ScoringPercentage != '100'}"
+                          class="btn btn-sm">Mark Scoring Complete</a>
+                      </div>
                     </td>
                   </tr>
                 </tbody>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use DB;
 use Auth;
 use App;
+use Mail;
 use App\Library\Me;
 use App\Helpers\HelpersPortfolio;
 
@@ -23,6 +24,9 @@ class ArtifactScores extends \App\Library\ApiController
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->Standards_model = App::make('App\Models\Standards');
     $this->PTypes_model = App::make('App\Models\PTypes');
+    $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
+    $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
+    $this->Notifications_model = App::make('App\Models\Notifications');
   }
 
   //
@@ -143,6 +147,111 @@ class ArtifactScores extends \App\Library\ApiController
 
     $data = $scoring->calculate_portfolio_score( $PortfolioId );
     // $data will contain final score percentage, PASS/FAIL, Standards that failed...maybe.
+  }
+
+  public function reviewer_mark_scoring_complete( $portfolio_id )
+  {
+    // Get portfolio information
+    $portfolio = $this->Portfolios_model->get_by_id( $portfolio_id );
+
+    // Update reviewer entry in PortfolioUserLu, ScoringComplete == Yes
+    DB::table('PortfolioUserLu')
+      ->where('PortfolioUserLuPortfolioId', $portfolio_id)
+      ->where('PortfolioUserLuUserId', Me::get_id())
+      ->where('PortfolioUserLuUserType', 'Reviewer')
+      ->update([
+        'PortfolioUserLuScoringComplete' => 'Yes',
+        'PortfolioUserLuUpdatedAt' => date('Y-m-d G:i:s')
+    ]);
+
+    // Check to see if all reviewers for this portfolio have ScoringComplete = Yes.
+    // If they do, then update the portfolio status to Scored.
+    $this->PortfolioUserLu_model->set_col('PortfolioUserLuPortfolioId', $portfolio_id);
+    $this->PortfolioUserLu_model->set_col('PortfolioUserLuUserType', 'Reviewer');
+    $reviewers = $this->PortfolioUserLu_model->get();
+
+    $portfolio_review_complete = true;
+    foreach ( $reviewers as $reviewer )
+    {
+      if ( $reviewer['PortfolioUserLuScoringComplete'] == 'No' )
+      {
+        $portfolio_review_complete = false;
+        break;
+      }
+    }
+
+    // Send admins email message and notification letting them know:
+    // 1. That this reviewer has completed their scoring, and
+    // 2. If the whole portfolio has been completed scored.
+
+    // Get admins
+    $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
+    $this->AcctUsersLu_model->set_col( 'AcctUsersLuAcctId', Me::get_account_id() );
+    $admins = $this->AcctUsersLu_model->get();
+
+    $message_admin = Me::get('UsersFirstName') . ' ' . Me::get('UsersLastName') . ' completed their review of ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '\'s ' . $portfolio['PTypesTitle'] . ' portfolio.';
+
+    $message_reviewer = 'You completed your review of ' . $portfolio['UsersFirstName'] . ' ' . $portfolio['UsersLastName'] . '\'s ' . $portfolio['PTypesTitle'] . ' portfolio. <strong>Thank you!</strong>';
+
+    if ( $portfolio_review_complete == true )
+    {
+      $message_admin .= ' <strong>All reviews are complete for this portfolio.</strong>';
+
+      // While we're here, go ahead and update the portfolio status to Scored.
+      $this->Portfolios_model->update_portfolio_status( $portfolio_id, 'Scored' );
+    }
+
+    foreach ( $admins as $admin )
+    {
+      print_r($admin);
+      // Setup object for mailing.
+      $mailing = [
+        'recipient' => $admin['UsersFirstName'] . ' ' . $admin['UsersLastName'],
+        'message_text' => $message_admin
+      ];
+      // Send email
+      Mail::send('emails.completed-portfolio-review', $mailing, function ($message) use ($admin) {
+        $message->from('support@nationaldb.org', 'Portfolio Support');
+        $message->to( $admin['UsersEmail'] );
+        $message->subject('Completed Portfolio Review');
+      });
+
+      // Create notification entry
+      $this->Notifications_model->insert([
+        'NotificationsAccountId' => Me::get_account_id(),
+        'NotificationsUserId' => $admin['UsersId'],
+        'NotificationsTitle' => 'Completed Portfolio Review',
+        'NotificationsBody' => $message_admin,
+        'NotificationsType' => 'portfolio-review-complete',
+        'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+        'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+      ]);
+    }
+
+    // Finally, send email and notification to reviewer.
+    // Setup object for mailing.
+    $reviewer = Me::get();
+    $mailing = [
+      'recipient' => Me::get('UsersFirstName') . ' ' . Me::get('UsersLastName'),
+      'message_text' => $message_reviewer
+    ];
+    // Send email
+    Mail::send('emails.completed-portfolio-review', $mailing, function ($message) use ($reviewer) {
+      $message->from('support@nationaldb.org', 'Portfolio Support');
+      $message->to( $reviewer['UsersEmail'] );
+      $message->subject('Completed Portfolio Review');
+    });
+
+    // Create notification entry
+    $this->Notifications_model->insert([
+      'NotificationsAccountId' => Me::get_account_id(),
+      'NotificationsUserId' => $reviewer['UsersId'],
+      'NotificationsTitle' => 'Completed Portfolio Review',
+      'NotificationsBody' => $message_reviewer,
+      'NotificationsType' => 'portfolio-review-complete',
+      'NotificationsUpdatedAt' => date('Y-m-d G:i:s'),
+      'NotificationsCreatedAt' => date('Y-m-d G:i:s')
+    ]);
   }
 }
 

@@ -1,4 +1,51 @@
 //
+// ModalMarkScoringCompleteCtrl - Controller for reviewer marking portfoio review complete.
+//
+app.controller('ModalMarkScoringCompleteCtrl', function( $scope, $uibModal, $log )
+{
+  // Open
+  $scope.open = function ( portfolio_id ) {
+    $scope.item_obj = {
+      portfolio_id: portfolio_id
+    };
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-mark-scoring-complete.html',
+      controller: 'ModalMarkScoringCompleteInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+});
+
+app.controller('ModalMarkScoringCompleteInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj)
+{
+  var portfolio_id = item_obj.portfolio_id;
+  $scope.cancel = function() {
+    $uibModalInstance.dismiss('cancel');
+  };
+
+  $scope.submit = function() {
+    // Send update to server.
+    $http.get('/api/v1/artifactscores/reviewer_mark_scoring_complete/' + portfolio_id +'?account_id=' + site.account_id).success(function (json) {
+      toaster.pop({ type: 'success', body: 'You have marked this portfolio as scored.', toasterId: 'toaster-activity' });
+
+      // Refresh our notifications panels.
+      $rootScope.$broadcast('refresh_notifications');
+
+      // Turn off Mark Scoring Complete button.
+      $rootScope.$broadcast('reviewer_mark_scoring_complete', { PortfoliosId: portfolio_id });
+
+    });
+    $scope.cancel();
+  }
+});
+
+//
 // ModalSubmitForReviewCtrl - Controller for submit portfolio for review modal window
 //
 app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
@@ -10,6 +57,7 @@ app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
       portfolio_id: portfolio_data.PortfolioType.PortfoliosId,
       portfolio_data: portfolio_data
     };
+
     var modalInstance = $uibModal.open({
       animation: true,
       templateUrl: '/app/views/common/modals/modal-submit-for-review.html',

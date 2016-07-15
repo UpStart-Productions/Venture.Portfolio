@@ -27,6 +27,7 @@ class Portfolios extends \App\Library\ApiController
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PTypes_model = App::make('App\Models\PTypes');
     $this->Artifacts_model = App::make('App\Models\Artifacts');
+    $this->ArtifactScores_model = App::make('App\Models\ArtifactScores');
     $this->PortfolioUserLu_model = App::make('App\Models\PortfolioUserLu');
     $this->Users_model = App::make('App\Models\Users');
     $this->Notifications_model = App::make('App\Models\Notifications');
@@ -320,9 +321,13 @@ class Portfolios extends \App\Library\ApiController
   // Get portfolios (candidates) that you are mentoring or reviewing
   // user_type: mentor - I am mentoring candidates, reviewer - I am reviewing
   //
-  public function get_portfolios_for_mentor_reviewer( $user_type )
+  public function get_portfolios_for_mentor_reviewer( $user_type, $user_id = null )
   {
-    $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', Me::get_id() );
+    if ( $user_id == null )
+    {
+      $user_id = Me::get_id();
+    }
+    $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', $user_id );
     $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuAccountId', Me::get_account_id() );
     $this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserType', $user_type );
     $data = $this->PortfolioUserLu_model->get();
@@ -332,6 +337,20 @@ class Portfolios extends \App\Library\ApiController
     {
       $row['PortfolioUser'] = $this->Users_model->get_by_id( $row['PortfoliosUserId'] );
       $row['PType'] = $this->PTypes_model->get_by_id( $row['PortfoliosPTypeId'] );
+
+      // If $user_type == 'Reviewer' then let's get percentage of
+      // artifacts scored to see if we can activate the Review Completed button.
+      $row['ScoringRatio'] = [];
+      $row['ScoringPercentage'] = '';
+      if ( $user_type == 'Reviewer' )
+      {
+        $row['ScoringRatio'] = $this->ArtifactScores_model->get_scored_ratio_for_reviewer( $row['PortfolioUserLuPortfolioId'], $user_id );
+        if ( $row['ScoringRatio']['artifact_count'] > 0 )
+        {
+          $row['ScoringPercentage'] = number_format( ($row['ScoringRatio']['scored_artifact_count'] / $row['ScoringRatio']['artifact_count']) * 100, 0);
+        }
+      }
+
       $new_data[] = $row;
     }
 
