@@ -69,7 +69,7 @@
                         <p class="badge badge-warning">Reviewers</p>
                         <div ng-repeat="u in row.Assigned_users">
                           <span ng-if="u.PortfolioUserLuUserType == 'Reviewer'">
-                            <a href ng-click="remove_assigned(u.PortfolioUserLuId)" title="Remove this reviewer"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }}
+                            <a href ng-click="remove_assigned(u.PortfolioUserLuId)" title="Remove this reviewer"><i class="fa fa-close text-danger"></i></a> {{ u.UsersFirstName }} {{ u.UsersLastName }} <i ng-if="u.PortfolioUserLuScoringComplete == 'Yes'" class="fa fa-check text-success" title="Review complete"></i>
                           </span>
                         </div>
                       </div>

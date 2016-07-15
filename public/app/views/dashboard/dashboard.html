@@ -119,7 +119,7 @@
                     </td>
                     <td class="col-sm-5">
                       <div class="pull-right">
-                        <a href="/portfolios/aboutme/{{ row.PortfoliosId }}" ng-show="row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'" class="btn btn-sm btn-white">View Portfolio</a>
+                        <a href="/portfolios/scores/{{ row.PortfoliosId }}" ng-show="row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'" class="btn btn-sm btn-white">View Portfolio</a>
                         <a href
                           ng-controller="ModalMarkScoringCompleteCtrl"
                           ng-click="open(row.PortfoliosId)"

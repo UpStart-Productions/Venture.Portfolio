@@ -110,6 +110,13 @@ class ArtifactScores extends \App\Library\ApiController
       $artifacts = $this->Artifacts_model->get();
 
       $new_artifacts = [];
+      $standard['ScoringRatio'] = [];
+      $standard['ScoringPercentage'] = 0;
+
+      $my_scored_artifact_count = 0;
+      $completely_scored_artifact_count = 0;
+      $i_am_reviewer = false;
+
       foreach ( $artifacts as $key => $artifact )
       {
         // Get formatted scores.
@@ -118,6 +125,15 @@ class ArtifactScores extends \App\Library\ApiController
 
         $artifact['ScoringError'] = 'No';
         $standard['ScoringError'] = 'No';
+
+        // Increment completely_scored_artifact_count if there are 2 scores for this artifact.
+        // TODO: We should make this more flexible - what if a portfolio only requires
+        // 1 reviewer to score?
+        if ( count( $data ) >= 2 )
+        {
+          $completely_scored_artifact_count++;
+        }
+
         foreach ( $data as $d )
         {
           if ( $d['ArtifactScoresError'] == 'Yes' )
@@ -126,10 +142,39 @@ class ArtifactScores extends \App\Library\ApiController
             $standard['ScoringError'] = 'Yes';
             break;
           }
+          // Increment my_scored_artifact_count if I scored this artifact.
+          if ( $d['ArtifactScoresReviewerId'] == Me::get_id() )
+          {
+            $my_scored_artifact_count++;
+            $i_am_reviewer = true;
+          }
         }
 
         $new_artifacts[] = $artifact;
       }
+
+      // Figure out scoring completio ratio.
+      if ( $i_am_reviewer == true )
+      {
+        print_r('I am the reviewer ' . $i_am_reviewer);
+        // If I'm a reviewer, then I should only see the ratio of my own scores.
+        // artifact_count: 5, scored_artifact_count: 3
+        $standard['ScoringRatio'] = [
+          'artifact_count' => count( $artifacts ),
+          'scored_artifact_count' => $my_scored_artifact_count
+        ];
+      } else {
+          // If I'm a candidate or an admin, then I should see ration of completed scored.
+          $standard['ScoringRatio'] = [
+            'artifact_count' => count( $artifacts ),
+            'scored_artifact_count' => $completely_scored_artifact_count
+          ];
+      }
+      if ( $standard['ScoringRatio']['artifact_count'] > 0 )
+      {
+        $standard['ScoringPercentage'] = number_format( ($standard['ScoringRatio']['scored_artifact_count'] / $standard['ScoringRatio']['artifact_count']) * 100, 0 );
+      }
+
       $standard['Artifacts'] = $new_artifacts;
       $new_data[] = $standard;
     }
