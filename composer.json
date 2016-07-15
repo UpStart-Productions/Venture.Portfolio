@@ -15,7 +15,8 @@
         "phpunit/phpunit": "~4.0",
         "symfony/css-selector": "2.8.*|3.0.*",
         "symfony/dom-crawler": "2.8.*|3.0.*",
-        "league/flysystem-rackspace": "~1.0"
+        "league/flysystem-rackspace": "~1.0",
+        "intervention/image": "^2.3"
     },
     
     "autoload": {

@@ -8,6 +8,7 @@ use App;
 use Mail;
 use Hash;
 use Cache;
+use Image;
 use Storage;
 use Validator;
 use App\Library\Me;
@@ -63,6 +64,20 @@ class Media extends \App\Library\ApiController
 
     // Build file name
     $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());
+    
+    // If image resize
+    if($size = getimagesize($request->file('file')->getRealPath()))    
+    {
+      // Only resize if need be
+      if(($size[0] > 1000) && ($size[1] > 1000))
+      {
+        // Resize image.
+        Image::make($request->file('file')->getRealPath())->resize(1000, null, function ($constraint) {
+          $constraint->aspectRatio();
+          $constraint->upsize();          
+        })->save($request->file('file')->getRealPath());
+      }
+    }
 
     // Insert into media table.
     $media_id = $this->model->insert([

@@ -155,6 +155,9 @@ return [
         App\Providers\AuthServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+        
+        // 3rd Party installs.
+        Intervention\Image\ImageServiceProvider::class,       
 
     ],
 
@@ -201,7 +204,9 @@ return [
         'URL'       => Illuminate\Support\Facades\URL::class,
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View'      => Illuminate\Support\Facades\View::class,
-
+        
+        // 3rd Party Installs.
+        'Image' => Intervention\Image\Facades\Image::class,
     ],
 
 ];

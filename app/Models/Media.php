@@ -54,7 +54,7 @@ class Media extends \App\Library\Model
         break;
 
         case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
-        case 'application/vnd.ms-powerpointtd':
+        case 'application/vnd.ms-powerpoint':
           $data['MediaTypeShort'] = 'power-point';
         break;
       }
