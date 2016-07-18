@@ -88,3 +88,24 @@ app.controller('ScoringCtrl', function ($scope, $rootScope, $http, toaster)
     $scope.open_scoring_box = true;
   }
 });
+
+app.controller('ScoringContentCtrl', function( $scope, $uibModal, $log )
+{
+  // Open
+  $scope.open = function ( plugin_name ) {
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/scoring/' + plugin_name + '/help_modal_content.html',
+      controller: 'ScoringContentInstanceCtrl',
+      size: 'lg',
+      resolve: {}
+    });
+  }
+});
+
+app.controller('ScoringContentInstanceCtrl', function( $scope, $uibModalInstance )
+{
+  $scope.cancel = function() {
+    $uibModalInstance.dismiss('cancel');
+  };
+});
