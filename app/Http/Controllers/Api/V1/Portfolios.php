@@ -33,6 +33,7 @@ class Portfolios extends \App\Library\ApiController
     $this->Notifications_model = App::make('App\Models\Notifications');
     $this->QTypes_model = App::make('App\Models\QTypes');
     $this->AcctUsersLu_model = App::make('App\Models\AcctUsersLu');
+    $this->PortfolioReviewerComments_model = App::make('App\Models\PortfolioReviewerComments');
   }
 
   //
@@ -53,6 +54,10 @@ class Portfolios extends \App\Library\ApiController
     {
       $portfolio['PortfolioHasAboutMePage'] = 'Yes';
     }
+
+    // Get reviewer comments
+    $this->PortfolioReviewerComments_model->set_col( 'PortfolioReviewerCommentsPortfolioId', $id );
+    $portfolio['ReviewerComments'] = $this->PortfolioReviewerComments_model->get();
 
     return $this->api_response( $portfolio );
   }
@@ -407,12 +412,34 @@ class Portfolios extends \App\Library\ApiController
   //
   public function save_reviewer_comments( $portfolio_id )
   {
-    DB::table('Portfolios')
-      ->where('PortfoliosId', $portfolio_id)
-      ->update([
-        'PortfoliosReviewerComments' => json_encode( $this->request->input() ),
-        'PortfoliosUpdatedAt' => date('Y-m-d G:i:s')
+    $comment_array = $this->request->input();
+
+    if ( $comment_array['ReviewerId'] > 0 )
+    {
+      // Update comment record.
+      DB::table('PortfolioReviewerComments')
+        ->where('PortfolioReviewerCommentsPortfolioId', $portfolio_id)
+        ->where('PortfolioReviewerCommentsUsersId', Me::get_id())
+        ->update([
+          'PortfolioReviewerCommentsStrengths' => $comment_array['CommentsStrengths'],
+          'PortfolioReviewerCommentsAreasOfImprovement' => $comment_array['CommentsAreasImprovement'],
+          'PortfolioReviewerCommentsOverall' => $comment_array['CommentsOverall'],
+          'PortfolioReviewerCommentsUpdatedAt' => date('Y-m-d G:i:s')
+        ]);
+    } else {
+      // Insert new record.
+      $this->PortfolioReviewerComments_model->insert([
+        'PortfolioReviewerCommentsAccountId' => Me::get_account_id(),
+        'PortfolioReviewerCommentsUsersId' => Me::get_id(),
+        'PortfolioReviewerCommentsPortfolioId' => $portfolio_id,
+        'PortfolioReviewerCommentsStrengths' => $comment_array['CommentsStrengths'],
+        'PortfolioReviewerCommentsAreasOfImprovement' => $comment_array['CommentsAreasImprovement'],
+        'PortfolioReviewerCommentsOverall' => $comment_array['CommentsOverall'],
+        'PortfolioReviewerCommentsUpdatedAt' => date('Y-m-d G:i:s'),
+        'PortfolioReviewerCommentsCreatedAt' => date('Y-m-d G:i:s')
       ]);
+    }
+
     return $this->api_response();
   }
 }

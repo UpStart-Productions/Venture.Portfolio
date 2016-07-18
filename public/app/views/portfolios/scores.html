@@ -58,23 +58,25 @@
             </div>
           </div>
           <div class="ibox-content">
-            <div class="row">
+            <!-- TODO: Add all comments from all reviewers here. If admin, I can see names. If candidate I cannot see reviewer names -->
+            <div class="row m-b" ng-repeat="comment in portfolio.ReviewerComments">
+              <h3 ng-if="me.IsAdmin == 'Yes'">{{comment.UsersFirstName}} {{comment.UsersLastName}}</h3>
               <div class="col-sm-4">
                 <strong>Strengths</strong>
                 <p>
-                  {{ portfolio.PortfoliosReviewerComments.CommentsStrengths }}
+                  {{ comment.PortfolioReviewerCommentsStrengths }}
                 </p>
               </div>
               <div class="col-sm-4">
                 <strong>Areas for improvement</strong>
                 <p>
-                  {{ portfolio.PortfoliosReviewerComments.CommentsAreasImprovement }}
+                  {{ comment.PortfolioReviewerCommentsAreasOfImprovement }}
                 </p>
               </div>
               <div class="col-sm-4">
                 <strong>Overall comments</strong>
                 <p>
-                  {{ portfolio.PortfoliosReviewerComments.CommentsOverall }}
+                  {{ comment.PortfolioReviewerCommentsOverall }}
                 </p>
               </div>
             </div>
@@ -87,7 +89,14 @@
       <div class="ibox float-e-margins" ng-repeat="row in data">
         <div class="ibox-title">
           <div class="col-sm-10">
-            <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a></h3>
+            <p class="checkmark pull-left" ng-class="
+                {'checkmark-full': row.ScoringPercentage == '100',
+                'checkmark-half': row.ScoringPercentage > '0',
+                'checkmark-empty': row.ScoringPercentage == '0',
+                }
+              ">
+            <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a>
+                ({{ row.ScoringRatio.scored_artifact_count }} of {{ row.ScoringRatio.artifact_count }} artifacts scored)</h3>
             <div ng-if="row.ScoringError == 'Yes'">
               <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
             </div>

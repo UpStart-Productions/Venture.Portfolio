@@ -61,12 +61,29 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
     $scope.get_standards($scope.ptypes_id);
 
     // Set comment fields
-    var comments = $scope.portfolio.PortfoliosReviewerComments;
     $scope.fields = {
-      CommentsStrengths: comments.CommentsStrengths,
-      CommentsAreasImprovement: comments.CommentsAreasImprovement,
-      CommentsOverall: comments.CommentsOverall
+      ReviewerId: '',
+      CommentsStrengths: '',
+      CommentsAreasImprovement: '',
+      CommentsOverall: ''
     };
+    if ( $scope.user_can_score == true )
+    {
+      // I am a reviewer.  Just display my comments in the form.
+      angular.forEach($scope.portfolio.ReviewerComments, function(c) {
+        if ( c.PortfolioReviewerCommentsUsersId == $scope.me.UsersId )
+        {
+          $scope.fields = {
+            ReviewerId: $scope.me.UsersId,
+            CommentsStrengths: c.PortfolioReviewerCommentsStrengths,
+            CommentsAreasImprovement: c.PortfolioReviewerCommentsAreasOfImprovement,
+            CommentsOverall: c.PortfolioReviewerCommentsOverall
+          };
+        }
+      });
+    } else {
+      // Display all comments from all reviewers in read-only mode.
+    }
   });
 
   // Get standards

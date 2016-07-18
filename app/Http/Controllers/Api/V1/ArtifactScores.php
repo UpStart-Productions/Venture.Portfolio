@@ -120,8 +120,8 @@ class ArtifactScores extends \App\Library\ApiController
       foreach ( $artifacts as $key => $artifact )
       {
         // Get formatted scores.
-        $data = $scoring->get_scores_for_artifact($artifact['ArtifactsId']);
-        $artifact['Scores'] = $data;
+        $scores = $scoring->get_scores_for_artifact($artifact['ArtifactsId']);
+        $artifact['Scores'] = $scores;
 
         $artifact['ScoringError'] = 'No';
         $standard['ScoringError'] = 'No';
@@ -129,34 +129,38 @@ class ArtifactScores extends \App\Library\ApiController
         // Increment completely_scored_artifact_count if there are 2 scores for this artifact.
         // TODO: We should make this more flexible - what if a portfolio only requires
         // 1 reviewer to score?
-        if ( count( $data ) >= 2 )
+        if ( count( $scores ) >= 2 )
         {
           $completely_scored_artifact_count++;
         }
 
-        foreach ( $data as $d )
+        // Increment my_scored_artifact_count if I scored this artifact.
+        foreach ( $scores as $score )
         {
-          if ( $d['ArtifactScoresError'] == 'Yes' )
-          {
-            $artifact['ScoringError'] = 'Yes';
-            $standard['ScoringError'] = 'Yes';
-            break;
-          }
-          // Increment my_scored_artifact_count if I scored this artifact.
-          if ( $d['ArtifactScoresReviewerId'] == Me::get_id() )
+          if ( $score['ArtifactScoresReviewerId'] == Me::get_id() )
           {
             $my_scored_artifact_count++;
             $i_am_reviewer = true;
           }
         }
 
+        // Do we have a scoring error for this artifact.
+        foreach ( $scores as $score )
+        {
+          if ( $score['ArtifactScoresError'] == 'Yes' )
+          {
+            $artifact['ScoringError'] = 'Yes';
+            $standard['ScoringError'] = 'Yes';
+            break;
+          }
+        }
+
         $new_artifacts[] = $artifact;
       }
 
-      // Figure out scoring completio ratio.
+      // Figure out scoring completion ratio.
       if ( $i_am_reviewer == true )
       {
-        print_r('I am the reviewer ' . $i_am_reviewer);
         // If I'm a reviewer, then I should only see the ratio of my own scores.
         // artifact_count: 5, scored_artifact_count: 3
         $standard['ScoringRatio'] = [
@@ -164,7 +168,7 @@ class ArtifactScores extends \App\Library\ApiController
           'scored_artifact_count' => $my_scored_artifact_count
         ];
       } else {
-          // If I'm a candidate or an admin, then I should see ration of completed scored.
+          // If I'm a candidate or an admin, then I should see ratio of completed scored.
           $standard['ScoringRatio'] = [
             'artifact_count' => count( $artifacts ),
             'scored_artifact_count' => $completely_scored_artifact_count
