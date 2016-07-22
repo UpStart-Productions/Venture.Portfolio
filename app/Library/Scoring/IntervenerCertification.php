@@ -14,7 +14,7 @@ class IntervenerCertification implements PluginInterface
   // Failing is < 3 (None or Emerging)
   private $scoring_obj = [
     'ranks' => [
-      'None' => 1,
+      'None' => 0,
       'Emerging Mastery' => 2,
       'Proficient' => 3,
       'Advanced' => 4
@@ -113,6 +113,9 @@ class IntervenerCertification implements PluginInterface
     foreach ( $data as $item )
     {
       $item['ArtifactScoresData'] = json_decode( $item['ArtifactScoresBody'] );
+
+      // Convert score to percentage
+      $item['ArtifactScoresScore'] = $this->_format_display_score( $item['ArtifactScoresScore'] );
 
       // Do we have IOA?
       $error = 'No';
@@ -335,7 +338,6 @@ class IntervenerCertification implements PluginInterface
   {
     // Convert score to percentage
     $score_percentage = number_format(($score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
-    //$display_score = $score . ' ' . $this->_determine_score_rank( $score );
 
     $display_score = $score_percentage . '% ' . $this->_determine_score_rank( $score );
     return $display_score;

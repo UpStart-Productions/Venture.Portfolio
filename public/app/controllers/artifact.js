@@ -32,7 +32,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     if ( $scope.me.IsReviewer == 'Yes' )
     {
       angular.forEach($scope.me.Candidates, function(c) {
-        if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
+        if ( c.PortfoliosId == $routeParams.portfolio )
         {
           $scope.user_can_score = true;
         }

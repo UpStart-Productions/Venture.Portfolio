@@ -7,15 +7,15 @@
   ng-show="me.IsAdmin == 'Yes' || portfolio.PortfoliosUserId == me.UsersId || me.UsersId == score.ArtifactScoresReviewerId">
   <div
     class="ioa-icon"
-    ng-if="$index == 0"
+    ng-if="$index == 0 && me.IsAdmin == 'Yes'"
     ng-class="{'ioa-icon-yes': score.ArtifactScoresIOA == 'Yes', 'ioa-icon-no': score.ArtifactScoresIOA == 'No'}">
   </div>
   <div class="row m-b">
-    <h1 class="text-success col-sm-6" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">Score: {{ score.ArtifactScoresScore }}%</h1>
-    <div class="col-sm-6 m-t-lg" ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId">
+    <h1 class="text-success" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">Score: {{ score.ArtifactScoresScore }}</h1>
+    <div ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId">
       Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
     </div>
-
+    <hr />
   </div>
   <p>
     <strong>Demonstration of Competencies:</strong> {{ score.ArtifactScoresData.demonstration_competencies }}

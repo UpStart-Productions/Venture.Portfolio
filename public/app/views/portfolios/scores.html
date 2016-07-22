@@ -110,7 +110,7 @@
           <!-- Score data goes here. We need to pull in a Plugin specific template
           // to display the data -->
           <div ng-repeat="artifact in row.Artifacts" class="m-b-lg">
-            <div class="ibox-heading" ng-class="{'bg-danger': artifact.ScoringError == 'Yes'}" style="padding: 14px 15px 7px;">
+            <div class="ibox-heading" style="padding: 14px 15px 7px;">
               <h4><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ artifact.ArtifactsId }}">{{ artifact.ArtifactsTitle }}</a></h4>
             </div>
             <div class="row">
