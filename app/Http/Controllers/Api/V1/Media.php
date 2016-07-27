@@ -113,7 +113,7 @@ class Media extends \App\Library\ApiController
   // Return file.
   //
   public function file($id, $name)
-  {
+  {    
     // Get the file
     if(! $media = $this->model->get_by_id($id))
     {
@@ -143,8 +143,18 @@ class Media extends \App\Library\ApiController
       $file = tempnam('/tmp', 'portfolio_');
       file_put_contents($file, $content);
 
+      // Clean up old cached files.
+      foreach(glob("/tmp/portfolio_*") AS $key => $row) 
+      {
+        // if file is 24 hours (86400 seconds) old then delete it
+        if(filemtime($row) < time() - 86400) 
+        {
+          unlink($row);
+        }      
+      }
+
       // TODO: Find some way to force download Word, Excel, PP, and other files.
-      if ( $media['MediaTypeShort'] == 'doc' || $media['MediaTypeShort'] == 'excel' )
+      if($media['MediaTypeShort'] == 'doc' || $media['MediaTypeShort'] == 'excel')
       {
         header("Content-Disposition: attachment; filename=\"" . basename($media['MediaName']) . "\"");
         header("Content-Type: application/force-download");
