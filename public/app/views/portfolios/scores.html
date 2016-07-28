@@ -19,7 +19,7 @@
 <div class="row wrapper wrapper-content animated fadeInRight">
   <div class="row">
     <div class="col-sm-12">
-      
+
       <!-- Reviewer comments section -->
       <div ng-if="user_can_score && (portfolio.PortfoliosStatus == 'In Review' || portfolio.PortfoliosStatus == 'Submitted for Review')">
         <form ng-submit="save_comments()">
@@ -97,7 +97,7 @@
               ">
             <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a>
                 ({{ row.ScoringRatio.scored_artifact_count }} of {{ row.ScoringRatio.artifact_count }} artifacts scored)</h3>
-            <div ng-if="row.ScoringError == 'Yes'">
+            <div ng-if="row.ScoringError == 'Yes' && !user_can_score || me.IsAdmin == 'Yes'">
               <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
             </div>
           </div>
