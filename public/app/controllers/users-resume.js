@@ -10,6 +10,7 @@ app.controller('UsersResumeCtrl', function ($scope, $http, $routeParams)
   $scope.is_about_me = 'Yes';
 
   // Load the portfolio data
+  console.log('loading portfolio');
   $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
 
@@ -36,9 +37,11 @@ app.controller('UsersResumeCtrl', function ($scope, $http, $routeParams)
   }
 
   // Load the portfolio type data.
+  /*
   $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
   });
+  */
 
   $scope.toggle_edit = function()
   {

@@ -169,15 +169,17 @@ class Users extends \App\Library\ApiController
 
 		// Add candidates to which I'm assigned.
 		$this->PortfolioUserLu_model->set_col( 'PortfolioUserLuUserId', Me::get('UsersId') );
-		$data = $this->PortfolioUserLu_model->get();
-		// TODO: Look at a better way of getting Candidates
+		$candidate_portfolios = $this->PortfolioUserLu_model->get();
+
 		$user['Candidates'] = [];
-		foreach ( $data as $d )
+		foreach ( $candidate_portfolios as $candidate_portfolio )
 		{
-			$p = $this->Portfolios_model->get_by_id( $d['PortfolioUserLuPortfolioId'] );
-			$user['Candidates'][] = $p;
+			$cp = $this->Portfolios_model->get_by_id( $candidate_portfolio['PortfolioUserLuPortfolioId'] );
+			if ( $cp !== false )
+			{
+				$user['Candidates'][] = $cp;
+			}
 		}
-		//$user['Candidates'] = $this->PortfolioUserLu_model->get();
 
 		// Get the BaseAdmin session variable to see if this user is
 		// masquerading as another user.

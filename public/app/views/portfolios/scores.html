@@ -16,10 +16,10 @@
 <!-- Portfolio progress template -->
 <div ng-include="'app/views/portfolios/templates/tpl-portfolio-menu-artifacts.html'" style="margin-top: 30px;"></div>
 
-<div ng-if="has_scores" class="row wrapper wrapper-content animated fadeInRight">
+<div class="row wrapper wrapper-content animated fadeInRight">
   <div class="row">
     <div class="col-sm-12">
-
+      
       <!-- Reviewer comments section -->
       <div ng-if="user_can_score && (portfolio.PortfoliosStatus == 'In Review' || portfolio.PortfoliosStatus == 'Submitted for Review')">
         <form ng-submit="save_comments()">
@@ -123,11 +123,5 @@
 
       </div>
     </div>
-  </div>
-</div>
-
-<div ng-show="!has_scores" ng-cloak class="row wrapper wrapper-content animated fadeInRight white-bg" style="text-align:center; min-height: 500px;">
-  <div ng-cloak>
-    <h1>This portfolio has not been scored yet.</h1>
   </div>
 </div>

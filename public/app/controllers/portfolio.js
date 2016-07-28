@@ -42,7 +42,7 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
     if ( $scope.me.IsReviewer == 'Yes' )
     {
       angular.forEach($scope.me.Candidates, function(c) {
-        if ( c.PortfolioUserLuUserType == 'Reviewer' && c.PortfolioUserLuPortfolioId == $routeParams.portfolio )
+        if ( c.PortfoliosId == $routeParams.portfolio )
         {
           $scope.user_can_score = true;
         }
@@ -102,10 +102,11 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
       {
 
         $scope.has_scores = true;
-        $scope.get_score_data_for_portfolio();
       } else {
         $scope.has_scores = false;
       }
+
+      $scope.get_score_data_for_portfolio();
     });
   }
 
