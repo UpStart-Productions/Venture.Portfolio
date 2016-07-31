@@ -28,7 +28,7 @@
     <div class="element-detail-box">
 
       <!-- Artifact score template -->
-      <div ng-if="artifact.Scores.length > 0" class="row border-bottom border-lg m-b">
+      <div ng-if="artifact.Scores.length > 0 && portfolio.PTypesViewScores == 'Yes'" class="row border-bottom border-lg m-b">
         <div ng-repeat="score in artifact.Scores" class="col-sm-6">
           <div ng-include="'/app/views/scoring/' + portfolio.PTypesScoringPlugin + '/template-view.html'"></div>
         </div>
