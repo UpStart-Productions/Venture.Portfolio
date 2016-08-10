@@ -13,6 +13,7 @@ app.controller('UsersResumeCtrl', function ($scope, $http, $routeParams)
   console.log('loading portfolio');
   $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
+    $scope.artifactid = 0;
 
     // Can this user even view this portfolio?
     if ( $scope.me.UsersId !== $scope.portfolio.PortfoliosUserId && $scope.me.IsAdmin !== 'Yes' )

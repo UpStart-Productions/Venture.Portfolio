@@ -164,6 +164,7 @@ app.directive('qtypes', function() {
       // Load the questions
       // Here there be dragons! This might be where we're seeing
       // users get the wrong responses to their About Me page stuff.
+      // BUG!!! We're not getting scope.ptype here for some reason.
       $scope.load_questions = function ()
       {
         $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json)
