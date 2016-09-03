@@ -20,7 +20,7 @@
   <div class="row">
     <div class="col-sm-12">
 
-      <!-- Reviewer comments section -->
+      <!-- Comments section for Reviewers -->
       <div ng-if="user_can_score && (portfolio.PortfoliosStatus == 'In Review' || portfolio.PortfoliosStatus == 'Submitted for Review')">
         <form ng-submit="save_comments()">
           <div class="ibox float-e-margins">
@@ -50,14 +50,18 @@
         </form>
       </div> <!-- End ng-if -->
 
+      <!-- Comments section for Candidates and Non-reviewer Admins -->
       <div ng-if="!user_can_score || (portfolio.PortfoliosStatus != 'In Review' && portfolio.PortfoliosStatus != 'Submitted for Review')">
         <div class="ibox float-e-margins">
           <div class="ibox-title">
             <div class="row">
               <h2 class="col-sm-10">Reviewer Comments</h2>
+              <div class="col-sm-2">
+                <div ibox-tools></div>
+              </div>
             </div>
           </div>
-          <div class="ibox-content">
+          <div class="ibox-content" style="display: none;">
             <!-- TODO: Add all comments from all reviewers here. If admin, I can see names. If candidate I cannot see reviewer names -->
             <div class="row m-b" ng-repeat="comment in portfolio.ReviewerComments">
               <h3 ng-if="me.IsAdmin == 'Yes'">{{comment.UsersFirstName}} {{comment.UsersLastName}}</h3>
@@ -107,6 +111,7 @@
         </div>
 
         <div class="ibox-content" style="display: none;">
+
           <!-- Score data goes here. We need to pull in a Plugin specific template
           // to display the data -->
           <div ng-repeat="artifact in row.Artifacts" class="m-b-lg">
@@ -114,7 +119,9 @@
               <h4><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ artifact.ArtifactsId }}">{{ artifact.ArtifactsTitle }}</a></h4>
             </div>
             <div class="row">
-              <div ng-repeat="score in artifact.Scores" class="col-sm-6">
+              <div ng-repeat="score in artifact.Scores" ng-class="
+                  {'col-sm-6': artifact.Scores.length < '3',
+                  'col-sm-4': artifact.Scores.length == '3'}">
                 <div ng-include="'/app/views/scoring/' + portfolio.PTypesScoringPlugin + '/template-view.html'"></div>
               </div>
             </div>

@@ -18,7 +18,7 @@ app.controller('PortfolioProgressCtrl', function ($scope, $http)
   }
 });
 
-app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
+app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toaster)
 {
   $scope.is_score_page = 'Yes';
   $scope.fields = {};
@@ -119,9 +119,9 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams)
 
   $scope.save_comments = function()
   {
-    console.log($scope.fields);
     $http.post('/api/v1/portfolios/save_reviewer_comments/' + $scope.portfolio_id + '?account_id=' + site.account_id, $scope.fields).success(function (json) {
-      $scope.data = json.data;
+      //$scope.data = json.data;
+      toaster.pop({ type: 'success', body: 'Your Reviewer Comments were saved.', toasterId: 'toaster-activity' });
     });
   }
 });

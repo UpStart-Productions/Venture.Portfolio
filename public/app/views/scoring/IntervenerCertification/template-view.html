@@ -3,13 +3,18 @@
 
 <div
   class="wrapper m-b m-t col-sm-12"
-  ng-class="{'border-right': $index == 0}"
-  ng-show="me.IsAdmin == 'Yes' || portfolio.PortfoliosUserId == me.UsersId || me.UsersId == score.ArtifactScoresReviewerId">
+  ng-class="{'border-right': $index == 0, 'content-fade': $index == 2}"
+  ng-show="
+    me.IsAdmin == 'Yes' ||
+    portfolio.PortfoliosUserId == me.UsersId ||
+    me.UsersId == score.ArtifactScoresReviewerId
+  ">
   <div
     class="ioa-icon"
     ng-if="$index == 0 && me.IsAdmin == 'Yes'"
     ng-class="{'ioa-icon-yes': score.ArtifactScoresIOA == 'Yes', 'ioa-icon-no': score.ArtifactScoresIOA == 'No'}">
   </div>
+  <!-- If we have a 3rd score, it means that one is out of IOA, grey it out -->
   <div class="row m-b">
     <h1 class="text-success" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">Score: {{ score.ArtifactScoresScore }}</h1>
     <div ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId">

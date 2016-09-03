@@ -54,6 +54,9 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
       if ( json.data.length > 0 )
         $scope.has_candidates = true;
         $rootScope.$emit('got_candidates');
+
+        // Show first candidate details
+        $scope.show_user = $scope.candidates[0];
     });
   }
 
@@ -62,7 +65,12 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
     $http.get( '/api/v1/ptypes/get_mentors_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.mentors = json.data;
       if ( json.data.length > 0 )
+      {
         $scope.has_mentors = true;
+
+        // Show first mentor details
+        $scope.show_user = $scope.mentors[0];
+      }
     });
   }
 
@@ -71,7 +79,12 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
     $http.get( '/api/v1/ptypes/get_reviewers_for_ptype/' + $routeParams.ptype_id + '?account_id=' + site.account_id ).success(function (json) {
       $scope.reviewers = json.data;
       if ( json.data.length > 0 )
+      {
         $scope.has_reviewers = true;
+
+        // Show first candidate details
+        $scope.show_user = $scope.reviewers[0];
+      }  
     });
   }
 

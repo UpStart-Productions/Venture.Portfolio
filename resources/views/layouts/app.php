@@ -113,8 +113,17 @@
 
     <!-- Directives -->
       <script src="/app/directives/qtypes.js"></script>
+
+      <!-- Inspinia directives TODO: migrate directives we're using to directives-app -->
       <script src="/app/directives/directives.js"></script>
+
+      <!-- Our custom app directives -->
+      <script src="/app/directives/directives-app.js"></script>
+
+      <!-- Directives for forms -->
       <script src="/app/directives/directives-forms.js"></script>
+
+      <!-- Moment -->
       <script src="/app/bower/angular-moment/angular-moment.min.js"></script>
 
     <!-- Helpers -->

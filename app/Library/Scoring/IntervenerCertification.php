@@ -106,6 +106,7 @@ class IntervenerCertification implements PluginInterface
   {
     $this->ArtifactScores_model->set_col( 'ArtifactScoresArtifactId', $ArtifactsId );
     $this->ArtifactScores_model->set_col( 'ArtifactScoresStatus', 'Active' );
+    $this->ArtifactScores_model->set_order( 'ArtifactScoresIOA', 'ASC' );
     $data = $this->ArtifactScores_model->get();
 
     // Something might happen here to munge the data before sending to client.
@@ -170,6 +171,7 @@ class IntervenerCertification implements PluginInterface
     $standard_artifact_count = 0;
     $standard_fail_array = [];
     $portfolio_sum_score = 0;
+    $score_count = 0;
     $ioa_sum_total = 0;
     $failed_standard = false;
 
@@ -196,18 +198,26 @@ class IntervenerCertification implements PluginInterface
 
       // Portfolio sum score.
       $portfolio_sum_score += $score['ArtifactScoresScore'];
-      // IOA sum total count.
+
+      // Standard sum score. Only count scores with IOA.
       if ( $score['ArtifactScoresIOA'] == 'Yes' )
       {
+        // Add to standard score sum.
+        $standard_sum_score += $score['ArtifactScoresScore'];
+        // And increment score count.
+        $score_count++;
+        // And increment ioa total.
         $ioa_sum_total++;
       }
-      // Standard sum score.
-      $standard_sum_score += $score['ArtifactScoresScore'];
+      
       $standard_artifact_count++;
     }
 
-    $portfolio_ave_score = number_format(( $portfolio_sum_score / count($scores) ), 0);
+    $portfolio_ave_score = number_format(( $portfolio_sum_score / $score_count ), 1);
+    $portfolio_score_percentage = number_format (($portfolio_ave_score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
     $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );
+
+    // TODO: This is a problem when we have 3 reviewers.
     $ioa_percentage = ( $ioa_sum_total / count($scores) ) * 100;
 
     $pass_fail = 'Pass';
@@ -222,7 +232,7 @@ class IntervenerCertification implements PluginInterface
     DB::table('Portfolios')
     ->where('PortfoliosId', $PortfolioId )
     ->update([
-      'PortfoliosScore' => $portfolio_ave_score,
+      'PortfoliosScore' => $portfolio_score_percentage,
       'PortfoliosScoreText' => $portfolio_ave_score_text,
       'PortfoliosPassFail' => $pass_fail,
       'PortfoliosFailedStandards' => json_encode( $standard_fail_array ),
@@ -270,7 +280,7 @@ class IntervenerCertification implements PluginInterface
         ) {
           $ioa = 'Yes';
 
-          // Update their IOA data.
+          // Update their score IOA data.
           DB::table('ArtifactScores')
           ->where('ArtifactScoresId', $d->ArtifactScoresId )
           ->update([
@@ -281,6 +291,8 @@ class IntervenerCertification implements PluginInterface
           // We got what we're looking for. Let's go home.
           // But first, let's set any non-IOA scores to DISABLED because we only
           // care about scores that have IOA.
+          // NOT SURE WE NEED THIS.
+          /*
           DB::table('ArtifactScores')
           ->where( 'ArtifactScoresArtifactId', $ArtifactsId )
           ->where( 'ArtifactScoresIOA', 'No' )
@@ -288,8 +300,19 @@ class IntervenerCertification implements PluginInterface
             'ArtifactScoresStatus' => 'Inactive',
             'ArtifactScoresUpdatedAt' => date('Y-m-d G:i:s')
           ]);
+          */
 
           break;
+        } else {
+          // Update their score IOA data to NO.
+          // Because we need BOTH artifact scores to be NO if they
+          // are out of IOA
+          DB::table('ArtifactScores')
+          ->where('ArtifactScoresId', $d->ArtifactScoresId )
+          ->update([
+            'ArtifactScoresIOA' => 'No',
+            'ArtifactScoresUpdatedAt' => date('Y-m-d G:i:s')
+          ]);
         }
       }
     }
