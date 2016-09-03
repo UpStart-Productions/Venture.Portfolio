@@ -20,6 +20,26 @@
   <div class="row">
     <div class="col-sm-12">
 
+      <!-- Total Portfolio Score and IOA :: only display to Candidates and Admin -->
+      <div ng-if="!user_can_score">
+        <div class="ibox float-e-margins">
+          <div class="row">
+            <div class="col-sm-6 col-sm-offset-3 text-center">
+              <h1>Portfolio Score and IOA</h1>
+              <div class="col-sm-6 text-center">
+                <h1 class="no-margins text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosPassFail == 'Fail' , 'text-info': portfolio.PortfoliosPassFail == 'Pass'}">{{ portfolio.PortfoliosScore }}%</h1>
+                <strong class="uppercase">{{ portfolio.PortfoliosScoreText }}</strong>
+              </div>
+              <div class="col-sm-6 text-center">
+                <h1 class="no-margins text-info text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold , 'text-info': portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold}">{{ portfolio.PortfoliosIOAPercentage }}%</h1>
+                <strong ng-if="portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold" class="uppercase">IOA, YES</strong>
+                <strong ng-if="portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold" class="uppercase">IOA, NO</strong>
+              </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Total Portfolio Score and IOA -->
+
       <!-- Comments section for Reviewers -->
       <div ng-if="user_can_score && (portfolio.PortfoliosStatus == 'In Review' || portfolio.PortfoliosStatus == 'Submitted for Review')">
         <form ng-submit="save_comments()">
@@ -101,9 +121,15 @@
               ">
             <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a>
                 ({{ row.ScoringRatio.scored_artifact_count }} of {{ row.ScoringRatio.artifact_count }} artifacts scored)</h3>
-            <div ng-if="row.ScoringError == 'Yes' && !user_can_score || me.IsAdmin == 'Yes'">
+            <div style="display: inline-block;" ng-if="row.ScoringError == 'Yes' && (!user_can_score || me.IsAdmin == 'Yes')">
               <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
             </div>
+            <div class="ioa-icon-small" ng-class="
+              {
+                'ioa-icon-no-small': row.StandardIOAPercentage < portfolio.PTYpesIOAThreshold,
+                'ioa-icon-yes-small': row.StandardIOAPercentage >= portfolio.PTYpesIOAThreshold
+              }
+            "></div>
           </div>
           <div class="col-sm-2">
             <div ibox-tools></div>
@@ -118,10 +144,16 @@
             <div class="ibox-heading" style="padding: 14px 15px 7px;">
               <h4><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ artifact.ArtifactsId }}">{{ artifact.ArtifactsTitle }}</a></h4>
             </div>
+
             <div class="row">
-              <div ng-repeat="score in artifact.Scores" ng-class="
-                  {'col-sm-6': artifact.Scores.length < '3',
-                  'col-sm-4': artifact.Scores.length == '3'}">
+              <div
+                ng-repeat="score in artifact.Scores"
+                ng-class="
+                  {
+                    'col-sm-6': artifact.Scores.length < '3' || portfolio.PortfoliosUserId == me.UsersId,
+                    'col-sm-4': artifact.Scores.length == '3'
+                  }
+                ">
                 <div ng-include="'/app/views/scoring/' + portfolio.PTypesScoringPlugin + '/template-view.html'"></div>
               </div>
             </div>

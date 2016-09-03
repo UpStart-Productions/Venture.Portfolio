@@ -1,5 +1,5 @@
 <!-- Mentors -->
-<div class="col-sm-12 row">
+<div class="col-sm-8 white-bg">
   <div class="ibox">
     <div class="ibox-title">
       <div class="col-sm-6">
@@ -16,45 +16,23 @@
       There are not any Mentors selected for this portfolio type.
     </div>
 
-    <div class="m-t row">
-      <div class="col-lg-4" ng-repeat="row in mentors | filter: querymentors">
-        <div class="ibox">
-          <div class="ibox-content member-box">
-
-            <!-- Avatar, info row -->
-            <div class="row border-bottom member-info">
-              <div class="col-sm-2">
-                <img alt="image" class="img-circle avatar-48" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
-              </div>
-              <div class="col-sm-10">
-                <h3 class="m-b-xs">
-                  <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
-                </h3>
-                <div class="m-b">
-                  <strong>{{ row.UsersTitle }}</strong> {{ row.UsersInstitution }}<br />
-                  <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
-                </div>
-              </div>
-            </div>
-            <!-- End avatar, info row -->
-
-            <!-- Candidate assignment row -->
-            <div class="row border-bottom member-assignments" style="padding: 6px;">
-              <h4>Assigned Candidates</h4>
-              <div ng-if="row.Assigned_candidates.length > 0">
-                {{ row.Assigned_candidates_string }}
-              </div>
-
-              <span ng-if="row.Assigned_candidates.length == 0">
-                No assigned candidates
-              </span>
-            </div>
-            <!-- End Mentor, Reviewer assignment row -->
-
-            <!-- Menu button row -->
-            <div class="row m-t-sm">
-              <div class="btn-group pull-right m-r" uib-dropdown>
-                <button type="button" class="btn btn-primary btn-xs dropdown-toggle" uib-dropdown-toggle>
+    <div class="table-responsive m-t">
+      <table class="table table-striped table-hover">
+        <tbody>
+          <tr ng-repeat="row in mentors | filter: querymentors" class="repeat-item">
+            <td class="feed-element">
+              <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+            </td>
+            <td>
+              <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
+              </a>
+              <small class="muted">{{ row.UsersInstitution }}</small>
+              <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
+              <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+            </td>
+            <td class="col-sm-2">
+              <div class="btn-group pull-right" uib-dropdown>
+                <button type="button" class="btn btn-white btn-sm dropdown-toggle" uib-dropdown-toggle>
                     Menu <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" role="menu">
@@ -78,18 +56,19 @@
                   </li>
                 </ul>
               </div>
-            </div>
-            <!-- End menu button row -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-          </div>
-        </div>
-      </div>
+      <!-- Bottom spacer to accommodate menu in last row -->
+      <div  style="height: 250px;"></div>
+    </div> <!-- End table-responsive -->
 
-    </div>
+  </div> <!-- End ibox -->
+</div> <!-- End col-sm-8 -->
 
-    <!-- Bottom spacer to accommodate menu in last table row -->
-    <div class="clearfix"></div>
-    <div style="height: 150px;"></div>
-
-  </div>
+<!-- User View Panel -->
+<div class="col-sm-4" set-class-when-at-top="fix-to-top panel-right">
+  <div ng-include="'app/views/common/templates/user-detail/tpl-mentor-details.html'"></div>
 </div>

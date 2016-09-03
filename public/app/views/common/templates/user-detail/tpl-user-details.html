@@ -24,15 +24,16 @@
       <div class="hr-line-dashed"></div>
 
       <div class="col-lg-12 m-t">
-        <p>
+        <p ng-if="show_user.UsersInstitution || show_user.UsersState">
           {{ show_user.UsersInstitution}}<br />
-          <span ng-if="show_user.UsersState">Home State: {{ show_user.UsersState }}</span>
+          <span>Home State: {{ show_user.UsersState }}</span>
         </p>
         <p>
           <i class="fa fa-envelope"> </i>
           <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a>
         </p>
 
+        <h4 ng-if="show_user.PTypes.length > 0" class="uppercase">Portfolios</h4>
         <div ng-repeat="row in show_user.PTypes" class="m-b">
           <p>
             {{ row.PTypesTitle }}

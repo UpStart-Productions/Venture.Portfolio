@@ -102,6 +102,8 @@ class ArtifactScores extends \App\Library\ApiController
     $standards = $this->Standards_model->get();
 
     $new_data = [];
+
+    // Loop ver each standard.
     foreach ( $standards as $key => $standard )
     {
       // Get artifacts for this standard
@@ -115,8 +117,10 @@ class ArtifactScores extends \App\Library\ApiController
 
       $my_scored_artifact_count = 0;
       $completely_scored_artifact_count = 0;
+      $no_ioa_count = 0;
       $i_am_reviewer = false;
 
+      // Loop over each artifact for this standard.
       foreach ( $artifacts as $key => $artifact )
       {
         // Get formatted scores.
@@ -147,15 +151,31 @@ class ArtifactScores extends \App\Library\ApiController
         // Do we have a scoring error for this artifact.
         foreach ( $scores as $score )
         {
-          if ( $score['ArtifactScoresError'] == 'Yes' )
+          if ( $score['ArtifactScoresErrorIOA'] == 'Yes' || $score['ArtifactScoresErrorFail'] == 'Yes' )
           {
             $artifact['ScoringError'] = 'Yes';
             $standard['ScoringError'] = 'Yes';
+
+            // Check explicitely for IOA error.
+            if ( $score['ArtifactScoresErrorIOA'] == 'Yes' )
+            {
+              $no_ioa_count++;
+            }
             break;
           }
         }
 
         $new_artifacts[] = $artifact;
+      }
+      // End foreach loop for ARTIFACTS
+
+      // Figure out IOA for standard. If 80% or more of artifacts
+      // have no_ioa, then the standard does not have ioa.
+      $standard['StandardIOAPercentage'] = 100;
+      if ( $no_ioa_count > 0 )
+      {
+        $standard_ioa_percentage = number_format( ( (count( $artifacts ) - $no_ioa_count) / count( $artifacts ) * 100 ), 0 );
+        $standard['StandardIOAPercentage'] = $standard_ioa_percentage;
       }
 
       // Figure out scoring completion ratio.
@@ -182,6 +202,8 @@ class ArtifactScores extends \App\Library\ApiController
       $standard['Artifacts'] = $new_artifacts;
       $new_data[] = $standard;
     }
+    // End foreach loop for STANDARDS
+
     return $this->api_response( $new_data );
   }
 
@@ -252,7 +274,6 @@ class ArtifactScores extends \App\Library\ApiController
 
     foreach ( $admins as $admin )
     {
-      print_r($admin);
       // Setup object for mailing.
       $mailing = [
         'recipient' => $admin['UsersFirstName'] . ' ' . $admin['UsersLastName'],

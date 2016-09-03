@@ -118,23 +118,25 @@ class IntervenerCertification implements PluginInterface
       // Convert score to percentage
       $item['ArtifactScoresScore'] = $this->_format_display_score( $item['ArtifactScoresScore'] );
 
+      /*
+       * Check for any errors in the artifact.
+       */
+      $error_ioa = 'No';
+      $error_fail = 'No';
+
       // Do we have IOA?
-      $error = 'No';
-      $error_type = '';
       if ( $item['ArtifactScoresIOA'] == 'No' )
       {
-        $error = 'Yes';
-        $error_type = 'no_ioa';
+        $error_ioa = 'Yes';
       }
       // Did we pass?
       if ( $item['ArtifactScoresScore'] < 75 )
       {
-        $error = 'Yes';
-        $error_type = 'failing_score';
+        $error_fail = 'Yes';
       }
 
-      $item['ArtifactScoresError'] = $error;
-      $item['ArtifactScoresErrorType'] = $error_type;
+      $item['ArtifactScoresErrorIOA'] = $error_ioa;
+      $item['ArtifactScoresErrorFail'] = $error_fail;
 
       $new_data[] = $item;
     }
@@ -209,7 +211,7 @@ class IntervenerCertification implements PluginInterface
         // And increment ioa total.
         $ioa_sum_total++;
       }
-      
+
       $standard_artifact_count++;
     }
 
@@ -217,7 +219,8 @@ class IntervenerCertification implements PluginInterface
     $portfolio_score_percentage = number_format (($portfolio_ave_score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
     $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );
 
-    // TODO: This is a problem when we have 3 reviewers.
+    // TODO: This is a problem when we have 3 reviewers because we have one
+    //       extra score to deal with.
     $ioa_percentage = ( $ioa_sum_total / count($scores) ) * 100;
 
     $pass_fail = 'Pass';

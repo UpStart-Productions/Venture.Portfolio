@@ -10,7 +10,13 @@
       <i class="fa fa-check-square" ng-if="row.Completion == 'complete'"></i>
       {{ row.StandardsTitle }}
     </a>
-    <a href="portfolios/scores/{{ portfolioid }}" ng-if="portfolio_view_scores == 'Yes'"
-        class="btn btn-primary m-b-md m-r-md">Portfolio Scores</a>
+    <!-- Only show the Portfolio Scores button if we're a reviewer OR we're an admin OR Candidate View Scores is turned on for this portfolio AND the portfolio has been released to the candidate -->
+    <a href="portfolios/scores/{{ portfolioid }}"
+      ng-if="
+        (portfolio.PTypesViewScores == 'Yes' && portfolio.PortfoliosStatus == 'Scored and Released to Candidate') ||
+        me.IsReviewer == 'Yes' ||
+        me.IsAdmin == 'Yes'
+      "
+      class="btn btn-primary m-b-md m-r-md">Portfolio Scores</a>
   </div>
 </div>

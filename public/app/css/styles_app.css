@@ -544,6 +544,18 @@ h4 {
   background: url(../images/ioa-no-large.png) no-repeat !important;
 }
 
+.ioa-icon-small {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+}
+.ioa-icon-yes-small {
+  background: url(../images/ioa-yes-small.png) no-repeat !important;
+}
+.ioa-icon-no-small {
+  background: url(../images/ioa-no-small.png) no-repeat !important;
+}
+
 /* Fixes an element to the top of the screen */
 .fix-to-top {
   position: fixed;
@@ -559,4 +571,16 @@ h4 {
 }
 .content-fade:hover {
   opacity: 1;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.content-center {
+  margin: 0 auto 0 auto;
+}
+
+.text-freakin-huge {
+  font-size: 5em;
 }

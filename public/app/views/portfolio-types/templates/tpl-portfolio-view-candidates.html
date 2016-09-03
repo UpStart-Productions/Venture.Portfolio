@@ -1,5 +1,5 @@
 <!-- Candidates -->
-<div class="col-sm-12 row">
+<div class="col-sm-8 white-bg">
   <div class="ibox">
     <div class="ibox-title">
       <div class="col-sm-6">
@@ -23,89 +23,79 @@
       </div>
       <div class="clearfix"></div>
     </div>
-    <!--<div class="ibox-content">-->
 
-        <div class="alert alert-info" ng-show="!has_candidates">
-          There are not any Candidates selected for this portfolio type.
-        </div>
+    <div class="alert alert-info" ng-show="!has_candidates">
+      There are not any Candidates selected for this portfolio type.
+    </div>
 
-        <div class="col-sm-8">
-          <div class="table-responsive m-t">
-            <table class="table table-striped table-hover">
-                <tbody>
-                <tr ng-repeat="row in candidates | filter: querycandidates | filter: filterportfolios" class="repeat-item">
-                  <td class="feed-element">
-                    <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
-                  </td>
-                  <td>
-                    <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
+    <div class="table-responsive m-t">
+      <table class="table table-striped table-hover">
+        <tbody>
+          <tr ng-repeat="row in candidates | filter: querycandidates | filter: filterportfolios" class="repeat-item">
+            <td class="feed-element">
+              <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+            </td>
+            <td>
+              <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
+              </a>
+              <small class="muted">{{ row.UsersInstitution }}</small>
+              <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
+              <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+            </td>
+            <td class="col-sm-2">
+              <div class="btn-group pull-right" uib-dropdown>
+                <button type="button" class="btn btn-white btn-sm dropdown-toggle" uib-dropdown-toggle>
+                    Menu <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" role="menu">
+                  <li>
+                    <a href="/portfolios/aboutme/{{ row.PortfoliosId }}">
+                      <i class="fa fa-folder-open"></i> View candidate portfolio
                     </a>
-                    <small class="muted">{{ row.UsersInstitution }}</small>
-                    <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
-                    <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
-                  </td>
-                  <td>
-                    <!-- TODO: make this a directive, we don't wanna have to write this 100 places -->
-                    <span ng-if="row.IsCandidate == 'Yes'" class="label label-primary">Candidate</span>
-                    <span ng-if="row.IsMentor == 'Yes'" class="label label-info">Mentor</span>
-                    <span ng-if="row.IsReviewer == 'Yes'" class="label label-warning">Reviewer</span>
-                    <span ng-if="row.IsAdmin == 'Yes'" class="label label-success">Admin</span>
-                  </td>
-                  <td class="col-sm-2">
-                    <div class="btn-group pull-right" uib-dropdown>
-                        <button type="button" class="btn btn-white btn-sm dropdown-toggle" uib-dropdown-toggle>
-                            Menu <span class="caret"></span>
-                        </button>
-                        <ul class="dropdown-menu" role="menu">
-                            <li>
-                              <a href="/portfolios/aboutme/{{ row.PortfoliosId }}">
-                                <i class="fa fa-folder-open"></i> View candidate portfolio
-                              </a>
-                            </li>
-                            <li>
-                              <a href ng-controller="ModalAssignPeopleToCandidateCtrl" ng-click="open(ptype_id, row.UsersId, row.PortfoliosId)">
-                                <i class="fa fa-user-plus"></i> Assign mentors &amp; reviewers
-                              </a>
-                            </li>
-                            <li>
-                              <a href ng-click="go_to_user_account(row.UsersId)">
-                                <i class="fa fa-user-secret"></i> Masquerade as this user
-                              </a>
-                            </li>
-                            <li>
-                              <a href="/users/edit/{{row.UsersId}}">
-                                <i class="fa fa-pencil"></i> Edit this user
-                              </a>
-                            </li>
-                            <li ng-if="row.PortfoliosStatus == 'Submitted for Review'">
-                              <a href ng-click="reopen_portfolio(row.PortfoliosId)">
-                                <i class="fa fa-folder-open"></i> Reopen portfolio for editing
-                              </a>
-                            </li>
-                            <li class="divider"></li>
-                            <li>
-                              <a href ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'candidate', row.PortfoliosId, $index)">
-                                <span class="text-danger">
-                                  <i class="fa fa-minus-circle"></i> Remove this candidate
-                                </span>
-                              </a>
-                            </li>
-                        </ul>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-          </table>
-          <!-- Bottom spacer to accommodate menu in last row -->
-          <div  style="height: 250px;"></div>
-        </div>
-      </div>
+                  </li>
+                  <li>
+                    <a href ng-controller="ModalAssignPeopleToCandidateCtrl" ng-click="open(ptype_id, row.UsersId, row.PortfoliosId)">
+                      <i class="fa fa-user-plus"></i> Assign mentors &amp; reviewers
+                    </a>
+                  </li>
+                  <li>
+                    <a href ng-click="go_to_user_account(row.UsersId)">
+                      <i class="fa fa-user-secret"></i> Masquerade as this user
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/users/edit/{{row.UsersId}}">
+                      <i class="fa fa-pencil"></i> Edit this user
+                    </a>
+                  </li>
+                  <li ng-if="row.PortfoliosStatus == 'Submitted for Review'">
+                    <a href ng-click="reopen_portfolio(row.PortfoliosId)">
+                      <i class="fa fa-folder-open"></i> Reopen portfolio for editing
+                    </a>
+                  </li>
+                  <li class="divider"></li>
+                  <li>
+                    <a href ng-controller="ModalRemoveCtrl" ng-click="open(row.UsersId, 'candidate', row.PortfoliosId, $index)">
+                      <span class="text-danger">
+                        <i class="fa fa-minus-circle"></i> Remove this candidate
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-      <!-- User View Panel -->
-      <div class="col-sm-4 m-t" set-class-when-at-top="fix-to-top panel-right">
-        <div ng-include="'app/views/common/templates/tpl-candidate-details.html'"></div>
-      </div>
+      <!-- Bottom spacer to accommodate menu in last row -->
+      <div  style="height: 250px;"></div>
+    </div> <!-- End table-responsive -->
 
+  </div> <!-- End ibox -->
+</div> <!-- End col-sm-8 -->
 
-  </div>
+<!-- User View Panel -->
+<div class="col-sm-4" set-class-when-at-top="fix-to-top panel-right">
+  <div ng-include="'app/views/common/templates/user-detail/tpl-candidate-details.html'"></div>
 </div>
