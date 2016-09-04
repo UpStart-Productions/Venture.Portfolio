@@ -35,6 +35,7 @@ class PTypes extends \App\Library\ApiController
     $this->Portfolios_model = App::make('App\Models\Portfolios');
     $this->PTypeUserLu_model = App::make('App\Models\PTypeUserLu');
     $this->Media_model = App::make('App\Models\Media');
+    $this->PTypes_model = App::make('App\Models\PTypes');
   }
 
   //
@@ -179,12 +180,20 @@ class PTypes extends \App\Library\ApiController
   //
   public function get_ptype_stats( $ptype_id )
   {
-    $ptypes_model = App::make('App\Models\PTypes');
-    $data = $ptypes_model->get_ptype_stats( $ptype_id );
-
+    $data = $this->PTypes_model->get_ptype_stats( $ptype_id );
     return $this->api_response( $data );
   }
 
+  //
+  // get_portfolios_by_status: get all portfolios of a given ptype_id AND status
+  //
+  public function get_portfolios_by_status( $ptype_id, $status )
+  {
+    $this->Portfolios_model->set_col( 'PortfoliosPTypeId', $ptype_id );
+    $this->Portfolios_model->set_col( 'PortfoliosStatus', $status );
+    $data = $this->Portfolios_model->get();
+    return $this->api_response( $data );
+  }
 }
 
 /* End File */

@@ -1,0 +1,17 @@
+<!-- Portfolios Submitted for Review Panel -->
+<div class="ibox">
+  <div class="ibox-title"><h5><i class="fa fa-folder-open"></i> &nbsp;Portfolios Submitted for Review</h5></div>
+  <div class="ibox-content">
+    <div>
+      <div class="feed-activity-list">
+        <div class="feed-element" ng-repeat="row in portfolios">
+          <small class="pull-right">{{ row.PortfoliosUpdatedAt | dateToISO | date:'MMM d, yyyy' }}</small>
+          <img alt="image" class="img-circle pull-left" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+          <div class="media-body">
+            <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

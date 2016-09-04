@@ -46,6 +46,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('ptypes/create', 'PTypes@create');
   Route::post('ptypes/update/{id}', 'PTypes@update');
   Route::get('ptypes/get_ptype_stats/{ptype_id}', 'PTypes@get_ptype_stats');
+  Route::get('ptypes/get_portfolios_by_status/{ptype_id}/{status}', 'PTypes@get_portfolios_by_status');
 
   Route::get('ptypes/get_candidates_for_ptype/{ptypeid}', 'PTypes@get_candidates_for_ptype');
   Route::get('ptypes/get_mentors_for_ptype/{ptypeid}', 'PTypes@get_mentors_for_ptype');

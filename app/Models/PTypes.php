@@ -7,7 +7,7 @@ use App;
 class PTypes extends \App\Library\Model
 {
   public $joins = [];
-  
+
   public function get_ptype_stats( $ptype_id )
   {
     // Get number of candidates (portfolios)
@@ -52,7 +52,7 @@ class PTypes extends \App\Library\Model
       $data['ReadyForReviewPercentage'] = number_format( ( $data['ReadyForReview'] / $data['Candidates'] ) * 100 );
       $data['InReviewPercentage'] = number_format( ( $data['InReview'] / $data['Candidates'] ) * 100 );
       $data['ScoredPercentage'] = number_format( ( $data['Scored'] / $data['Candidates'] ) * 100 );
-      $data['AverageScore'] = number_format( ( $total_score/ $data['Candidates'] ) * 100 );
+      $data['AverageScore'] = number_format( ( $total_score/ $data['Candidates'] ) );
     } else {
       $data['InProgressPercentage'] = 0;
       $data['ReadyForReviewPercentage'] = 0;
@@ -81,9 +81,9 @@ class PTypes extends \App\Library\Model
     $this->_data_munge_post_update($data);
     return parent::update($data, $id);
   }
-  
+
   // -------------- Private Helpers ---------------- //
-  
+
   //
   // Deal with data on update / insert
   //
@@ -100,7 +100,7 @@ class PTypes extends \App\Library\Model
     {
       $data['PTypesEndDate'] = date('Y-m-d', strtotime($data['PTypesEndDate']));
     }
-    
+
     // We have to do because of the odd ball switches on the ui.
     $toggles = [ 'PTypesMentor', 'PTypesViewScores', 'PTypesSharing' ];
     foreach($toggles AS $key => $row)
@@ -111,8 +111,8 @@ class PTypes extends \App\Library\Model
       } else
       {
         $data[$row] = 'No';
-      }      
-    }    
+      }
+    }
   }
 }
 

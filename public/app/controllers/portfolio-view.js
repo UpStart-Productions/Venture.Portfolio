@@ -84,7 +84,7 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
 
         // Show first candidate details
         $scope.show_user = $scope.reviewers[0];
-      }  
+      }
     });
   }
 
@@ -157,4 +157,18 @@ app.controller('PortfolioTypeViewStatsCtrl', function ($scope, $http, $rootScope
   $rootScope.$on( 'refresh_candidates', function (event, args) {
     //$scope.get_ptype_stats( args.ptypeid );
   });
+});
+
+//
+// PortfolioTypeViewForPortfolioStatusCtrl: big name for a controller
+// that esentially pulls all portfolios of Ptype AND Status
+//
+app.controller('PortfolioTypeViewForPortfolioStatusCtrl', function ($scope, $http, $rootScope, $routeParams)
+{
+  $scope.get_portfolios_by_status = function( ptype_id, status )
+  {
+    $http.get( '/api/v1/ptypes/get_portfolios_by_status/' + ptype_id + '/' + status + '?account_id=' + site.account_id ).success(function (json) {
+      $scope.portfolios = json.data;
+    });
+  }
 });
