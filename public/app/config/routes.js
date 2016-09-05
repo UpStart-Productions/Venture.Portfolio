@@ -89,6 +89,11 @@ $routeProvider.
     controller: 'PortfolioTypeViewCtrl'
   }).
 
+  when('/portfolio-types/portfolio-people/:ptype_id/:user_type/:user_id', {
+    templateUrl: '/app/views/portfolio-types/portfolio-people.html',
+    controller: 'PortfolioTypeViewCtrl'
+  }).
+
   when('/portfolio-types/portfolio-people/:ptype_id', {
     templateUrl: '/app/views/portfolio-types/portfolio-people.html',
     controller: 'PortfolioTypeViewCtrl'

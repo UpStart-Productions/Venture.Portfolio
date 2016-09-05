@@ -35,6 +35,7 @@
                 <strong ng-if="portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold" class="uppercase">IOA, YES</strong>
                 <strong ng-if="portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold" class="uppercase">IOA, NO</strong>
               </div>
+            </div>
           </div>
         </div>
       </div>
@@ -87,21 +88,15 @@
               <h3 ng-if="me.IsAdmin == 'Yes'">{{comment.UsersFirstName}} {{comment.UsersLastName}}</h3>
               <div class="col-sm-4">
                 <strong>Strengths</strong>
-                <p>
-                  {{ comment.PortfolioReviewerCommentsStrengths }}
-                </p>
+                <div ng-bind-html="comment.PortfolioReviewerCommentsStrengths | linky" style="white-space: pre-wrap;"></div>
               </div>
               <div class="col-sm-4">
                 <strong>Areas for improvement</strong>
-                <p>
-                  {{ comment.PortfolioReviewerCommentsAreasOfImprovement }}
-                </p>
+                <div ng-bind-html="comment.PortfolioReviewerCommentsAreasOfImprovement | linky" style="white-space: pre-wrap;"></div>
               </div>
               <div class="col-sm-4">
                 <strong>Overall comments</strong>
-                <p>
-                  {{ comment.PortfolioReviewerCommentsOverall }}
-                </p>
+                <div ng-bind-html="comment.PortfolioReviewerCommentsOverall | linky" style="white-space: pre-wrap;"></div>
               </div>
             </div>
           </div>

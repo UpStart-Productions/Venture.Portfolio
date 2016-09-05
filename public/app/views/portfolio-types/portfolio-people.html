@@ -16,21 +16,21 @@
     <!-- Candidate, Mentor, Reviewer panel -->
     <div class="tabs-container">
       <uib-tabset>
-        <uib-tab>
+        <uib-tab active="tabCandidates.active" ng-click="activeTab()">
           <uib-tab-heading>
             <i class="fa fa-mortar-board"></i> Candidates</span>
           </uib-tab-heading>
           <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-candidates.html'" ng-init=""></div>
         </uib-tab>
 
-        <uib-tab ng-show="ptype.PTypesMentor == 'Yes'">
+        <uib-tab active="tabMentors.active" ng-click="activeTab()" ng-show="ptype.PTypesMentor == 'Yes'">
           <uib-tab-heading>
             <i class="fa fa-users"></i> Mentors</span>
           </uib-tab-heading>
           <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-mentors.html'" ng-init=""></div>
         </uib-tab>
 
-        <uib-tab>
+        <uib-tab active="tabReviewers.active" ng-click="activeTab()">
           <uib-tab-heading>
             <i class="fa fa-check"></i> Reviewers</span>
           </uib-tab-heading>

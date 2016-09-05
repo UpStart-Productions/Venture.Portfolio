@@ -13,6 +13,29 @@ app.controller('PortfolioTypeViewCtrl', function ($scope, $http, $rootScope, $ro
 
 app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope, $routeParams, toaster)
 {
+  $scope.tabMentors = {};
+  $scope.tabCandidates = {};
+  $scope.tabReviewers = {};
+
+  // In case we're coming here from a user link somewhere else in the app.
+  $scope.user_type = $routeParams.user_type;
+  $scope.user_id = $routeParams.user_id;
+
+  switch ( $scope.user_type )
+  {
+    case 'candidate':
+      $scope.tabCandidates.active = true;
+      break;
+    case 'mentor':
+      $scope.tabMentors.active = true;
+      break;
+    case 'reviewer':
+      $scope.tabReviewers.active = true;
+      break;
+    default:
+      $scope.tabCandidates.active = true;
+  }
+
   $scope.has_candidates = false;
   $scope.has_reviewers = false;
   $scope.has_mentors = false;
@@ -22,6 +45,11 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
   $scope.client_show = function (row)
   {
     $scope.show_user = row;
+  }
+
+  $scope.activeTab = function()
+  {
+    $rootScope.$emit('tab-switch');
   }
 
   // Set up search filters
@@ -55,8 +83,19 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
         $scope.has_candidates = true;
         $rootScope.$emit('got_candidates');
 
-        // Show first candidate details
-        $scope.show_user = $scope.candidates[0];
+        // If we've passed in a user_id, then show that user.
+        if ( $scope.user_id )
+        {
+          angular.forEach( $scope.candidates, function(value, key) {
+            if ( $scope.user_id == value.UsersId )
+            {
+              $scope.show_user = value;
+            }
+          });
+        } else {
+          // Else, show first candidate details
+          $scope.show_user = $scope.candidates[0];
+        }
     });
   }
 

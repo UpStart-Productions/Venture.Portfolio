@@ -562,7 +562,12 @@ h4 {
   top: 0;
 }
 
-.fix-to-top.panel-right {
+.stuck {
+  position: fixed;
+  top: 0;
+}
+
+.fix-to-top.panel-right, .stuck.panel-right {
   right: 2px;
 }
 
