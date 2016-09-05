@@ -119,7 +119,7 @@
             <div style="display: inline-block;" ng-if="row.ScoringError == 'Yes' && (!user_can_score || me.IsAdmin == 'Yes')">
               <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
             </div>
-            <div class="ioa-icon-small" ng-class="
+            <div class="ioa-icon-small" style="margin-top: -8px;" ng-class="
               {
                 'ioa-icon-no-small': row.StandardIOAPercentage < portfolio.PTYpesIOAThreshold,
                 'ioa-icon-yes-small': row.StandardIOAPercentage >= portfolio.PTYpesIOAThreshold

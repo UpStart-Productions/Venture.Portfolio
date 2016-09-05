@@ -9,7 +9,7 @@
             <img alt="image" class="img-circle pull-left m-r" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
             <div class="media-body">
               <a href="/portfolio-types/portfolio-people/{{ row.PTypesId }}/candidate/{{ row.UsersId }}"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong></a><br  />
-              <small>Review Completed {{ row.PortfoliosUpdatedAt | dateToISO | date:'MMM d, yyyy' }}</small>
+              <small>Completed {{ row.PortfoliosUpdatedAt | dateToISO | date:'MMM d, yyyy' }}</small>
             </div>
           </div>
           <div class="col-sm-4">
