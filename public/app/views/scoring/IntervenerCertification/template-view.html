@@ -24,13 +24,15 @@
     <hr />
   </div>
   <p>
-    <strong>Demonstration of Competencies:</strong> {{ score.ArtifactScoresData.demonstration_competencies }}
+    <strong>Demonstration of Competencies:</strong>
+    <div ng-bind-html="score.ArtifactScoresData.demonstration_competencies | linky" style="white-space: pre-wrap;"></div>
   </p>
   <p>
-    <strong>Explanation:</strong> {{ score.ArtifactScoresData.explanation }}
+    <strong>Explanation:</strong>
+    <div ng-bind-html="score.ArtifactScoresData.explanation | linky" style="white-space: pre-wrap;"></div>
   </p>
   <p>
-    <strong>Reviewer Comments</strong><br />
-    {{ score.ArtifactScoresData.reviewer_comments_1 }}
+    <strong>Reviewer Comments</strong>
+    <div ng-bind-html="score.ArtifactScoresData.reviewer_comments_1 | linky" style="white-space: pre-wrap;"></div>
   </p>
 </div>
