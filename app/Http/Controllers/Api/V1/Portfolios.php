@@ -227,6 +227,11 @@ class Portfolios extends \App\Library\ApiController
           }
         }
         break;
+      case 'Scored and Released to Candidate':
+        // Send email to candidate.
+        // Send email to admins.
+        // Add notifications to candidate and adins.
+        break;
     }
   }
 

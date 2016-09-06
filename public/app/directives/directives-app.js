@@ -20,7 +20,6 @@ angular
         });
 
         $rootScope.$on('tab-switch', function() {
-          console.log('removing class');
           element.removeClass(topClass);
         });
       }
@@ -43,7 +42,7 @@ angular
 
             var item = scope._stickyElements[i];
 
-            console.log('pos: ' + pos + ' start: ' + item.start);
+            //console.log('pos: ' + pos + ' start: ' + item.start);
 
             if (!item.isStuck && pos > item.start) {
               item.element.addClass("stuck");

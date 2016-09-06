@@ -42,6 +42,14 @@
               <small class="muted" ng-if="row.UsersState">, {{ row.UsersState }}</small><br />
               <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
             </td>
+            <td>
+              <span>
+                <small class="text-muted">{{ row.PortfoliosStatus }} {{ row.PortfoliosCompletionPercentage }}% Complete</small>
+              </span>
+              <div class="progress progress-mini">
+                <div style="width: {{ row.PortfoliosCompletionPercentage }}%;" class="progress-bar progress-bar-info"></div>
+              </div>
+            </td>
             <td class="col-sm-2">
               <div class="btn-group pull-right" uib-dropdown>
                 <button type="button" class="btn btn-white btn-sm dropdown-toggle" uib-dropdown-toggle>

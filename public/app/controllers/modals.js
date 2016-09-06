@@ -72,6 +72,9 @@ app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
   };
 });
 
+//
+// ModalSubmitForReviewInstanceCtrl
+//
 app.controller('ModalSubmitForReviewInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj)
 {
   $scope.portfolio_data = item_obj.portfolio_data;
@@ -88,6 +91,63 @@ app.controller('ModalSubmitForReviewInstanceCtrl', function ($scope, $rootScope,
       $rootScope.$broadcast('refresh_notifications');
       $rootScope.$broadcast('user_submitted_portfolio');
     });
+    $scope.cancel();
+  }
+});
+
+//
+// ModalReleaseScoresCtrl - Controller for releasing scores to candidate modal window
+// user_data is a full portfolio record for a user. We need portfolio_id and a name
+// at minimum.
+//
+app.controller('ModalReleaseScoresCtrl', function ( $scope, $rootScope, $uibModal, $log )
+{
+  // Open
+  $rootScope.$on('scores_released', function() {
+    $scope.scores_released = true;
+  });
+  $scope.open = function ( user_data ) {
+    $scope.item_obj = {
+      portfolio_id: user_data.PortfoliosId,
+      portfolio_data: user_data
+    };
+
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-release-scores-candidate.html',
+      controller: 'ModalReleaseScoresCtrlInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+});
+
+//
+// ModalReleaseScoresCtrlInstanceCtrl
+//
+app.controller('ModalReleaseScoresCtrlInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj)
+{
+  $scope.portfolio_id = item_obj.portfolio_id;
+  $scope.portfolio_data = item_obj.portfolio_data;
+  $scope.candidate_name = item_obj.portfolio_data.UsersFirstName + ' ' + item_obj.portfolio_data.UsersLastName;
+
+  $scope.cancel = function() {
+    $uibModalInstance.dismiss('cancel');
+  };
+
+  $scope.submit = function() {
+    $http.post('/api/v1/portfolios/update_status?account_id=' + site.account_id, {'PortfoliosId': item_obj.portfolio_id, 'PortfoliosStatus': 'Scored and Released to Candidate'}).success(function (json) {
+      toaster.pop({ type: 'success', body: 'You have released portfolio scores to ' + $scope.candidate_name + '.', toasterId: 'toaster-activity' });
+
+      // Refresh our notifications panels.
+      $rootScope.$broadcast('refresh_notifications');
+      $rootScope.$broadcast('scores_released');
+    });
+
     $scope.cancel();
   }
 });
