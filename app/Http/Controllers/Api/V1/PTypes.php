@@ -176,6 +176,15 @@ class PTypes extends \App\Library\ApiController
 	}
 
   //
+  // Get ptype information
+  //
+  public function get_ptype( $ptype_id )
+  {
+    $data = $this->PTypes_model->get_by_id( $ptype_id );
+    return $this->api_response( $data );
+  }
+
+  //
   // Get PType stats
   //
   public function get_ptype_stats( $ptype_id )

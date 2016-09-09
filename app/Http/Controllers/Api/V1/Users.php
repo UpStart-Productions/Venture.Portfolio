@@ -225,6 +225,7 @@ class Users extends \App\Library\ApiController
         'UsersEmail' => $this->request->input('UsersEmail'),
 				'UsersState' => $this->request->input('UsersState'),
         'UsersTitle' => $this->request->input('UsersTitle'),
+				'UsersBio' => $this->request->input('UsersBio'),
         'UsersInstitution' => $this->request->input('UsersInstitution'),
 				'UsersGetEmails' => $this->request->input('UsersGetEmails'),
         'UsersAvatarId' => $this->request->input('UsersAvatarId'),

@@ -60,6 +60,10 @@
                   <input type="text" class="form-control" ng-model="user.UsersEmail">
                 </div>
                 <div class="form-group">
+                  <label>Biography paragraph</label>
+                  <textarea rows="6" class="form-control" ng-model="user.UsersBio"></textarea>
+                </div>
+                <div class="form-group">
                   <label>Receive email notifications?</label>
                   <div class="onoffswitch">
                     <input type="checkbox" class="onoffswitch-checkbox" id="allow-video" ng-model="user.UsersGetEmails" />
@@ -74,15 +78,15 @@
                 <a href="#" ng-click="cancel_edit()" class="btn btn-white">Cancel</a>
                 <button class="btn btn-primary">Save</button>
               </form>
-              
+
               <div class="hr-line-dashed m-t"></div>
-              
+
               <form ng-submit="submit_password()" name="update_password">
-               
+
                 <div ng-show="password_success" class="alert alert-success">
                   <p><strong>Success!</strong> User password has been updated.
-                </div>                
-                
+                </div>
+
                 <div class="form-group">
                   <label>New password</label>
                   <input type="password" class="form-control" ng-model="password_text" />
@@ -95,7 +99,7 @@
                 <div class="hr-line-dashed m-t"></div>
 
                 <button class="btn btn-primary">Update Password</button>
-              </form>              
+              </form>
 
             </div>
 

@@ -21,6 +21,8 @@ Route::group([ 'middleware' => [ 'web' ] ], function ()
   Route::post('login_post', 'Auth@login_post');
   Route::post('set_password_post/{hash}', 'Auth@set_password_post');
   Route::post('reset_password_post', 'Auth@reset_password_post');
+  Route::get('reviewers/{portfolio_type_id}', 'PublicReviewers@reviewers');
+  Route::get('reviewers', 'PublicReviewers@reviewers');
 });
 
 // ------------ API V1 Requests. (Authed) -------------- //
@@ -158,6 +160,13 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
 
   // api/v1/accounts
   Route::get('accounts/get_account_data', 'Accounts@get_account_data');
+});
+
+// ------------ API V1 Requests. (Non-Authed) -------------- //
+Route::group([ 'prefix' => 'public/api/v1', 'namespace' => 'Api\V1', 'middleware' => ['web'] ], function ()
+{
+  Route::get('ptypes/get_reviewers_for_ptype/{ptypeid}', 'PTypes@get_reviewers_for_ptype');
+  Route::get('ptypes/get_ptype/{ptypeid}', 'PTypes@get_ptype');
 });
 
 // ------- App Routes -------------------- //
