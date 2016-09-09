@@ -15,7 +15,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.video_embed = false;
   $scope.google_embed = false;
   $scope.dropbox_embed = false;
-  $scope.artifact_id = $routeParams.artifactid;
+  //$scope.artifactid = $routeParams.artifactid;
 
   // Watch for file drag and drop
   $scope.$watch('files', function () {
@@ -50,7 +50,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
           $scope.uploading_files.splice(resp.config.index, 1);
         }, function (resp)
         {
-          //console.log(resp);
+          
         }, function (evt)
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
@@ -255,6 +255,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
     // Load the artifact for the page (we do this instead of feeding off the call above because a get_by_id is likely to include more data)
     $http.get('/api/v1/artifacts/' + $routeParams.artifactid + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifact = json.data;
+      $scope.artifactid = $routeParams.artifactid;
     });
 
     // Load the competencies assigned to this page.

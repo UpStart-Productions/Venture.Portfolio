@@ -57,7 +57,6 @@ app.directive('qtypes', function() {
         }
 
         // Loop through the files and upload them.
-        //$scope.answers[QTypesId].QAnswersValues.images = [];
         if(files && files.length)
         {
           for( var i = 0; i < files.length; i++ )
