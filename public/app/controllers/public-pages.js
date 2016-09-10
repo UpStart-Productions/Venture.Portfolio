@@ -23,7 +23,6 @@ app.controller('ReviewerListCtrl', function ($scope, $http, $routeParams, $locat
     // Get ptype information
     $http.get('/public/api/v1/ptypes/get_ptype/' + ptypeid).success(function (json) {
       $scope.ptype_info = json.data;
-      console.log($scope.ptype_info);
     });
   }
 

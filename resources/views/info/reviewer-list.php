@@ -13,7 +13,8 @@
             <img src="{{ row.MediaUrl }}" class="img-circle col-sm-2" />
             <div class="col-sm-10">
               <h2>{{ row.UsersFirstName }} {{ row.UsersLastName }}</h2>
-              <strong>{{ row.UsersTitle }}, {{ row.UsersInstitution }}</strong>
+              <strong>{{ row.UsersTitle }}<span ng-if="row.UsersInstitution.length > 0">, {{ row.UsersInstitution }}</span>
+              </strong>
             </div>
             <div class="clearfix"></div>
             <p class="m-t m-l">
