@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-class PublicReviewers extends Controller
+class PublicPages extends Controller
 {
   //
   // Display reviewers for a given portfolio type id
@@ -19,5 +19,14 @@ class PublicReviewers extends Controller
   {
 
     return view('layouts.app-public', [])->nest('body', 'info.reviewer-list', []);
+  }
+
+  //
+  // whatisventurenice: Public page for NICE.
+  //
+  public function whatisventurenice()
+  {
+
+    return view('layouts.app-public', [])->nest('body', 'info.whatis-venture-nice', []);
   }
 }

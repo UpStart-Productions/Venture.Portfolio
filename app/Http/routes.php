@@ -21,8 +21,9 @@ Route::group([ 'middleware' => [ 'web' ] ], function ()
   Route::post('login_post', 'Auth@login_post');
   Route::post('set_password_post/{hash}', 'Auth@set_password_post');
   Route::post('reset_password_post', 'Auth@reset_password_post');
-  Route::get('reviewers/{portfolio_type_id}', 'PublicReviewers@reviewers');
-  Route::get('reviewers', 'PublicReviewers@reviewers');
+  Route::get('reviewers/{portfolio_type_id}', 'PublicPages@reviewers');
+  Route::get('reviewers', 'PublicPages@reviewers');
+  Route::get('whatisventurenice', 'PublicPages@whatisventurenice');
 });
 
 // ------------ API V1 Requests. (Authed) -------------- //

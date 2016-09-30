@@ -9,3 +9,7 @@ body.image-bg-404 {
   background-position: -500px 0px;
   background-size: cover;
 }
+
+.emph-text {
+  font-size: 1.2em;
+}
