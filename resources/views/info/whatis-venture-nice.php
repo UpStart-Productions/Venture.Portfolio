@@ -9,6 +9,13 @@
     <div class="ibox">
       <div class="ibox-content emph-text">
         <p>
+          <img style="width: 100%;" src="https://91372e5fba0d1fb26b72-13cee80c2bfb23b1a8fcedea15638c1f.ssl.cf1.rackcdn.com/cms/NICE_logo_certificate_1114.png" alt="NICE logo." />
+        </p>
+
+        <h2>Introducing NICE</h2>
+        <iframe class="m-b-lg" width="700" height="415" src="https://www.youtube.com/embed/bxBHjpuXvCY?rel=0" frameborder="0" allowfullscreen></iframe>
+
+        <p>
           Venture is the house where NICE lives!  Venture is an e-portfolio platform that is designed to hold many forms of media to create a story about a person's competence.
         </p>
 
@@ -23,9 +30,6 @@
         <p class="m-b-lg">
           The NICE process is aligned with national standards for interveners which have been published by the Council for Exceptional Children, an organization that creates standards for all special educators.
         </p>
-
-        <h2>Introducing NICE</h2>
-        <iframe class="m-b-lg" width="700" height="415" src="https://www.youtube.com/embed/bxBHjpuXvCY?rel=0" frameborder="0" allowfullscreen></iframe>
 
         <h2>What is an intervener?</h2>
         <iframe class="m-b-lg" width="700" height="415" src="https://www.youtube.com/embed/gupNRww6vFc?rel=0" frameborder="0" allowfullscreen></iframe>
