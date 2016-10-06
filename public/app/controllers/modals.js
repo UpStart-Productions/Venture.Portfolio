@@ -404,6 +404,123 @@ app.controller('ModalFilesCtrl', function ( $scope, $uibModal, $http )
 });
 
 //
+// ModalReleaseFormFilesCtrl - Controller for displaying files to select for release form.
+//
+app.controller('ModalReleaseFormFilesCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( artifact ) {
+    
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-release-form-files.html',
+      controller: 'ModalReleaseFormFilesInstanceCtrl',
+      size: 'lg',
+        resolve: {
+          artifact: artifact
+        }      
+    });
+
+  }
+  
+});
+
+//
+// ModalReleaseFormFilesInstanceCtrl - Modal controller for release forms
+//
+app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope, $http, $routeParams, toaster, $uibModalInstance, Upload, artifact) {    
+  $scope.files = [];
+  //$scope.artifact_id = item_obj.artifact_id;
+  $scope.selected_file = '';
+  $scope.selected_file_id = 0;
+  $scope.people = { names: '' }
+  $scope.select_state = true;
+  $scope.uploading_files = [];
+
+  // For multiple files:
+  $scope.uploadFiles = function (files)
+  {
+    // Loop through the files and upload them.
+    if(files && files.length)
+    {
+      for(var i = 0; i < files.length; i++)
+      {        
+        // Add to the list of files we are uploading in the UI.
+        files[i].progress = 0;
+        $scope.selected_file = files[i].name;
+        $scope.uploading_files.push({ name: files[i].name, progress: 0 });
+
+        // Upload file
+        Upload.upload({
+          url: '/api/v1/media/upload_file/artifacts',
+          data: { file: files[i] },
+          index: i
+        }).then(function (resp)
+        {
+          // Start up the add people state
+          $scope.selected_file_id = resp.data.data.Id;
+          $scope.select_state = false;         
+          $scope.uploading_files.splice(resp.config.index, 1);
+        }, function (resp)
+        {
+          
+        }, function (evt)
+        {
+          var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
+          $scope.uploading_files[evt.config.index].progress = progressPercentage;
+        });
+      }
+    }
+  }
+  
+  // Attach form by sending Ajax call to server
+  $scope.attach_form = function ()
+  {
+    var post = { 
+      ReleaseMediaLuMediaId: $scope.selected_file_id, 
+      ReleaseMediaLuArtifactDocId: artifact.ArtifactMediaLuId
+    }
+    
+    // Update the people 
+    $http.post('/api/v1/media/update/' + $scope.selected_file_id, { MediaPeople: $scope.people.names }).success(function (json) {
+      //console.log(json);
+    });
+        
+    // Save the look up.
+    $http.post('/api/v1/releasemedialu/create', post).success(function (json) {
+      $rootScope.$emit('refresh_artifact_files');
+      toaster.pop({ type: 'success', body: 'Release Form Uploaded.', toasterId: 'toaster-activity' });
+      $scope.get_files();
+      $uibModalInstance.dismiss('cancel');
+    });    
+  }  
+
+  // Add attached form
+  $scope.add = function (media_id, name, people)
+  {
+    $scope.selected_file_id = media_id;
+    $scope.selected_file = name;
+    $scope.people = { names: people }
+    $scope.attach_form();
+  }
+
+  // Cancel overlay
+  $scope.cancel = function () {
+    $uibModalInstance.dismiss('cancel');
+  }
+  
+  // Get files
+  $scope.get_files = function ()
+  {
+    $http.get('/api/v1/releasemedialu?order=MediaName&account_id=' + site.account_id).success(function (json) { 
+      $scope.files = json.data;
+    });   
+  }
+  
+  // Load data.
+  $scope.get_files();
+});
+
+//
 // ModalFilesInstanceCtrl - Modal controller for files modal
 //
 app.controller('ModalFilesInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj) {

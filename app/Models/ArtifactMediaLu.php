@@ -4,6 +4,9 @@ namespace App\Models;
 
 class ArtifactMediaLu extends \App\Library\Model
 {
+  public $media_model = null;
+  public $releasemedialu_model = null;  
+  
   public $joins = [
     [ 'table' => 'Media', 'left' => 'MediaId', 'right' => 'ArtifactMediaLuMediaId' ],
     [ 'table' => 'Artifacts', 'left' => 'ArtifactsId', 'right' => 'ArtifactMediaLuArtifactId' ]    
@@ -12,10 +15,11 @@ class ArtifactMediaLu extends \App\Library\Model
   //
   // Construct.
   //
-  public function __construct(\App\Models\Media $media_model)
+  public function __construct(\App\Models\Media $media_model, \App\Models\ReleaseMediaLu $releasemedialu_model)
   {
     parent::__construct();
     $this->media_model = $media_model;
+    $this->releasemedialu_model = $releasemedialu_model;
   }
   
   //
@@ -44,6 +48,11 @@ class ArtifactMediaLu extends \App\Library\Model
     {
       $this->media_model->add_meta_data($data);
     }
+    
+    // Add in any Release forms.
+    $this->releasemedialu_model->set_order('MediaName');
+    $this->releasemedialu_model->set_col('ReleaseMediaLuArtifactDocId', $data['ArtifactMediaLuId']);
+    $data['ReleaseForms'] = $this->releasemedialu_model->get();
   }
 }
 

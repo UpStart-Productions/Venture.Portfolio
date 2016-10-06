@@ -270,6 +270,14 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
 
     });
   }
+  
+  // Delete release form.
+  $scope.release_form_delete = function (row)
+  {
+    $http.post('/api/v1/releasemedialu/delete/' + row.ReleaseMediaLuId, { Id: row.ReleaseMediaLuId }).success(function (json) {
+      $scope.load_documents();
+    });     
+  }
 
   // Load documents
   $scope.load_documents = function ()
