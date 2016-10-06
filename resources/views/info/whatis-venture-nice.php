@@ -27,10 +27,6 @@
           The NICE process is aligned with national standards for interveners which have been published by the Council for Exceptional Children, an organization that creates standards for all special educators.
         </p>
 
-        <p class="m-b-lg">
-          The NICE process is aligned with national standards for interveners which have been published by the Council for Exceptional Children, an organization that creates standards for all special educators.
-        </p>
-
         <h2>What is an intervener?</h2>
         <iframe class="m-b-lg" width="700" height="415" src="https://www.youtube.com/embed/gupNRww6vFc?rel=0" frameborder="0" allowfullscreen></iframe>
 
