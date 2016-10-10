@@ -493,6 +493,15 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
       $uibModalInstance.dismiss('cancel');
     });    
   }  
+  
+  // Delete media file.
+  $scope.delete = function (media_id, name) 
+  {    
+    $http.post('/api/v1/media/delete/' + media_id, { Id: media_id }).success(function (json) {
+      console.log(json);
+      $scope.get_files();
+    });    
+  }
 
   // Add attached form
   $scope.add = function (media_id, name, people)

@@ -30,6 +30,7 @@
             <th>People covered</th>
             <th>Uploaded on</th>
             <th>&nbsp;</th>
+            <th>&nbsp;</th>
           </tr>
         </thead>
 
@@ -38,6 +39,9 @@
             <td ng-bind="file.MediaName | limitTo: 30"></td>
             <td ng-bind="file.MediaPeople | limitTo: 50"></td>
             <td ng-bind="file.MediaUpdatedAt | dateToISO | date:'MMM d, yyyy'"></td>
+            <td>
+              <a href="" class="btn btn-xs btn-danger" ng-click="delete(file.MediaId, file.MediaName)">Remove</a>
+            </td>
             <td>
               <a href="" class="btn btn-xs btn-primary" ng-click="add(file.MediaId, file.MediaName)">Add to documentation</a>
             </td>

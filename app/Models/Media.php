@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use DB;
 use Storage;
 
 class Media extends \App\Library\Model
@@ -69,6 +70,10 @@ class Media extends \App\Library\Model
     $obj = $this->get_by_id($id);
     $rt = parent::delete_by_id($id);
     Storage::delete($obj['MediaPath']);
+    
+    // Delete Release form.    
+    DB::table('ReleaseMediaLu')->where('ReleaseMediaLuMediaId', $id)->delete();
+    
     return $rt;
   }
 

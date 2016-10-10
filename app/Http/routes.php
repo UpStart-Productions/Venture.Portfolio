@@ -138,6 +138,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('media', 'Media@get');
   Route::get('media/file/{id}/{name}', 'Media@file');
   Route::post('media/update/{id}', 'Media@update');
+  Route::post('media/delete/{id}', 'Media@delete');
   Route::post('media/upload_file/{type}', 'Media@upload_file');
   Route::post('media/save_embed', 'Media@save_embed');
 
