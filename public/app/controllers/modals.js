@@ -452,7 +452,7 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
         // Upload file
         Upload.upload({
           url: '/api/v1/media/upload_file/artifacts',
-          data: { file: files[i] },
+          data: { file: files[i], MediaReleaseForm: 'Yes' },
           index: i
         }).then(function (resp)
         {
@@ -511,7 +511,7 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
   // Get files
   $scope.get_files = function ()
   {
-    $http.get('/api/v1/releasemedialu?order=MediaName&account_id=' + site.account_id).success(function (json) { 
+    $http.get('/api/v1/media?col_MediaReleaseForm=Yes&order=MediaName&account_id=' + site.account_id).success(function (json) { 
       $scope.files = json.data;
     });   
   }

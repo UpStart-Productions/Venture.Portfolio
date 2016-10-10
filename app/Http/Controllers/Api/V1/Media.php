@@ -37,6 +37,13 @@ class Media extends \App\Library\ApiController
 	{
 		$this->Media_model->set_col('MediaAccountId', Me::get_account_id());
 		$this->Media_model->set_col('MediaUserId', Me::get('UsersId'));
+		
+		// Set col
+		if(request()->input('col_MediaReleaseForm'))
+		{
+		  $this->Media_model->set_col('MediaReleaseForm', request()->input('col_MediaReleaseForm'));  		
+		}
+		
 		$media = $this->Media_model->get();
 		return $this->api_response( $media );
 	}
@@ -85,6 +92,7 @@ class Media extends \App\Library\ApiController
       'MediaName' => $request->file('file')->getClientOriginalName(),
       'MediaType' => $request->file('file')->getMimeType(),
       'MediaSize' => $request->file('file')->getSize(),
+      'MediaReleaseForm' => ($request->input('MediaReleaseForm')) ? $request->input('MediaReleaseForm') : 'No',
       'MediaPath' => ''
     ]);
 

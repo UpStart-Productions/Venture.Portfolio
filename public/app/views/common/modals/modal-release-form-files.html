@@ -1,14 +1,21 @@
 <div ng-controller="ModalReleaseFormFilesCtrl">
+  
   <div class="modal-header">
     <h3 class="modal-title col-sm-6">Add Release Forms to Documentation</h3>
     <div class="col-sm-6" ng-show="select_state">
       <input type="text" class="form-control" placeholder="Search files" ng-model="search_files" />
     </div>
   </div>
+  
   <div class="modal-body" id="modal-files">
 
-    <a href="" class="btn btn-primary m-b" ngf-select="uploadFiles($files)" ng-show="select_state">Upload New Release Form</a>
-
+    <span ng-hide="uploading_files.length">
+      <a href="" class="btn btn-primary m-b" ngf-select="uploadFiles($files)" ng-show="select_state">Upload New Release Form</a>
+    </span>
+    
+    <div ng-repeat="upload in uploading_files">
+      Uploading......<span ng-bind="upload.progress"></span>%.
+    </div>
 
     <div ng-show="select_state">
 
@@ -16,7 +23,7 @@
         You do not have any release forms uploaded yet.
       </div>
 
-      <table class="table" ng-show="files.length > 0">
+      <table class="table" ng-show="files.length > 0" ng-hide="uploading_files.length">
         <thead>
           <tr>
             <th>Release form filename</th>
@@ -27,13 +34,7 @@
         </thead>
 
         <tbody>
-          <tr ng-repeat="upload in uploading_files ">
-            <td ng-bind="upload.name"></td>
-            <td><span ng-bind="upload.progress"></span>%</td>
-            <td>&nbsp;</td>
-          </tr>
-
-          <tr ng-repeat="file in files | unique:'MediaName' | filter: { MediaName: search_files }">
+          <tr ng-repeat="file in files | filter: { MediaName: search_files }">
             <td ng-bind="file.MediaName | limitTo: 30"></td>
             <td ng-bind="file.MediaPeople | limitTo: 50"></td>
             <td ng-bind="file.MediaUpdatedAt | dateToISO | date:'MMM d, yyyy'"></td>
@@ -56,10 +57,10 @@
       <input type="text" class="form-control" placeholder="Child 1 Name, Child 2 Name, etc..." ng-model="people.names" />
 
     </div>
-
+  </div>
 
   <div class="modal-footer">
     <button type="button" class="btn btn-white" ng-click="cancel()">Cancel</button>
-    <button type="button" class="btn btn-primary" ng-click="attach_form()">Save New Release Form</button>
+    <button type="button" class="btn btn-primary" ng-click="attach_form()" ng-show="! select_state">Save New Release Form</button>
   </div>
 </div>
