@@ -447,6 +447,23 @@ class Portfolios extends \App\Library\ApiController
 
     return $this->api_response();
   }
+
+  //
+  // mark governance reviewed
+  //
+  public function mark_governance_reviewed( $portfolio_id, $user_type )
+  {
+    DB::table('PortfolioUserLu')
+      ->where('PortfolioUserLuAccountId', Me::get_account_id())
+      ->where('PortfolioUserLuUserId', Me::get_id())
+      ->where('PortfolioUserLuPortfolioId', $portfolio_id)
+      ->where('PortfolioUserLuUserType', $user_type)
+      ->update([
+        'PortfolioUserLuGovernanceConfirmed' => 'Yes',
+        'PortfolioUserLuUpdatedAt' => date('Y-m-d G:i:s')
+      ]);
+    return $this->api_response();
+  }
 }
 
 /* End File */

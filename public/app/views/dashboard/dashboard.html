@@ -73,7 +73,17 @@
                       </div>
                     </td>
                     <td class="col-sm-1">
-                      <a href="/portfolios/aboutme/{{ row.PortfoliosId }}" class="btn btn-sm btn-white">View Portfolio</a>
+                      <!-- Need a governance modal here -->
+                      <a href
+                        ng-show="row.PType.PTypesGovernanceMentor.length > 0 && row.PortfolioUserLuGovernanceConfirmed == 'No'"
+                        ng-controller="ModalGovernanceCtrl"
+                        ng-click="open('Mentor', row.PortfolioUserLuUserId, row.PortfoliosId, row.PType.PTypesGovernanceMentor)"
+                        class="btn btn-sm btn-white"
+                      >View Portfolio</a>
+                      
+                      <a
+                        ng-show="row.PType.PTypesGovernanceMentor.length == 0 || row.PortfolioUserLuGovernanceConfirmed == 'Yes'"
+                        href="/portfolios/aboutme/{{ row.PortfoliosId }}" class="btn btn-sm btn-white">View Portfolio</a>
                     </td>
                   </tr>
                 </tbody>
@@ -119,18 +129,37 @@
                     </td>
                     <td class="col-sm-5">
                       <div class="pull-right">
-                        <a href="/portfolios/scores/{{ row.PortfoliosId }}" ng-show="row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'" class="btn btn-sm btn-white">View Portfolio</a>
-                        <a href
-                          ng-controller="ModalMarkScoringCompleteCtrl"
-                          ng-click="open(row.PortfoliosId)"
-                          ng-show="
-                            (row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review') &&
-                                row.PortfolioUserLuScoringComplete == 'No'
-                          "
-                          ng-class="{
-                            'btn-primary': row.ScoringPercentage == '100',
-                            'btn-white disabled': row.ScoringPercentage != '100'}"
-                          class="btn btn-sm">Mark Scoring Complete</a>
+                        <!-- Only show the View Portfolio button if the portfolio has been submitted for review -->
+                        <div
+                          class="pull-left m-r"
+                          ng-show="row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'">
+
+                          <!-- If there is a need to confirm a governance message, then provide link to modal -->
+                          <a href
+                            ng-show="row.PType.PTypesGovernanceReviewer.length > 0 && row.PortfolioUserLuGovernanceConfirmed == 'No'"
+                            ng-controller="ModalGovernanceCtrl"
+                            ng-click="open('Reviewer', row.PortfolioUserLuUserId, row.PortfoliosId, row.PType.PTypesGovernanceReviewer)"
+                            class="btn btn-sm btn-white"
+                          >View Portfolio</a>
+
+                          <!-- Else just show standard link to portfolio -->
+                          <a
+                            ng-show="row.PType.PTypesGovernanceReviewer.length == 0 || row.PortfolioUserLuGovernanceConfirmed == 'Yes'"
+                            href="/portfolios/scores/{{ row.PortfoliosId }}" class="btn btn-sm btn-white">View Portfolio</a>
+                        </div>
+                        <div class="pull-left">
+                          <a href
+                            ng-controller="ModalMarkScoringCompleteCtrl"
+                            ng-click="open(row.PortfoliosId)"
+                            ng-show="
+                              (row.PortfoliosStatus == 'Submitted for Review' || row.PortfoliosStatus == 'In Review') &&
+                                  row.PortfolioUserLuScoringComplete == 'No'
+                            "
+                            ng-class="{
+                              'btn-primary': row.ScoringPercentage == '100',
+                              'btn-white disabled': row.ScoringPercentage != '100'}"
+                            class="btn btn-sm">Mark Scoring Complete</a>
+                        </div>
                       </div>
                     </td>
                   </tr>

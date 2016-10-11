@@ -317,7 +317,6 @@ app.controller('ModalAssignPeopleToCandidateInstanceCtrl', function ( $scope, $r
 
 });
 
-
 //
 // ModalUserAssignCtrl - Controller for displaying mentor/reviewer select for assignment modal.
 //
@@ -409,7 +408,7 @@ app.controller('ModalFilesCtrl', function ( $scope, $uibModal, $http )
 app.controller('ModalReleaseFormFilesCtrl', function ( $scope, $uibModal, $http )
 {
   $scope.open = function ( artifact ) {
-    
+
     var modalInstance = $uibModal.open({
       animation: true,
       templateUrl: '/app/views/common/modals/modal-release-form-files.html',
@@ -417,17 +416,17 @@ app.controller('ModalReleaseFormFilesCtrl', function ( $scope, $uibModal, $http 
       size: 'lg',
         resolve: {
           artifact: artifact
-        }      
+        }
     });
 
   }
-  
+
 });
 
 //
 // ModalReleaseFormFilesInstanceCtrl - Modal controller for release forms
 //
-app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope, $http, $routeParams, toaster, $uibModalInstance, Upload, artifact) {    
+app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope, $http, $routeParams, toaster, $uibModalInstance, Upload, artifact) {
   $scope.files = [];
   //$scope.artifact_id = item_obj.artifact_id;
   $scope.selected_file = '';
@@ -443,7 +442,7 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
     if(files && files.length)
     {
       for(var i = 0; i < files.length; i++)
-      {        
+      {
         // Add to the list of files we are uploading in the UI.
         files[i].progress = 0;
         $scope.selected_file = files[i].name;
@@ -458,11 +457,11 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
         {
           // Start up the add people state
           $scope.selected_file_id = resp.data.data.Id;
-          $scope.select_state = false;         
+          $scope.select_state = false;
           $scope.uploading_files.splice(resp.config.index, 1);
         }, function (resp)
         {
-          
+
         }, function (evt)
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
@@ -471,36 +470,36 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
       }
     }
   }
-  
+
   // Attach form by sending Ajax call to server
   $scope.attach_form = function ()
   {
-    var post = { 
-      ReleaseMediaLuMediaId: $scope.selected_file_id, 
+    var post = {
+      ReleaseMediaLuMediaId: $scope.selected_file_id,
       ReleaseMediaLuArtifactDocId: artifact.ArtifactMediaLuId
     }
-    
-    // Update the people 
+
+    // Update the people
     $http.post('/api/v1/media/update/' + $scope.selected_file_id, { MediaPeople: $scope.people.names }).success(function (json) {
       //console.log(json);
     });
-        
+
     // Save the look up.
     $http.post('/api/v1/releasemedialu/create', post).success(function (json) {
       $rootScope.$emit('refresh_artifact_files');
       toaster.pop({ type: 'success', body: 'Release Form Uploaded.', toasterId: 'toaster-activity' });
       $scope.get_files();
       $uibModalInstance.dismiss('cancel');
-    });    
-  }  
-  
+    });
+  }
+
   // Delete media file.
-  $scope.delete = function (media_id, name) 
-  {    
+  $scope.delete = function (media_id, name)
+  {
     $http.post('/api/v1/media/delete/' + media_id, { Id: media_id }).success(function (json) {
       console.log(json);
       $scope.get_files();
-    });    
+    });
   }
 
   // Add attached form
@@ -516,15 +515,15 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
   $scope.cancel = function () {
     $uibModalInstance.dismiss('cancel');
   }
-  
+
   // Get files
   $scope.get_files = function ()
   {
-    $http.get('/api/v1/media?col_MediaReleaseForm=Yes&order=MediaName&account_id=' + site.account_id).success(function (json) { 
+    $http.get('/api/v1/media?col_MediaReleaseForm=Yes&order=MediaName&account_id=' + site.account_id).success(function (json) {
       $scope.files = json.data;
-    });   
+    });
   }
-  
+
   // Load data.
   $scope.get_files();
 });
@@ -633,5 +632,68 @@ app.controller('ModalInstanceCtrl', function ($scope, $rootScope, $http, toaster
 
     // Close the delete modal.
     $uibModalInstance.close();
+  };
+});
+
+//
+// ModalGovernanceCtrl - Controller for governance messages to Mentor and Reviewers when they click on View Portfolio button.
+//
+app.controller('ModalGovernanceCtrl', function ( $scope, $uibModal, $http )
+{
+  $scope.open = function ( user_type, user_id, portfolio_id, message ) {
+    $scope.item_obj = {
+      user_type: user_type,
+      user_id: user_id,
+      portfolio_id: portfolio_id,
+      message: message
+    };
+
+    // Check to see if this mentor/reviewer has already agreed to governance message for this portfolio.
+
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-mentor-reviewer-governance.html',
+      controller: 'ModalGovernanceInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+});
+
+//
+// ModalAssignPeopleToCandidateInstanceCtrl
+//
+app.controller('ModalGovernanceInstanceCtrl', function ( $scope, $rootScope, $http, $uibModalInstance, item_obj )
+{
+  $scope.message = item_obj.message;
+  $scope.user_id = item_obj.user_id;
+  $scope.portfolio_id = item_obj.portfolio_id;
+  $scope.user_type = item_obj.user_type;
+
+  var location_url = '/portfolios/scores/' + $scope.portfolio_id;
+  if ( $scope.user_type == 'Mentor' )
+  {
+    var location_url = '/portfolios/aboutme/' + $scope.portfolio_id;
+  }
+
+  // Close modal from another controller.
+  $rootScope.$on('close_modal', function (event, args) {
+    $uibModalInstance.close();
+  });
+
+  $scope.submit = function() {
+    // Update PortfolioUserLu record.
+    $http.get('/api/v1/portfolios/mark_governance_reviewed/' + $scope.portfolio_id + '/' + $scope.user_type).success(function (json) {
+      window.location = location_url;
+      $uibModalInstance.dismiss('cancel');
+    });
+  }
+
+  $scope.cancel = function () {
+    $uibModalInstance.dismiss('cancel');
   };
 });

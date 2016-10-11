@@ -72,6 +72,7 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('portfolios/update_status', 'Portfolios@update_status');
   Route::get('portfolios/is_user_assigned/{id}', 'Portfolios@is_user_assigned');
   Route::post('portfolios/save_reviewer_comments/{PortfolioId}', 'Portfolios@save_reviewer_comments');
+  Route::get('portfolios/mark_governance_reviewed/{PortfolioId}/{UserType}', 'Portfolios@mark_governance_reviewed');
 
   // api/artifacts
   Route::get('artifacts', 'Artifacts@get');
@@ -124,12 +125,12 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::get('artifactmedialu', 'ArtifactMediaLu@get');
   Route::post('artifactmedialu/delete/{id}', 'ArtifactMediaLu@delete');
   Route::post('artifactmedialu/update_order/', 'ArtifactMediaLu@update_order');
-  
+
   // api/v1/releasemedialu
   Route::get('releasemedialu', 'ReleaseMediaLu@get');
   Route::post('releasemedialu/create', 'ReleaseMediaLu@create');
   Route::post('releasemedialu/delete/{id}', 'ReleaseMediaLu@delete');
-  
+
   // Remove media from an artifact but don't delete the file.
   Route::post('artifactmedialu/remove/{id}', 'ArtifactMediaLu@remove');
   Route::post('artifactmedialu/save_files', 'ArtifactMediaLu@save_files');
