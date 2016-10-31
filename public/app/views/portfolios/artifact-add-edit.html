@@ -10,19 +10,11 @@
   </div>
 
   <div class="col-lg-2 m-t-lg">
-    <!--<a href ng-click="cancel()" class="btn btn-white">Cancel</a>-->
     <a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsStandardId }}/{{ artifact.ArtifactsId }}" class="btn btn-primary">Done</a>
   </div>
 </div>
 
 <div class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
-
-  <!-- Artifacts for this Standard show up here in this column -->
-  <!--
-  <div class="col-sm-3">
-    <div ng-include="'app/views/common/templates/tpl-artifact-column.html'"></div>
-  </div>
-  -->
 
   <!-- Artifact content shows up here in this column -->
   <div class="col-sm-12 border-left">
@@ -52,7 +44,7 @@
           <!-- Competencies Addressed by this Artifact -->
           <div class="form-group">
             <label>Competencies Addressed</label>
-            <select id="standard" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()">
+            <select id="standard" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
               <option value="">Select Competency....</option>
             </select>
           </div>

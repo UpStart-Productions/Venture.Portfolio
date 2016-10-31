@@ -15,7 +15,6 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.video_embed = false;
   $scope.google_embed = false;
   $scope.dropbox_embed = false;
-  //$scope.artifactid = $routeParams.artifactid;
 
   // Watch for file drag and drop
   $scope.$watch('files', function () {
@@ -50,7 +49,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
           $scope.uploading_files.splice(resp.config.index, 1);
         }, function (resp)
         {
-          
+
         }, function (evt)
         {
           var progressPercentage = parseInt(100.0 * evt.loaded / evt.total);
@@ -270,13 +269,13 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
 
     });
   }
-  
+
   // Delete release form.
   $scope.release_form_delete = function (row)
   {
     $http.post('/api/v1/releasemedialu/delete/' + row.ReleaseMediaLuId, { Id: row.ReleaseMediaLuId }).success(function (json) {
       $scope.load_documents();
-    });     
+    });
   }
 
   // Load documents
