@@ -142,15 +142,19 @@
           <!-- End Google Drive Embed Panel -->
 
           <div class="btn-group col-sm-12 m-b">
-            <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
+            <div>
+              <a href ngf-select="uploadFiles($files)" multiple="multiple" class="btn btn-white btn-xs col-sm-3"><i class=" fa fa-laptop"></i> My Computer</a>
 
-            <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
+              <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
 
-            <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-youtube-play"></i> Embed a Video</a>
-            <a href ng-click="google_embed = !google_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-google"></i> Google Drive</a>
-            <!-- We'll do these later
-            <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
-            -->
+              <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-youtube-play"></i> Embed a Video</a>
+              <!-- Remove Google Drive for now. Maybe make it's inclusion a PType setting in the future.
+              <a href ng-click="google_embed = !google_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-google"></i> Google Drive</a>
+              -->
+              <!-- We'll do these later
+              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
+              -->
+            </div>
           </div>
         </div>
 

@@ -3,7 +3,7 @@
 
     <div class="checkmark checkmark-full" ng-show="row.Completion == 'complete'"></div>
 
-    <strong ng-bind="row.ArtifactsTitle"></strong><br />
+    <strong class="artifact-menu-title" ng-bind="row.ArtifactsTitle"></strong>
     <small class="text-info" am-time-ago="row.ArtifactsUpdatedAt | dateToISO"></small>
 
     <p class="m-t-sm">
