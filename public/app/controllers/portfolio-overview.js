@@ -26,13 +26,30 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
       $scope.portfolio_user_id = json.data.PortfolioType.PortfoliosUserId;
 
       // Can we submit this portfolio for review?
+      // Check portfolio status first.
       var portfolio_status = $scope.portfolio_data.PortfolioType.PortfoliosStatus;
       if (
+          // Removed portfolio_status == 'In Progress' || from conditional.
           $scope.me.UsersId == $scope.portfolio_user_id &&
-          ( portfolio_status == 'In Progress' || portfolio_status == 'Completed' || portfolio_status == 'Reopened for Editing' )
+          ( portfolio_status == 'Completed' || portfolio_status == 'Reopened for Editing' )
          )
       {
         $scope.user_can_submit_for_review = true;
+      }
+
+      // Then check completion status of each standard.
+      if ( $scope.user_can_submit_for_review === false )
+      {
+        var can_submit = true;
+        angular.forEach( $scope.portfolio_data.data, function(value, key)
+        {
+          if ( value.Completion !== 'complete' && can_submit === true )
+          {
+            can_submit = false;
+          }
+        });
+
+        $scope.user_can_submit_for_review = can_submit;
       }
     });
 
