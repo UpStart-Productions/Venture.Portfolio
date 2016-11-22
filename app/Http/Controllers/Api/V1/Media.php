@@ -37,13 +37,13 @@ class Media extends \App\Library\ApiController
 	{
 		$this->Media_model->set_col('MediaAccountId', Me::get_account_id());
 		$this->Media_model->set_col('MediaUserId', Me::get('UsersId'));
-		
+
 		// Set col
 		if(request()->input('col_MediaReleaseForm'))
 		{
-		  $this->Media_model->set_col('MediaReleaseForm', request()->input('col_MediaReleaseForm'));  		
+		  $this->Media_model->set_col('MediaReleaseForm', request()->input('col_MediaReleaseForm'));
 		}
-		
+
 		$media = $this->Media_model->get();
 		return $this->api_response( $media );
 	}
@@ -71,17 +71,24 @@ class Media extends \App\Library\ApiController
 
     // Build file name
     $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());
-    
-    // If image resize
-    if($size = getimagesize($request->file('file')->getRealPath()))    
+
+    // If image resize, first see if file is an image.
+    if($size = getimagesize($request->file('file')->getRealPath()))
     {
-      // Only resize if need be
-      if(($size[0] > 1000) && ($size[1] > 1000))
+			// If user avatar image, then center crop to 200 pixels
+			if ( $type === 'users' )
+			{
+				$img = Image::make($request->file('file')->getRealPath());
+				$img->fit(200);
+				$img->save($request->file('file')->getRealPath());
+			} elseif ( ($size[0] > 1000) && ($size[1] > 1000) )
       {
+				// Else if image is NOT user avatar AND it's over 1000 pixels wide or tall...
         // Resize image.
-        Image::make($request->file('file')->getRealPath())->resize(1000, null, function ($constraint) {
+        Image::make($request->file('file')->getRealPath())->resize(1000, null, function ($constraint)
+				{
           $constraint->aspectRatio();
-          $constraint->upsize();          
+          $constraint->upsize();
         })->save($request->file('file')->getRealPath());
       }
     }
@@ -121,7 +128,7 @@ class Media extends \App\Library\ApiController
   // Return file.
   //
   public function file($id, $name)
-  {    
+  {
     // Get the file
     if(! $media = $this->model->get_by_id($id))
     {
@@ -152,16 +159,15 @@ class Media extends \App\Library\ApiController
       file_put_contents($file, $content);
 
       // Clean up old cached files.
-      foreach(glob("/tmp/portfolio_*") AS $key => $row) 
+      foreach(glob("/tmp/portfolio_*") AS $key => $row)
       {
         // if file is 24 hours (86400 seconds) old then delete it
-        if(filemtime($row) < time() - 86400) 
+        if(filemtime($row) < time() - 86400)
         {
           unlink($row);
-        }      
+        }
       }
 
-      // TODO: Find some way to force download Word, Excel, PP, and other files.
       if($media['MediaTypeShort'] == 'doc' || $media['MediaTypeShort'] == 'excel')
       {
         header("Content-Disposition: attachment; filename=\"" . basename($media['MediaName']) . "\"");
