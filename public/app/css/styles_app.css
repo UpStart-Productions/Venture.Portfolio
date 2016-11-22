@@ -608,3 +608,7 @@ h4 {
   height: 61px;
   background: url(../images/logos-footer.png) left no-repeat;
 }
+
+.spacer-bottom {
+  height: 100px;
+}
