@@ -612,3 +612,7 @@ h4 {
 .spacer-bottom {
   height: 100px;
 }
+
+.indicator-artifact-scored {
+  margin: -5px 0 6px 6px;
+}

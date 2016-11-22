@@ -81,7 +81,8 @@ class Media extends \App\Library\ApiController
 				$img = Image::make($request->file('file')->getRealPath());
 				$img->fit(200);
 				$img->save($request->file('file')->getRealPath());
-			} elseif ( ($size[0] > 1000) && ($size[1] > 1000) )
+			}
+			elseif ( ($size[0] > 1000) && ($size[1] > 1000) )
       {
 				// Else if image is NOT user avatar AND it's over 1000 pixels wide or tall...
         // Resize image.

@@ -1,6 +1,17 @@
 <ul class="list-group elements-list">
   <li class="list-group-item clickable" style="padding: 10px 0 10px 2px;" ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" ng-click="get_artifact(row.ArtifactsId)" ng-repeat="row in artifacts">
 
+    <!-- Scored Indicator -->
+    <div ng-if="user_can_score">
+      <div ng-repeat="score in row.Scores">
+        <div ng-show="score.ArtifactScoresReviewerId == me.UsersId">
+          <span class="badge badge-success indicator-artifact-scored">
+            <i class="fa fa-check"></i> Reviewed</span>
+        </div>
+      </div>
+    </div>
+    <!-- End Scored Indicator -->
+
     <div class="checkmark checkmark-full" ng-show="row.Completion == 'complete'"></div>
 
     <strong class="artifact-menu-title" ng-bind="row.ArtifactsTitle"></strong>

@@ -69,6 +69,11 @@ class Artifacts extends \App\Library\ApiController
     $this->Artifacts_model->set_col( 'ArtifactsPortfolioId', $portfolioid );
     $artifacts = $this->Artifacts_model->get();
 
+		// Get portfolio data
+		$portfolio = $this->Portfolios_model->get_by_id( $portfolioid );
+		$ptype = $this->PTypes_model->get_by_id( $portfolio['PortfoliosPTypeId'] );
+		$plugin_name = $ptype['PTypesScoringPlugin'];
+
     $new_data = [];
     foreach ( $artifacts as $artifact )
     {
@@ -78,6 +83,16 @@ class Artifacts extends \App\Library\ApiController
 
 			// Determine artifact completion
 			$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );
+
+			// Get artifact scoring data
+			$artifact['Scores'] = [];
+			if ( $plugin_name != null )
+			{
+				$class = 'App\Library\Scoring\\' . $plugin_name;
+		    $scoring = App::make($class);
+				$data = $scoring->get_scores_for_artifact($artifact['ArtifactsId']);
+				$artifact['Scores'] = $data;
+			}
 
       $new_data[] = $artifact;
     }

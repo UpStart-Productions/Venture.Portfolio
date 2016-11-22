@@ -114,7 +114,7 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
     // Load the artifacts for the standard page.
     $http.get('/api/v1/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
       $scope.artifacts = json.data;
-
+      
       if ( $scope.artifacts.length == 0 )
       {
         $scope.has_artifacts = false;
