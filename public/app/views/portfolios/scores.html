@@ -109,17 +109,21 @@
         <div class="ibox-title">
           <div class="col-sm-10">
             <p class="checkmark pull-left" ng-class="
-                {'checkmark-full': row.ScoringPercentage == '100',
-                'checkmark-half': row.ScoringPercentage > '0',
-                'checkmark-empty': row.ScoringPercentage == '0',
-                }
-              ">
+              {'checkmark-full': row.ScoringPercentage == '100',
+              'checkmark-half': row.ScoringPercentage > '0',
+              'checkmark-empty': row.ScoringPercentage == '0',
+              }
+            ">
             <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a>
                 ({{ row.ScoringRatio.scored_artifact_count }} of {{ row.ScoringRatio.artifact_count }} artifacts scored)</h3>
             <div style="display: inline-block;" ng-if="row.ScoringError == 'Yes' && (!user_can_score || me.IsAdmin == 'Yes')">
               <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
             </div>
-            <div class="ioa-icon-small" style="margin-top: -8px;" ng-class="
+            <div
+              class="ioa-icon-small"
+              style="margin-top: -8px;"
+              ng-if="row.ScoringRatio.scored_artifact_count > 0"
+              ng-class="
               {
                 'ioa-icon-no-small': row.StandardIOAPercentage < portfolio.PTYpesIOAThreshold,
                 'ioa-icon-yes-small': row.StandardIOAPercentage >= portfolio.PTYpesIOAThreshold
