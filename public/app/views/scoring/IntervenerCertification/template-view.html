@@ -6,7 +6,7 @@
   ng-class="{'border-right': $index == 0, 'content-fade': $index == 2}"
   ng-show="
     me.IsAdmin == 'Yes' ||
-    (portfolio.PortfoliosUserId == me.UsersId && $index < 2) ||
+    (portfolio.PortfoliosUserId == me.UsersId && $index < 2 && postfolio.PortfoliosStatus == 'Scored and Released to Candidate') ||
     me.UsersId == score.ArtifactScoresReviewerId
   ">
   <div
