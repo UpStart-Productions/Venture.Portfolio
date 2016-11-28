@@ -1,13 +1,12 @@
 <!-- Only show this template if I'm an admin OR I'm the candidate OR I'm the reviewer that scored this artifact -->
 
 <!-- If we have a 3rd score, it means that one is out of IOA, grey it out, but DON'T DISPLAY THIS TO THE CANDIDATE!!! -->
-
 <div
   class="wrapper m-b m-t col-sm-12"
   ng-class="{'border-right': $index == 0, 'content-fade': $index == 2}"
   ng-show="
     me.IsAdmin == 'Yes' ||
-    portfolio.PortfoliosUserId == me.UsersId ||
+    (portfolio.PortfoliosUserId == me.UsersId && $index < 2) ||
     me.UsersId == score.ArtifactScoresReviewerId
   ">
   <div
@@ -16,11 +15,18 @@
     ng-class="{'ioa-icon-yes': score.ArtifactScoresIOA == 'Yes', 'ioa-icon-no': score.ArtifactScoresIOA == 'No'}">
   </div>
 
-  <div class="row m-b">
-    <h1 class="text-success" ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">Score: {{ score.ArtifactScoresScore }}</h1>
-    <div ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId">
-      Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
-    </div>
+  <!-- Only show scores and reviewer name(s) to Admin and Reviewer -->
+  <div
+    ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId"
+    class="row m-b"
+  >
+    <h1
+      class="text-success"
+      ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">
+      Score: {{ score.ArtifactScoresScore }}
+    </h1>
+
+    Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
     <hr />
   </div>
   <p>

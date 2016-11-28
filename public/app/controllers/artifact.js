@@ -104,36 +104,36 @@ app.controller('ArtifactCtrl', function ($scope, $http, $routeParams, $timeout, 
       {
         $scope.user_can_edit = true;
       }
-    });
 
-    // Load the standard data
-    $http.get('/api/v1/standards/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
-      $scope.standard = json.data;
-    });
+      // Load the standard data
+      $http.get('/api/v1/standards/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
+        $scope.standard = json.data;
+      });
 
-    // Load the artifacts for the standard page.
-    $http.get('/api/v1/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
-      $scope.artifacts = json.data;
-      
-      if ( $scope.artifacts.length == 0 )
-      {
-        $scope.has_artifacts = false;
-      }
+      // Load the artifacts for the standard page.
+      $http.get('/api/v1/artifacts/get_artifacts_for_standard/' + $routeParams.portfolio + '/' + $routeParams.section + '?account_id=' + site.account_id).success(function (json) {
+        $scope.artifacts = json.data;
 
-      // Load up the first artifact in the list for this standard
-      // if we weren't passed an artifactid
-      // Load artifact data if we're passed an artifactid
-      if ( $routeParams.artifactid )
-      {
-        $scope.get_artifact( $routeParams.artifactid );
-        $scope.selected_artifact = $routeParams.artifactid;
-      } else {
-        if ( $scope.artifacts.length > 0 )
+        if ( $scope.artifacts.length == 0 )
         {
-          $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
-          $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
+          $scope.has_artifacts = false;
         }
-      }
+
+        // Load up the first artifact in the list for this standard
+        // if we weren't passed an artifactid
+        // Load artifact data if we're passed an artifactid
+        if ( $routeParams.artifactid )
+        {
+          $scope.get_artifact( $routeParams.artifactid );
+          $scope.selected_artifact = $routeParams.artifactid;
+        } else {
+          if ( $scope.artifacts.length > 0 )
+          {
+            $scope.get_artifact( $scope.artifacts[0].ArtifactsId );
+            $scope.selected_artifact = $scope.artifacts[0].ArtifactsId;
+          }
+        }
+      });
     });
   }
 

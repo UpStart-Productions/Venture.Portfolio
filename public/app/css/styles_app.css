@@ -482,6 +482,14 @@ h4 {
   max-height: 378px;
   margin-top: 5px;
 }
+#box-comment .lnk-close {
+  display: block;
+  width: 100%;
+  text-align: right;
+  color: #fff;
+  background-color: #2f4050;
+  padding-right: 6px;
+}
 
 #panel-recipients-people {
   height: 450px;
@@ -522,7 +530,7 @@ h4 {
 }
 
 .member-box .member-assignments {
-  height: 80px;
+  height: 100px;
   overflow-y: scroll;
 }
 
