@@ -1,11 +1,12 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span ng-bind="selected_standard"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
+    <h1><span ng-bind="portfolio.PTypesTitle"></span> : <span ng-bind="selected_standard"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h1>
     <ol class="breadcrumb">
       <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
       <li><span ng-bind="selected_standard"></span></li>
       <li class="active"><a href="/portfolios/artifact/{{ portfolio.PortfoliosId }}/{{ artifact.ArtifactsId }}"><strong ng-bind="artifact.ArtifactsTitle"></strong></a></li>
     </ol>
+
   </div>
 
   <div class="col-lg-2 m-t-lg">
@@ -80,7 +81,7 @@
                 <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
 
                 <div class="release-forms">
-                  <h4>Release forms for this documentation</h4>
+                  <h3>Release forms for this documentation</h3>
                   <ul>
                     <li ng-repeat="row2 in row.ReleaseForms">
                       <a ng-href="{{ row2.MediaUrl }}" ng-bind="row2.MediaName" target="_blank"></a> - <span ng-bind="row2.MediaPeople"></span>
