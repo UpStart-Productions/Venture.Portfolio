@@ -4,7 +4,7 @@
 
   <div class="row">
     <div class="col-sm-6 form-group">
-      <label ng-hide="disabled">Upload Photo of Client</label>
+      <label ng-hide="disabled">Upload Photo of Student/Client</label>
 
        <div ng-hide="disabled">
           <a href ng-hide="file_is_uploading == true || answers[row.QTypesId].QAnswersValues.image.name.length" ngf-select="uploadFiles($files, row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType, 'No', 0)" class="btn btn-primary m-b">
@@ -44,13 +44,13 @@
 
   <div class="row">
     <div class="col-sm-6 form-group">
-      <label>Etiology, if known (please include age)</label>
+      <label>Age and etiology of deaf-blindness, if known.</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[1]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[1]"></p>
     </div>
     <div class="col-sm-6 form-group">
-      <label>What usable vision does your client have?</label>
+      <label>Does the student/client have usable vision? If yes, please describe.</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[2]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[2]"></p>
@@ -59,13 +59,13 @@
 
   <div class="row">
     <div class="col-sm-6 form-group">
-      <label>What usable hearing does your client have?</label>
+      <label>Does the student/client have usable hearing? If yes, please describe.</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[3]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[3]"></p>
     </div>
     <div class="col-sm-6 form-group">
-      <label>What methods do you use to communicate?</label>
+      <label>What methods does your student/client use to communicate?</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[4]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[4]"></p>
@@ -80,7 +80,7 @@
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[5]"></p>
     </div>
     <div class="col-sm-6 form-group">
-      <label>Who are the members on your client's team?</label>
+      <label>Who are the members of your student's/client's team (list by occupational role such as "classroom teacher", "teacher of the visually impaired", etc.)?</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[6]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[6]"></p>
@@ -89,7 +89,7 @@
 
   <div class="row">
     <div class="col-sm-6 form-group">
-      <label>Are there any environmental requirements?</label>
+      <label>Describe the typical environments where you work with your student/client.</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[7]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[7]"></p>
