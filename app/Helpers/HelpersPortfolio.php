@@ -104,15 +104,18 @@ class HelpersPortfolio
               $is_answered = true;
             }
 
-            foreach ( $answer['QAnswersValues']['values'] as $val )
+            if ( isset( $answer['QAnswersValues']['values'] ) )
             {
-              if ( $val == 'Yes' )
+              foreach ( $answer['QAnswersValues']['values'] as $val )
               {
-                // This looks ok.
-                $is_answered = true;
-                break;
+                if ( $val == 'Yes' )
+                {
+                  // This looks ok.
+                  $is_answered = true;
+                  break;
+                }
               }
-            }
+            }  
 
             if ( $answer['QTypesRequired'] == 'Yes' && $is_answered == false )
             {
@@ -137,7 +140,7 @@ class HelpersPortfolio
               $questions_complete = true;
               break;
             }
-            
+
           } // end foreach
 
           if ( $minimum_required_met == true && $required_questions_answered == true )
