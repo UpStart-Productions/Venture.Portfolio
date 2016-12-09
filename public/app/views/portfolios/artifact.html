@@ -35,6 +35,7 @@
       </div>
 
       <!-- Artifact Title -->
+      <h2 class="col-sm-8 text-info">Artifact Title</h2>
       <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
 
       <div class="btn-group pull-right">
@@ -54,10 +55,6 @@
         <div class="m-b" ng-repeat="row in artifact.Competencies" ng-bind="row.CompetenciesTitle"></div>
         <!-- End Competencies List -->
 
-        <!-- Additional Information -->
-        <h2 class="text-info">Additional Information</h2>
-        <p ng-bind-html="artifact.ArtifactsBody"></p>
-
         <div class="hr-line-dashed"></div>
 
         <!-- Asset Documentation Repeater -->
@@ -73,6 +70,12 @@
         </div>
 
         <!-- End Asset Documentation Repeater -->
+
+        <div class="hr-line-dashed"></div>
+
+        <!-- Additional Information -->
+        <h2 class="text-info">Additional Information</h2>
+        <p class="m-b-xl" ng-bind-html="artifact.ArtifactsBody"></p>
       </div>
 
       <!-- Artifact Extras Column -->

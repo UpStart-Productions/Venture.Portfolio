@@ -24,7 +24,7 @@
       <div class="row">
       <div class="form-group">
         <div class="col-sm-12">
-          <h2 class="text-info">Title</h2>
+          <h2 class="text-info">Artifact Title</h2>
           <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
         </div>
       </div>
@@ -57,10 +57,6 @@
           <!-- End Competencies List -->
           <div class="clearfix"></div>
           <div class="hr-line-dashed"></div>
-
-          <!-- Additional Information -->
-          <h2 class="text-info">Additional Information</h2>
-          <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
 
           <!-- Artifact Asset (Files, Videos, etc.) Column -->
           <h2 class="text-info">Documentation</h2>
@@ -156,6 +152,12 @@
               -->
             </div>
           </div>
+
+          <div class="clearfix"></div>
+          <div class="hr-line-dashed"></div>
+          <!-- Additional Information -->
+          <h2 class="text-info m-t">Additional Information</h2>
+          <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
         </div>
 
         <!-- Artifact Extras Column -->
