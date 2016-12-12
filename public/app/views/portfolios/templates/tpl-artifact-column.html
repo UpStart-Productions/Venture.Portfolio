@@ -1,5 +1,6 @@
 <ul class="list-group elements-list">
-  <li class="list-group-item clickable" style="padding: 10px 0 10px 2px;" ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" ng-click="get_artifact(row.ArtifactsId)" ng-repeat="row in artifacts">
+  <li tabindex="0" class="list-group-item clickable" style="padding: 10px 0 10px 2px;" ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" ng-click="get_artifact(row.ArtifactsId)"
+      ng-keydown="$event.which === 13 && get_artifact(row.ArtifactsId)" ng-repeat="row in artifacts">
 
     <!-- Scored Indicator -->
     <div ng-if="user_can_score">
