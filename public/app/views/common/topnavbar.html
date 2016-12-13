@@ -1,17 +1,11 @@
 <div class="row border-bottom white-bg">
   <nav class="navbar navbar-static-top" role="navigation">
     <div class="navbar-header col-sm-3">
-      <a href="/dashboard" class="navbar-brand"></a>
+      <a href="/dashboard" aria-label="Venture Logo" class="navbar-brand"></a>
     </div>
     <div class="navbar-collapse collapse" id="navbar" ng-controller="TopNavCtrl">
       <ul class="nav navbar-nav">
         <li><a href="/dashboard">Dashboard</a></li>
-
-        <!-- Reviewer Training Menu Item -->
-        <li ng-if="me.IsReviewer == 'Yes' || me.IsAdmin == 'Yes'">
-          <a href="/help/reviewer-training">Reviewer Training</a>
-        </li>
-
         <li ng-if="me.IsCandidate == 'Yes' && me.Portfolios.length > 0" class="dropdown" uib-dropdown>
           <a class="dropdown-toggle" href uib-dropdown-toggle> My Portfolios <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
@@ -38,7 +32,7 @@
       <ul class="nav navbar-right" style="width: 200px; margin-top: 6px;">
         <li class="dropdown" uib-dropdown style="float: left;">
           <a class="dropdown-toggle" href uib-dropdown-toggle style="padding: 0;">
-            <img alt="image" style="width: 32px; margin-top: 3px;" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
+            <img alt="Profile Picture for {{me.UsersFirstName}} {{me.UsersLastName}}" style="width: 32px; margin-top: 3px;" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
           </a>
           <ul role="menu" class="dropdown-menu">
             <li><a href="/users/profile/{{ me.UsersId }}">My Profile</a></li>
