@@ -1,7 +1,7 @@
 <div>
   <div ng-if="me.IsReviewer == 'Yes' || me.IsMentor == 'Yes' || me.IsAdmin == 'Yes'" class="col-sm-2 text-center m-b-sm">
     <h2>{{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}</h2>
-    <img alt="image" class="img-circle" alt="{{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}" ng-src="{{ portfolio.MediaUrl }}" style="width: 80px;">
+    <img class="img-circle" alt="Profile picture for {{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}" ng-src="{{ portfolio.MediaUrl }}" style="width: 80px;">
 
   </div>
   <div style="margin-top: -20px;" class="m-b">

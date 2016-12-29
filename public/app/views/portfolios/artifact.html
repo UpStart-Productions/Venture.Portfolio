@@ -35,7 +35,6 @@
       </div>
 
       <!-- Artifact Title -->
-      <h2 class="col-sm-8 text-info">Artifact Title</h2>
       <h2 class="col-sm-8" ng-bind="artifact.ArtifactsTitle"></h2>
 
       <div class="btn-group pull-right">
@@ -54,6 +53,10 @@
         <!-- Selected Competencies Repeater -->
         <div class="m-b" ng-repeat="row in artifact.Competencies" ng-bind="row.CompetenciesTitle"></div>
         <!-- End Competencies List -->
+
+        <!-- Additional Information -->
+        <h2 class="text-info">Additional Information</h2>
+        <p ng-bind-html="artifact.ArtifactsBody"></p>
 
         <div class="hr-line-dashed"></div>
 
@@ -79,12 +82,6 @@
         </div>
 
         <!-- End Asset Documentation Repeater -->
-
-        <div class="hr-line-dashed"></div>
-
-        <!-- Additional Information -->
-        <h2 class="text-info">Additional Information</h2>
-        <p class="m-b-xl" ng-bind-html="artifact.ArtifactsBody"></p>
       </div>
 
       <!-- Artifact Extras Column -->
@@ -163,7 +160,7 @@
   </div>
   <!-- Commenting Button -->
   <div id="button-comment">
-    <a href="#" class="btn btn-rounded btn-warning" ng-click="open_comment_box = !open_comment_box"><i class="fa fa-comments"></i>
+    <a href="#" class="btn btn-rounded btn-warning" ng-click="open_comment_box = !open_comment_box"aria-label="Messenger"><i class="fa fa-comments"></i>
       <span ng-if="messages_unread > 0" class="badge badge-danger">{{ messages_unread }}</span>
     </a>
   </div>
