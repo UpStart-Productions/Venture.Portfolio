@@ -5,7 +5,7 @@
               padding: 20px;
               ">Contact Form Message</h1>
   <div style="padding: 0 40px 40px 40px;">
-  	<p style="color: rgb(103,109,118);">Hello <?=$user['UsersFirstName']?>,<br />
+  	<p style="color: rgb(103,109,118);">Hello,<br />
 
   	<?=$sender['UsersFirstName']?> <?=$sender['UsersLastName']?> submitted a contact form message.</p>
     <hr />

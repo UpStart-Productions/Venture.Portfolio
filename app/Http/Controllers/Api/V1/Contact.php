@@ -44,26 +44,18 @@ class Contact extends \App\Library\ApiController
       'ContactCreatedAt' => date('Y-m-d G:i:s')
     ]);
 
-    // Send email message to account admins.
-    $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
-    $this->AcctUsersLu_model->set_col( 'AcctUsersLuAcctId', Me::get_account_id() );
-    $admins = $this->AcctUsersLu_model->get();
+    // Setup object for mailing.
+    $mailing = [
+      'sender' => Me::get(),
+      'message_text' => $email_body
+    ];
 
-    foreach ( $admins as $admin )
-    {
-      // Setup object for mailing.
-      $mailing = [
-        'user' => $admin,
-        'sender' => Me::get(),
-        'message_text' => $email_body
-      ];
-      // Send email
-      Mail::send('emails.send-contact-message', $mailing, function ($message) use ($admin) {
-        $message->from('support@nationaldb.org', 'Portfolio Support');
-        $message->to( $admin['UsersEmail'] );
-        $message->subject('Contact Form Message');
-      });
-    }
+    // Send email
+    Mail::send('emails.send-contact-message', $mailing, function ($message) {
+      $message->from('support@nationaldb.org', 'Portfolio Support');
+      $message->to( 'support@nationaldb.org' );
+      $message->subject('Venture Contact Form Message');
+    });
   }
 
   //
