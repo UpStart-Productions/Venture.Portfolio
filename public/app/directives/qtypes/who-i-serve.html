@@ -44,7 +44,7 @@
 
   <div class="row">
     <div class="col-sm-6 form-group">
-      <label>Age and etiology of deaf-blindness, if known.</label>
+      <label>Age and etiology of deaf-blindness (if known).</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[1]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[1]"></p>
@@ -74,7 +74,7 @@
 
   <div class="row">
     <div class="col-sm-6 form-group">
-      <label>What is the level of your client’s social interaction?</label>
+      <label>Describe how your student/client usually interacts with others.</label>
       <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[5]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[5]"></p>
