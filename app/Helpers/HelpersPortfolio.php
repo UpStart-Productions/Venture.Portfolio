@@ -35,13 +35,17 @@ class HelpersPortfolio
     {
       return $artifact_complete;
     } else {
+      // Documentation (required for completion)
       $media_complete = false;
 
       // We decided to remove Additional Information from the
       // completion algorithm. So, we're setting this variable to true.
+      // If we need to include Additional Information, set this to 'false'.
       $additional_information_complete = true;
 
-      $questions_complete = false;
+      // Questions and Prompts - not required for completion by default
+      // because there may not be any.
+      $questions_complete = true;
 
       // Do we have at least 1 document?
       if ( isset($artifact['Media']) && count($artifact['Media']) > 0 )
@@ -59,6 +63,10 @@ class HelpersPortfolio
       // need to go a step further in checking for completeness.
       if ( count( $ptype_questions ) > 0 )
       {
+        // NOTE: At this point we have no way of know whether questions impact
+        // completness because we don't know if any questions are required.
+        // Therefore, $questions_complete = true;
+
         // See if we have any answers for this artifact.
         $qanswers->set_col( 'QAnswersArtifactsId', $artifact['ArtifactsId'] );
         $answers = $qanswers->get();
@@ -87,16 +95,12 @@ class HelpersPortfolio
             // or if [value] is not empty, or if at least 1 [values] is Yes
             $is_answered = false;
 
-            // So, questions with values[] will ALWAYS have a value. Wee
-            // need to do some acrobatics to accurately check for a completed
-            // question in this case.
-            // If a question has a VALUE and DOES NOT have any VALUES, then
+            // If a question has a VALUE and DOES NOT have any VALUES[], then
             // it can be considered complete.
-            // Otherwise, we check for questions with VALUES below.
             if (
               (
                 !empty( $answer['QAnswersValues']['value'] ) &&
-                count( $answer['QAnswersValues']['values'] ) == 0
+                 count( $answer['QAnswersValues']['values'] ) == 0
               ) ||
               !empty( $answer['QAnswersValues']['other']
             ))
@@ -104,41 +108,44 @@ class HelpersPortfolio
               $is_answered = true;
             }
 
+            // Questions with VALUES[] will ALWAYS have a VALUE. We
+            // need to do some acrobatics to accurately check for a completed
+            // question in this case.
             if ( isset( $answer['QAnswersValues']['values'] ) )
             {
               foreach ( $answer['QAnswersValues']['values'] as $val )
               {
                 if ( $val == 'Yes' )
                 {
-                  // This looks ok.
+                  // We've answered the questions. Let's go.
                   $is_answered = true;
                   break;
                 }
               }
-            }  
+            }
 
+            // If the question is Required but not answered.
             if ( $answer['QTypesRequired'] == 'Yes' && $is_answered == false )
             {
               $required_questions_answered = false;
+              $questions_complete = false;
             }
 
+            // Increment number of questions answered.
             if ( $is_answered == true )
             {
               $answered++;
             }
 
             // Have we reached our answer minumum?
-            if ( $portfolio['PTypesMinimumPrompts'] > 0 && $answered < $portfolio['PTypesMinimumPrompts'] )
+            if (
+              $portfolio['PTypesMinimumPrompts'] > 0 &&
+              $answered < $portfolio['PTypesMinimumPrompts']
+            )
             {
               $minimum_required_met = false;
             } else {
               $minimum_required_met = true;
-            }
-
-            if ( $minimum_required_met == true && $required_questions_answered == true )
-            {
-              $questions_complete = true;
-              break;
             }
 
           } // end foreach
@@ -147,11 +154,7 @@ class HelpersPortfolio
           {
             $questions_complete = true;
           }
-        } else {
-          $questions_complete = false;
         }
-      } else {
-        $questions_complete = true;
       }
 
       // Now, what's our status?

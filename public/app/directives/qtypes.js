@@ -169,27 +169,32 @@ app.directive('qtypes', function() {
         $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json)
         {
           $scope.questions = json.data;
+          var questions = json.data;
 
-          for(var i = 0; i < json.data.length; i++)
+          for ( var i = 0; i < questions.length; i++ )
           {
             var value = '';
             var values = [];
 
-            if(typeof json.data[i].Values == 'object')
+            if ( typeof questions[i].Values == 'object' )
             {
-              for(var k = 0; k < json.data[i].Values.length; k++)
+              for (var k = 0; k < questions[i].Values.length; k++)
               {
                 values[k] = 'No';
               }
 
-              if(values.length)
+              if ( values.length )
               {
-                value = json.data[i].Values[0];
+                value = questions[i].Values[0];
               }
             }
 
-            $scope.answers_check(json.data[i].QTypesId);
-            $scope.answers[json.data[i].QTypesId] = { other: '',  value: value, values: values, QAnswersValues: { images: [] } }
+            // No need to run answers_check against QTypes of 'spacer' or 'heading'
+            if ( questions[i].QTypesType !== 'spacer' && questions[i].QTypesType !== 'heading' )
+            {
+              $scope.answers_check( questions[i].QTypesId );
+              $scope.answers[questions[i].QTypesId] = { other: '',  value: value, values: values, QAnswersValues: { images: [] } }
+            }
           }
         });
       }
