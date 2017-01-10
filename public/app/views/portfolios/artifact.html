@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2><span ng-bind="standard.StandardsTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
+    <h1><span ng-bind="standard.StandardsTitle"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h1>
     <ol class="breadcrumb">
       <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
       <li><span ng-bind="standard.StandardsTitle"></span></li>
@@ -151,7 +151,7 @@
   </div>
   <!-- Commenting Button -->
   <div id="button-comment">
-    <a href="#" class="btn btn-rounded btn-warning" ng-click="open_comment_box = !open_comment_box"><i class="fa fa-comments"></i>
+    <a href="#" class="btn btn-rounded btn-warning" ng-click="open_comment_box = !open_comment_box"aria-label="Messenger"><i class="fa fa-comments"></i>
       <span ng-if="messages_unread > 0" class="badge badge-danger">{{ messages_unread }}</span>
     </a>
   </div>

@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>About Me</h2>
+    <h1>About Me</h1>
     <ol class="breadcrumb">
       <li>
         <a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a>
@@ -27,11 +27,11 @@
               <h1>{{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}</h1>
 
               <div class="m-b-sm">
-                <img alt="image" class="img-circle" alt="{{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}" ng-src="{{ portfolio.MediaUrl }}" style="width: 180px;">
+                <img class="img-circle" alt="Profile picture for {{ portfolio.UsersFirstName }} {{ portfolio.UsersLastName }}" ng-src="{{ portfolio.MediaUrl }}" style="width: 180px;">
               </div>
 
               <h2>{{ portfolio.UsersTitle }}</h2>
-              <h4>{{ portfolio.UsersInstitution }}</h4>
+              <h3>{{ portfolio.UsersInstitution }}</h3>
             </div>
             <div class="clearfix"></div>
             <div class="hr-line-dashed"></div>

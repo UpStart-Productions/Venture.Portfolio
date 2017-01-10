@@ -1,7 +1,7 @@
 <div ng-controller="UsersAssignCtrl">
   <div class="modal-header">
     <div class="col-sm-6">
-      <h3 class="modal-title">Assign mentors and reviewers to candidate</h3>
+      <h1 class="modal-title">Assign mentors and reviewers to candidate</h1>
     </div>
     <div class="col-sm-6">
 
@@ -35,7 +35,7 @@
                     </div>
                   </td>
                   <td class="feed-element">
-                    <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                    <img alt="Profile picture for {{row.UsersFirstName}} {{row.UsersLastName}}" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                   </td>
                   <td>
                     {{ row.UsersFirstName }} {{ row.UsersLastName }}
@@ -68,7 +68,7 @@
                   </div>
                 </td>
                 <td class="feed-element">
-                  <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                  <img alt="Profile picture for {{row.UsersFirstName}} {{row.UsersLastName}}" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                 </td>
                 <td>
                   {{ row.UsersFirstName }} {{ row.UsersLastName }}

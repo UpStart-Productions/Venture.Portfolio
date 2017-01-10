@@ -2,10 +2,10 @@
   <div class="ibox-content no-border">
     <div class="row m-b-lg">
       <div class="col-lg-12 text-center">
-        <h2>{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}</h2>
+        <h1>{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}</h1>
 
         <div class="m-b-sm">
-          <img alt="image" class="img-circle" ng-src="{{ show_user.MediaUrl }}" alt="{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}" style="width: 100px;">
+          <img alt="Profile picture for {{show_user.UsersFirstName}} {{show_user.UsersLastName}}" class="img-circle" ng-src="{{ show_user.MediaUrl }}" alt="{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}" style="width: 100px;">
         </div>
 
         <p><strong>{{ show_user.UsersTitle }}</strong></p>
@@ -33,7 +33,7 @@
           <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a>
         </p>
 
-        <h4 ng-if="show_user.PTypes.length > 0" class="uppercase">Portfolios</h4>
+        <h2 ng-if="show_user.PTypes.length > 0" class="uppercase">Portfolios</h2>
         <div ng-repeat="row in show_user.PTypes" class="m-b">
           <p>
             {{ row.PTypesTitle }}

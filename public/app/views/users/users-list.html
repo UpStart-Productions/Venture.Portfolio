@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2>Users</h2>
+    <h1>Users</h1>
     <ol class="breadcrumb">
       <li>
         <a href="/dashboard/account-owner">Dashboard</a>
@@ -24,7 +24,7 @@
         <div class="ibox-content">
           <!-- Search box -->
           <div class="input-group col-sm-8">
-            <input type="text" class="form-control" placeholder="Search users" ng-model="search" />
+            <input type="text" aria-label="Search users" class="form-control" placeholder="Search users" ng-model="search" />
             <span class="input-group-btn">
               <button type="button" class="btn btn-primary">Go!</button>
             </span>
@@ -37,7 +37,7 @@
                   <tbody>
                   <tr ng-repeat="row in users | filter:search" class="repeat-item">
                     <td class="feed-element">
-                      <img alt="image" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+                      <img alt="Profile picture for {{row.UsersFirstName}} {{row.UsersLastName}}" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
                     </td>
                     <td>
                       <a href ng-click="client_show(row)"><strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong>

@@ -1,6 +1,6 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
-    <h2><span ng-bind="portfolio.PTypesTitle"></span> : <span ng-bind="selected_standard"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h2>
+    <h1><span ng-bind="portfolio.PTypesTitle"></span> : <span ng-bind="selected_standard"></span> : <span class="text-info" ng-bind="artifact.ArtifactsTitle"></span></h1>
     <ol class="breadcrumb">
       <li><a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a></li>
       <li><span ng-bind="selected_standard"></span></li>
@@ -24,8 +24,8 @@
       <div class="row">
       <div class="form-group">
         <div class="col-sm-12">
-          <h2 class="text-info">Title</h2>
-          <input type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
+          <h2 class="text-info">Artifact Title</h2>
+          <input aria-label="Artifact Title" type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
         </div>
       </div>
       </div>
@@ -38,13 +38,13 @@
           <!-- Select Standard -->
           <div class="form-group">
             <label>Standard</label>
-            <select id="standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
+            <select id="standard" aria-label="Select a standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
           </div>
 
           <!-- Competencies Addressed by this Artifact -->
           <div class="form-group">
             <label>Competencies Addressed</label>
-            <select id="standard" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
+            <select id="standard" aria-label = "Select a competency" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
               <option value="">Select Competency....</option>
             </select>
           </div>
@@ -59,8 +59,10 @@
           <div class="hr-line-dashed"></div>
 
           <!-- Additional Information -->
+            <!-- DON'T FORGET TO DELETE THIS COMMENT: This is the box that traps focus. 
+                -Matt -->
           <h2 class="text-info">Additional Information</h2>
-          <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
+          <text-angular aria-label="Additional Information" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
 
           <!-- Artifact Asset (Files, Videos, etc.) Column -->
           <h2 class="text-info">Documentation</h2>
@@ -81,7 +83,7 @@
                 <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
 
                 <div class="release-forms">
-                  <h4>Release forms for this documentation</h4>
+                  <h3>Release forms for this documentation</h3>
                   <ul>
                     <li ng-repeat="row2 in row.ReleaseForms">
                       <a ng-href="{{ row2.MediaUrl }}" ng-bind="row2.MediaName" target="_blank"></a> - <span ng-bind="row2.MediaPeople"></span>

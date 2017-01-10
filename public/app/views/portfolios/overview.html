@@ -1,5 +1,5 @@
 <div class="row wrapper border-bottom white-bg page-heading">
-  <h2 class="col-sm-9">{{ portfolio_data.PortfolioType.PTypesTitle }}</h2>
+  <h1 class="col-sm-9">{{ portfolio_data.PortfolioType.PTypesTitle }}</h1>
   <div class="col-sm-3">
     <a href class="btn btn-lg btn-danger m-t" ng-disabled="!user_can_submit_for_review" ng-controller="ModalSubmitForReviewCtrl" ng-click="open(portfolio_data)">
       <i ng-if="submitting_portfolio" class="fa fa-refresh fa-spin"></i>
@@ -19,7 +19,7 @@
       <!-- Oops, no standards -->
       <div class="ibox float-e-margins" ng-show="portfolio_data.data.length == 0">
         <div class="alert alert-info">
-          <h3>This portfolio type does not have any standards yet.</h3>
+          <h2>This portfolio type does not have any standards yet.</h2>
         </div>
       </div>
 
@@ -28,7 +28,7 @@
         <div class="ibox-title">
           <div class="col-sm-1 m-r">
             <a href="portfolios/aboutme/{{ portfolio_id }}">
-              <img alt="image" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ portfolio_data.PortfolioType.MediaUrl }}" title="{{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" />
+              <img alt="Profile picture for {{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ portfolio_data.PortfolioType.MediaUrl }}" title="{{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" />
             </a>
           </div>
           <h3 class="m-l"><a href="portfolios/aboutme/{{ portfolio_id }}">About Me</a></h3>
@@ -91,14 +91,14 @@
           </div>
         </div>
       </div>
-      <!-- End Standard Repreater -->
+      <!-- End Standard Repeater -->
 
     </div>
     <div class="col-sm-4">
 
       <!-- Messages, Notifications panel -->
-      <div ng-include="'app/views/common/templates/tpl-messages-notifications.html'" ng-init=""></div>
-
+      <div ng-include="'app/views/common/templates/tpl-messages-notifications.html'" tabindex="0" ng-init="" aria-label="Messages"></div>
+        
     </div>
   </div>
 </div>
