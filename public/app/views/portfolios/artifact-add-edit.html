@@ -58,12 +58,6 @@
           <div class="clearfix"></div>
           <div class="hr-line-dashed"></div>
 
-          <!-- Additional Information -->
-            <!-- DON'T FORGET TO DELETE THIS COMMENT: This is the box that traps focus. 
-                -Matt -->
-          <h2 class="text-info">Additional Information</h2>
-          <text-angular aria-label="Additional Information" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
-
           <!-- Artifact Asset (Files, Videos, etc.) Column -->
           <h2 class="text-info">Documentation</h2>
 
@@ -161,9 +155,13 @@
 
           <div class="clearfix"></div>
           <div class="hr-line-dashed"></div>
+
           <!-- Additional Information -->
+          <!-- DON'T FORGET TO DELETE THIS COMMENT: This is the box that traps focus.
+              -Matt -->
           <h2 class="text-info m-t">Additional Information</h2>
-          <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
+          <text-angular aria-label="Additional Information" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
+
         </div>
 
         <!-- Artifact Extras Column -->
