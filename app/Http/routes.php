@@ -231,6 +231,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // help and tutorials
   Route::get('/help', 'AppController@template');
   Route::get('/help/contact-list', 'AppController@template');
+  Route::get('/help/reviewer-training', 'AppController@template');
 
   // Contact
   Route::get('/contact', 'AppController@template');

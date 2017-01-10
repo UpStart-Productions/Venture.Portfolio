@@ -68,6 +68,15 @@
           <div class="ibox float-e-margins">
             <div class="ibox-content artifact-document">
               <div ng-include="'/app/views/common/templates/document-types/' + row.MediaTypeShort + '.html'" ng-init=""></div>
+
+              <div class="release-forms">
+                <h3>Release forms for this documentation</h3>
+                <ul>
+                  <li ng-repeat="row2 in row.ReleaseForms">
+                    <a ng-href="{{ row2.MediaUrl }}" ng-bind="row2.MediaName" target="_blank"></a> (<span ng-bind="row2.MediaPeople"></span>)
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

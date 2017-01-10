@@ -86,7 +86,7 @@
                   <h3>Release forms for this documentation</h3>
                   <ul>
                     <li ng-repeat="row2 in row.ReleaseForms">
-                      <a ng-href="{{ row2.MediaUrl }}" ng-bind="row2.MediaName" target="_blank"></a> - <span ng-bind="row2.MediaPeople"></span>
+                      <a ng-href="{{ row2.MediaUrl }}" ng-bind="row2.MediaName" target="_blank"></a> (<span ng-bind="row2.MediaPeople"></span>)
                       <a href="" class="btn btn-danger btn-xs" ng-click="release_form_delete(row2)">Remove</a>
                     </li>
                   </ul>
@@ -158,6 +158,12 @@
               -->
             </div>
           </div>
+
+          <div class="clearfix"></div>
+          <div class="hr-line-dashed"></div>
+          <!-- Additional Information -->
+          <h2 class="text-info m-t">Additional Information</h2>
+          <text-angular ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
         </div>
 
         <!-- Artifact Extras Column -->

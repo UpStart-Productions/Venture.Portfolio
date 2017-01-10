@@ -18,6 +18,10 @@ body {
   color: #3f4143;
 }
 
+h3 {
+  line-height: 22px;
+}
+
 .no-border {
   border: none;
 }
@@ -618,7 +622,7 @@ h4 {
 }
 
 .spacer-bottom {
-  height: 100px;
+  height: 140px;
 }
 
 .indicator-artifact-scored {

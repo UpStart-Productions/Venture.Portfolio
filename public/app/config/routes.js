@@ -159,6 +159,10 @@ $routeProvider.
     templateUrl: '/app/views/help/contact-list.html',
     controller: 'HelpContactListCtrl'
   }).
+  when('/help/reviewer-training', {
+    templateUrl: '/app/views/help/reviewer-training.html',
+    controller: 'HelpCtrl'
+  }).
 
   // Logout
   when('/logout', {

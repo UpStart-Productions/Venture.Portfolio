@@ -82,6 +82,8 @@ class Messages extends \App\Library\Model
   {
     // What type of user are we?
     // This determines who our recipients are.
+
+    // If I'm a portfolio type admin...
     if ( Me::get('AcctUsersLuAdmin') == 'Yes' )
     {
       // Everyone in the account is a potential recipient.
@@ -93,21 +95,23 @@ class Messages extends \App\Library\Model
     }
 
     // If I'm not an admin, we gotta go through the remaining user types
+    $recipients = [];
+
     // and see who my recipients are.
-    // First of all, everyone can chat with admins.
+    // First of all, let's get all admins as recipients.
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
     $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
     $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
-    $recipients = $this->AcctUsersLu_model->get();
+    $admin_recipients = $this->AcctUsersLu_model->get();
 
     $new_recipients = [];
-    foreach ( $recipients as $recip )
+    foreach ( $admin_recipients as $recip )
     {
       $recip['RecipientType'] = 'Admin';
       $new_recipients[] = $recip;
     }
-    $recipients = $new_recipients;
+    $admin_recipients = $new_recipients;
 
     if ( Me::get('AcctUsersLuCandidate') == 'Yes' )
     {
@@ -147,6 +151,9 @@ class Messages extends \App\Library\Model
             'MediaUrl' => url('/api/v1/media/file/' . $mentor['MediaId'] . '/' . basename($mentor['MediaPath'])),
             'RecipientType' => 'Mentor'
           ];
+
+          // Actually, we decided that Candidates should NOT
+          // communicate with admins. So let's try emptying
           array_push( $recipients, $recip );
         }
       }
@@ -192,12 +199,19 @@ class Messages extends \App\Library\Model
         ];
         array_push( $recipients, $recip );
       }
+
+      // Finally, let's add admin_recipients.
+      array_push( $recipients, $admin_recipients );
     }
     if ( Me::get('AcctUsersLuReviewer') == 'Yes' )
     {
       // Reviewers can only chat with Account Admins
-      // which we got above...so we don't need to do
-      // anything here for now.
+      // which we got above. But, if we're also a Mentor,
+      // then we got the admin recipients above.
+      if ( Me::get('AcctUsersLuMentor') == 'No' )
+      {
+        array_push( $recipients, $admin_recipients );
+      }  
     }
 
     return $recipients;
