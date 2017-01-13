@@ -14,13 +14,14 @@
             <div class="col-sm-10">
               <h2>{{ row.UsersFirstName }} {{ row.UsersLastName }}</h2>
               <strong>
-                <span ng-if="row.UserTitle.length > 0">{{ row.UsersTitle }}</span><span ng-if="row.UsersInstitution.length > 0">, {{ row.UsersInstitution }}</span>
+                <span ng-if="row.UserTitle.length > 0">{{ row.UsersTitle }}</span>
+                <span ng-if="row.UsersInstitution.length > 0"> {{ row.UsersInstitution }}</span>
               </strong>
+              <p class="m-t">
+                {{ row.UsersBio }}
+              </p>
             </div>
             <div class="clearfix"></div>
-            <p class="m-t m-l">
-              {{ row.UsersBio }}
-            </p>
           </div>
         </div>
       </div>
