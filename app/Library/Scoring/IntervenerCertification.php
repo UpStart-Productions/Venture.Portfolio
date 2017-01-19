@@ -201,7 +201,8 @@ class IntervenerCertification implements PluginInterface
       // Portfolio sum score.
       $portfolio_sum_score += $score['ArtifactScoresScore'];
 
-      // Standard sum score. Only count scores with IOA.
+      // Standard sum score.
+      // ONLY COUNT SCORES WITH IOA = YES
       if ( $score['ArtifactScoresIOA'] == 'Yes' )
       {
         // Add to standard score sum.
@@ -216,8 +217,21 @@ class IntervenerCertification implements PluginInterface
     }
 
     $portfolio_ave_score = number_format(( $portfolio_sum_score / $score_count ), 1);
+
+    /*
+    echo 'portfolio_ave_score: ' . $portfolio_ave_score . Chr(10);
+    echo 'portfolio_sum_score: ' . $portfolio_sum_score . Chr(10);
+    echo 'score_count: ' . $score_count . Chr(10);
+    */
+
     $portfolio_score_percentage = number_format (($portfolio_ave_score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
     $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );
+
+    /*
+    echo 'portfolio_score_percentage: ' . $portfolio_score_percentage . Chr(10);
+    echo '[ranks][Advanced]: ' . $this->scoring_obj['ranks']['Advanced'] . Chr(10);
+    echo 'portfolio_ave_score_text: ' . $this->_determine_score_rank( $portfolio_ave_score ) . Chr(10);
+    */
 
     // TODO: This is a problem when we have 3 reviewers because we have one
     //       extra score to deal with.
@@ -325,7 +339,8 @@ class IntervenerCertification implements PluginInterface
   // ***** HELPER METHODS *****/
 
   //
-  // Score artifact
+  // Score artifact returns the number score for an individual
+  // artifact (e.g. 3.60, 2.00, etc.)
   //
   public function _score_artifact( $post )
   {
@@ -340,7 +355,8 @@ class IntervenerCertification implements PluginInterface
   }
 
   //
-  // Determine score rank
+  // Determine score rank returns the rank text (e.g. None, Emerging Mastery, etc.)
+  // based on a number score.
   //
   public function _determine_score_rank( $score )
   {

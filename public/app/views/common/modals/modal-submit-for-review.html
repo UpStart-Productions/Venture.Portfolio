@@ -8,7 +8,7 @@
   <!-- Governance content -->
   <div ng-if="portfolio_data.PortfolioType.PTypesGovernanceCandidate.length > 0">
     <h3 class="text-danger">Please read before submitting your portfolio.</h3>
-    <p>{{ portfolio_data.PortfolioType.PTypesGovernanceCandidate }}</p>
+    <p ng-bind-html="portfolio_data.PortfolioType.PTypesGovernanceCandidate"></p>
   </div>
 </div>
 
