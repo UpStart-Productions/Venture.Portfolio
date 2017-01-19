@@ -199,7 +199,7 @@ class IntervenerCertification implements PluginInterface
       }
 
       // Portfolio sum score.
-      $portfolio_sum_score += $score['ArtifactScoresScore'];
+      //$portfolio_sum_score += $score['ArtifactScoresScore'];
 
       // Standard sum score.
       // ONLY COUNT SCORES WITH IOA = YES
@@ -207,6 +207,8 @@ class IntervenerCertification implements PluginInterface
       {
         // Add to standard score sum.
         $standard_sum_score += $score['ArtifactScoresScore'];
+
+        $portfolio_sum_score += $score['ArtifactScoresScore'];
         // And increment score count.
         $score_count++;
         // And increment ioa total.
@@ -216,22 +218,19 @@ class IntervenerCertification implements PluginInterface
       $standard_artifact_count++;
     }
 
+    // $portfolio_sum_score is a decimal like 3.2, 4.0
     $portfolio_ave_score = number_format(( $portfolio_sum_score / $score_count ), 1);
 
-    /*
     echo 'portfolio_ave_score: ' . $portfolio_ave_score . Chr(10);
     echo 'portfolio_sum_score: ' . $portfolio_sum_score . Chr(10);
     echo 'score_count: ' . $score_count . Chr(10);
-    */
 
     $portfolio_score_percentage = number_format (($portfolio_ave_score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
     $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );
 
-    /*
     echo 'portfolio_score_percentage: ' . $portfolio_score_percentage . Chr(10);
     echo '[ranks][Advanced]: ' . $this->scoring_obj['ranks']['Advanced'] . Chr(10);
     echo 'portfolio_ave_score_text: ' . $this->_determine_score_rank( $portfolio_ave_score ) . Chr(10);
-    */
 
     // TODO: This is a problem when we have 3 reviewers because we have one
     //       extra score to deal with.
