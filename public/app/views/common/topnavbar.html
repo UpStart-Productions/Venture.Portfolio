@@ -14,10 +14,10 @@
         </li>
         <!--<li ng-if="me.IsCandidate == 'Yes'"><a href="/files">My Files</a></li>-->
         <li ng-if="me.IsAdmin == 'Yes'" class="dropdown" uib-dropdown>
-          <a class="dropdown-toggle" href uib-dropdown-toggle>Portfolio Type Manager <span class="caret"></span></a>
+          <a href class="dropdown-toggle" href uib-dropdown-toggle>Portfolio Type Manager <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
-            <li><a href="/portfolio-types/portfolio-manager">Dashboard</a></li>
-            <li><a href="/portfolio-types/portfolio-add-edit">Create Portfolio Type</a></li>
+            <li><a href="/portfolio-types/portfolio-manager"><i class="fa fa-dashboard"></i> Portfolio Type Dashboard</a></li>
+            <li><a href="/portfolio-types/portfolio-add-edit"><i class="fa fa-plus"></i> Create New Portfolio Type</a></li>
             <li class="divider"></li>
             <li ng-repeat="p in account.PTypes">
               <a href="/portfolio-types/portfolio-view/{{ p.PTypesId }}">{{ p.PTypesTitle }}</a>

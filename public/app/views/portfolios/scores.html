@@ -83,20 +83,31 @@
             </div>
           </div>
           <div class="ibox-content" style="display: none;">
-            <!-- TODO: Add all comments from all reviewers here. If admin, I can see names. If candidate I cannot see reviewer names -->
-            <div class="row m-b" ng-repeat="comment in portfolio.ReviewerComments">
-              <h3 ng-if="me.IsAdmin == 'Yes'">{{comment.UsersFirstName}} {{comment.UsersLastName}}</h3>
-              <div class="col-sm-4">
-                <strong>Strengths</strong>
-                <div ng-bind-html="comment.PortfolioReviewerCommentsStrengths | linky" style="white-space: pre-wrap;"></div>
-              </div>
-              <div class="col-sm-4">
-                <strong>Areas for improvement</strong>
-                <div ng-bind-html="comment.PortfolioReviewerCommentsAreasOfImprovement | linky" style="white-space: pre-wrap;"></div>
-              </div>
-              <div class="col-sm-4">
-                <strong>Overall comments</strong>
-                <div ng-bind-html="comment.PortfolioReviewerCommentsOverall | linky" style="white-space: pre-wrap;"></div>
+            <!-- If admin, I can see names. If candidate I cannot see reviewer names -->
+            <div class="row p-sm m-b" ng-repeat="comment in portfolio.ReviewerComments">
+
+              <!-- Only admins should see reviewer names -->
+              <h3 ng-if="me.IsAdmin == 'Yes'">
+                {{comment.UsersFirstName}} {{comment.UsersLastName}}
+              </h3>
+
+              <!-- Reviewers should only see their comments - not comments from other reviewers -->
+              <div ng-if="
+                me.UsersId == comment.PortfolioReviewerCommentsUsersId ||
+                me.IsAdmin == 'Yes'
+              ">
+                <div class="col-sm-4">
+                  <strong>Strengths</strong>
+                  <div ng-bind-html="comment.PortfolioReviewerCommentsStrengths | linky" style="white-space: pre-wrap;"></div>
+                </div>
+                <div class="col-sm-4">
+                  <strong>Areas for improvement</strong>
+                  <div ng-bind-html="comment.PortfolioReviewerCommentsAreasOfImprovement | linky" style="white-space: pre-wrap;"></div>
+                </div>
+                <div class="col-sm-4">
+                  <strong>Overall comments</strong>
+                  <div ng-bind-html="comment.PortfolioReviewerCommentsOverall | linky" style="white-space: pre-wrap;"></div>
+                </div>
               </div>
             </div>
           </div>

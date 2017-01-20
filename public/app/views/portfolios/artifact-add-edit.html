@@ -24,8 +24,8 @@
       <div class="row">
       <div class="form-group">
         <div class="col-sm-12">
-          <h2 class="text-info">Artifact Title</h2>
-          <input aria-label="Artifact Title" type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
+          <label for="artifact_title" class="text-info">Enter Artifact Title</label>
+          <input aria-label="Artifact Title" id="artifact_title" type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
         </div>
       </div>
       </div>
@@ -37,15 +37,15 @@
 
           <!-- Select Standard -->
           <div class="form-group">
-            <label>Standard</label>
-            <select id="standard" aria-label="Select a standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
+            <label for="standards">Select a Standard</label>
+            <select id="standards" aria-label="Select a standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
           </div>
 
           <!-- Competencies Addressed by this Artifact -->
           <div class="form-group">
-            <label>Competencies Addressed</label>
-            <select id="standard" aria-label = "Select a competency" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
-              <option value="">Select Competency....</option>
+            <label for="competencies">Select Competencies Addressed</label>
+            <select id="competencies" aria-label = "Select a competency" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
+              <option value="">Select a competency</option>
             </select>
           </div>
 
