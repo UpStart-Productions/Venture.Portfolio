@@ -628,3 +628,7 @@ h4 {
 .indicator-artifact-scored {
   margin: -5px 0 6px 6px;
 }
+
+.text-right {
+  text-align: right;
+}
