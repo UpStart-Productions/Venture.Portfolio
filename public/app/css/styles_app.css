@@ -632,3 +632,24 @@ h4 {
 .text-right {
   text-align: right;
 }
+.text-center {
+  text-align: center;
+}
+
+.big-bold-text {
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.text-circle {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  color: #fff;
+  background-color: #3e9c7f;
+  border-radius: 50%;
+  margin: 0 auto;
+  font-size: 1.3em;
+  line-height: 32px;
+}
