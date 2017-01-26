@@ -46,7 +46,7 @@ app.controller('UsersCtrl', function ($scope, $rootScope, $http, toaster)
   {
     // Send delete request to server
     $http.post('/api/v1/users/send_welcome_email/' + users_id + '?account_id=' + site.account_id).success(function (json) {
-      toaster.pop({ type: 'success', body: 'User has been send welcome email.', toasterId: 'toaster-activity' });
+      toaster.pop({ type: 'success', body: 'Welcome email was sent to user.', toasterId: 'toaster-activity' });
     });
   }
 
@@ -77,7 +77,7 @@ app.controller('UserViewCtrl', function ($scope, $http, $routeParams)
 // Add/Edit a user.
 //
 app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $location, toaster, States)
-{  
+{
   $scope.errors = {}
   $scope.ptypes = [];
   $scope.ptypes_selected = {};
