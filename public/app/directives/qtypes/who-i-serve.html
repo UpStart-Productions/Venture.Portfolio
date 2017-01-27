@@ -36,7 +36,7 @@
     <div class="col-sm-6 form-group">
       <label>Pseudonym</label>
 
-      <input ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[0]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
+      <input aria-label="Pseudonym" ng-show="disabled == false" type="text" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[0]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)" />
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[0]"></p>
     </div>
@@ -45,13 +45,13 @@
   <div class="row">
     <div class="col-sm-6 form-group">
       <label>Age and etiology of deaf-blindness (if known).</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[1]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="Age and etiology of deaf-blindness (if known)." ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[1]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[1]"></p>
     </div>
     <div class="col-sm-6 form-group">
       <label>Does the student/client have usable hearing? If yes, please describe.</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[3]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="Does the student/client have usable hearing? If yes, please describe." ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[3]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[3]"></p>
     </div>
@@ -60,13 +60,13 @@
   <div class="row">
     <div class="col-sm-6 form-group">
       <label>Does the student/client have usable vision? If yes, please describe.</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[2]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="Does the student/client have usable vision? If yes, please describe." ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[2]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[2]"></p>
     </div>
     <div class="col-sm-6 form-group">
       <label>What methods does your student/client use to communicate?</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[4]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="What methods does your student/client use to communicate?" ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[4]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[4]"></p>
     </div>
@@ -75,13 +75,13 @@
   <div class="row">
     <div class="col-sm-6 form-group">
       <label>Describe how your student/client usually interacts with others.</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[5]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="Describe how your student/client usually interacts with others." ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[5]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[5]"></p>
     </div>
     <div class="col-sm-6 form-group">
       <label>Describe the typical environments where you work with your student/client.</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[7]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="Describe the typical environments where you work with your student/client." ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[7]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[7]"></p>
     </div>
@@ -90,7 +90,7 @@
   <div class="row">
     <div class="col-sm-6 form-group">
       <label>Who are the members of your student/client's team (list by occupational role such as "classroom teacher", "teacher of the visually impaired", etc.)?</label>
-      <textarea ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[6]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
+      <textarea aria-label="Who are the members of your student/client's team (list by occupational role such as 'classroom teacher', 'teacher of the visually impaired', etc.)?" ng-show="disabled == false" rows="3" class="form-control" ng-model="answers[row.QTypesId].QAnswersValues.values[6]" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId)"></textarea>
 
       <p ng-show="disabled == true" ng-bind="answers[row.QTypesId].QAnswersValues.values[6]"></p>
     </div>

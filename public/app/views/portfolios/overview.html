@@ -5,7 +5,7 @@
       class="btn btn-lg btn-danger m-t"
       ng-disabled="!user_can_submit_for_review"
       ng-controller="ModalSubmitForReviewCtrl"
-      ng-click="open(portfolio_data)">
+      ng-click="!user_can_submit_for_review || open(portfolio_data)">
       <i ng-if="submitting_portfolio" class="fa fa-refresh fa-spin"></i>
       Submit Portfolio for Review
     </a>
