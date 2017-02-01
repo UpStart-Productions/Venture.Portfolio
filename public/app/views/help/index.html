@@ -17,11 +17,11 @@
     <div class="ibox-content">
       <div class="col-sm-6">
         <form ng-submit="submit()">
-          <p>Use this form to report any difficulties or questions related to Venture.  For questions about the NICE process or your portfolio, <strong>please contact your mentor</strong> by using the message box on your dashboard.</p>
+          <p> <label for="tbox">Use this form to report any difficulties or questions related to Venture.  For questions about the NICE process or your portfolio, <strong>please contact your mentor</strong> by using the message box on your dashboard.</label></p>
 
           <div ng-if="message_success == true" class="alert alert-success">Thank you for contacting the Venture team.  We'll be in touch!</div>
 
-          <textarea class="form-control" rows="8" ng-model="contact_body"></textarea>
+          <textarea class="form-control" rows="8" ng-model="contact_body" id="tbox"></textarea>
           <div class="m-t">
             <button class="btn btn-primary"><i class="fa fa-send"></i> Send Message</button>
           </div>
