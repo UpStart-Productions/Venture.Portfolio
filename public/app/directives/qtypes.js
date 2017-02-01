@@ -135,6 +135,7 @@ app.directive('qtypes', function() {
       {
         $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + $scope.userid + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
         {
+          console.log(json.data);
           if(! json.data.length)
           {
             var post = {
