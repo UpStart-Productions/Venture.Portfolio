@@ -56,9 +56,10 @@
                       <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
                     <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
-                      {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
+                      {{ row.PortfolioUser.UsersFirstName }}
+                      {{ row.PortfolioUser.UsersLastName }}<br />
                       <small class="muted">{{ row.PortfolioUser.UsersInstitution }}</small><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>
+                      <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-5">
                       <div class="m-t-sm">
@@ -114,9 +115,10 @@
                       <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
                     <td class="col-sm-3" style="overflow: hidden; white-space: nowrap;">
-                      {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
+                      {{ row.PortfolioUser.UsersFirstName }}
+                      {{ row.PortfolioUser.UsersLastName }}<br />
                       <small class="muted">{{ row.UsersInstitution }}</small><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                      <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-3">
                       <div>
