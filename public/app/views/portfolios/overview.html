@@ -5,7 +5,7 @@
       class="btn btn-lg btn-danger m-t"
       ng-disabled="!user_can_submit_for_review"
       ng-controller="ModalSubmitForReviewCtrl"
-      ng-click="!user_can_submit_for_review || open(portfolio_data)">
+      ng-click="open(portfolio_data)">
       <i ng-if="submitting_portfolio" class="fa fa-refresh fa-spin"></i>
       Submit Portfolio for Review
     </a>
@@ -62,7 +62,7 @@
             <p class="m-t-xs">({{ row.Competencies.length }} competencies)</p>
           </div>
           <div class="col-sm-2">
-            <a href class=""
+            <div ibox-tools></div>
           </div>
         </div>
         <div class="ibox-content" style="display: none;">
