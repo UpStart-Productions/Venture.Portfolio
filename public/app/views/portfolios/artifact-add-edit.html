@@ -24,8 +24,8 @@
       <div class="row">
       <div class="form-group">
         <div class="col-sm-12">
-          <label for="artifact_title" class="text-info">Enter Artifact Title</label>
-          <input aria-label="Artifact Title" id="artifact_title" type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
+          <h2 class="text-info">Artifact Title</h2>
+          <input aria-label="Artifact Title" type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
         </div>
       </div>
       </div>
@@ -37,15 +37,15 @@
 
           <!-- Select Standard -->
           <div class="form-group">
-            <label for="standards">Select a Standard</label>
-            <select id="standards" aria-label="Select a standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
+            <label>Standard</label>
+            <select id="standard" aria-label="Select a standard" class="form-control" ng-options="row.StandardsId as row.StandardsTitle for row in standards" ng-model="artifact.ArtifactsStandardId" ng-change="standard_change()"></select>
           </div>
 
           <!-- Competencies Addressed by this Artifact -->
           <div class="form-group">
-            <label for="competencies">Select Competencies Addressed</label>
-            <select id="competencies" aria-label = "Select a competency" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
-              <option value="">Select a competency</option>
+            <label>Competencies Addressed</label>
+            <select id="standard" aria-label = "Select a competency" class="form-control" ng-options="row as row.CompetenciesTitle for row in competencies | filter:{ CompetenciesStandardsId: artifact.ArtifactsStandardId } | filter:filter_competencies()" ng-model="selected_competency" ng-change="save_competency()" ng-disabled="competencies_list.length >= 5">
+              <option value="">Select Competency....</option>
             </select>
           </div>
 
@@ -157,8 +157,10 @@
           <div class="hr-line-dashed"></div>
 
           <!-- Additional Information -->
-            <h2 class="text-info m-t">Additional Information</h2>
-            <text-angular aria-label="Additional Information" tabindex="0" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
+            <div role="group" aria-labelledby="addInfo">
+            <h2 class="text-info m-t" id="addInfo">Additional Information</h2>
+            <text-angular aria-label="Additional Information" tabindex="0" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular> 
+            </div>
 
         </div>
 
@@ -169,11 +171,14 @@
             {{ portfolio.PTypesMinimumPrompts }} items must be answered
           </span>
 
+          <!-- All the form fields here get populated from the ArtifactExtras table for this portfolio -->
+          <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
+
           <div class="ibox float-e-margins">
             <div class="ibox-content">
               <qtypes
                 type="Artifacts"
-                ptype="{{ ptypeid }}"
+                ptype="{{ portfolio.PortfoliosPTypeId }}"
                 userid="{{ portfolio.UsersId }}"
                 disabled="false"
                 artifactid="{{ artifactid }}">
@@ -181,7 +186,7 @@
             </div>
           </div>
 
-          <!-- End AritfactExtras Repeater -->
+          <!-- End ArtifactExtras Repeater -->
 
         </div>
       </div>
