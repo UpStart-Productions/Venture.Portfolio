@@ -170,6 +170,7 @@ class HelpersPortfolio
         '$required_questions_answered' => $required_questions_answered
       ) );
       */
+
       if ( $media_complete == true && $additional_information_complete == true && $questions_complete == true )
       {
         $artifact_complete = 'complete';
