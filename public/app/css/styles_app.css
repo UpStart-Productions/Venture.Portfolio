@@ -94,6 +94,22 @@ fieldset[disabled] .btn-gray.active {
   right: -7px;
 }
 
+/***** Portfolio Submit Success Badge *****/
+.submit-success-badge {
+  display: block;
+  width: 244px;
+  height: 244px;
+  margin-left: auto;
+  margin-right: auto;
+  background: url(../images/submit-success-badge.png) no-repeat;
+}
+
+.container-submit-badge {
+  width: 400px;
+  margin: 0 auto 0 auto;
+  text-align: center;
+}
+
 /***** FILE ICONS *****/
 .file-icon {
   width: 36px;

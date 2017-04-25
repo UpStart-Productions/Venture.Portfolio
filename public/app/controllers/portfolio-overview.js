@@ -10,6 +10,7 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
   $scope.portfolio_user_id = null;
   $scope.user_can_submit_for_review = false;
   $scope.user_has_submitted_for_review = false;
+  $scope.portfolio_submit_success = false;
 
   $timeout(function() {
     $rootScope.$broadcast('load_messages');
@@ -17,6 +18,8 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
 
   $scope.$on('user_submitted_portfolio', function(event, data) {
     $scope.user_can_submit_for_review = false;
+    $scope.user_has_submitted_for_review = true;
+    $scope.portfolio_submit_success = true;
   });
 
   // Get portfolio data: standards, competencies, completion, etc.

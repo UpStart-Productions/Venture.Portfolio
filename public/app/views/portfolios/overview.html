@@ -3,14 +3,17 @@
   <div ng-if="!user_has_submitted_for_review" class="col-sm-3">
     <a href
       class="btn btn-lg btn-danger m-t"
-      ng-disabled="!user_can_submit_for_review"
       ng-controller="ModalSubmitForReviewCtrl"
       ng-click="open(portfolio_data)">
       <i ng-if="submitting_portfolio" class="fa fa-refresh fa-spin"></i>
       Submit Portfolio for Review
     </a>
-    <div ng-show="!user_can_submit_for_review">
-      <a href="#" popover-placement="bottom" uib-popover="You cannot submit your portfolio for review because you have incomplete standards. Please check this screen to make sure all of your standards are complete."><small>Why can't I submit my portfolio?</small></a>
+  </div>
+  <!-- Submission success -->
+  <div ng-show="portfolio_submit_success || user_has_submitted_for_review" class="col-sm-3 m-t-lg">
+    <div ng-show="portfolio_submit_success">Congratulations! Your portfolio has been submitted.</div>
+    <div ng-show="user_has_submitted_for_review && !portfolio_submit_success"><strong>
+      {{ portfolio_data.PortfolioType.PortfoliosStatus }} on {{ portfolio_data.PortfolioType.PortfoliosUpdatedAt  | amDateFormat: 'MMMM Do YYYY' }}.</strong>
     </div>
   </div>
 </div>
