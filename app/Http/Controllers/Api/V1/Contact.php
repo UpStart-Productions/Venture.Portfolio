@@ -8,6 +8,7 @@ use App;
 use Mail;
 use Hash;
 use Cache;
+use Config;
 use Storage;
 use Validator;
 use App\Library\Me;
@@ -51,11 +52,15 @@ class Contact extends \App\Library\ApiController
     ];
 
     // Send email
-    Mail::send('emails.send-contact-message', $mailing, function ($message) {
-      $message->from('support@nationaldb.org', 'Portfolio Support');
-      $message->to( 'support@nationaldb.org' );
-      $message->subject('Venture Contact Form Message');
-    });
+    $recipients = Config::get('site.contact_form_recipients');
+    foreach ( $recipients as $recipient )
+    {
+      Mail::send('emails.send-contact-message', $mailing, function ($message) use ($recipient) {
+        $message->from(Config::get('site.email_support'), 'Portfolio Support');
+        $message->to( $recipient );
+        $message->subject('Venture Contact Form Message');
+      });
+    }
   }
 
   //
