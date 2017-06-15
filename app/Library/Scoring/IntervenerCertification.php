@@ -12,9 +12,10 @@ class IntervenerCertification implements PluginInterface
   // Scoring criteria
   // Passing is >= 3 (Proficient)
   // Failing is < 3 (None or Emerging)
+  // 6/15/2017 Changed None from 0 to 1 and pushed to testing for Julie and Kristi to test.
   private $scoring_obj = [
     'ranks' => [
-      'None' => 0,
+      'None' => 1,
       'Emerging Mastery' => 2,
       'Proficient' => 3,
       'Advanced' => 4
@@ -157,7 +158,6 @@ class IntervenerCertification implements PluginInterface
 
     return $data;
   }
-
 
   //
   // Calculate the final score and IOA for a portfolio
