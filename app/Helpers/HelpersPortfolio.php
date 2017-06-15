@@ -148,6 +148,9 @@ class HelpersPortfolio
               $minimum_required_met = true;
             }
 
+            //echo 'QAnswersId ' . $answer['QAnswersId'] . ' is required: ' . $answer['QTypesRequired'] . Chr(10);
+            //echo 'QAnswersId ' . $answer['QAnswersId'] . ' is answered: ' . $is_answered . Chr(10) . '--------' . Chr(10);
+
           } // end foreach
 
           if ( $minimum_required_met == true && $required_questions_answered == true )
@@ -158,6 +161,16 @@ class HelpersPortfolio
       }
 
       // Now, what's our status?
+      /*
+      print_r( array(
+        '$media_complete' => $media_complete, '
+        $additional_information_complete' => $additional_information_complete, '
+        $questions_complete' => $questions_complete,
+        '$minimum_required_met' => $minimum_required_met,
+        '$required_questions_answered' => $required_questions_answered
+      ) );
+      */
+
       if ( $media_complete == true && $additional_information_complete == true && $questions_complete == true )
       {
         $artifact_complete = 'complete';

@@ -9,6 +9,8 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
   }
   $scope.portfolio_user_id = null;
   $scope.user_can_submit_for_review = false;
+  $scope.user_has_submitted_for_review = false;
+  $scope.portfolio_submit_success = false;
 
   $timeout(function() {
     $rootScope.$broadcast('load_messages');
@@ -16,6 +18,8 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
 
   $scope.$on('user_submitted_portfolio', function(event, data) {
     $scope.user_can_submit_for_review = false;
+    $scope.user_has_submitted_for_review = true;
+    $scope.portfolio_submit_success = true;
   });
 
   // Get portfolio data: standards, competencies, completion, etc.
@@ -26,8 +30,23 @@ app.controller('PortfolioOverviewCtrl', function ($scope, $rootScope, $http, $ro
       $scope.portfolio_user_id = json.data.PortfolioType.PortfoliosUserId;
 
       // Can we submit this portfolio for review?
-      // Check portfolio status first.
+      // Check portfolio status first. If user has already submitted portfolio,
+      // then don't even display the SUBMIT button.
       var portfolio_status = $scope.portfolio_data.PortfolioType.PortfoliosStatus;
+
+      if (
+        $scope.me.UsersId == $scope.portfolio_user_id &&
+        (
+          portfolio_status == 'Submitted for Review' ||
+          portfolio_status == 'In Review' ||
+          portfolio_status == 'Scored' ||
+          portfolio_status == 'Scored and Released to Candidate'
+        )
+      )
+      {
+        $scope.user_has_submitted_for_review = true;
+      }
+
       if (
           // Removed portfolio_status == 'In Progress' || from conditional.
           $scope.me.UsersId == $scope.portfolio_user_id &&

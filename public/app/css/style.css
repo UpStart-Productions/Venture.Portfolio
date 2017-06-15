@@ -3345,8 +3345,13 @@ a:hover,
 a:focus {
   text-decoration: underline;
 }
+<<<<<<< HEAD
 a[href^="mailto"] { 
     color: #1d74b3; 
+=======
+a[href^="mailto"] {
+    color: #1d74b3;
+>>>>>>> 9f874c0280f87660515ed19c19ea714c2b14209b
 }
 .border-bottom {
   border-bottom: 1px solid #e7eaec !important;
@@ -3957,7 +3962,8 @@ table.table-mail tr td {
   color: #009266;
 }
 .text-primary {
-  color: inherit;
+  /*color: inherit;*/
+  color: #008856;
 }
 .text-success {
   color: #1c84c6;

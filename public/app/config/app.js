@@ -36,8 +36,8 @@ app.constant( 'CONSTANTS', {
   questionTypes: [
     { type: 'heading', displayName: 'Heading' },
     { type: 'spacer', displayName: 'Spacer' },
-    { type: 'textarea', displayName: 'Text Area' },
-    { type: 'textbox', displayName: 'Textbox' },
+    { type: 'textarea', displayName: 'Textbox (Multi-line)' },
+    { type: 'textbox', displayName: 'Textbox (One line)' },
     { type: 'select', displayName: 'Select Menu' },
     { type: 'checkbox', displayName: 'Checkboxes' },
     { type: 'checkbox-other', displayName: 'Checkboxes with Other' },

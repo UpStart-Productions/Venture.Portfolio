@@ -15,6 +15,7 @@ app.controller('ArtifactAddEditCtrl', function ($scope, $http, $routeParams, $ro
   $scope.video_embed = false;
   $scope.google_embed = false;
   $scope.dropbox_embed = false;
+  $scope.ptypeid = $routeParams.ptypeid;
 
   // Watch for file drag and drop
   $scope.$watch('files', function () {

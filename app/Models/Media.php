@@ -46,16 +46,19 @@ class Media extends \App\Library\Model
         case 'application/zip':
         case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
         case 'application/msword':
+        case 'application/vnd.oasis.opendocument.text':
           $data['MediaTypeShort'] = 'doc';
         break;
 
         case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
         case 'application/vnd.ms-excel':
+        case 'application/vnd.oasis.opendocument.spreadsheet':
           $data['MediaTypeShort'] = 'excel';
         break;
 
         case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
         case 'application/vnd.ms-powerpoint':
+        case 'application/vnd.oasis.opendocument.presentation':
           $data['MediaTypeShort'] = 'power-point';
         break;
       }
@@ -70,10 +73,10 @@ class Media extends \App\Library\Model
     $obj = $this->get_by_id($id);
     $rt = parent::delete_by_id($id);
     Storage::delete($obj['MediaPath']);
-    
-    // Delete Release form.    
+
+    // Delete Release form.
     DB::table('ReleaseMediaLu')->where('ReleaseMediaLuMediaId', $id)->delete();
-    
+
     return $rt;
   }
 

@@ -18,14 +18,15 @@
     <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-menu.html'"></div>
   </div>
 
-  <!-- Portfolio Alerts Panel -->
-  <div class="col-sm-4">
-    <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-alerts.html'"></div>
-  </div>
-
   <!-- Portfolio stats panel -->
   <div class="col-sm-4">
     <div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-view-stats.html'" ng-controller="PortfolioTypeViewStatsCtrl" ng-init="get_ptype_stats( ptype_id )"></div>
+  </div>
+
+  <!-- Portfolio Alerts Panel -->
+  <div class="col-sm-4">
+    <!-- TODO: Remove this panel for now until it gets completed -->
+    <!--<div ng-include="'app/views/portfolio-types/templates/tpl-portfolio-alerts.html'"></div>-->
   </div>
   <div class="clearfix"></div>
 

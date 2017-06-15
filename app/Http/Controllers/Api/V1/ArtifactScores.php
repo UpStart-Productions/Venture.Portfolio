@@ -222,6 +222,7 @@ class ArtifactScores extends \App\Library\ApiController
 
   public function reviewer_mark_scoring_complete( $portfolio_id )
   {
+    echo 'MARKING SCORING COMPLETE!!!';
     // Get portfolio information
     $portfolio = $this->Portfolios_model->get_by_id( $portfolio_id );
 

@@ -30,7 +30,7 @@
           <!-- End Portfolio Repeater -->
 
           <div class="alert alert-info" ng-show="!has_portfolios">
-            You don't have any portfolios assigned right now. You might want to contact the <a href="" class="alert-link">Account Manager</a>.
+            You don't have any portfolios assigned right now. You might want to contact the <a href="/help" class="alert-link">Account Manager</a>.
           </div>
 
         </div>
@@ -56,10 +56,10 @@
                       <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
                     <td class="col-sm-5" style="overflow: hidden; white-space: nowrap;">
-                      <!--{{ row }}-->
-                      {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
+                      {{ row.PortfolioUser.UsersFirstName }}
+                      {{ row.PortfolioUser.UsersLastName }}<br />
                       <small class="muted">{{ row.PortfolioUser.UsersInstitution }}</small><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>
+                      <a href="mailto:{{ row.PortfolioUser.UsersEmail }}">{{ row.PortfolioUser.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-5">
                       <div class="m-t-sm">
@@ -96,7 +96,11 @@
 
       <div class="ibox" ng-if="me.IsReviewer == 'Yes'">
         <div class="ibox-title">
-          <h2>Candidates You Are Reviewing</h2>
+          <h2 class="col-sm-8" >Candidates You Are Reviewing</h2>
+          <div class="col-sm-4 text-right m-t-sm">
+            <a href="/help/reviewer-training">Reviewer training page</a>
+          </div>
+          <div class="clearfix"></div>
         </div>
         <div class="ibox-content">
 
@@ -112,9 +116,10 @@
                       <img alt="image" class="img-circle" ng-src="{{ row.PortfolioUser.MediaUrl }}" title="{{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}" />
                     </td>
                     <td class="col-sm-3" style="overflow: hidden; white-space: nowrap;">
-                      {{ row.PortfolioUser.UsersFirstName }} {{ row.PortfolioUser.UsersLastName }}
+                      {{ row.PortfolioUser.UsersFirstName }}
+                      {{ row.PortfolioUser.UsersLastName }}<br />
                       <small class="muted">{{ row.UsersInstitution }}</small><br />
-                      <i class="fa fa-envelope"></i> <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
+                      <a href="mailto:{{ row.UsersEmail }}">{{ row.UsersEmail }}</a>
                     </td>
                     <td class="col-sm-3">
                       <div>

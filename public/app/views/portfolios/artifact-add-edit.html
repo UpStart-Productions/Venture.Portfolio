@@ -106,8 +106,8 @@
 
             <div ngf-drop ngf-select ng-model="files" class="col-sm-12 m-t file-drop-zone"
                 ngf-drag-over-class="'dragover'" ngf-multiple="true" ngf-allow-dir="true"
-                accept="image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx"
-                ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx'">
+                accept="image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx,.odt,.ods,.odp"
+                ngf-pattern="'image/*,application/pdf,.xls,.xlsx,.ppt,.pptx,.doc,.docx,.odt,.ods,.odp'">
 
               <img src="/app/images/drag-n-drop-icon.png" style="margin-bottom: 24px;" alt="Drag and drop files here to add documentation." />
             </div>
@@ -159,7 +159,11 @@
           <!-- Additional Information -->
             <div role="group" aria-labelledby="addInfo">
             <h2 class="text-info m-t" id="addInfo">Additional Information</h2>
+<<<<<<< HEAD
             <text-angular aria-label="Additional Information" tabindex="0" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular> 
+=======
+            <text-angular aria-label="Additional Information" tabindex="0" ng-model="artifact.ArtifactsBody" placeholder="Additional information" ng-blur="save()"></text-angular>
+>>>>>>> 9f874c0280f87660515ed19c19ea714c2b14209b
             </div>
 
         </div>

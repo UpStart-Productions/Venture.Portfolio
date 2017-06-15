@@ -200,7 +200,7 @@ Route::group([ 'middleware' => [ 'web', 'auth' ] ], function ()
   // section: standardsid
   Route::get('/portfolios/artifact/{id}/{section}', 'AppController@template');
   Route::get('/portfolios/artifact/{id}/{section}/{artifactid}', 'AppController@template');
-  Route::get('/portfolios/artifact-edit/{id}/{section}', 'AppController@template');
+  Route::get('/portfolios/artifact-edit/{ptypeid}/{id}/{section}', 'AppController@template');
   Route::get('/portfolios/artifact/add', 'AppController@template');
 
   // portfolio-types

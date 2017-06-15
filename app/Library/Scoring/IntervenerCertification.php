@@ -12,9 +12,10 @@ class IntervenerCertification implements PluginInterface
   // Scoring criteria
   // Passing is >= 3 (Proficient)
   // Failing is < 3 (None or Emerging)
+  // 6/15/2017 Changed None from 0 to 1 and pushed to testing for Julie and Kristi to test.
   private $scoring_obj = [
     'ranks' => [
-      'None' => 0,
+      'None' => 1,
       'Emerging Mastery' => 2,
       'Proficient' => 3,
       'Advanced' => 4
@@ -158,7 +159,6 @@ class IntervenerCertification implements PluginInterface
     return $data;
   }
 
-
   //
   // Calculate the final score and IOA for a portfolio
   //
@@ -199,13 +199,21 @@ class IntervenerCertification implements PluginInterface
       }
 
       // Portfolio sum score.
-      $portfolio_sum_score += $score['ArtifactScoresScore'];
+      // Jeff Edit 1/19/2017: Moved this line into the if statement below.
+      // With the line up here, we were calculating overall portfolio
+      // score incorrectly.
+      //$portfolio_sum_score += $score['ArtifactScoresScore'];
 
-      // Standard sum score. Only count scores with IOA.
+      // Standard sum score.
+      // ONLY COUNT SCORES WITH IOA = YES
       if ( $score['ArtifactScoresIOA'] == 'Yes' )
       {
         // Add to standard score sum.
         $standard_sum_score += $score['ArtifactScoresScore'];
+
+        // Add to portfolio score sum.
+        $portfolio_sum_score += $score['ArtifactScoresScore'];
+
         // And increment score count.
         $score_count++;
         // And increment ioa total.
@@ -215,7 +223,9 @@ class IntervenerCertification implements PluginInterface
       $standard_artifact_count++;
     }
 
+    // $portfolio_sum_score is a decimal like 3.2, 4.0
     $portfolio_ave_score = number_format(( $portfolio_sum_score / $score_count ), 1);
+
     $portfolio_score_percentage = number_format (($portfolio_ave_score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
     $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );
 
@@ -325,7 +335,8 @@ class IntervenerCertification implements PluginInterface
   // ***** HELPER METHODS *****/
 
   //
-  // Score artifact
+  // Score artifact returns the number score for an individual
+  // artifact (e.g. 3.60, 2.00, etc.)
   //
   public function _score_artifact( $post )
   {
@@ -340,7 +351,8 @@ class IntervenerCertification implements PluginInterface
   }
 
   //
-  // Determine score rank
+  // Determine score rank returns the rank text (e.g. None, Emerging Mastery, etc.)
+  // based on a number score.
   //
   public function _determine_score_rank( $score )
   {
