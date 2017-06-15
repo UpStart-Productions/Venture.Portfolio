@@ -1,12 +1,16 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <h1 class="col-sm-9">{{ portfolio_data.PortfolioType.PTypesTitle }}</h1>
-  <div class="col-sm-3">
-    <a href class="btn btn-lg btn-danger m-t" ng-disabled="!user_can_submit_for_review" ng-controller="ModalSubmitForReviewCtrl" ng-click="open(portfolio_data)">
+  <div ng-if="!user_has_submitted_for_review" class="col-sm-3">
+    <a href
+      class="btn btn-lg btn-danger m-t"
+      ng-disabled="!user_can_submit_for_review"
+      ng-controller="ModalSubmitForReviewCtrl"
+       ng-click="!user_can_submit_for_review || open(portfolio_data)">
       <i ng-if="submitting_portfolio" class="fa fa-refresh fa-spin"></i>
       Submit Portfolio for Review
     </a>
     <div ng-show="!user_can_submit_for_review">
-      <a href="#" popover-placement="bottom" uib-popover="You cannot submit your portfolio for review because you have incomplete standards. Please check this screen to make sure all of your standards are complete."><small>Why can't I submit?</small></a>
+      <a href="#" popover-placement="bottom" uib-popover="You cannot submit your portfolio for review because you have incomplete standards. Please check this screen to make sure all of your standards are complete."><small>Why can't I submit my portfolio?</small></a>
     </div>
   </div>
 </div>
@@ -26,12 +30,26 @@
       <!-- About Me -->
       <div ng-if="portfolio_data.PortfolioHasAboutMePage == 'Yes'" class="ibox float-e-margins">
         <div class="ibox-title">
-          <div class="col-sm-1 m-r">
+          <div class="pull-left m-r">
             <a href="portfolios/aboutme/{{ portfolio_id }}">
-              <img alt="Profile picture for {{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" style="width: 36px; margin-top: -6px;" class="img-circle" ng-src="{{ portfolio_data.PortfolioType.MediaUrl }}" title="{{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" />
+              <img alt="Profile picture for {{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" style="width: 36px; height: 36px;" class="img-circle" ng-src="{{ portfolio_data.PortfolioType.MediaUrl }}" title="{{ portfolio_data.PortfolioType.UsersFirstName }} {{ portfolio_data.PortfolioType.UsersLastName }}" />
             </a>
           </div>
           <h3 class="m-l"><a href="portfolios/aboutme/{{ portfolio_id }}">About Me</a></h3>
+        </div>
+      </div>
+
+      <!-- Portfolio Scores -->
+      <div
+        ng-if="
+          (portfolio_data.PortfolioType.PTypesViewScores == 'Yes' &&
+          portfolio_data.PortfolioType.PortfoliosStatus == 'Scored and Released to Candidate') ||
+            me.IsReviewer == 'Yes' ||
+            me.IsAdmin == 'Yes'"
+        class="ibox float-e-margins"
+      >
+        <div class="ibox-title">
+          <h3 class="m-l"><a href="portfolios/scores/{{ portfolio_id }}">Portfolio Scores</a></h3>
         </div>
       </div>
 
@@ -80,10 +98,6 @@
                     <div ng-repeat="file in comp.Artifact.Media">
                       <span class="file-icon file-icon-{{ file.MediaTypeShort }}" tooltip-placement="top" uib-tooltip="{{ file.MediaName }}" title="{{ file.MediaName }}"></span>
                     </div>
-                    <!--
-                    <span class="file-icon file-icon-pdf" tooltip-placement="top" uib-tooltip="filename_01.pdf 37k" title="filename_01.pdf 37k"></span>
-                    <span class="file-icon file-icon-gif" tooltip-placement="top" uib-tooltip="my sunny vacation.gif 432k" title="my sunny vacation.gif 432k"></span>
-                    -->
                   </td>
                 </tr>
               </tbody>
@@ -97,7 +111,7 @@
     <div class="col-sm-4">
 
       <!-- Messages, Notifications panel -->
-        
+
       <div ng-include="'app/views/common/templates/tpl-messages-notifications.html'" tabindex="0" aria-label="Messages" ng-init=""></div>
 
     </div>

@@ -11,31 +11,31 @@
           </div>
           <div class="ibox-content">
             <div class="form-group">
-              <label class="col-sm-2 control-label">Title</label>
+              <label for="title" class="col-sm-2 control-label">Title</label>
               <div class="col-sm-10">
 
                 <!-- TITLE Input -->
-                <input type="text" class="form-control" ng-model="fields.PTypesTitle" />
+                <input type="text" id="title" class="form-control" ng-model="fields.PTypesTitle" />
                 <field-error message="{{ errors.PTypesTitle }}"></field-error>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="col-sm-2 control-label">Description</label>
+              <label for="desc" class="col-sm-2 control-label">Description</label>
               <div class="col-sm-10">
 
                 <!-- BODY/DESCRIPTION Input -->
-                <textarea class="form-control" ng-model="fields.PTypesBody"></textarea>
+                <textarea class="form-control" id="desc" ng-model="fields.PTypesBody"></textarea>
                 <field-error message="{{ errors.PTypesBody }}"></field-error>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="col-sm-2 control-label">Scoring Plugin</label>
+              <label class="col-sm-2 control-label" for="scoring">Scoring Plugin</label>
               <div class="col-sm-10">
 
                 <!-- SCORING PLUGIN select -->
-                <select class="form-control"  ng-model="fields.PTypesScoringPlugin">
+                <select class="form-control" id="scoring" ng-model="fields.PTypesScoringPlugin">
                   <option value="">No Scoring</option>
                   <option ng-repeat="(key, plugin) in scoring_plugins" value="{{ key }}">{{ plugin }}</option>
                 </select>
@@ -44,10 +44,10 @@
             </div>
 
             <div class="form-group">
-              <label class="col-sm-2 control-label">Inter-Observer Agreement Threshold</label>
+              <label class="col-sm-2 control-label" for="ioat">>Inter-Observer Agreement Threshold</label>
               <div class="col-sm-2">
                 <div class="input-group">
-                  <input type="text" class="form-control" ng-model="fields.PTYpesIOAThreshold" />
+                  <input type="text" id="ioat" class="form-control" ng-model="fields.PTYpesIOAThreshold" />
                   <span class="input-group-addon">%</span>
                   <field-error message="{{ errors.PTYpesIOAThreshold }}"></field-error>
                 </div>
@@ -78,7 +78,7 @@
                          uib-datepicker-popup="{{format}}"
                          type="datetime"
                          class="form-control"
-                         placeholder="Portfolio open date"
+                         placeholder="Portfolio close date"
                          ng-model="dates.end_date"
                          show-button-bar="false"
                          is-open="datePickerIsOpen" />
@@ -148,9 +148,9 @@
               <label class="col-sm-2 control-label">Minimum Required</label>
               <div class="col-sm-10">
                 <div class="col-sm-2">
-                  <input type="text" class="form-control" ng-model="fields.PTypesMinimumPrompts" placeholder="0" />
+                  <input type="text" id="minnum" class="form-control" ng-model="fields.PTypesMinimumPrompts" placeholder="0" />
                 </div>
-                <span class="help-block m-b-none col-sm-10">Minimum number of artifact questions or prompts that must be answered for an artifact to be complete.</span>
+                <span class="help-block m-b-none col-sm-10"><label for = "minnum">Minimum number of artifact questions or prompts that must be answered for an artifact to be complete.</label></span>
                 <field-error message="{{ errors.PTypesMinimumPrompts }}"></field-error>
               </div>
             </div>
@@ -178,8 +178,11 @@
             <h3>Portfolio Governance Statements</h3>
             <div class="form-group">
               <label class="col-sm-2 control-label">For Candidates</label>
-              <div class="col-sm-10">
+              <div class="col-sm-10" role = "group" aria-label="Portfolio Governance Statements for Candidates">
+                <text-angular ng-model="fields.PTypesGovernanceCandidate"></text-angular>
+                <!--
                 <textarea rows="5" class="form-control" ng-model="fields.PTypesGovernanceCandidate"></textarea>
+              -->
                 <field-error message="{{ errors.PTypesGovernanceCandidate }}"></field-error>
                 <span class="help-block m-b-none col-sm-10">
                   Candidates must positively affirm this content prior to submitting their portfolio for review.
@@ -189,8 +192,13 @@
 
             <div class="form-group">
               <label class="col-sm-2 control-label">For Reviewers</label>
-              <div class="col-sm-10">
+              <div class="col-sm-10" role = "group" aria-label="Portfolio Governance Statements for Reviewers">
+                <text-angular ng-model="fields.PTypesGovernanceReviewer"></text-angular>
+
+                <!--
                 <textarea rows="5" class="form-control" ng-model="fields.PTypesGovernanceReviewer"></textarea>
+                -->
+
                 <field-error message="{{ errors.PTypesGovernanceReviewer }}"></field-error>
                 <span class="help-block m-b-none col-sm-10">
                   Reviewers must positively affirm this content prior to beginning a portfolio review.
@@ -200,8 +208,13 @@
 
             <div class="form-group">
               <label class="col-sm-2 control-label">For Mentors</label>
-              <div class="col-sm-10">
+              <div class="col-sm-10" role = "group" aria-label="Portfolio Governance Statements for Mentors">
+                <text-angular  ng-model="fields.PTypesGovernanceMentor"></text-angular>
+
+                <!--
                 <textarea rows="5" class="form-control" ng-model="fields.PTypesGovernanceMentor"></textarea>
+                -->
+                
                 <field-error message="{{ errors.PTypesGovernanceMentor }}"></field-error>
                 <span class="help-block m-b-none col-sm-10">
                   Mentors must positively affirm this content prior to beginning a mentoring relationship with the candidate.
