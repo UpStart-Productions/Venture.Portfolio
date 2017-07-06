@@ -20,8 +20,8 @@
   <div class="row">
     <div class="col-sm-12">
 
-      <!-- Total Portfolio Score and IOA :: only display to Candidates and Admin -->
-      <div ng-if="!user_can_score">
+      <!-- Total Portfolio Score and IOA :: only display to Administrators -->
+      <div ng-if="me.IsAdmin == 'Yes'">
         <div class="ibox float-e-margins">
           <div class="row">
             <div class="col-sm-6 col-sm-offset-3 text-center">
@@ -41,7 +41,7 @@
       </div>
       <!-- End Total Portfolio Score and IOA -->
 
-      <!-- Comments section for Reviewers -->
+      <!-- Comments Entry section for Reviewers -->
       <div ng-if="user_can_score && (portfolio.PortfoliosStatus == 'In Review' || portfolio.PortfoliosStatus == 'Submitted for Review')">
         <form ng-submit="save_comments()">
           <div class="ibox float-e-margins">
@@ -71,8 +71,8 @@
         </form>
       </div> <!-- End ng-if -->
 
-      <!-- Comments section for Candidates and Non-reviewer Admins -->
-      <div ng-if="!user_can_score || (portfolio.PortfoliosStatus != 'In Review' && portfolio.PortfoliosStatus != 'Submitted for Review')">
+      <!-- Comments Read-only section: Only Reviewers and Admins can see this -->
+      <div ng-if="user_can_score || me.IsAdmin == 'Yes'">
         <div class="ibox float-e-margins">
           <div class="ibox-title">
             <div class="row">
