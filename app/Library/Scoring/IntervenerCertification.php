@@ -202,7 +202,7 @@ class IntervenerCertification implements PluginInterface
       // Jeff Edit 1/19/2017: Moved this line into the if statement below.
       // With the line up here, we were calculating overall portfolio
       // score incorrectly.
-      //$portfolio_sum_score += $score['ArtifactScoresScore'];
+      // $portfolio_sum_score += $score['ArtifactScoresScore'];
 
       // Standard sum score.
       // ONLY COUNT SCORES WITH IOA = YES
@@ -224,7 +224,12 @@ class IntervenerCertification implements PluginInterface
     }
 
     // $portfolio_sum_score is a decimal like 3.2, 4.0
-    $portfolio_ave_score = number_format(( $portfolio_sum_score / $score_count ), 1);
+    if ( $score_count > 0 )
+    {
+      $portfolio_ave_score = number_format(( $portfolio_sum_score / $score_count ), 1);
+    } else {
+      $portfolio_ave_score = number_format( $portfolio_sum_score, 1 );
+    }
 
     $portfolio_score_percentage = number_format (($portfolio_ave_score / $this->scoring_obj['ranks']['Advanced']) * 100, 0);
     $portfolio_ave_score_text = $this->_determine_score_rank( $portfolio_ave_score );

@@ -106,7 +106,7 @@
                 disabled="true">
               </qtypes>
             </div>
-          </div>        
+          </div>
 
         <!-- End AritfactExtras Repeater -->
 
@@ -129,8 +129,7 @@
 
 
 <!-- Scoring Stuff -->
-
-<div ng-controller="ScoringCtrl" ng-if="portfolio.PTypesScoringPlugin && user_can_score && artifact.Completion == 'complete'">
+<div ng-controller="ScoringCtrl" ng-if="portfolio.PTypesScoringPlugin && user_can_score ">
   <div id="box-scoring" class="fadeInRight animated" ng-show="open_scoring_box">
 
     <form ng-submit="submit(portfolio.PTypesScoringPlugin, portfolio.PortfoliosId, standard.StandardsId)">
