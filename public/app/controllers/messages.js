@@ -27,6 +27,7 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
 
       if($scope.recips.length)
       {
+        console.log('Recipients: ' + $scope.recips.length);
         $scope.has_recips = true;
       }
     });

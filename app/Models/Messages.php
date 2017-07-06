@@ -210,8 +210,8 @@ class Messages extends \App\Library\Model
       // then we got the admin recipients above.
       if ( Me::get('AcctUsersLuMentor') == 'No' )
       {
-        array_push( $recipients, $admin_recipients );
-      }  
+        $recipients = $admin_recipients;
+      }
     }
 
     return $recipients;
