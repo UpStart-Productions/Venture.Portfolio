@@ -11,7 +11,7 @@ return [
   'email_support' => 'support@nationaldb.org',
   'contact_form_recipients' => [
     'support@nationaldb.org',
-    'malloyp@wou.edu',
+    'kristi.probst@hknc.org',
     'Ritu.Chopra@ucdenver.edu'
   ]
 ];
