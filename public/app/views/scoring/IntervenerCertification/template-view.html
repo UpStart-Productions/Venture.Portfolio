@@ -10,36 +10,39 @@
     (portfolio.PortfoliosUserId == me.UsersId && $index < 2 && portfolio.PortfoliosStatus == 'Scored and Released to Candidate') ||
     me.UsersId == score.ArtifactScoresReviewerId
   ">
-  <div
-    class="ioa-icon"
-    ng-if="$index == 0 && me.IsAdmin == 'Yes'"
-    ng-class="{'ioa-icon-yes': score.ArtifactScoresIOA == 'Yes', 'ioa-icon-no': score.ArtifactScoresIOA == 'No'}">
-  </div>
+    <div
+      class="ioa-icon"
+      ng-if="$index == 0 && me.IsAdmin == 'Yes'"
+      ng-class="{'ioa-icon-yes': score.ArtifactScoresIOA == 'Yes', 'ioa-icon-no': score.ArtifactScoresIOA == 'No'}">
+    </div>
 
-  <!-- Only show scores and reviewer name(s) to Admin and Reviewer -->
-  <div
-    ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId"
-    class="row m-b"
-  >
-    <h1
-      class="text-success"
-      ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">
-      Score: {{ score.ArtifactScoresScore }}
-    </h1>
+    <!-- Only show scores and reviewer name(s) to Admin and Reviewer -->
+    <div
+      ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId"
+      class="row m-b"
+    >
+      <!-- Portfolio Score -->
+      <h1
+        class="text-success"
+        ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">
+        Score: {{ score.ArtifactScoresScore }}
+      </h1>
 
-    Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
-    <hr />
-  </div>
-  <p>
-    <strong>Demonstration of Competencies:</strong>
-    <div ng-bind-html="score.ArtifactScoresData.demonstration_competencies | linky" style="white-space: pre-wrap;"></div>
-  </p>
-  <p>
-    <strong>Explanation:</strong>
-    <div ng-bind-html="score.ArtifactScoresData.explanation | linky" style="white-space: pre-wrap;"></div>
-  </p>
-  <p>
-    <strong>Reviewer Comments</strong>
-    <div ng-bind-html="score.ArtifactScoresData.reviewer_comments_1 | linky" style="white-space: pre-wrap;"></div>
-  </p>
+      Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
+      <hr />
+    </div>
+
+    <!-- Show everything else to the Candidate -->
+    <p>
+      <strong>Demonstration of Competencies:</strong>
+      <div ng-bind-html="score.ArtifactScoresData.demonstration_competencies | linky" style="white-space: pre-wrap;"></div>
+    </p>
+    <p>
+      <strong>Explanation:</strong>
+      <div ng-bind-html="score.ArtifactScoresData.explanation | linky" style="white-space: pre-wrap;"></div>
+    </p>
+    <p>
+      <strong>Reviewer Comments</strong>
+      <div ng-bind-html="score.ArtifactScoresData.reviewer_comments_1 | linky" style="white-space: pre-wrap;"></div>
+    </p>
 </div>

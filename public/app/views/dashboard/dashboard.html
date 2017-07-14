@@ -19,12 +19,17 @@
 
           <!-- Portfolio Repeater-->
           <div class="border-bottom m-b-xl" ng-show="has_portfolios"  ng-repeat="row in portfolios">
-            <h3 class="col-sm-6"><a href="/portfolios/overview/{{ row.PortfoliosId }}">{{ row.PTypesTitle }}</a></h3>
-            <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="col-sm-6 m-t-xs" style="text-align: right;">Go to portfolio table of contents <i class="fa fa-arrow-circle-right"></i></a>
-            <div class="clearfix"></div>
+            <div ng-if="row.PortfoliosStatus != 'In Review' && row.PortfoliosStatus != 'Scored'">
+              <h3 class="col-sm-6"><a href="/portfolios/overview/{{ row.PortfoliosId }}">{{ row.PTypesTitle }}</a></h3>
+              <a href="/portfolios/overview/{{ row.PortfoliosId }}" class="col-sm-6 m-t-xs" style="text-align: right;">Go to portfolio table of contents <i class="fa fa-arrow-circle-right"></i></a>
+              <div class="clearfix"></div>
 
-            <!-- Portfolio progress template -->
-            <div ng-controller="PortfolioProgressCtrl" ng-include="'app/views/common/templates/tpl-portfolio-progress.html'" ng-init="portfolioid = row.PortfoliosId"></div>
+              <!-- Portfolio progress template -->
+              <div ng-controller="PortfolioProgressCtrl" ng-include="'app/views/common/templates/tpl-portfolio-progress.html'" ng-init="portfolioid = row.PortfoliosId"></div>
+            </div>
+            <div class="alert alert-info" ng-if="row.PortfoliosStatus == 'In Review' || row.PortfoliosStatus == 'Scored'">
+              Your <strong>{{ row.PTypesTitle }}</strong> portfolio is currently being reviewed. You will be able to view your portfolio again once the review process is completed.
+            </div>
           </div>
 
           <!-- End Portfolio Repeater -->

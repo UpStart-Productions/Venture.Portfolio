@@ -94,7 +94,9 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
           });
         } else {
           // Else, show first candidate details
-          $scope.show_user = $scope.candidates[0];
+          // Nah, let's not - it's strange.
+          //$scope.show_user = $scope.candidates[0];
+          $scope.show_user = false;
         }
     });
   }
@@ -108,7 +110,9 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
         $scope.has_mentors = true;
 
         // Show first mentor details
-        $scope.show_user = $scope.mentors[0];
+        // Nah let's not
+        //$scope.show_user = $scope.mentors[0];
+        $scope.show_user = false;
       }
     });
   }
@@ -122,7 +126,9 @@ app.controller('PortfolioTypeViewUsersCtrl', function ($scope, $http, $rootScope
         $scope.has_reviewers = true;
 
         // Show first candidate details
-        $scope.show_user = $scope.reviewers[0];
+        // Nah let's not
+        //$scope.show_user = $scope.reviewers[0];
+        $scope.show_user = false;
       }
     });
   }
