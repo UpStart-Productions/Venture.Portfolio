@@ -17,9 +17,10 @@ app.directive('qtypes', function() {
     templateUrl: '/app/directives/qtypes/index.html',
 
     // Constroller for the directive.
-    controller: function ($scope, $http, $interval, toaster, Upload) {
+    controller: function ($scope, $rootScope, $http, $interval, toaster, Upload) {
       $scope.files = []
       $scope.answers = {}
+      $scope.release_forms = {}
       $scope.file_is_uploading = false;
       $scope.uploading_files = [];
 
@@ -164,6 +165,7 @@ app.directive('qtypes', function() {
       // Here there be dragons! This might be where we're seeing
       // users get the wrong responses to their About Me page stuff.
       // BUG!!! We're not getting scope.ptype here for some reason.
+      // July 2017 - this has been resolved.
       $scope.load_questions = function ()
       {
         $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json)
@@ -199,12 +201,39 @@ app.directive('qtypes', function() {
         });
       }
 
+      /*
+       * Stuff for Who I Serve Release Forms.
+       * THIS IS NOT DRY - WE NEED TO MOVE THIS AND THE
+       * CODE IN artifact_add_edit.js TO A COMMON
+       * CONTROLLER.
+       */
+      $scope.get_release_forms = function ()
+      {
+        $http.get('/api/v1/qtypes/get_release_forms').success(function (json)
+        {
+          $scope.release_forms = json.data.ReleaseForms;
+          console.log($scope.release_forms);
+        });
+      }
+
+      $scope.release_form_delete = function (row)
+      {
+        $http.post('/api/v1/releasemedialu/delete/' + row.ReleaseMediaLuId, { Id: row.ReleaseMediaLuId }).success(function (json) {
+          $scope.get_release_forms();
+        });
+      }
+
       // Data to load on start.
       $scope.$watch('artifactid', function(value) {
         if(value.length)
         {
           $scope.load_questions();
+          $scope.get_release_forms();
         }
+      });
+
+      $rootScope.$on('refresh_release_form_qtype_files', function (event, args) {
+        $scope.get_release_forms();
       });
     }
   };

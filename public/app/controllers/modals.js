@@ -411,7 +411,9 @@ app.controller('ModalFilesCtrl', function ( $scope, $uibModal, $http )
 app.controller('ModalReleaseFormFilesCtrl', function ( $scope, $uibModal, $http )
 {
   $scope.open = function ( artifact ) {
-
+    // TODO: In the case of the Who Do I Serve QType, artifact will be the
+    // qType object.  The methods here need to be refactored to take this
+    // into account.
     var modalInstance = $uibModal.open({
       animation: true,
       templateUrl: '/app/views/common/modals/modal-release-form-files.html',
@@ -477,21 +479,40 @@ app.controller('ModalReleaseFormFilesInstanceCtrl', function ($scope, $rootScope
   // Attach form by sending Ajax call to server
   $scope.attach_form = function ()
   {
-    var post = {
-      ReleaseMediaLuMediaId: $scope.selected_file_id,
-      ReleaseMediaLuArtifactDocId: artifact.ArtifactMediaLuId
+    // TODO: If our artifact object contains ArtifactMediaLuId,
+    // then we're dealing with artifact documentation.
+    if ( artifact.ArtifactMediaLuId )
+    {
+      var post = {
+        ReleaseMediaLuMediaId: $scope.selected_file_id,
+        ReleaseMediaLuArtifactDocId: artifact.ArtifactMediaLuId
+      }
+    }
+    // TODO: If our artifct object contains QTypesWhich, then
+    // we're dealing with the Add Release Forms QType.
+    if ( artifact.QTypesWhich == 'Resume' )
+    {
+      var post = {
+        ReleaseMediaLuMediaId: $scope.selected_file_id,
+        ReleaseMediaLuResumeId: site.user_id
+      }
     }
 
     // Update the people
     $http.post('/api/v1/media/update/' + $scope.selected_file_id, { MediaPeople: $scope.people.names }).success(function (json) {
-      //console.log(json);
     });
 
     // Save the look up.
     $http.post('/api/v1/releasemedialu/create', post).success(function (json) {
       $rootScope.$emit('refresh_artifact_files');
       toaster.pop({ type: 'success', body: 'Release Form Uploaded.', toasterId: 'toaster-activity' });
-      $scope.get_files();
+
+      if ( artifact.QTypesWhich == 'Resume' )
+      {
+        $rootScope.$emit('refresh_release_form_qtype_files');
+      } else {
+        $scope.get_files();
+      }
       $uibModalInstance.dismiss('cancel');
     });
   }

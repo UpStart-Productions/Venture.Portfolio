@@ -92,6 +92,9 @@ Route::group([ 'prefix' => 'api/v1', 'namespace' => 'Api\V1', 'middleware' => $a
   Route::post('qtypes/create', 'QTypes@create');
   Route::post('qtypes/delete/{id}', 'QTypes@delete');
   Route::post('qtypes/update_order', 'QTypes@update_order');
+  Route::get('qtypes/get_release_forms', 'QTypes@get_release_forms');
+
+  //Route::get('accounts/get_account_data', 'Accounts@get_account_data');
 
   // api/v1/qanswers
   Route::get('qanswers', 'QAnswers@get');

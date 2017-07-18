@@ -25,6 +25,14 @@ class QTypes extends \App\Library\ApiController
 
 	public $validation_message = [];
 
+	public function __construct()
+  {
+    parent::__construct();
+
+    // Load shared modals
+    $this->ReleaseMediaLu_model = App::make('App\Models\ReleaseMediaLu');
+  }
+
 	//
 	// create override
 	//
@@ -66,6 +74,18 @@ class QTypes extends \App\Library\ApiController
       'QTypesOrder' => $key+1]);
     }
   }
+
+	//
+	// Get release forms for release-form qtype.
+	// For now we're only gonna work with ResumeId - same as Me::UserId
+	//
+	public function get_release_forms()
+	{
+		$this->ReleaseMediaLu_model->set_col( 'ReleaseMediaLuResumeId', Me::get('UsersId') );
+		$this->ReleaseMediaLu_model->set_col( 'ReleaseMediaLuAccountId', Me::get_account_id() );
+    $data['ReleaseForms'] = $this->ReleaseMediaLu_model->get();
+		return $this->api_response( $data );
+	}
 }
 
 /* End File */

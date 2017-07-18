@@ -34,6 +34,8 @@ app.constant( 'CONSTANTS', {
     numlock: 144
   },
   questionTypes: [
+    // The html files for these question_types are located in
+    // app/directives/qtypes
     { type: 'heading', displayName: 'Heading' },
     { type: 'spacer', displayName: 'Spacer' },
     { type: 'textarea', displayName: 'Textbox (Multi-line)' },
@@ -49,7 +51,8 @@ app.constant( 'CONSTANTS', {
     { type: 'video', displayName: 'Video' },
 
     // PType custom question types
-    { type: 'who-i-serve', displayName: 'Who I Serve: Intervener Certification' }
+    { type: 'who-i-serve', displayName: 'Who I Serve: Intervener Certification' },
+    { type: 'release-form', displayName: 'Release Form Upload' }
   ]
 });
 

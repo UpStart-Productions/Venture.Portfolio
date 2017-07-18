@@ -1,18 +1,18 @@
 <div ng-controller="ModalReleaseFormFilesCtrl">
-  
+
   <div class="modal-header">
-    <h1 class="modal-title col-sm-6">Add Release Forms to Documentation</h1>
+    <h1 class="modal-title col-sm-6">Add Release Forms</h1>
     <div class="col-sm-6" ng-show="select_state">
       <input type="text" class="form-control" placeholder="Search files" ng-model="search_files" />
     </div>
   </div>
-  
+
   <div class="modal-body" id="modal-files">
 
     <span ng-hide="uploading_files.length">
       <a href="" class="btn btn-primary m-b" ngf-select="uploadFiles($files)" ng-show="select_state">Upload New Release Form</a>
     </span>
-    
+
     <div ng-repeat="upload in uploading_files">
       Uploading......<span ng-bind="upload.progress"></span>%.
     </div>
@@ -40,10 +40,11 @@
             <td ng-bind="file.MediaPeople | limitTo: 50"></td>
             <td ng-bind="file.MediaUpdatedAt | dateToISO | date:'MMM d, yyyy'"></td>
             <td>
-              <a href="" class="btn btn-xs btn-danger" ng-click="delete(file.MediaId, file.MediaName)">Remove</a>
+              <a href="" class="btn btn-xs btn-danger" ng-click="delete(file.MediaId, file.MediaName)">
+                <i class="fa fa-remove"></i> Remove</a>
             </td>
             <td>
-              <a href="" class="btn btn-xs btn-primary" ng-click="add(file.MediaId, file.MediaName)">Add to documentation</a>
+              <a href="" class="btn btn-xs btn-primary" ng-click="add(file.MediaId, file.MediaName)">Add this release form</a>
             </td>
           </tr>
         </tbody>
