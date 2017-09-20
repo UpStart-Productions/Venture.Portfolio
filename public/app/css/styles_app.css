@@ -14,12 +14,18 @@
 }
 
 body {
-  font-size: 13px;
+  font-size: 1.6rem;
   color: #3f4143;
 }
 
 h3 {
   line-height: 22px;
+}
+
+/* Reset focus border for main nav */
+.top-navigation .nav > li > a:focus {
+  outline: none;
+  border-bottom: 4px solid #008856;
 }
 
 .no-border {
@@ -656,6 +662,9 @@ h4 {
   font-size: 1.3em;
   font-weight: bold;
 }
+.big-super-form-text {
+  font-size: 2rem;
+}
 
 .text-circle {
   display: inline-block;
@@ -668,4 +677,18 @@ h4 {
   margin: 0 auto;
   font-size: 1.3em;
   line-height: 32px;
+}
+
+.ta-scroll-window.form-control {
+  padding: 18px !important;
+}
+
+.no-padding {
+  padding: 0px !important;
+}
+.no-padding-left {
+  padding-left: 0px !important;
+}
+.no-padding-right {
+  padding-right: 0px !important;
 }

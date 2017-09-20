@@ -1,6 +1,6 @@
 <div class="row border-bottom white-bg">
   <nav class="navbar navbar-static-top" role="navigation">
-    <div class="navbar-header col-sm-3">
+    <div class="navbar-header col-sm-2" style="overflow-x: hidden;">
       <a href="/dashboard" aria-label="Venture Logo" class="navbar-brand"></a>
     </div>
     <div class="navbar-collapse collapse" id="navbar" ng-controller="TopNavCtrl">
@@ -26,7 +26,7 @@
         </li>
         <li ng-if="me.IsAdmin == 'Yes'"><a href="/users">Users</a></li>
         <li class="dropdown" uib-dropdown>
-          <a href class="dropdown-toggle" uib-dropdown-toggle>Help &amp; Tutorials</a>
+          <a href class="dropdown-toggle" uib-dropdown-toggle>Help &amp; Tutorials <span class="caret"></span></a>
           <ul role="menu" class="dropdown-menu">
             <li>
               <a href="/help">Contact Venture Support</a>

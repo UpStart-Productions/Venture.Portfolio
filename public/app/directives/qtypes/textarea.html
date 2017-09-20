@@ -4,7 +4,7 @@
 </h3>
 
 <div ng-show="disabled == false" class="form-group">
-  <textarea class="form-control" rows="5" placeholder="" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-disabled="disabled" aria-label="{{ row.QTypesLabel }}"></textarea>
+  <textarea class="form-control" rows="12" placeholder="" ng-blur="qtype_change(row.QTypesId, answers[row.QTypesId].QAnswersId, row.QTypesType)" ng-model="answers[row.QTypesId].QAnswersValues.value" ng-disabled="disabled" aria-label="{{ row.QTypesLabel }}"></textarea>
 </div>
 
 <div ng-show="disabled == true">

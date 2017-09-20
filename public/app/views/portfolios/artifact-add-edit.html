@@ -17,19 +17,18 @@
 <div class="row wrapper wrapper-content animated fadeInRight white-bg" style="padding: 6px;">
 
   <!-- Artifact content shows up here in this column -->
-  <div class="col-sm-12 border-left">
-    <div class="element-detail-box">
+  <div class="col-sm-12">
+    <div class="element-detail-box no-padding">
 
       <!-- Artifact Title -->
       <div class="row">
       <div class="form-group">
         <div class="col-sm-12">
           <h2 class="text-info">Artifact Title</h2>
-          <input aria-label="Artifact Title" type="text" class="form-control" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
+          <input aria-label="Artifact Title" type="text" class="form-control big-super-form-text" ng-model="artifact.ArtifactsTitle" ng-blur="save()" />
         </div>
       </div>
       </div>
-      <div class="hr-line-dashed"></div>
 
       <div class="row">
         <div class="col-sm-8 m-b">
@@ -144,12 +143,6 @@
               <a href class="btn btn-white btn-xs col-sm-3" ng-controller="ModalFilesCtrl" ng-click="open(artifact.ArtifactsId)"><i class="fa fa-folder-open"></i> Portfolio Files</a>
 
               <a href ng-click="video_embed = !video_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-youtube-play"></i> Embed a Video</a>
-              <!-- Remove Google Drive for now. Maybe make it's inclusion a PType setting in the future.
-              <a href ng-click="google_embed = !google_embed" class="btn btn-white btn-xs col-sm-2"><i class="fa fa-google"></i> Google Drive</a>
-              -->
-              <!-- We'll do these later
-              <a href="#" class="btn btn-white btn-xs col-sm-2"><i class=" fa fa-dropbox"></i> Dropbox</a>
-              -->
             </div>
           </div>
 
@@ -165,7 +158,7 @@
         </div>
 
         <!-- Artifact Extras Column -->
-        <div class="col-sm-4">
+        <div class="col-sm-4 no-padding">
           <h2 class="text-info">Artifact Questions</h2>
           <span ng-show="portfolio.PTypesMinimumPrompts > 0" class="badge badge-success m-b">
             {{ portfolio.PTypesMinimumPrompts }} items must be answered
@@ -175,7 +168,7 @@
           <!-- All artifacts in a portfolio will have the same ArtifactExtras -->
 
           <div class="ibox float-e-margins">
-            <div class="ibox-content">
+            <div class="ibox-content no-padding-right">
               <qtypes
                 type="Artifacts"
                 ptype="{{ portfolio.PortfoliosPTypeId }}"
