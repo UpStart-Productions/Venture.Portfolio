@@ -12,14 +12,9 @@ return [
   'contact_form_recipients' => [
     'support@nationaldb.org',
     'kristi.probst@hknc.org',
-    'Ritu.Chopra@ucdenver.edu'
+    'Ritu.Chopra@ucdenver.edu',
+    'leanne.cook@ucdenver.edu'
   ]
 ];
-
-/*
-'support@nationaldb.org',
-'malloyp@wou.edu',
-'Ritu.Chopra@ucdenver.edu'
- */
 
 /* End File */
