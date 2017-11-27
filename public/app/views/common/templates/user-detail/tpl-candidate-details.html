@@ -9,11 +9,12 @@
           <h1 class="m-b-xs">
             <strong>{{ show_user.UsersFirstName }} {{ show_user.UsersLastName }}</strong>
           </h1>
-          <div class="m-b">
+          <div class="m-b" style="overflow: hidden; white-space: nowrap;">
             <strong>{{ show_user.UsersTitle }}</strong> {{ show_user.UsersInstitution }}<br />
             <i class="fa fa-envelope"></i> <a href="mailto:{{ show_user.UsersEmail }}">{{ show_user.UsersEmail }}</a>
           </div>
         </div>
+        <div class="clearfix"></div>
       </div>
       <!-- End avatar, info row -->
       <!-- Mentor, Reviewer assignment row -->
