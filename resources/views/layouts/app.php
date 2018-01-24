@@ -157,6 +157,9 @@
   </head>
 
   <body class="top-navigation" ng-controller="SiteWideCtrl">
+    <div id="skiptocontent" class="no-print">
+      <a href="" ng-click="scrollTo('maincontent')" tabindex="1">Skip to main content</a>
+    </div>
 
     <!-- Toastr notification container -->
     <toaster-container toaster-options="{
@@ -173,7 +176,7 @@
       <!-- Page wrapper :: Main page content of all sorts goes here -->
       <div id="page-wrapper" class="gray-bg">
         <div class="">
-
+          <a name="maincontent"/>
           <!-- Where the wild things are -->
           <div ng-view></div>
         </div>

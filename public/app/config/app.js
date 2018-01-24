@@ -59,7 +59,7 @@ app.constant( 'CONSTANTS', {
 //
 // Site wide controller.
 //
-app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster, $window, $location) {
+app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster, $window, $location, $anchorScroll) {
   // This is where the user object will be
   $rootScope.me = {};
   $scope.standards = {};
@@ -108,4 +108,10 @@ app.controller('SiteWideCtrl', function ($scope, $rootScope, $http, toaster, $wi
   }
 
   $scope.refresh_loggedin_user();
+
+  // Required for skip to main content since Angular hijacks the link
+  $scope.scrollTo = function(target_link){
+    $anchorScroll(target_link);
+  }
+
 });
