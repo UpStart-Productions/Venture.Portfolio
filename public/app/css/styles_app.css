@@ -94,6 +94,10 @@ fieldset[disabled] .btn-gray.active {
   background: url(../images/checkmark-full.png) top left no-repeat;
 }
 
+.list-group-item {
+  padding: 10px 0 10px 9px !important;
+}
+
 .list-group-item .checkmark {
   position: absolute;
   top: 5px;
@@ -281,8 +285,8 @@ div.file-box .file-icon {
 }
 
 .artifact-menu-title {
-  width: 90%;
   display: block;
+  margin-right: 30px;
 }
 
 /***** textAngular Styles *****/
@@ -518,7 +522,7 @@ h4 {
 }
 
 #panel-recipients-people {
-  height: 450px;
+  height: 360px;
   overflow: scroll;
 }
 

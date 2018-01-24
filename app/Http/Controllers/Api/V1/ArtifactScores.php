@@ -103,7 +103,7 @@ class ArtifactScores extends \App\Library\ApiController
 
     $new_data = [];
 
-    // Loop ver each standard.
+    // Loop over each standard.
     foreach ( $standards as $key => $standard )
     {
       // Get artifacts for this standard
@@ -114,6 +114,7 @@ class ArtifactScores extends \App\Library\ApiController
       $new_artifacts = [];
       $standard['ScoringRatio'] = [];
       $standard['ScoringPercentage'] = 0;
+      $standard['ScoringErrorsCount'] = 0;
 
       $my_scored_artifact_count = 0;
       $completely_scored_artifact_count = 0;
@@ -155,6 +156,7 @@ class ArtifactScores extends \App\Library\ApiController
           {
             $artifact['ScoringError'] = 'Yes';
             $standard['ScoringError'] = 'Yes';
+            $standard['ScoringErrorsCount']++;
 
             // Check explicitely for IOA error.
             if ( $score['ArtifactScoresErrorIOA'] == 'Yes' )
