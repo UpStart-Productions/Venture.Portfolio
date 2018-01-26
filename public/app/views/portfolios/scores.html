@@ -1,6 +1,7 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
     <h1>Portfolio Scores</h1>
+    <nav aria-label="Breadcrumb">
     <ol class="breadcrumb">
       <li>
         <a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a>
@@ -9,6 +10,7 @@
         <strong>Portfolio Scores</strong>
       </li>
     </ol>
+  </nav>
   </div>
   <div class="col-lg-2"></div>
 </div>
@@ -74,7 +76,7 @@
       <!-- Comments Read-only section: Only Reviewers and Admins can see this -->
       <!-- 1/23/2018: Removed restriction on comments so that candidate can see them now as well. -->
       <!-- <div ng-if="user_can_score || me.IsAdmin == 'Yes'"> -->
-      <div>  
+      <div>
         <div class="ibox float-e-margins">
           <div class="ibox-title">
             <div class="row">
@@ -135,22 +137,22 @@
                 ({{ row.ScoringRatio.scored_artifact_count }} of {{ row.ScoringRatio.artifact_count }} artifacts scored)</h3>
 
             <!-- Failed standard/artifact notification -->
-            <span 
+            <span
               class="label label-warning"
               ng-if="row.ScoringError == 'Yes' && (!user_can_score || me.IsAdmin == 'Yes')"
-            >{{ row.ScoringErrorsCount }}</span>  
+            >{{ row.ScoringErrorsCount }}</span>
 
             <!-- IOA Pass/Fail notification (only Admins can see this. Not important to anyone else.) -->
             <span ng-if="me.IsAdmin == 'Yes'">
-              <span 
+              <span
                 class="label label-primary"
                 ng-if="row.ScoringRatio.scored_artifact_count > 0 && row.StandardIOAPercentage >= portfolio.PTYpesIOAThreshold"
               >IOA</span>
-              <span 
+              <span
                 class="label label-danger"
                 ng-if="row.ScoringRatio.scored_artifact_count > 0 && row.StandardIOAPercentage < portfolio.PTYpesIOAThreshold"
               >IOA</span>
-            </span>  
+            </span>
           </div>
           <div class="col-sm-2">
             <div ibox-tools></div>

@@ -176,7 +176,7 @@
       <!-- Page wrapper :: Main page content of all sorts goes here -->
       <div id="page-wrapper" class="gray-bg">
         <div class="">
-          <a name="maincontent"/>
+          <a name="maincontent"></a>
           <!-- Where the wild things are -->
           <div ng-view></div>
         </div>

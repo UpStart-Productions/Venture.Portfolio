@@ -1,14 +1,16 @@
 <div class="row wrapper border-bottom white-bg page-heading">
   <div class="col-lg-10">
     <h1>About Me</h1>
+    <nav aria-label="Breadcrumb">
     <ol class="breadcrumb">
       <li>
         <a href="/portfolios/overview/{{ portfolio.PortfoliosId }}" ng-bind="portfolio.PTypesTitle"></a>
       </li>
-      <li class="active">
+      <li class="active" aria-current="page">
         <strong>About Me</strong>
       </li>
     </ol>
+  </nav>
   </div>
   <div class="col-lg-2"></div>
 </div>
