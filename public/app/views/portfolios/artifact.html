@@ -156,7 +156,6 @@
 <!-- Commenting Stuff -->
 <div ng-if="user_can_comment">
   <div id="box-comment" class="fadeInRight animated" ng-show="open_comment_box">
-    <a href class="lnk-close" ng-click="open_comment_box = !open_comment_box">Close</a>
     <div ng-if="artifact.ArtifactsId" ng-include="'/app/views/common/templates/tpl-messages.html'" onload="artifactid = artifact.ArtifactsId"></div>
   </div>
   <!-- Commenting Button -->

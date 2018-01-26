@@ -184,9 +184,10 @@ class IntervenerCertification implements PluginInterface
         // Did we pass the last standard?
         if ( $standard_id > 0 )
         {
+          // Get an average of all artifact scores for this standard (Average Standard Score)
           $standard_score = $standard_sum_score / $standard_artifact_count;
 
-          // If our Standard score is < Proficient, we have failed the Standard
+          // If our Average Standard Score is < Proficient, we have failed the Standard
           if ( $standard_score < $this->scoring_obj['ranks']['Proficient'] )
           {
             $standard_fail_array[] = $standard_id;
@@ -241,7 +242,10 @@ class IntervenerCertification implements PluginInterface
     $pass_fail = 'Pass';
 
     // If our total portfolio score is < Proficient, we have failed.
-    if ( $portfolio_ave_score < $this->scoring_obj['ranks']['Proficient'] || $failed_standard == true )
+    // 1/23/2018: Per discussion on Dec 15, 2017, removed the requirement for passing all standards
+    //            to have a passing portfolio. Removed || $failed_standard == true from the conditional below.
+    // See Asana task https://app.asana.com/0/9239516261531/527734316990832 for details.
+    if ( $portfolio_ave_score < $this->scoring_obj['ranks']['Proficient'] )
     {
       $pass_fail = 'Fail';
     }

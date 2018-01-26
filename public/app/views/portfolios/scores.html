@@ -20,21 +20,21 @@
   <div class="row">
     <div class="col-sm-12">
 
-      <!-- Total Portfolio Score and IOA :: only display to Administrators -->
-      <div ng-if="me.IsAdmin == 'Yes'">
-        <div class="ibox float-e-margins">
-          <div class="row">
-            <div class="col-sm-6 col-sm-offset-3 text-center">
-              <h1>Portfolio Score and IOA</h1>
-              <div class="col-sm-6 text-center">
-                <h1 class="no-margins text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosPassFail == 'Fail' , 'text-info': portfolio.PortfoliosPassFail == 'Pass'}">{{ portfolio.PortfoliosScore }}%</h1>
-                <strong class="uppercase">{{ portfolio.PortfoliosScoreText }}</strong>
-              </div>
-              <div class="col-sm-6 text-center">
-                <h1 class="no-margins text-info text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold , 'text-info': portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold}">{{ portfolio.PortfoliosIOAPercentage }}%</h1>
-                <strong ng-if="portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold" class="uppercase">IOA, YES</strong>
-                <strong ng-if="portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold" class="uppercase">IOA, NO</strong>
-              </div>
+      <!-- Total Portfolio Score and IOA -->
+      <div class="ibox float-e-margins">
+        <div class="row">
+          <div class="col-sm-6 col-sm-offset-3 text-center">
+            <!-- <h1>Portfolio Score and IOA</h1> -->
+            <div style="margin: 0 auto;" class="col-sm-6 text-center">
+              <h1 class="no-margins text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosPassFail == 'Fail' , 'text-info': portfolio.PortfoliosPassFail == 'Pass'}">{{ portfolio.PortfoliosScore }}%</h1>
+              <strong class="uppercase">Total Score: {{ portfolio.PortfoliosScoreText }}</strong>
+            </div>
+
+            <!-- Only show IOA match to Administrators -->
+            <div ng-if="me.IsAdmin == 'Yes'" class="col-sm-6 text-center">
+              <h1 class="no-margins text-info text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold , 'text-info': portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold}">{{ portfolio.PortfoliosIOAPercentage }}%</h1>
+              <strong ng-if="portfolio.PortfoliosIOAPercentage >= portfolio.PTYpesIOAThreshold" class="uppercase">IOA, YES</strong>
+              <strong ng-if="portfolio.PortfoliosIOAPercentage < portfolio.PTYpesIOAThreshold" class="uppercase">IOA, NO</strong>
             </div>
           </div>
         </div>
@@ -72,7 +72,9 @@
       </div> <!-- End ng-if -->
 
       <!-- Comments Read-only section: Only Reviewers and Admins can see this -->
-      <div ng-if="user_can_score || me.IsAdmin == 'Yes'">
+      <!-- 1/23/2018: Removed restriction on comments so that candidate can see them now as well. -->
+      <!-- <div ng-if="user_can_score || me.IsAdmin == 'Yes'"> -->
+      <div>  
         <div class="ibox float-e-margins">
           <div class="ibox-title">
             <div class="row">
@@ -92,8 +94,11 @@
               </h3>
 
               <!-- Reviewers should only see their comments - not comments from other reviewers -->
+              <!-- 1/23/2018: Modified the following conditional so that candidates can view OVERALL portfolio scores from reviewers -->
+              <!-- is_my_portfolio == true -->
               <div ng-if="
                 me.UsersId == comment.PortfolioReviewerCommentsUsersId ||
+                is_my_portfolio == true ||
                 me.IsAdmin == 'Yes'
               ">
                 <div class="col-sm-4">
@@ -119,27 +124,33 @@
       <div class="ibox float-e-margins" ng-repeat="row in data">
         <div class="ibox-title">
           <div class="col-sm-10">
+            <!-- Scoring completion indicator -->
             <p class="checkmark pull-left" ng-class="
               {'checkmark-full': row.ScoringPercentage == '100',
               'checkmark-half': row.ScoringPercentage > '0',
               'checkmark-empty': row.ScoringPercentage == '0',
               }
             ">
-            <h3 class="pull-left m-r"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a>
+            <h3 class="pull-left m-r" style="margin-top: 0px;"><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}">{{ row.StandardsTitle }}</a>
                 ({{ row.ScoringRatio.scored_artifact_count }} of {{ row.ScoringRatio.artifact_count }} artifacts scored)</h3>
-            <div style="display: inline-block;" ng-if="row.ScoringError == 'Yes' && (!user_can_score || me.IsAdmin == 'Yes')">
-              <i class="fa fa-warning text-danger" style="font-size: 2em;"></i>
-            </div>
-            <div
-              class="ioa-icon-small"
-              style="margin-top: -8px;"
-              ng-if="row.ScoringRatio.scored_artifact_count > 0"
-              ng-class="
-              {
-                'ioa-icon-no-small': row.StandardIOAPercentage < portfolio.PTYpesIOAThreshold,
-                'ioa-icon-yes-small': row.StandardIOAPercentage >= portfolio.PTYpesIOAThreshold
-              }
-            "></div>
+
+            <!-- Failed standard/artifact notification -->
+            <span 
+              class="label label-warning"
+              ng-if="row.ScoringError == 'Yes' && (!user_can_score || me.IsAdmin == 'Yes')"
+            >{{ row.ScoringErrorsCount }}</span>  
+
+            <!-- IOA Pass/Fail notification (only Admins can see this. Not important to anyone else.) -->
+            <span ng-if="me.IsAdmin == 'Yes'">
+              <span 
+                class="label label-primary"
+                ng-if="row.ScoringRatio.scored_artifact_count > 0 && row.StandardIOAPercentage >= portfolio.PTYpesIOAThreshold"
+              >IOA</span>
+              <span 
+                class="label label-danger"
+                ng-if="row.ScoringRatio.scored_artifact_count > 0 && row.StandardIOAPercentage < portfolio.PTYpesIOAThreshold"
+              >IOA</span>
+            </span>  
           </div>
           <div class="col-sm-2">
             <div ibox-tools></div>
@@ -151,7 +162,7 @@
           <!-- Score data goes here. We need to pull in a Plugin specific template
           // to display the data -->
           <div ng-repeat="artifact in row.Artifacts" class="m-b-lg">
-            <div class="ibox-heading" style="padding: 14px 15px 7px;">
+            <div class="ibox-heading" style="padding: 14px 15px 7px; position: relative;">
               <h4><a href="portfolios/artifact/{{ portfolio_id }}/{{ row.StandardsId }}/{{ artifact.ArtifactsId }}">{{ artifact.ArtifactsTitle }}</a></h4>
             </div>
 

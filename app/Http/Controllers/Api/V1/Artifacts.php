@@ -85,13 +85,25 @@ class Artifacts extends \App\Library\ApiController
 			$artifact['Completion'] = $this->Artifacts_model->determine_artifact_completion( $artifact );
 
 			// Get artifact scoring data
-			$artifact['Scores'] = [];
+      $artifact['Scores'] = [];
+      $artifact['ScoringError'] = 'No';
 			if ( $plugin_name != null )
 			{
 				$class = 'App\Library\Scoring\\' . $plugin_name;
 		    $scoring = App::make($class);
 				$data = $scoring->get_scores_for_artifact($artifact['ArtifactsId']);
-				$artifact['Scores'] = $data;
+        $artifact['Scores'] = $data;
+
+        foreach ( $artifact['Scores'] as $score )
+        {
+          if ( $score['ArtifactScoresErrorFail'] == 'Yes' )
+          {
+            $artifact['ScoringError'] = 'Yes';
+            break;
+          }
+        }
+
+        //print_r($artifact['Scores']);
 			}
 
       $new_data[] = $artifact;

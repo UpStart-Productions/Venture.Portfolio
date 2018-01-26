@@ -23,6 +23,8 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toa
 {
   $scope.is_score_page = 'Yes';
   $scope.fields = {};
+  $scope.portfolio_id = $routeParams.portfolio;
+  $scope.is_my_portfolio = false;
 
   // Scoring: Can this user score this artifact?
   // TODO: We have this code in 2 places now: here and in artifacts.js
@@ -39,11 +41,12 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toa
   }
 
   function user_can_score()
-  {
+  { 
+    // If I'm a reviewer, can I score this portfolio?
     if ( $scope.me.IsReviewer == 'Yes' )
     {
       angular.forEach($scope.me.Candidates, function(c) {
-        if ( c.PortfoliosId == $routeParams.portfolio )
+        if ( c.PortfoliosId == $scope.portfolio_id )
         {
           $scope.user_can_score = true;
         }
@@ -52,12 +55,11 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toa
   }
 
   // Load the portfolio data
-  $http.get('/api/v1/portfolios/' + $routeParams.portfolio + '?account_id=' + site.account_id).success(function (json) {
+  $http.get('/api/v1/portfolios/' + $scope.portfolio_id + '?account_id=' + site.account_id).success(function (json) {
     $scope.portfolio = json.data;
 
     // Check for scores for this portfolio
     $scope.ptypes_id = $scope.portfolio.PTypesId;
-    $scope.portfolio_id = $routeParams.portfolio;
     $scope.check_for_scores();
     $scope.get_standards($scope.ptypes_id);
 
@@ -68,6 +70,20 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toa
       CommentsAreasImprovement: '',
       CommentsOverall: ''
     };
+
+    // Is this MY portfolio scoring page?
+    if ( $scope.me.IsCandidate == 'Yes' )
+    {
+      // Loop through my available portfolios and see if one of them
+      // matches the portfolio_id here.
+      angular.forEach($scope.me.Portfolios, function(p) {
+        if ( p.PortfoliosId == $scope.portfolio_id )
+        {
+          $scope.is_my_portfolio = true;
+        }
+      });
+    }
+
     if ( $scope.user_can_score == true )
     {
       // I am a reviewer.  Just display my comments in the form.

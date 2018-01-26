@@ -1,7 +1,13 @@
 <ul class="list-group elements-list">
-  <li tabindex="0" class="list-group-item clickable" style="padding: 10px 0 10px 2px;" ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" ng-click="get_artifact(row.ArtifactsId)"
-      ng-keydown="$event.which === 13 && get_artifact(row.ArtifactsId)" ng-repeat="row in artifacts">
-
+  <li 
+    tabindex="0" 
+    class="list-group-item clickable" 
+    ng-class="{'highlight-row':row.ArtifactsId == selected_artifact}" 
+    ng-click="get_artifact(row.ArtifactsId)"
+    ng-keydown="$event.which === 13 && get_artifact(row.ArtifactsId)" 
+    ng-repeat="row in artifacts"
+  >
+    
     <!-- Scored Indicator -->
     <div ng-if="user_can_score">
       <div ng-repeat="score in row.Scores">
@@ -23,5 +29,11 @@
     </p>
     <div ng-repeat="row3 in row.Media"><span tooltip-placement="top" uib-tooltip="{{row3.MediaName}}" class="circle-icon {{ row3.MediaTypeShort }}"></span></div>
     <div class="clearfix"></div>
+    <span 
+        class="label label-warning" 
+        ng-if="row.ScoringError == 'Yes'"
+      >
+      Candidate Should Review
+    </span>
   </li>
 </ul>
