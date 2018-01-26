@@ -26,8 +26,8 @@
       <div class="ibox float-e-margins">
         <div class="row">
           <div class="col-sm-6 col-sm-offset-3 text-center">
-            <!-- <h1>Portfolio Score and IOA</h1> -->
-            <div style="margin: 0 auto;" class="col-sm-6 text-center">
+            <!-- Only show score to Administrators or Candidate, NOT Reviewer -->
+            <div ng-if="!user_can_score" style="margin: 0 auto;" class="col-sm-6 text-center">
               <h1 class="no-margins text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosPassFail == 'Fail' , 'text-info': portfolio.PortfoliosPassFail == 'Pass'}">{{ portfolio.PortfoliosScore }}%</h1>
               <strong class="uppercase">Total Score: {{ portfolio.PortfoliosScoreText }}</strong>
             </div>

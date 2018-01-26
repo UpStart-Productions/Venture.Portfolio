@@ -219,12 +219,11 @@ class ArtifactScores extends \App\Library\ApiController
     $scoring = App::make($class);
 
     $data = $scoring->calculate_portfolio_score( $PortfolioId );
-    // $data will contain final score percentage, PASS/FAIL, Standards that failed...maybe.
+    // $data will contain final score percentage, PASS/FAIL, Standards that failed.
   }
 
   public function reviewer_mark_scoring_complete( $portfolio_id )
   {
-    echo 'MARKING SCORING COMPLETE!!!';
     // Get portfolio information
     $portfolio = $this->Portfolios_model->get_by_id( $portfolio_id );
 
@@ -269,9 +268,18 @@ class ArtifactScores extends \App\Library\ApiController
 
     if ( $portfolio_review_complete == true )
     {
+      // If portfolio_review_complete == true, that means that ALL reviewers
+      // assigned to this portfolio have clicked the REVIEW COMPLETE button on 
+      // their dashboard.
+      // NOW we can calculate total portfolio score and IOA.
+
+      // Calculate final portfolio score and IOA Yes/No
+
+
+      // Update message to administrator.
       $message_admin .= ' <strong>All reviews are complete for this portfolio.</strong>';
 
-      // While we're here, go ahead and update the portfolio status to Scored.
+      // Update the portfolio status to Scored.
       $this->Portfolios_model->update_portfolio_status( $portfolio_id, 'Scored' );
     }
 

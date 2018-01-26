@@ -146,15 +146,13 @@ class IntervenerCertification implements PluginInterface
   }
 
   //
-  // Get all scoring data for an artifact (scores from all reviewers)
+  // Get all scoring data for a portfolio (scores from all reviewers)
   //
   public function get_scores_for_portfolio($portfolio_id)
   {
     $this->ArtifactScores_model->set_col( 'ArtifactScoresPortfolioId', $portfolio_id );
     $this->ArtifactScores_model->set_col( 'ArtifactScoresStatus', 'Active' );
     $data = $this->ArtifactScores_model->get();
-
-    // Something might happen here to munge the data before sending to client.
 
     return $data;
   }
@@ -265,6 +263,9 @@ class IntervenerCertification implements PluginInterface
 
   //
   // Determine artifact IOA
+  // IOA is always calculated for each artifact based on the LAST reviewer. 
+  // In the case of 3 or more reviewers, if the last reviewer score has IOA with any one 
+  // of the previous scores, the artifact has IOA.
   //
   public function _determine_ioa_artifact( $score, $ArtifactsId )
   {

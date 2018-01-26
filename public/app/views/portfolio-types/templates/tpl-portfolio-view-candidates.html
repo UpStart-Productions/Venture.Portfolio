@@ -78,7 +78,11 @@
                     </a>
                   </li>
                   <li ng-if="row.PortfoliosStatus == 'Submitted for Review'">
-                    <a href ng-click="reopen_portfolio(row.PortfoliosId)">
+                    <a href 
+                      ng-controller="ModalReopenForEditingCtrl"
+                      ng-click="open(row.PortfoliosId)"
+                      ng-click="reopen_portfolio(row.PortfoliosId)"
+                    >
                       <i class="fa fa-folder-open"></i> Reopen portfolio for editing
                     </a>
                   </li>

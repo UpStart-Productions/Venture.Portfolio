@@ -25,18 +25,17 @@
         ng-class="{'text-danger': score.ArtifactScoresErrorType == 'failing_score'}">
         Score: {{ score.ArtifactScoresScore }}
       </h1>
-      <span 
-          style="position: absolute; top: 0;"
-          class="label label-warning" 
-          ng-if="score.ArtifactScoresErrorFail == 'Yes'"
-        >
-        Candidate Should Review
-      </span>
 
       <!-- Only show reviewer name(s) to Admin or Reviewer -->
       <div ng-if="me.IsAdmin == 'Yes' || me.UsersId == score.ArtifactScoresReviewerId">
         Reviewed by <a href=""><strong>{{ score.UsersFirstName }} {{ score.UsersLastName }}</strong></a>
       </div>  
+      <span 
+          class="label label-warning" 
+          ng-if="score.ArtifactScoresErrorFail == 'Yes'"
+        >
+        Did not pass
+      </span>
       <hr />
     </div>
 

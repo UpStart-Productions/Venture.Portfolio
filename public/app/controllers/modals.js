@@ -46,6 +46,49 @@ app.controller('ModalMarkScoringCompleteInstanceCtrl', function ($scope, $rootSc
 });
 
 //
+// ModalReopenForEditingCtrl - Controller for showing warning modal when reopening a 
+// portfolio for editing by the candidate.
+//
+app.controller('ModalReopenForEditingCtrl', function( $scope, $uibModal, $log )
+{
+  // Open
+  $scope.open = function ( portfolio_id ) {
+    $scope.item_obj = {
+      portfolio_id: portfolio_id
+    };
+    var modalInstance = $uibModal.open({
+      animation: true,
+      templateUrl: '/app/views/common/modals/modal-reopen-for-editing.html',
+      controller: 'ModalReopenForEditingInstanceCtrl',
+      size: 'lg',
+      resolve: {
+        item_obj: function () {
+          return $scope.item_obj;
+        }
+      }
+    });
+  };
+});
+
+//
+// ModalReopenForEditingInstanceCtrl
+//
+app.controller('ModalReopenForEditingInstanceCtrl', function ($scope, $rootScope, $http, toaster, $uibModalInstance, item_obj)
+{
+  $scope.cancel = function() {
+    $uibModalInstance.dismiss('cancel');
+  };
+
+  $scope.reopen = function() {
+    $http.post( '/api/v1/portfolios/update_status' + '?account_id=' + site.account_id, {PortfoliosId: item_obj.portfolio_id, PortfoliosStatus: 'Reopened for Editing'} ).success(function (json) {
+      toaster.pop({ type: 'success', body: 'Portfolio reopened for editing.', toasterId: 'toaster-activity' });
+      $rootScope.$broadcast('refresh_candidates');
+      $uibModalInstance.dismiss('cancel');
+    });
+  }
+});
+
+//
 // ModalSubmitForReviewCtrl - Controller for submit portfolio for review modal window
 //
 app.controller('ModalSubmitForReviewCtrl', function ( $scope, $uibModal, $log )
