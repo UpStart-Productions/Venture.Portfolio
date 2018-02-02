@@ -3883,6 +3883,13 @@ table.table-mail tr td {
   -webkit-transition: top .1s ease-in, background .5s linear;
     transition: top .1s ease-in, background .5s linear;
 }
+
+/* Hides the label for the checkbox in messages */
+.checkbox-label {
+  width: 1px;
+  height: 1px;
+  color: transparent;
+}
 /* BACKGROUNDS */
 .gray-bg {
   background-color: #f3f3f4;
