@@ -70,9 +70,7 @@ class Media extends \App\Library\ApiController
     }
 
     // Build file name
-    //$name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());
-
-    $name = 'SomeFile.pptx';
+    $name = str_ireplace(' ', '_', str_ireplace($request->file('file')->getClientOriginalExtension(), '', $request->file('file')->getClientOriginalName()) . $request->file('file')->guessExtension());
 
     // If image resize, first see if file is an image.
     if($size = getimagesize($request->file('file')->getRealPath()))
