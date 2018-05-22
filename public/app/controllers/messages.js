@@ -54,18 +54,56 @@ app.controller('MessagesCtrl', function ($scope, $http, $timeout, $routeParams, 
     });
   }
 
-  $scope.update_recip_selection = function( $event, id, row )
+  $scope.update_recip_selection = function( $event, row )
   {
-    var checkbox = $event.target;
+    // Get the checkbox that needs to change.
+    // If the user clicks on the checkbox itself, first option. Row, second option.
+    if($event.target.name === 'selected_recips'){
+      var checkbox = $event.target;
+    }else{
+      // Stops function from being fired twice when clicking on label
+      if($event.target.localName === "label"){
+        $event.preventDefault();
+      }
+      var checkbox = $event.currentTarget.childNodes[1].childNodes[1].children[0];
+
+    // Update checkbox
+    checkbox.checked = !checkbox.checked
+    }
     if ( checkbox.checked )
     {
       var recip_obj = {
         UsersId: row.UsersId,
-        UsersName: row.UsersFirstName + ' ' + row.UsersLastName
+        UsersName: row.UsersFirstName + ' ' + row.UsersLastName,
+        CheckId: checkbox.id,
+        RowId: $event.currentTarget.id
       };
-      $scope.selected_recips.push( recip_obj );
+
+      var in_array = false;
+
+      $scope.selected_recips.forEach (function (cur_recip) {
+        if(cur_recip.UsersId === recip_obj.UsersId){
+          in_array = true;      // Recipient found in the list
+        }
+      })
+
+      // If recipient isn't in the list, add them
+      if(!in_array){
+        $scope.selected_recips.push( recip_obj );
+      }
+      // Add highlighting to selected recipient
+      var box = angular.element( document.querySelector( '#'+recip_obj.RowId ) );
+      box.addClass('highlight-row');
     } else {
-      $scope.selected_recips.splice($scope.selected_recips.indexOf(id), 1);
+      // Remove recipient from the list
+      $scope.selected_recips.forEach (function (cur_recip) {
+        if(cur_recip.CheckId === checkbox.id){
+          $scope.selected_recips.splice($scope.selected_recips.indexOf(cur_recip), 1);
+          // Remove highlighting to selected recipient
+          var box = angular.element( document.querySelector( '#'+cur_recip.RowId ) );
+          box.removeClass('highlight-row');
+        }
+      })
     }
   }
 
