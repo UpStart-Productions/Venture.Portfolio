@@ -130,29 +130,29 @@
       <script src="/app/helpers/helpers.js"></script>
 
     <!-- Controllers -->
-      <script src="/app/controllers/users.js?v=1"></script>
-      <script src="/app/controllers/user-profile.js?v=1"></script>
-      <script src="/app/controllers/dashboard.js?v=1"></script>
-      <script src="/app/controllers/common.js?v=1"></script>
-      <script src="/app/controllers/modals.js?v=1"></script>
-      <script src="/app/controllers/accounts.js?v=1"></script>
-      <script src="/app/controllers/portfolio.js?v=1"></script>
-      <script src="/app/controllers/portfolio-overview.js?v=1"></script>
-      <script src="/app/controllers/portfolio-manager.js?v=1"></script>
-      <script src="/app/controllers/portfolio-view.js?v=1"></script>
-      <script src="/app/controllers/file-manager.js?v=1"></script>
-      <script src="/app/controllers/messages.js?v=1"></script>
-      <script src="/app/controllers/notifications.js?v=1"></script>
-      <script src="/app/controllers/users-resume.js?v=1"></script>
-      <script src="/app/controllers/users-select-assign.js?v=1"></script>
-      <script src="/app/controllers/custom-questions.js?v=1"></script>
-      <script src="/app/controllers/artifact.js?v=1"></script>
-      <script src="/app/controllers/artifact-add-edit.js?v=1"></script>
-      <script src="/app/controllers/scoring.js?v=1"></script>
-      <script src="/app/controllers/help.js?v=1"></script>
+      <script src="/app/controllers/users.js?v=2"></script>
+      <script src="/app/controllers/user-profile.js?v=2"></script>
+      <script src="/app/controllers/dashboard.js?v=2"></script>
+      <script src="/app/controllers/common.js?v=2"></script>
+      <script src="/app/controllers/modals.js?v=2"></script>
+      <script src="/app/controllers/accounts.js?v=2"></script>
+      <script src="/app/controllers/portfolio.js?v=2"></script>
+      <script src="/app/controllers/portfolio-overview.js?v=2"></script>
+      <script src="/app/controllers/portfolio-manager.js?v=2"></script>
+      <script src="/app/controllers/portfolio-view.js?v=2"></script>
+      <script src="/app/controllers/file-manager.js?v=2"></script>
+      <script src="/app/controllers/messages.js?v=2"></script>
+      <script src="/app/controllers/notifications.js?v=2"></script>
+      <script src="/app/controllers/users-resume.js?v=2"></script>
+      <script src="/app/controllers/users-select-assign.js?v=2"></script>
+      <script src="/app/controllers/custom-questions.js?v=2"></script>
+      <script src="/app/controllers/artifact.js?v=2"></script>
+      <script src="/app/controllers/artifact-add-edit.js?v=2"></script>
+      <script src="/app/controllers/scoring.js?v=2"></script>
+      <script src="/app/controllers/help.js?v=2"></script>
 
     <!-- Custom jQuery stuff -->
-      <script src="/app/jquery/app-jquery.js?v=1"></script>
+      <script src="/app/jquery/app-jquery.js?v=2"></script>
 
   </head>
 
