@@ -177,6 +177,13 @@ class Media extends \App\Library\ApiController
         header("Connection: close");
       }
 
+      // Asana: A bagillion XHR requests
+      if($media['MediaTypeShort'] == 'pdf')
+      {
+        header("pragma: private");
+        header("Cache-Control: private, max-age=86400");
+      }
+
       // Return file
       return response()->file($file);
     }
