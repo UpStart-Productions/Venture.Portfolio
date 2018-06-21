@@ -26,7 +26,6 @@ elixir(function(mix) {
     'app/bower/ng-file-upload/ng-file-upload.js',
     'app/bower/bootstrap/dist/js/ui-bootstrap-tpls-1.1.2.min.js',
     'app/inspinia/inspinia.js',
-    'app/plugins/pace/pace.min.js',
     'app/plugins/textAngular/textAngular-rangy.min.js',
     'app/plugins/textAngular/textAngular-sanitize.min.js',
     'app/plugins/textAngular/textAngular.min.js',
@@ -67,6 +66,12 @@ elixir(function(mix) {
     'app/controllers/help.js',
     'app/jquery/app-jquery.js'
   ], 'public/assets/js/app.js', 'public/');
+
+  mix.copy('public/app/images', 'public/build/assets/images');
+
+  mix.copy('public/app/fonts', 'public/build/assets/fonts');
+
+  mix.copy('public/app/font-awesome/fonts', 'public/build/assets/fonts');
 
   mix.version([ 'assets/css/app.css', 'assets/js/app.js' ], 'public/build');
 
