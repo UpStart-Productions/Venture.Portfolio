@@ -13,7 +13,8 @@ return [
     'support@nationaldb.org',
     'kristi.probst@hknc.org',
     'Ritu.Chopra@ucdenver.edu',
-    'leanne.cook@ucdenver.edu'
+    'leanne.cook@ucdenver.edu',
+    'dentonj@wou.edu'
   ]
 ];
 
