@@ -11,9 +11,6 @@ return [
   'email_support' => 'support@nationaldb.org',
   'contact_form_recipients' => [
     'support@nationaldb.org',
-    'kristi.probst@hknc.org',
-    'Ritu.Chopra@ucdenver.edu',
-    'leanne.cook@ucdenver.edu',
     'dentonj@wou.edu'
   ]
 ];

@@ -241,6 +241,9 @@ class Users extends \App\Library\ApiController
         'AcctUsersLuCandidate' => $this->request->input('AcctUsersLuCandidate'),
         'AcctUsersLuMentor' => $this->request->input('AcctUsersLuMentor'),
         'AcctUsersLuReviewer' => $this->request->input('AcctUsersLuReviewer'),
+        'AcctUsersLuAdminReceiveMessagesCandidate' => $this->request->input('AcctUsersLuAdminReceiveMessagesCandidate'),
+        'AcctUsersLuAdminReceiveMessagesMentor' => $this->request->input('AcctUsersLuAdminReceiveMessagesMentor'),
+        'AcctUsersLuAdminReceiveMessagesReviewer' => $this->request->input('AcctUsersLuAdminReceiveMessagesReviewer'),
         'AcctUsersLuUpdatedAt' => date('Y-m-d G:i:s')
       ]);
 
@@ -291,6 +294,9 @@ class Users extends \App\Library\ApiController
       'AcctUsersLuCandidate' => $this->request->input('AcctUsersLuCandidate'),
       'AcctUsersLuMentor' => $this->request->input('AcctUsersLuMentor'),
       'AcctUsersLuReviewer' => $this->request->input('AcctUsersLuReviewer'),
+      'AcctUsersLuAdminReceiveMessagesCandidate' => $this->request->input('AcctUsersLuAdminReceiveMessagesCandidate'),
+      'AcctUsersLuAdminReceiveMessagesMentor' => $this->request->input('AcctUsersLuAdminReceiveMessagesMentor'),
+      'AcctUsersLuAdminReceiveMessagesReviewer' => $this->request->input('AcctUsersLuAdminReceiveMessagesReviewer'),
       'AcctUsersLuUpdatedAt' => date('Y-m-d G:i:s'),
       'AcctUsersLuCreatedAt' => date('Y-m-d G:i:s')
     ]);

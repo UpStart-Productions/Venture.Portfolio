@@ -95,14 +95,17 @@ class Messages extends \App\Library\Model
     }
 
     // If I'm not an admin, we gotta go through the remaining user types
+    // and see who my recipients are.
     $recipients = [];
 
-    // and see who my recipients are.
     // First of all, let's get all admins as recipients.
     $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
     $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
     $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
     $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
+
+    // Get admin recipients based on my user type.
+
     $admin_recipients = $this->AcctUsersLu_model->get();
 
     $new_recipients = [];
@@ -115,7 +118,7 @@ class Messages extends \App\Library\Model
 
     if ( Me::get('AcctUsersLuCandidate') == 'Yes' )
     {
-      // Candidates can chat with their Mentor(s).
+      // Candidates can chat with their Mentor(s), but not Reviewers or Administrators.
       // 1. Which portfolios does this candidate have?
       // 2. Get list of PortfolioUserLuUserId's that are Mentors
       //    where PortfolioUserLuPortfolioId is one of the candidate
@@ -153,15 +156,16 @@ class Messages extends \App\Library\Model
           ];
 
           // Actually, we decided that Candidates should NOT
-          // communicate with admins. So let's try emptying
+          // communicate with admins. So let's try emptying.
           array_push( $recipients, $recip );
         }
       }
 
     }
+
     if ( Me::get('AcctUsersLuMentor') == 'Yes' )
     {
-      // Mentors can chat with their Candidates.
+      // Mentors can chat with their Candidates and Admins.
       // 1. Which PortfolioUsersLuPortfolioId's does this Mentor have based on PortfolioUserLuUserId?
       // 2. Get the user id's for these from the Portfolios table.
       // 3. Get the user info for these PortfoliosUserId's.
@@ -200,8 +204,19 @@ class Messages extends \App\Library\Model
         array_push( $recipients, $recip );
       }
 
-      // Finally, let's add admin_recipients.
-      array_push( $recipients, $admin_recipients );
+      // Get admin recipients
+      $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+      $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
+      $this->AcctUsersLu_model->set_col('AcctUsersLuAdminReceiveMessagesMentor', 'Yes');
+      $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
+      $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
+      $admin_recipients = $this->AcctUsersLu_model->get();
+
+      foreach ( $admin_recipients as $admin_recip )
+      {
+        $admin_recip['RecipientType'] = 'Admin';
+        array_push( $recipients, $admin_recip );
+      }
     }
     if ( Me::get('AcctUsersLuReviewer') == 'Yes' )
     {
@@ -210,7 +225,19 @@ class Messages extends \App\Library\Model
       // then we got the admin recipients above.
       if ( Me::get('AcctUsersLuMentor') == 'No' )
       {
-        $recipients = $admin_recipients;
+        // Get admin recipients
+        $this->AcctUsersLu_model->set_col('AcctUsersLuAcctId', Me::get_account_id());
+        $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
+        $this->AcctUsersLu_model->set_col('AcctUsersLuAdminReceiveMessagesReviewer', 'Yes');
+        $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
+        $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
+        $admin_recipients = $this->AcctUsersLu_model->get();
+
+        foreach ( $admin_recipients as $admin_recip )
+        {
+          $admin_recip['RecipientType'] = 'Admin';
+          array_push( $recipients, $admin_recip );
+        }
       }
     }
 

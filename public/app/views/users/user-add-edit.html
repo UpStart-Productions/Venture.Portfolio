@@ -80,8 +80,8 @@
 
           <div class="col-lg-5">
             <div class="form-group">
-              <label class="col-sm-4 control-label">This user is a</label>
-              <div class="col-sm-8">
+              <label class="control-label">This user is a</label>
+              <div>
                 <div class="checkbox checkbox-info">
                   <input type="checkbox" ng-model="fields.AcctUsersLuCandidate" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-candidate" />
                   <label for="chk-candidate">Candidate</label><br />
@@ -96,12 +96,30 @@
             </div>
             <div class="clearfix"><hr /></div>
 
+            <!-- If candidate, assign user to portfolio types -->
             <div class="form-group" ng-if="fields.AcctUsersLuCandidate == 'Yes'">
-              <label class="col-sm-4 control-label">Assign candidate to Portfolio Types</label>
-              <div class="col-sm-8">
+              <label class="control-label">Assign candidate to Portfolio Types</label>
+              <div>
                 <div class="checkbox checkbox-info" ng-repeat="p in account.PTypes">
                   <input type="checkbox" ng-model="fields.PTypesAssigned[p.PTypesId]" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-ptype-{{$index}}" />
                   <label for="chk-ptype-{{$index}}">{{ p.PTypesTitle }}</label><br />
+                </div>
+              </div>
+            </div>
+
+            <!-- If admin, who do they receive in-app messages from? -->
+            <div class="form-group" ng-if="fields.AcctUsersLuAdmin == 'Yes'">
+              <label class="control-label">This administrator should receive in-app messages from...</label>
+              <div>
+                <div class="checkbox checkbox-info">
+                  <input type="checkbox" ng-model="fields.AcctUsersLuAdminReceiveMessagesCandidate" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-messages-candidates" />
+                  <label for="chk-candidate">Candidates</label><br />
+
+                  <input type="checkbox" ng-model="fields.AcctUsersLuAdminReceiveMessagesMentor" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-messages-mentors" />
+                  <label for="chk-candidate">Mentors</label><br />
+
+                  <input type="checkbox" ng-model="fields.AcctUsersLuAdminReceiveMessagesReviewer" ng-true-value="'Yes'" ng-false-value="'No'" id="chk-candidate" />
+                  <label for="chk-messages-reviewers">Reviewer</label><br />
                 </div>
               </div>
             </div>

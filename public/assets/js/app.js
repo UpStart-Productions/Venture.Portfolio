@@ -43966,6 +43966,9 @@ app.controller('UserAddEditCtrl', function ($scope, $http, $routeParams, $locati
     AcctUsersLuMentor: 'No',
     AcctUsersLuReviewer: 'No',
     AcctUsersLuAdmin: 'No',
+    AcctUsersLuAdminReceiveMessagesCandidate: 'No',
+    AcctUsersLuAdminReceiveMessagesMentor: 'No',
+    AcctUsersLuAdminReceiveMessagesReviewer: 'No',
     PTypesAssigned: {}
   }
 
