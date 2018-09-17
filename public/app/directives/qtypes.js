@@ -134,30 +134,22 @@ app.directive('qtypes', function() {
       // Somewhere in here is where we're getting the billions of records created.
       $scope.answers_check = function (QTypesId)
       {
-        $http.get('/api/v1/qanswers?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + $scope.userid + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid).success(function (json)
+        var post = {
+          QAnswersQTypesId: QTypesId,
+          QAnswersUserId: $scope.userid,
+          account_id: site.account_id,
+          QAnswersValues: $scope.answers[QTypesId],
+          QAnswersArtifactsId: 0
+        }
+
+        if($scope.type == 'Artifacts')
         {
-          if(! json.data.length)
-          {
-            var post = {
-              QAnswersQTypesId: QTypesId,
-              QAnswersUserId: $scope.userid,
-              account_id: site.account_id,
-              QAnswersValues: $scope.answers[QTypesId],
-              QAnswersArtifactsId: 0
-            }
+          post.QAnswersArtifactsId = $scope.artifactid;
+        }
 
-            if($scope.type == 'Artifacts')
-            {
-              post.QAnswersArtifactsId = $scope.artifactid;
-            }
-
-            $http.post('/api/v1/qanswers/create', post).success(function (json) {
-              $scope.answers_check(QTypesId);
-            });
-          } else
-          {
-            $scope.answers[json.data[0].QAnswersQTypesId] = json.data[0];
-          }
+        $http.post('/api/v1/qanswers/get_create?col_QAnswersQTypesId=' + QTypesId + '&col_QAnswersUserId=' + $scope.userid + '&account_id=' + site.account_id + '&col_QAnswersArtifactsId=' + $scope.artifactid, post).success(function (json)
+        {
+          $scope.answers[json.data.QAnswersQTypesId] = json.data;
         });
       }
 
@@ -194,8 +186,8 @@ app.directive('qtypes', function() {
             // No need to run answers_check against QTypes of 'spacer' or 'heading'
             if ( questions[i].QTypesType !== 'spacer' && questions[i].QTypesType !== 'heading' )
             {
-              $scope.answers_check( questions[i].QTypesId );
               $scope.answers[questions[i].QTypesId] = { other: '',  value: value, values: values, QAnswersValues: { images: [] } }
+              $scope.answers_check( questions[i].QTypesId );
             }
           }
         });

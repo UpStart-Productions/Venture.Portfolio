@@ -274,7 +274,7 @@ class ApiController extends \App\Http\Controllers\Controller
 	//
 	// Setup the query. Apply any filters we might have passed in.
 	//
-	private function _setup_query($limit = true)
+	public function _setup_query($limit = true)
 	{
 		// A hook so we can add more query attributes.
 		if(method_exists($this, '_before_setup_query'))
