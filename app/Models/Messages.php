@@ -230,7 +230,7 @@ class Messages extends \App\Library\Model
         $this->AcctUsersLu_model->set_col( 'AcctUsersLuAdmin', 'Yes' );
         $this->AcctUsersLu_model->set_col('AcctUsersLuAdminReceiveMessagesReviewer', 'Yes');
         $this->AcctUsersLu_model->set_col('UsersStatus', 'Active');
-        $this->AcctUsersLu_model->set_order( 'Us ersLastName', 'ASC' );
+        $this->AcctUsersLu_model->set_order( 'UsersLastName', 'ASC' );
         $admin_recipients = $this->AcctUsersLu_model->get();
 
         foreach ( $admin_recipients as $admin_recip )

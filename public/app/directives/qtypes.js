@@ -204,7 +204,6 @@ app.directive('qtypes', function() {
         $http.get('/api/v1/qtypes/get_release_forms').success(function (json)
         {
           $scope.release_forms = json.data.ReleaseForms;
-          console.log($scope.release_forms);
         });
       }
 
