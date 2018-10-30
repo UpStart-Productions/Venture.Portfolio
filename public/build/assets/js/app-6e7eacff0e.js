@@ -43129,12 +43129,23 @@ app.directive('qtypes', function() {
       // July 2017 - this has been resolved.
       $scope.load_questions = function ()
       {
+        /*
+          Here we are ensuring that we have BOTH
+          a ptype and artifactid before loading questions.
+          This solves the problem of loading questions from 
+          all portfolios in the system if we have ptype == 0;
+        */
         if($scope.ptype <= 0)
         {
           return;
         }
 
-        if($scope.artifactid <= 0)
+        /*
+          However, if we're on the About Me page, we're not
+          expecting an artifactid so put a conditional here.
+        */
+
+        if($scope.artifactid <= 0 && $scope.type == 'Artifacts')
         {
           return;
         }
@@ -43183,7 +43194,6 @@ app.directive('qtypes', function() {
         $http.get('/api/v1/qtypes/get_release_forms').success(function (json)
         {
           $scope.release_forms = json.data.ReleaseForms;
-          console.log($scope.release_forms);
         });
       }
 
