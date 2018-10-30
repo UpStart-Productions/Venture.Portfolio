@@ -23,6 +23,7 @@ app.directive('qtypes', function() {
       $scope.release_forms = {}
       $scope.file_is_uploading = false;
       $scope.uploading_files = [];
+      $scope.questions = [];
 
       // Watch for file drag and drop
       $scope.$watch('files', function () {
@@ -160,6 +161,16 @@ app.directive('qtypes', function() {
       // July 2017 - this has been resolved.
       $scope.load_questions = function ()
       {
+        if($scope.ptype <= 0)
+        {
+          return;
+        }
+
+        if($scope.artifactid <= 0)
+        {
+          return;
+        }
+
         $http.get('/api/v1/qtypes/?col_QTypesWhich=' + $scope.type + '&col_QTypesPTypesId=' + $scope.ptype + '&order=QTypesOrder&sort=asc' + '&account_id=' + site.account_id).success(function (json)
         {
           $scope.questions = json.data;
@@ -223,9 +234,20 @@ app.directive('qtypes', function() {
         }
       });
 
+      $scope.$watch('ptype', function(value) {
+        if(value.length)
+        {
+          $scope.load_questions();
+          $scope.get_release_forms();
+        }
+      });
+
       $rootScope.$on('refresh_release_form_qtype_files', function (event, args) {
         $scope.get_release_forms();
       });
+
+      $scope.load_questions();
+      $scope.get_release_forms();      
     }
   };
 
