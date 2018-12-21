@@ -130,6 +130,34 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toa
   $scope.get_score_data_for_portfolio = function()
   {
     $http.get('/api/v1/artifactscores/get_scores_for_portfolio/' + $scope.portfolio_id + '/' + $scope.ptypes_id + '?account_id=' + site.account_id).success(function (json) {
+      // 3rd reviewer issue:  
+      // We need to loop over each artifact. If there are more than 2 scores,
+      // then make sure score array is ordered by IOA so the scores display correctly.
+      // e.g. IOA YES, IOA YES, IOA NO.  IOA NO needs to be 3rd so it can be greyed out or 
+      // turned off depending on user type.
+      var data = json.data;
+      for ( var a = 0; a <= data.length - 1; a++ )
+      {
+        //console.log(data[a].Artifacts);
+        for ( var b = 0; b <= data[a].Artifacts.length - 1; b++ )
+        {
+          if ( data[a].Artifacts[b].Scores.length > 2 )
+          {
+            // Rearrange Scores array such that IOA = YES|YES|NO
+            // Not YES|NO|YES or NO|YES|YES
+            for ( var c = 0; c <= data[a].Artifacts[b].Scores.length - 1; c++ )
+            {
+              if ( data[a].Artifacts[b].Scores[c].ArtifactScoresIOA == 'No' )
+              {
+                // Then move this dude to the end of the array.
+                data[a].Artifacts[b].Scores.push(data[a].Artifacts[b].Scores.splice(c, 1)[0]);
+              }
+            }
+          }
+        }
+      }
+
+
       $scope.data = json.data;
     });
   }

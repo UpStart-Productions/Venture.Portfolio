@@ -122,14 +122,19 @@ class IntervenerCertification implements PluginInterface
       /*
        * Check for any errors in the artifact.
        */
-      $error_ioa = 'No';
+      // 12/21/2018: Changed default of error_ioa from No to Yes
+      // in order to account for the possibility of a 3rd reviewer.
+      $error_ioa = 'Yes';
       $error_fail = 'No';
 
       // Do we have IOA?
-      if ( $item['ArtifactScoresIOA'] == 'No' )
+      // If we encounter a Yes for ANY score for an artifact 
+      // we can assume the artifact does have IOA (3rd reviewer problem)
+      if ( $item['ArtifactScoresIOA'] == 'Yes' )
       {
-        $error_ioa = 'Yes';
+        $error_ioa = 'No';
       }
+
       // Did we pass?
       if ( $item['ArtifactScoresScore'] < 75 )
       {
@@ -235,6 +240,8 @@ class IntervenerCertification implements PluginInterface
 
     // TODO: This is a problem when we have 3 reviewers because we have one
     //       extra score to deal with.
+    // 12/21/2018: Look here again for determining ioa percentage.  It MAY not be working right with
+    // 3rd reviewer.
     $ioa_percentage = ( $ioa_sum_total / count($scores) ) * 100;
 
     $pass_fail = 'Pass';
@@ -266,12 +273,15 @@ class IntervenerCertification implements PluginInterface
   // IOA is always calculated for each artifact based on the LAST reviewer. 
   // In the case of 3 or more reviewers, if the last reviewer score has IOA with any one 
   // of the previous scores, the artifact has IOA.
+  // 12/21/2018: Changed the way a 3rd reviewer IOA is determined.
+  // When a 3rd reviewer scores a portfolio, if there is already IOA for an artifact between the 1st and 2nd reviewer, 
+  // we don't count the 3rd reviewer's score.
   //
   public function _determine_ioa_artifact( $score, $ArtifactsId )
   {
     $ioa = 'No';
 
-    // See if we have another score for this artifact THAT ISN'T MY SCORE.
+    // See if we have another score for this artifact THAT ISN'T MY SCORE (if I'm a reviewer).
     $data = DB::table('ArtifactScores')
       ->where( 'ArtifactScoresReviewerId', '<>', Me::get('UsersId') )
       ->where( 'ArtifactScoresArtifactId', $ArtifactsId )
@@ -290,7 +300,7 @@ class IntervenerCertification implements PluginInterface
       {
         $their_score = $d->ArtifactScoresScore;
 
-        // If their score AND my score are BOTH either Passing or Failing,
+        // If their score AND my score are BOTH either Passing (Proficient or Advanced) or Failing (None or Emerging),
         // we have IOA.
         if (
           (
