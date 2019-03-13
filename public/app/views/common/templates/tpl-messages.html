@@ -33,7 +33,7 @@
       <!-- Message -->
       <div class="social-comment m-b" ng-class="{'highlight-row-blue': me.UsersId != row.UsersId && row.MessageRecipientLuHasRead == 'No'}" style="padding: 10px;" ng-repeat="row in messages">
         <a class="pull-left">
-          <img alt="Profile Picture for {{ row.UsersFirstName }} {{ row.UsersLastName }}" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
+          <img alt="" class="img-circle" ng-src="{{ row.MediaUrl }}" title="{{ row.UsersFirstName }} {{ row.UsersLastName }}" />
         </a>
         <div class="media-body">
           <strong>{{ row.UsersFirstName }} {{ row.UsersLastName }}</strong> <i class="fa fa-angle-right"></i> <span class="text-info">{{ row.MessagesToString }}</span>
@@ -59,7 +59,7 @@
           <!-- Replies go here -->
           <div class="social-comment m-b" ng-repeat="r in row.Replies" style="margin-left: 0;">
             <a class="pull-left">
-              <img alt="Profile Picture for {{ r.UsersFirstName }} {{ r.UsersLastName }}" class="img-circle" ng-src="{{ r.MediaUrl }}" title="{{ r.UsersFirstName }} {{ r.UsersLastName }}" />
+              <img alt="" class="img-circle" ng-src="{{ r.MediaUrl }}" title="{{ r.UsersFirstName }} {{ r.UsersLastName }}" />
             </a>
             <div class="media-body">
               <strong>{{ r.UsersFirstName }} {{ r.UsersLastName }}</strong>
@@ -72,7 +72,7 @@
           <!-- Reply box -->
           <div class="social-comment" ng-show="show_reply_box || row.Replies.length > 0" style="margin-left: 0;">
             <a href class="pull-left">
-              <img alt="Profile Picture for {{ me.UsersFirstName }} {{ me.UsersLastName }}" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
+              <img alt="" class="img-circle" ng-src="{{ me.MediaUrl }}" title="{{ me.UsersFirstName }} {{ me.UsersLastName }}" />
             </a>
             <div class="media-body">
               <textarea aria-label = "Write your reply" ng-model="replybox[$index]" class="form-control" placeholder="Write a reply..."></textarea>

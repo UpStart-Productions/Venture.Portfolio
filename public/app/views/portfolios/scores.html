@@ -26,7 +26,7 @@
       <div class="ibox float-e-margins">
         <div class="row">
           <div class="col-sm-6 col-sm-offset-3 text-center">
-            <!-- Only show score to Administrators or Candidate, NOT Reviewer -->
+            <!-- Only show score to Administrators or Candidate, NOT Reviewer or Mentor -->
             <div ng-if="!user_can_score" style="margin: 0 auto;" class="col-sm-6 text-center">
               <h1 class="no-margins text-freakin-huge" ng-class="{'text-danger': portfolio.PortfoliosPassFail == 'Fail' , 'text-info': portfolio.PortfoliosPassFail == 'Pass'}">{{ portfolio.PortfoliosScore }}%</h1>
               <strong class="uppercase">Total Score: {{ portfolio.PortfoliosScoreText }}</strong>
@@ -73,8 +73,9 @@
         </form>
       </div> <!-- End ng-if -->
 
-      <!-- Comments Read-only section: Only Reviewers and Admins can see this -->
+      <!-- Comments Read-only section: Everyone can see this. -->
       <!-- 1/23/2018: Removed restriction on comments so that candidate can see them now as well. -->
+      <!-- 3/12/2019: Removed restriction on comments so that Mentors can see them now as well. -->
       <!-- <div ng-if="user_can_score || me.IsAdmin == 'Yes'"> -->
       <div>
         <div class="ibox float-e-margins">
@@ -97,11 +98,13 @@
 
               <!-- Reviewers should only see their comments - not comments from other reviewers -->
               <!-- 1/23/2018: Modified the following conditional so that candidates can view OVERALL portfolio scores from reviewers -->
+              <!-- 3/12/2019: Modified the following conditional so that Mentors can view OVERALL portfolio scores from reviewers -->
               <!-- is_my_portfolio == true -->
               <div ng-if="
                 me.UsersId == comment.PortfolioReviewerCommentsUsersId ||
                 is_my_portfolio == true ||
-                me.IsAdmin == 'Yes'
+                me.IsAdmin == 'Yes' ||
+                me.IsMentor == 'Yes'
               ">
                 <div class="col-sm-4">
                   <strong>Strengths</strong>
