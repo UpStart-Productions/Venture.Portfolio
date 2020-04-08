@@ -77,7 +77,8 @@
                       <i class="fa fa-pencil"></i> Edit this user
                     </a>
                   </li>
-                  <li ng-if="row.PortfoliosStatus == 'Submitted for Review'">
+                  <!-- Removed ng-if="row.PortfoliosStatus == 'Submitted for Review'" Just let admins always have access to this link. -->
+                  <li>
                     <a href 
                       ng-controller="ModalReopenForEditingCtrl"
                       ng-click="open(row.PortfoliosId)"

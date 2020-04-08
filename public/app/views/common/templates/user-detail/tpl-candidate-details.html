@@ -105,7 +105,8 @@
                   <i class="fa fa-pencil"></i> Edit this user
                 </a>
               </li>
-              <li ng-if="row.PortfoliosStatus == 'Submitted for Review'">
+              <!-- Removed ng-if="row.PortfoliosStatus == 'Submitted for Review'" Just let admins always have access to this link. -->
+              <li>
                 <a href ng-click="reopen_portfolio(show_user.PortfoliosId)">
                   <i class="fa fa-folder-open"></i> Reopen portfolio for editing
                 </a>
