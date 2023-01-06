@@ -109,3 +109,8 @@ app.controller('ScoringContentInstanceCtrl', function( $scope, $uibModalInstance
     $uibModalInstance.dismiss('cancel');
   };
 });
+
+app.controller('ScoringTestCtrl', function( $scope, $var )
+{
+  console.log('Hi there I am a controller');
+});

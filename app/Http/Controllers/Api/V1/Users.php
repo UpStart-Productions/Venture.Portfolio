@@ -172,6 +172,7 @@ class Users extends \App\Library\ApiController
 		$candidate_portfolios = $this->PortfolioUserLu_model->get();
 
 		$user['Candidates'] = [];
+    $user['Mentees'] = [];
 		foreach ( $candidate_portfolios as $candidate_portfolio )
 		{
 			$cp = $this->Portfolios_model->get_by_id( $candidate_portfolio['PortfolioUserLuPortfolioId'] );
@@ -179,6 +180,10 @@ class Users extends \App\Library\ApiController
 			{
 				$user['Candidates'][] = $cp;
 			}
+      if ( $candidate_portfolio['PortfolioUserLuUserType'] == 'Mentor' )
+      {
+        $user['Mentees'][] = $cp;
+      }
 		}
 
 		// Get the BaseAdmin session variable to see if this user is

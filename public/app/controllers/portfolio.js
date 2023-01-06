@@ -169,4 +169,19 @@ app.controller('PortfolioScoresCtrl', function ($scope, $http, $routeParams, toa
       toaster.pop({ type: 'success', body: 'Your Reviewer Comments were saved.', toasterId: 'toaster-activity' });
     });
   }
+
+  // I think this is where we need to work.
+  $scope.is_user_mentor_for_portfolio = function()
+  {
+    var is_mentor = false;
+    for ( var a = 0; a <= $scope.me.Mentees.length - 1; a++ )
+    {
+      if ( $scope.portfolio_id == $scope.me.Mentees[a].PortfoliosId )
+      {
+        is_mentor = true;
+      }
+    }
+
+    return is_mentor;
+  }
 });
