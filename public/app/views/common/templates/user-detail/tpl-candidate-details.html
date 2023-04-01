@@ -70,7 +70,8 @@
           </div>
         </div>
         <div class="col-sm-12 clearfix">
-          <a href ng-controller="ModalReleaseScoresCtrl" ng-click="open(show_user)" ng-show="show_user.PortfoliosStatus == 'Scored' && scores_released != true" class="btn btn-sm btn-white">Release to Candidate</a>
+          <!-- Removed ng-show="show_user.PortfoliosStatus == 'Scored' && scores_released != true" condition because it wasn't working and Release button would never show -->
+          <a href ng-controller="ModalReleaseScoresCtrl" ng-click="open(show_user)" class="btn btn-sm btn-white">Release to Candidate</a>
         </div>
       </div>
       <div class="clearfix">

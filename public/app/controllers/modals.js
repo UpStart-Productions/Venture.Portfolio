@@ -158,6 +158,9 @@ app.controller('ModalReleaseScoresCtrl', function ( $scope, $rootScope, $uibModa
       portfolio_data: user_data
     };
 
+    console.log($scope.scores_released);
+    console.log(user_data);
+
     var modalInstance = $uibModal.open({
       animation: true,
       templateUrl: '/app/views/common/modals/modal-release-scores-candidate.html',
