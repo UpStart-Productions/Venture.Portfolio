@@ -53,6 +53,7 @@ class Media extends \App\Library\ApiController
   //
   public function upload_file(\Illuminate\Http\Request $request, $type)
   {
+    //phpinfo();
     // Figure out which directory this is to be stored in.
     switch($type)
     {

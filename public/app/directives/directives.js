@@ -308,15 +308,17 @@ function ionRangeSlider() {
 
 /**
  * dropZone - Directive for Drag and drop zone file upload plugin
+ * I think the first thing we try is to bump up the maxFilesize.
  */
 function dropZone() {
     return function(scope, element, attrs) {
         element.dropzone({
             url: "/upload",
-            maxFilesize: 100,
+            maxFilesize: 256,
             paramName: "uploadfile",
             maxThumbnailFilesize: 5,
             init: function() {
+              console.log('In Dropzone Upload!');
               console.log(scope);
                 //scope.files.push({file: 'added'});
                 this.on('success', function(file, json) {
