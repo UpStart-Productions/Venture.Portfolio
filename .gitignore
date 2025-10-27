@@ -11,3 +11,5 @@ node_modules/
 .env
 psd2html/
 psd2html/
+psd2html/
+*.zip
